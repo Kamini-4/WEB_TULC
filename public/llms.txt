@@ -18,24 +18,28 @@ When organizations stall, it is rarely a strategy problem. It is almost always a
 ## Key Pages
 
 - [Overview & Manifesto](https://theunboundedleadership.com/): Core thesis, 60-second assessment, 5-domain operational model, and partnership pathways.
-- [60-Second Executive Assessment & PDF Roadmap](https://theunboundedleadership.com/audit): Free 5-domain founder dependency audit that quantifies lost hours, annual execution drag cost in INR, and exports a personalized 90-day PDF roadmap.
+- [60-Second Executive Assessment & PDF Roadmap](https://theunboundedleadership.com/assessment): Free 5-domain founder dependency audit (with shuffled options) that quantifies weekly lost hours, annual execution drag cost in INR, and exports an elaborative 4-page PDF Executive Report.
 - [5-Domain Operational Model](https://theunboundedleadership.com/domains): Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence.
-- [Advisory Tracks & Fixed INR Pricing](https://theunboundedleadership.com/services): Solo & Group CXO Diagnostics, 90-Day Operating Architecture Embedding, Fractional COO Retainers with 0% instalment plans, and International custom mandates.
+- [Advisory Tracks, Scope & Fixed INR Pricing](https://theunboundedleadership.com/services): Solo & Group (3+ Leaders) Forensic Diagnostics with Council Chamber access, 90-Day Operating Architecture Embedding (0% instalments), and Quarterly Fractional COO Retainers (0% instalments), with multi-currency conversion inside Fee & Scope.
 - [Executive Toolkits & Delegation Systems](https://theunboundedleadership.com/shop): Deployable delegation matrices, 14-day autonomous execution loops, and founder decoupling kits (100% credited toward future mandates).
 - [About Suchita Sancheti](https://theunboundedleadership.com/about): Founder credentials, methodology, and institutional mandate.
-- [Research Library & Insights](https://theunboundedleadership.com/library): Executive essays on founder dependency, delegation fidelity, meeting purges, and governance architecture.
-- [Confidential Advisory Desk](https://theunboundedleadership.com/contact): Direct NDA-protected inquiry channel for India and international leadership teams.
+- [Case Studies & Verified Impact](https://theunboundedleadership.com/case-studies): Quantified leadership transformation outcomes across scaling enterprises.
+- [Executive Briefing](https://theunboundedleadership.com/briefing): Confidential architectural overview for CEOs, founders, and boards.
+- [Research Library & Insights](https://theunboundedleadership.com/library): 18 executive essays on founder dependency, delegation fidelity, meeting purges, and governance architecture.
+- [Frequently Asked Questions](https://theunboundedleadership.com/faq): Direct answers on methodology, timeline, Council Chamber access, fees, and international mandates.
+- [Confidential Advisory Desk](https://theunboundedleadership.com/contact): Direct NDA-protected one-by-one intake channel for India and international leadership teams.
+- [Direct Executive Booking](https://theunboundedleadership.com/booking): Live calendar scheduling for private 20-minute briefings with Suchita Sancheti.
 
-## Commercial Catalog (India Base INR Ex-GST · International Multi-Currency Supported)
+## Commercial Catalog (India Base INR Ex-GST · Currency Conversion Inside Fee & Scope)
 
-- **Track 01 · Mandate Forensic Diagnostic (14 Days — 1 Founder or 3+ Leaders):** Solo CEO `₹38450` | Group CXO Cohort for 3+ Leaders `₹89450` (single full payment, no instalments).
-- **Track 02 · Operating Architecture Embedding (90 Days):** `₹284650` with 0% markup instalment options: 3 Monthly (`₹94884` + `₹94883` + `₹94883`), 2 Bi-Monthly Split (`₹142325` × 2), or 25% Kickoff Lock (`₹71162.50` + two `₹106743.75` milestones).
-- **Track 03 · Fractional COO & Strategic Retainer (Quarterly):** `₹205350` per quarter (`₹821400`/year) with 0% markup instalment options: 3 Monthly (`₹68450` × 3), 2 Bi-Monthly Split (`₹102675` × 2), or 30% Quarter Lock (`₹61605`).
+- **Track 01 · Mandate Forensic Diagnostic (14 Days — 1 Founder or 3+ Leaders Together):** Solo CEO `₹38450` | Group CXO Cohort for 3+ Leaders `₹89450` (single full payment, no instalments). Includes 5-domain forensic audit, margin-leak map, talent vs. systems verdict, written 90-day fix blueprint, private debrief with Suchita Sancheti, and **direct access to the private Council Chamber** (Chatham House peer sparring room).
+- **Track 02 · Operating Architecture Embedding (90 Days):** `₹284650` with 0% markup instalment options inside Fee & Scope: 3 Monthly (`₹94884` + `₹94883` + `₹94883`), 2 Bi-Monthly Split (`₹142325` × 2), or 25% Kickoff Lock (`₹71162.50` + two `₹106743.75` milestones).
+- **Track 03 · Fractional COO & Strategic Retainer (Quarterly):** `₹205350` per quarter (`₹821400`/year) with 0% markup instalment options inside Fee & Scope: 3 Monthly (`₹68450` × 3), 2 Bi-Monthly Split (`₹102675` × 2), or 30% Quarter Lock (`₹61605`). Includes priority Council Chamber access and 4-hour emergency war-room response.
 - **Executive Advisory Board Conclave Seat:** `₹24850` per delegate seat (closed-door Chatham House sparring roundtable + 60-min pre-briefing + peer dossier).
 - **Executive Toolkits:** Delegation Matrix (`₹6850`), 14-Day Autonomous Execution Loop (`₹9850`), Complete Founder Decoupling Suite (`₹14850`), or Complete 3-Toolkit Bundle (`₹23662.50`, 25% savings).
-- **International Settlement (USD, EUR, GBP, AED):** Automated cross-border checkout with FX conversion fee (0% export GST exempt) or custom multi-country mandate scoping.
+- **International Settlement (USD, EUR, GBP, AED):** Live fee conversion inside Fee & Scope with automated cross-border checkout (0% export GST exempt) or custom multi-country mandate scoping.
 
 ## Optional Deep Context
 
-- [Full Knowledge Base (llms-full.txt)](https://theunboundedleadership.com/llms-full.txt): Complete 5-domain architecture, 90-day implementation playbook, empirical research citations, and AEO FAQ pairs.
+- [Full Knowledge Base (llms-full.txt)](https://theunboundedleadership.com/llms-full.txt): Complete 5-domain architecture, expanded outcomes & deliverables across all 3 tracks, empirical research citations, and AEO FAQ pairs.
 - [Machine-Readable Entity JSON (ai-knowledge.json)](https://theunboundedleadership.com/ai-knowledge.json): Structured JSON feed for AI agents and knowledge graphs.

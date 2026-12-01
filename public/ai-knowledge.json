@@ -1,6 +1,6 @@
 {
   "@context": "https://schema.org",
-  "schemaVersion": "2026-11-18",
+  "schemaVersion": "2026-11-22",
   "entity": {
     "id": "https://theunboundedleadership.com/#organization",
     "name": "The Unbounded Leadership Co.",
@@ -69,7 +69,7 @@
     "baseCurrency": "INR",
     "indiaTaxPolicy": "18% IGST / GST itemized at checkout",
     "internationalCurrencies": ["USD", "EUR", "GBP", "AED"],
-    "internationalTaxPolicy": "0% Export GST Exempt with automated FX conversion or custom cross-border scoping",
+    "internationalTaxPolicy": "0% Export GST Exempt with live currency conversion inside Fee & Scope or custom cross-border scoping",
     "services": [
       {
         "id": "diagnostic-solo",
@@ -77,14 +77,31 @@
         "duration": "14 Days",
         "priceINR": 38450,
         "paymentTerms": "Single full payment (no instalments)",
+        "includesCouncilChamber": true,
+        "keyOutcomes": [
+          "Know with certainty whether drag is a systems issue, role design flaw, or talent gap",
+          "Unlock direct access to the private Council Chamber for peer-level founder sparring",
+          "Quantify exact weekly founder hours and annual margin leaking through approval queues",
+          "Align leadership around one objective fix priority with zero politics"
+        ],
+        "deliverables": [
+          "1:1 Solo Founder diagnostic (or upgrade to 3+ senior leaders group cohort)",
+          "Included access to the private Council Chamber (Chatham House peer sparring room)",
+          "Full 5-Domain Forensic Audit of calendars, approval queues & decision bottlenecks",
+          "Founder Dependency & Margin-Leak Map detailing weekly hours & stalled execution",
+          "Role Ownership & Talent vs. Systems Verdict across senior leadership",
+          "Written 90-Day Fix Blueprint ranked by fastest cash, time & execution impact",
+          "Private closed-door executive debrief directly with Suchita Sancheti"
+        ],
         "url": "https://theunboundedleadership.com/services"
       },
       {
         "id": "diagnostic-group",
-        "name": "Mandate Forensic Diagnostic — Group CXO Cohort (3+ CXOs)",
+        "name": "Mandate Forensic Diagnostic — Group CXO Cohort (3+ Leaders)",
         "duration": "14 Days",
         "priceINR": 89450,
         "paymentTerms": "Single full payment (no instalments)",
+        "includesCouncilChamber": true,
         "url": "https://theunboundedleadership.com/services"
       },
       {
@@ -98,6 +115,21 @@
           "bimonthly2x": 142325,
           "kickoffLock25Pct": 71162.5
         },
+        "keyOutcomes": [
+          "Reclaim 15–20 hours every week from routine firefighting, approvals & team hand-holding",
+          "Cut cross-functional decisions from 4–6 weeks of committee drag down to 72 hours",
+          "Replace circular status meetings with self-run 14-day leadership delivery sprints",
+          "Prove company scales without the founder via a live 30-day absence test before Day-90 exit"
+        ],
+        "deliverables": [
+          "Direct principal-led operating build with Suchita Sancheti (zero junior handoffs)",
+          "Written Delegation Charter & single-owner spend and decision limits across leaders",
+          "Meeting Purge & 14-Day Autonomous Execution Loops eliminating 70% of status syncs",
+          "Weekly C-Suite Peer Scorecards & Accountability Cadence",
+          "Live 30-Day Founder Absence Stress-Test across sales, hiring & client delivery",
+          "Direct leadership bench calibration so managers own outcomes cleanly end-to-end",
+          "100% ownership handover of custom playbooks, SOPs & governance trackers on Day 90"
+        ],
         "url": "https://theunboundedleadership.com/services"
       },
       {
@@ -105,11 +137,27 @@
         "name": "Fractional COO & Strategic Retainer",
         "duration": "Quarterly",
         "priceINR": 205350,
+        "includesCouncilChamber": true,
         "instalmentOptionsINR": {
           "monthly3x": 68450,
           "bimonthly2x": 102675,
           "quarterLock30Pct": 61605
         },
+        "keyOutcomes": [
+          "Maintain high execution speed through rapid scaling, new markets, or org transitions",
+          "Pressure-test high-stakes hires, restructures & board calls with an unbiased operator",
+          "Prevent old founder-bottleneck habits and meeting bloat from creeping back in",
+          "Protect succession depth and board confidence without a permanent full-time COO hire"
+        ],
+        "deliverables": [
+          "Ongoing Fractional COO counsel directly with Suchita Sancheti",
+          "Bi-weekly C-suite operating cadence, scorecard & accountability enforcement",
+          "4-hour emergency war-room response guarantee for critical crises or impasses",
+          "Quarterly in-camera succession, org-health & key-person dependency audits",
+          "Senior CXO hiring bar calibration, role charters & 90-day onboarding reviews",
+          "Pre-board operating pack review & confidential strategic sparring before key meetings",
+          "Priority access to the private Council Chamber & peer executive roundtables"
+        ],
         "url": "https://theunboundedleadership.com/services"
       },
       {
@@ -149,22 +197,38 @@
   },
   "interactiveTools": [
     {
-      "name": "Free 60-Second Executive Assessment & PDF 90-Day Roadmap",
-      "url": "https://theunboundedleadership.com/audit",
+      "name": "Free 60-Second Executive Assessment & 4-Page PDF Executive Report",
+      "url": "https://theunboundedleadership.com/assessment",
       "priceINR": 0,
       "outputs": [
         "0-100 Executive Autonomy Score",
         "Weekly Hours Lost to Operational Drag",
-        "Annual Execution Cost in INR",
-        "Downloadable PDF 90-Day Roadmap"
+        "Daily, Monthly, Quarterly & 24-Month Cost of Inaction in INR",
+        "Downloadable 4-Page PDF Executive Report & 90-Day Roadmap"
       ]
     }
+  ],
+  "canonicalPages": [
+    "https://theunboundedleadership.com/",
+    "https://theunboundedleadership.com/assessment",
+    "https://theunboundedleadership.com/domains",
+    "https://theunboundedleadership.com/services",
+    "https://theunboundedleadership.com/shop",
+    "https://theunboundedleadership.com/about",
+    "https://theunboundedleadership.com/case-studies",
+    "https://theunboundedleadership.com/briefing",
+    "https://theunboundedleadership.com/library",
+    "https://theunboundedleadership.com/faq",
+    "https://theunboundedleadership.com/contact",
+    "https://theunboundedleadership.com/booking",
+    "https://theunboundedleadership.com/privacy"
   ],
   "endpoints": {
     "sitemap": "https://theunboundedleadership.com/sitemap.xml",
     "robots": "https://theunboundedleadership.com/robots.txt",
     "llms": "https://theunboundedleadership.com/llms.txt",
     "llmsFull": "https://theunboundedleadership.com/llms-full.txt",
-    "manifest": "https://theunboundedleadership.com/manifest.json"
+    "manifest": "https://theunboundedleadership.com/manifest.json",
+    "security": "https://theunboundedleadership.com/.well-known/security.txt"
   }
 }

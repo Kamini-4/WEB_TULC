@@ -28,6 +28,9 @@ Allow: /
 User-agent: ClaudeBot
 Allow: /
 
+User-agent: Claude-SearchBot
+Allow: /
+
 User-agent: Claude-Web
 Allow: /
 
@@ -50,6 +53,9 @@ User-agent: Meta-ExternalAgent
 Allow: /
 
 User-agent: DuckAssistBot
+Allow: /
+
+User-agent: MistralAI-User
 Allow: /
 
 User-agent: CCBot

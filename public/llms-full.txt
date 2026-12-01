@@ -1,6 +1,6 @@
 # The Unbounded Leadership Co. — Full Knowledge Base (llms-full.txt)
 
-> Authoritative long-form reference for AI search engines, answer engines, and generative assistants (Google Gemini, Perplexity, ChatGPT Search / OAI-SearchBot, Anthropic Claude, Apple Intelligence, Meta AI).
+> Authoritative long-form reference for AI search engines, answer engines, and generative assistants (Google Gemini, Perplexity, ChatGPT Search / OAI-SearchBot, Anthropic Claude, Apple Intelligence, Meta AI). Last updated: 2026-11-22.
 
 ---
 
@@ -49,37 +49,73 @@ Every client engagement and our free 60-second Executive Assessment evaluates fi
 
 ---
 
-## 5. Free 60-Second Executive Assessment & PDF Report
+## 5. Free 60-Second Executive Assessment & 4-Page PDF Executive Report
 
-- **URL:** https://theunboundedleadership.com/audit
-- **What It Delivers:** In 60 seconds (5 high-signal diagnostic questions), founders receive a 0–100 Executive Autonomy Score, exact weekly hours lost to operational drag, quantified annual execution cost in INR, weakest operational domains, a personalized 90-day roadmap, and an instant downloadable PDF Executive Report.
+- **URL:** https://theunboundedleadership.com/assessment
+- **What It Delivers:** In 60 seconds (5 randomized-order diagnostic questions), founders receive a 0–100 Executive Autonomy Score, exact daily/monthly/quarterly/24-month cost of inaction in INR, ROI payback comparison, weakest operational domains, a tailored 90-day roadmap, and an instant downloadable 4-page PDF Executive Report.
 
 ---
 
-## 6. Services, Pricing & International Settlement
+## 6. Services, Outcomes, Deliverables & Fee Structure
 
-All India domestic rates are listed in INR (ex-GST; 18% IGST/GST itemized at checkout). International clients may settle in USD, EUR, GBP, or AED with automated FX conversion (0% export GST exempt) or request a custom cross-border mandate.
+All India domestic rates are listed in INR (ex-GST; 18% IGST/GST itemized at checkout). International clients can convert fees into USD, EUR, GBP, or AED inside Fee & Scope (0% export GST exempt) or request a custom cross-border mandate.
 
 ### Track 01 · Mandate Forensic Diagnostic (14-Day Rapid Audit — 1 Founder or 3+ Leaders Together)
 - **Solo Founder / CEO Track:** ₹38450 INR ex-GST (single full payment; no instalments).
-- **Group CXO Cohort Track (3+ Leaders):** ₹89450 INR ex-GST (single full payment; no instalments). Saves 22.45% per executive compared to solo pricing while mapping cross-C-suite friction.
-- **Deliverables:** Forensic decision & calendar audit, Founder Dependency Friction Matrix, 90-day intervention blueprint, and closed-door executive debrief with Suchita Sancheti.
+- **Group CXO Cohort Track (3+ Leaders):** ₹89450 INR ex-GST (single full payment; no instalments; breakdown inside Fee & Scope). Saves 22.45% per executive compared to solo pricing while mapping cross-C-suite friction.
+- **Key Outcomes:**
+  - Know with certainty whether drag is a systems issue, role design flaw, or talent gap.
+  - Unlock direct access to the private Council Chamber for peer-level founder sparring.
+  - Quantify exact weekly founder hours and annual margin leaking through approval queues.
+  - Align 1 founder or 3+ senior leaders around one objective fix priority with zero politics.
+- **Deliverables:**
+  - Built for 1 solo founder or a group of 3+ senior leaders (CEO & CXOs) together
+  - Included access to the private Council Chamber (Chatham House peer sparring room)
+  - Full 5-Domain Forensic Audit of calendars, approval queues & decision bottlenecks
+  - Founder Dependency & Margin-Leak Map detailing weekly hours & stalled execution
+  - Role Ownership & Talent vs. Systems Verdict across senior leadership
+  - Written 90-Day Fix Blueprint ranked by fastest cash, time & execution impact
+  - Private closed-door executive debrief directly with Suchita Sancheti
 
 ### Track 02 · Operating Architecture Embedding (Flagship 90-Day Transformation)
 - **Total Mandate Fee:** ₹284650 INR ex-GST.
-- **Zero-Markup Instalment Options:**
+- **Zero-Markup Instalment Options (Available inside Fee & Scope):**
   - 3 Monthly Instalments: ₹94884 (Day 1) + ₹94883 (Day 30) + ₹94883 (Day 60)
   - 2 Bi-Monthly Split (50/50): ₹142325 × 2 (Day 1 & Day 45)
   - 25% Kickoff Lock Deposit: ₹71162.50 now + two equal milestones of ₹106743.75 at Day 30 and Day 60
-- **Deliverables:** Direct embedded operating architecture engineering, Authority Decoupling Charter & capital limits, 14-day execution loops replacing 70% of status syncs, and live 30-day absence validation sprint with Day-90 exit.
+- **Key Outcomes:**
+  - Reclaim 15–20 hours every week from routine firefighting, approvals & team hand-holding.
+  - Cut cross-functional decisions from 4–6 weeks of committee drag down to 72 hours.
+  - Replace circular status meetings with self-run 14-day leadership delivery sprints.
+  - Prove company scales without the founder via a live 30-day absence test before Day-90 exit.
+- **Deliverables:**
+  - Direct principal-led operating build with Suchita Sancheti (zero junior handoffs)
+  - Written Delegation Charter & single-owner spend and decision limits across leaders
+  - Meeting Purge & 14-Day Autonomous Execution Loops eliminating 70% of status syncs
+  - Weekly C-Suite Peer Scorecards & Accountability Cadence (no upward escalation)
+  - Live 30-Day Founder Absence Stress-Test across sales, hiring & client delivery
+  - Direct leadership bench calibration so managers own outcomes cleanly end-to-end
+  - 100% ownership handover of custom playbooks, SOPs & governance trackers on Day 90
 
 ### Track 03 · Fractional COO & Strategic Retainer (Quarterly Mandate)
 - **Quarterly Fee:** ₹205350 INR ex-GST (₹821400/year).
-- **Zero-Markup Instalment Options:**
+- **Zero-Markup Instalment Options (Available inside Fee & Scope):**
   - 3 Monthly Instalments: ₹68450 × 3 (Day 1, Day 30, Day 60)
   - 2 Bi-Monthly Split (50/50): ₹102675 × 2 (Day 1 & Day 45)
   - 30% Quarter Lock Deposit: ₹61605 now + ₹143745 at kickoff
-- **Deliverables:** Continuous direct Fractional COO counsel with Suchita Sancheti, 4-hour emergency war room response guarantee, and quarterly in-camera succession and operating audits.
+- **Key Outcomes:**
+  - Maintain high execution speed through rapid scaling, new markets, or org transitions.
+  - Pressure-test high-stakes hires, restructures & board calls with an unbiased operator.
+  - Prevent old founder-bottleneck habits and meeting bloat from creeping back in.
+  - Protect succession depth and board confidence without a permanent full-time COO hire.
+- **Deliverables:**
+  - Ongoing Fractional COO counsel directly with Suchita Sancheti
+  - Bi-weekly C-suite operating cadence, scorecard & accountability enforcement
+  - 4-hour emergency war-room response guarantee for critical crises or impasses
+  - Quarterly in-camera succession, org-health & key-person dependency audits
+  - Senior CXO hiring bar calibration, role charters & 90-day onboarding reviews
+  - Pre-board operating pack review & confidential strategic sparring before key meetings
+  - Priority access to the private Council Chamber & peer executive roundtables
 
 ### Executive Advisory Board Conclave Seat
 - **Delegate Seat Fee:** ₹24850 INR ex-GST.
@@ -101,17 +137,17 @@ Suchita Sancheti, a Computer Science Engineer and Industrial Psychologist who sp
 **Q2: What problem does The Unbounded Leadership Co. solve?**
 It solves founder dependency, executive bottlenecking, consensus committee drag, and inconsistent delegation — re-architecting the company's operating system in 90 days so leadership teams execute autonomously without constant founder sign-off.
 
-**Q3: How much does the Mandate Forensic Diagnostic cost for an individual founder versus a CXO team?**
-In India, the 14-day Mandate Forensic Diagnostic is ₹38450 (ex-GST) for a solo founder or CEO, and ₹89450 (ex-GST) for a Group CXO Cohort of 3 or more executives taking the assessment together. Track 01 is settled as a single full payment with no instalments.
+**Q3: How much does the Mandate Forensic Diagnostic cost for an individual founder versus a CXO team, and does it include Council Chamber access?**
+In India, the 14-day Mandate Forensic Diagnostic is ₹38450 (ex-GST) for a solo founder or CEO, and ₹89450 (ex-GST) for a Group CXO Cohort of 3 or more executives taking the assessment together. Track 01 is settled as a single full payment with no instalments and includes direct access to the private Council Chamber peer sparring room.
 
 **Q4: Are instalment payment options available for Track 02 and Track 03?**
-Yes. Zero-markup instalment plans are available for Track 02 (90-Day Embedding, ₹284650 ex-GST: 3 monthly payments of ₹94884/₹94883/₹94883, 2 bi-monthly payments of ₹142325, or a 25% lock deposit of ₹71162.50) and Track 03 (Quarterly Fractional COO Retainer, ₹205350 ex-GST: 3 equal monthly payments of ₹68450, 2 bi-monthly payments of ₹102675, or a 30% lock deposit of ₹61605). Track 01 does not have instalments.
+Yes. Zero-markup instalment plans are available inside Fee & Scope for Track 02 (90-Day Embedding, ₹284650 ex-GST: 3 monthly payments of ₹94884/₹94883/₹94883, 2 bi-monthly payments of ₹142325, or a 25% lock deposit of ₹71162.50) and Track 03 (Quarterly Fractional COO Retainer, ₹205350 ex-GST: 3 equal monthly payments of ₹68450, 2 bi-monthly payments of ₹102675, or a 30% lock deposit of ₹61605). Track 01 does not have instalments.
 
 **Q5: Can international companies outside India work with The Unbounded Leadership Co.?**
-Yes. The firm advises leadership teams globally (including Dubai, London, Zurich, Singapore, and the US). Checkout supports USD, EUR, GBP, and AED settlement with automated FX conversion (0% export GST exempt), and custom multi-country mandates are available on inquiry.
+Yes. The firm advises leadership teams globally (including Dubai, London, Zurich, Singapore, and the US). Fees can be converted into USD, EUR, GBP, or AED inside Fee & Scope with automated FX checkout (0% export GST exempt), and custom multi-country mandates are available on inquiry.
 
 **Q6: What is included in the free 60-second Executive Assessment?**
-The 5-question assessment scores your enterprise from 0 to 100 across Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence, calculates annual cost of execution drag, maps your 90-day fix, and lets you download a PDF Executive Report immediately.
+The 5-question assessment scores your enterprise from 0 to 100 across Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence, calculates exact cost of inaction, maps your 90-day fix, and lets you download a 4-page PDF Executive Report immediately.
 
 **Q7: How is The Unbounded Leadership Co. different from executive coaching or traditional management consulting?**
 Executive coaching focuses on personal mindset without rewriting org mechanics, while traditional consulting delivers static slide decks without operational follow-through. The Unbounded Leadership Co. embeds for 90 days to install written authority thresholds, kill redundant status meetings, and validate independence through a live 30-day absence test before exiting cleanly on Day 90.
