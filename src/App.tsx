@@ -123,7 +123,7 @@ export const App: React.FC = () => {
       route.startsWith('dispatch/')
     ) {
       return { view: 'library', tab: 'assessment' };
-    } else if (route === 'about' || route === 'vision-mission' || route === 'founder') {
+    } else if (route === 'about' || route === 'vision-mission' || route === 'founder' || route === 'comparison') {
       return { view: 'about', tab: 'assessment' };
     } else if (route === 'briefing' || route === 'video' || route === 'founder-briefing') {
       return { view: 'briefing', tab: 'assessment' };
@@ -408,34 +408,34 @@ export const App: React.FC = () => {
   const renderSubpageBreadcrumb = (title: string, subtitle: string, directPath?: string) => {
     const isCopied = directPath ? copiedPath === directPath : false;
     return (
-      <div className="bg-[#f0eade] border-b border-[#dfd7c8] py-2 px-3 sm:px-6 lg:px-8">
+      <div className="bg-gradient-to-r from-[#0d1526] via-[#101e33] to-[#0d1526] border-b border-[#d4af37]/30 py-2.5 px-3 sm:px-6 lg:px-8 text-[#f8f6f0]">
         <div className="max-w-[1440px] mx-auto flex flex-wrap items-center justify-between gap-3">
           <div className="flex items-center gap-2.5">
             <button
               onClick={() => navigateTo('home')}
               aria-label="Go back to Home"
               title="Go back to Home"
-              className="p-1.5 -ml-1 rounded-full text-[#17181c] hover:text-[#9d7b38] hover:bg-[#e4dcce] transition-colors cursor-pointer flex items-center justify-center min-w-[34px] min-h-[34px]"
+              className="p-1.5 -ml-1 rounded-full text-[#ebd071] hover:text-[#ffffff] hover:bg-white/10 transition-colors cursor-pointer flex items-center justify-center min-w-[34px] min-h-[34px]"
             >
-              <ArrowLeft className="w-4 h-4 text-[#9d7b38]" />
+              <ArrowLeft className="w-4 h-4" />
             </button>
             {directPath && (
               <div className="flex items-center gap-1.5">
-                <span className="hidden md:inline text-[11px] font-mono text-[#6b6e76]">
+                <span className="hidden md:inline text-[11px] font-mono text-[#94a3b8]">
                   Direct link:
                 </span>
-                <span className="text-[11px] font-mono font-bold px-2 py-0.5 rounded-xs bg-[#ffffff] border border-[#d8cebe] text-[#9d7b38]">
+                <span className="text-[11px] font-mono font-bold px-2.5 py-0.5 rounded-xs bg-[#172844] border border-[#d4af37]/50 text-[#ebd071]">
                   {directPath}
                 </span>
                 <button
                   onClick={() => copyPageUrl(directPath)}
                   title={`Copy direct link for ${directPath}`}
-                  className="inline-flex items-center gap-1 px-2 py-0.5 text-[11px] font-mono font-medium rounded-xs bg-[#ffffff] hover:bg-[#17181c] text-[#17181c] hover:text-[#f8f6f0] border border-[#d8cebe] transition-colors cursor-pointer"
+                  className="inline-flex items-center gap-1 px-2.5 py-0.5 text-[11px] font-mono font-medium rounded-xs bg-white/10 hover:bg-[#d4af37] text-[#f8f6f0] hover:text-[#0d1526] border border-white/15 transition-colors cursor-pointer"
                 >
                   {isCopied ? (
                     <>
-                      <CheckCircle2 className="w-3 h-3 text-emerald-600" />
-                      <span className="text-emerald-700 font-bold">Copied</span>
+                      <CheckCircle2 className="w-3 h-3 text-emerald-400" />
+                      <span className="text-emerald-300 font-bold">Copied</span>
                     </>
                   ) : (
                     <>
@@ -448,8 +448,8 @@ export const App: React.FC = () => {
             )}
           </div>
           <div className="text-right ml-auto">
-            <span className="text-xs font-bold text-[#17181c] uppercase">{title}</span>
-            <span className="hidden sm:inline text-xs text-[#6b6e76] ml-2 font-mono">
+            <span className="text-xs font-bold text-[#ebd071] uppercase tracking-wider">{title}</span>
+            <span className="hidden sm:inline text-xs text-[#cbd5e1] ml-2 font-mono">
               · {subtitle}
             </span>
           </div>
@@ -631,18 +631,36 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* 5. ABOUT */}
+        {/* 5. ABOUT & COMPARISON */}
         {currentView === 'about' && (
           <div>
             <SEOHead
-              title="About Suchita Sancheti & The Firm | TULC"
-              description="Learn about Suchita Sancheti and the institutional methodology behind Sovereign Enterprise Architecture."
-              canonicalPath="/about"
+              title={
+                window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'comparison'
+                  ? 'The Executive Decoupling Ledger: TULC vs Traditional Advisory Firms | TULC'
+                  : 'About Suchita Sancheti & The Firm | TULC'
+              }
+              description={
+                window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'comparison'
+                  ? 'Side-by-side comparison of The Unbounded Leadership Co. (Suchita Sancheti) versus traditional consulting firms and executive coaches across deliverables, weekly drag, valuation multiple, runway, and boardroom seniority.'
+                  : 'Learn about Suchita Sancheti and the institutional methodology behind Sovereign Enterprise Architecture.'
+              }
+              canonicalPath={
+                window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'comparison'
+                  ? '/comparison'
+                  : '/about'
+              }
             />
             {renderSubpageBreadcrumb(
-              'The Firm & Founder Suchita Sancheti',
-              'Vision, Mission & Executive Architecture',
-              '/about'
+              window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'comparison'
+                ? 'The Executive Decoupling Ledger'
+                : 'The Firm & Founder Suchita Sancheti',
+              window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'comparison'
+                ? 'TULC vs. Traditional Advisory Firms & Coaches'
+                : 'Vision, Mission & Executive Architecture',
+              window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'comparison'
+                ? '/comparison'
+                : '/about'
             )}
             <AboutSection onOpenConsultation={() => navigateTo('contact')} />
           </div>

@@ -17,7 +17,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Systems Design",
     title: "The Personal Brand Paradox: Why Founder Visibility Compounds Enterprise Value—Until It Traps It",
     excerpt: "Personal branding is a formidable engine for early distribution, trust, and capital—yet when daily operations hinge entirely on executive presence, you risk building an un-delegatable bottleneck rather than a compounding institution. Here is how visionary leaders preserve their magnetic voice while translating authority into an autonomous corporate substrate.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-01.jpg",
     date: "Executive Briefing",
     content: [
       "## The Personal Brand Paradox: Why Founder Visibility Compounds Enterprise Value—Until It Traps It",
@@ -73,7 +73,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     "category": "Cognitive Architecture",
     "title": "The Velocity Paradox: Why Diligent Teams Stall at Scale—and How Systems Recover 15% in Lost EBITDA",
     "excerpt": "Ever wonder why an expanding enterprise feels five times slower than a lean founding team? It is rarely an effort or capability deficit—it is the compounding drag of ambiguous decision thresholds. Here is how institutional leaders eliminate the coordination leak.",
-    "image": "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1600",
+    "image": "/assets/dispatches/dispatch-16.jpg",
     "date": "Executive Briefing",
     "content": [
       "## The Velocity Paradox: Why Diligent Teams Stall at Scale—and How Systems Recover 15% in Lost EBITDA",
@@ -129,7 +129,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Future of Governance",
     title: "The Synthetic Intelligence Mirage: Why Enterprise AI Fails to Move the P&L Without Decision Architecture",
     excerpt: "Deploying generative software licenses does not make an enterprise AI-native. Without an underlying decision substrate, synthetic intelligence simply accelerates organizational drag. Here is how forward-thinking boards turn modern tools into compound enterprise yield.",
-    image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-04.jpg",
     date: "Executive Briefing",
     content: [
       "## The Synthetic Intelligence Mirage: Why Enterprise AI Fails to Move the P&L Without Decision Architecture",
@@ -183,7 +183,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Succession Architecture",
     title: "The Succession Enigma: Why Matching Founder Charisma Fails and How True Legacies Compound Beyond the Principal",
     excerpt: "Stepping back as CEO should be your crowning institutional milestone, not the start of valuation drift. Here is why personality-matching fails incoming executives and how sovereign founders codify decision logic so the enterprise accelerates without them.",
-    image: "https://images.unsplash.com/photo-1577086664693-894d8405334a?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-05.jpg",
     date: "Executive Briefing",
     content: [
       "## The Succession Enigma: Why Matching Founder Charisma Fails and How True Legacies Compound Beyond the Principal",
@@ -238,7 +238,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Cognitive Efficiency",
     title: "The Cognitive Solvency Imperative: Why Executive Exhaustion Is a Governance Defect, Not a Resilience Deficit",
     excerpt: "Advising an overloaded executive to practice mindfulness or take a vacation ignores the structural reality of an uncompiled organization. Here is how elite principals engineer clear decision boundaries to permanently reclaim 40% of their strategic capacity.",
-    image: "https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-09.jpg",
     date: "Executive Briefing",
     content: [
       "## The Cognitive Solvency Imperative: Why Executive Exhaustion Is a Governance Defect, Not a Resilience Deficit",
@@ -294,7 +294,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Governance Calibration",
     title: "The Translation Decay: Why Flawless Boardroom Strategies Evaporate at the Operational Edge",
     excerpt: "Flawed outcomes are rarely caused by a lack of drive—they stem from signal decay across management tiers. When boardroom mandates lack binary operational rules, 50% of the intent is lost. Here is how category leaders maintain 99% execution fidelity.",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-10.jpg",
     date: "Executive Briefing",
     content: [
       "## The Translation Decay: Why Flawless Boardroom Strategies Evaporate at the Operational Edge",
@@ -352,7 +352,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Executive Effectiveness",
     title: "The Calendar Delusion: Why Executive Hyper-Availability Erodes Asymmetric Market Alpha",
     excerpt: "Treating an overflowing calendar as proof of indispensable leadership masks an underlying governance deficit. Strategic bandwidth is an executive's only compounding currency. Here is how top leaders eliminate operational noise and permanently reclaim 15 to 20 hours a week.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-02.jpg",
     date: "Executive Briefing",
     content: [
       "## The Calendar Delusion: Why Executive Hyper-Availability Erodes Asymmetric Market Alpha",
@@ -411,7 +411,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Systems Architecture",
     title: "The Latency Penalty: Why Decision Velocity—Not Deployed Capital—Dictates Modern Market Sovereignty",
     excerpt: "The most dangerous metric on an executive dashboard is not customer acquisition cost—it is the latency between strategic decision and operational reality. Here is how high-velocity enterprises outmaneuver bureaucratic incumbents.",
-    image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-16.jpg",
     date: "Executive Briefing",
     content: [
       "## The Latency Penalty: Why Decision Velocity—Not Deployed Capital—Dictates Modern Market Sovereignty",
@@ -469,7 +469,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Bandwidth Reclamation",
     title: "The Competence Fallacy: Why Exceptional Leaders Make Flawed Calls in Architectural Vacuums",
     excerpt: "Over 85% of workplace execution bottlenecks stem from ambiguous decision environments, not leadership capability. Blaming managers only masks missing logic gates. Here is how sovereign founders hard-code executive heuristics into self-regulating operations.",
-    image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-11.jpg",
     date: "Executive Briefing",
     content: [
       "## The Competence Fallacy: Why Exceptional Leaders Make Flawed Calls in Architectural Vacuums",
@@ -525,7 +525,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Governance Calibration",
     title: "The Heroic Leadership Dilemma: How Solving Every Crisis Silently Fragilizes the Enterprise",
     excerpt: "The dopamine rush of swooping in to rescue wobbly operations creates an unintended consequence: it weakens the company's institutional immune system. Here is how sovereign leaders transition from reactive firefighting to systemic command.",
-    image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-07.jpg",
     date: "Executive Briefing",
     content: [
       "## The Heroic Leadership Dilemma: How Solving Every Crisis Silently Fragilizes the Enterprise",
@@ -583,7 +583,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Cognitive Alignment",
     title: "The Talent Paradox: Why Star Performers Underdeliver in Ambiguous Governance Climates",
     excerpt: "Placing top-tier executives into an organization with ambiguous decision boundaries forces them to spend 30% of their bandwidth on political guesswork. Here is how forward-thinking institutions build environments where high performance is structurally inevitable.",
-    image: "https://images.unsplash.com/photo-1513694203232-719a280e022f?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-11.jpg",
     date: "Executive Briefing",
     content: [
       "## The Talent Paradox: Why Star Performers Underdeliver in Ambiguous Governance Climates",
@@ -641,7 +641,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Structural Integrity",
     title: "The Consensus Tax: How Unspoken Decision Hesitation Silently Siphons 20% of Operating Margin",
     excerpt: "Consensus-seeking committees and follow-up alignment loops quietly cost mid-market firms hundreds of thousands in wasted executive bandwidth. Here is an empirical roadmap to measure and neutralize the Inaction Tax.",
-    image: "https://images.unsplash.com/photo-1501139083538-0139583c060f?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-03.jpg",
     date: "Executive Briefing",
     content: [
       "## The Consensus Tax: How Unspoken Decision Hesitation Silently Siphons 20% of Operating Margin",
@@ -698,7 +698,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Succession Architecture",
     title: "The Chairman's Threshold: How Sovereign Founders Decouple Daily Authority While Cementing Governance Control",
     excerpt: "Over 67% of founder-to-chairman transitions trigger operational friction and valuation drag due to unmapped boundaries. Here is the architectural threshold model to step back gracefully while maintaining sovereign governance.",
-    image: "https://images.unsplash.com/photo-1507679799987-c73779587ccf?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-15.jpg",
     date: "Executive Briefing",
     content: [
       "## The Chairman's Threshold: How Sovereign Founders Decouple Daily Authority While Cementing Governance Control",
@@ -755,7 +755,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Cognitive Efficiency",
     title: "The Uncompiled Enterprise: Why Scaling Founders Carry the Cognitive Burden of Unwritten Systems",
     excerpt: "When an enterprise's strategic logic remains uncompiled in the founder's head, the CEO becomes a human router for routine operational questions. Here is the blueprint to systematically compile your strategy into autonomous execution gates.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-13.jpg",
     date: "Executive Briefing",
     content: [
       "## The Uncompiled Enterprise: Why Scaling Founders Carry the Cognitive Burden of Unwritten Systems",
@@ -812,7 +812,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Delegation Dynamics",
     title: "The Delegation Fallacy: Why 'Letting Go' Compromises Quality—and How Heuristic Architecture Preserves It",
     excerpt: "Advising a quality-obsessed founder to 'just trust the team and let go' ignores the necessity of maintaining exacting brand standards. Here is why task delegation backfires and how delegating decision heuristics guarantees quality at scale.",
-    image: "https://images.unsplash.com/photo-1454165804606-c3d57bc86b40?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-06.jpg",
     date: "Executive Briefing",
     content: [
       "## The Delegation Fallacy: Why 'Letting Go' Compromises Quality—and How Heuristic Architecture Preserves It",
@@ -870,7 +870,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Systems Audit",
     title: "The Coordination Drag Calculus: Transforming Internal Bureaucracy into High-Yield Operating Margin",
     excerpt: "An empirical breakdown of the coordination tax draining high-growth enterprises, plus an architectural protocol to convert meeting bloat into measurable balance-sheet yield.",
-    image: "https://images.unsplash.com/photo-1544383835-bda2bc66a55d?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-08.jpg",
     date: "Executive Briefing",
     content: [
       "## The Coordination Drag Calculus: Transforming Internal Bureaucracy into High-Yield Operating Margin",
@@ -926,7 +926,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Sovereign Leadership",
     title: "The Culture Fallacy: Why Offsites and Core Value Statements Cannot Substitute for Codified Decision DNA",
     excerpt: "Inspirational retreats and corporate values statements provide zero guidance during high-stakes operational trade-offs. Here is how sovereign founders engineer clear decision rubrics that replicate their judgment across the organization.",
-    image: "https://images.unsplash.com/photo-1497215728101-856f4ea42174?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-14.jpg",
     date: "Executive Briefing",
     content: [
       "## The Culture Fallacy: Why Offsites and Core Value Statements Cannot Substitute for Codified Decision DNA",
@@ -983,7 +983,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Strategic Architecture",
     title: "The Advisory Disconnect: Why Static Strategic Roadmaps Collect Dust While Dynamic Substrates Execute",
     excerpt: "Static PowerPoint roadmaps fail because slide decks do not alter daily workflows. Here is how T.U.L.C. engineers permanent, self-regulating execution substrates that guarantee strategy survives the real world.",
-    image: "https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-17.jpg",
     date: "Executive Briefing",
     content: [
       "## The Advisory Disconnect: Why Static Strategic Roadmaps Collect Dust While Dynamic Substrates Execute",
@@ -1040,7 +1040,7 @@ export const INSTITUTIONAL_ARTICLES: Article[] = [
     category: "Sovereign Capital",
     title: "The Partner Bandwidth Dilemma: Moving from Reactive Portfolio Triage to Predictive Operational Telemetry",
     excerpt: "Quarterly board decks only reveal operational fractures after value has eroded. Here is how elite general partners and board directors leverage real-time operational telemetry to protect fund returns and reclaim partner capacity.",
-    image: "https://images.unsplash.com/photo-1497366216548-37526070297c?auto=format&fit=crop&q=80&w=1600",
+    image: "/assets/dispatches/dispatch-18.jpg",
     date: "Board Intelligence",
     content: [
       "## The Partner Bandwidth Dilemma: Moving from Reactive Portfolio Triage to Predictive Operational Telemetry",

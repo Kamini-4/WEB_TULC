@@ -169,7 +169,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Commission a Mandate Forensic Diagnostic',
       description: 'Isolate key-person drag and unlock your enterprise decoupling roadmap within 14 days.'
     },
-    linkedInPostSummary: 'If your company requires your sign-off to spend $15,000, you don’t have an executive team. You have expensive secretaries.\n\nCharisma builds early momentum. Operating architecture builds enterprise valuation.\n\n3 steps to decouple your presence from daily growth:\n1. Audit authority into binary risk envelopes.\n2. Codify founder heuristics into 1-page covenants.\n3. Enforce the 14-day disconnection stress test.\n\nRead the full strategic breakdown. ⬇️'
+    linkedInPostSummary: 'If your company requires your sign-off to spend $15,000, you don’t have an executive team. You have expensive secretaries.\n\nCharisma builds early momentum. Operating architecture builds enterprise valuation.\n\n3 steps to decouple your presence from daily growth:\n1. Audit authority into binary risk envelopes.\n2. Codify founder heuristics into 1-page covenants.\n3. Enforce the 14-day disconnection stress test.\n\nRead the full strategic breakdown.'
   },
 
   // -------------------------------------------------------------
@@ -248,7 +248,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Install Asynchronous Operating Cadence',
       description: 'Eliminate internal coordination friction through our 90-Day Operating Transformation.'
     },
-    linkedInPostSummary: 'Answering messages at 11 PM isn’t dedication. It’s architectural bankruptcy.\n\nEvery time you answer a routine question in real time, you train your vice presidents to stop thinking.\n\nInstall the 3-step solution:\n1. 48-Hour Asynchronous Quarantine on operational questions.\n2. 40% protected morning focus blocks.\n3. The 1-Page Proposal Mandate: no problem escalates without two evaluated options.\n\nReclaim your cognitive sovereignty. ⬇️'
+    linkedInPostSummary: 'Answering messages at 11 PM isn’t dedication. It’s architectural bankruptcy.\n\nEvery time you answer a routine question in real time, you train your vice presidents to stop thinking.\n\nInstall the 3-step solution:\n1. 48-Hour Asynchronous Quarantine on operational questions.\n2. 40% protected morning focus blocks.\n3. The 1-Page Proposal Mandate: no problem escalates without two evaluated options.\n\nReclaim your cognitive sovereignty.'
   },
 
   // -------------------------------------------------------------
@@ -327,7 +327,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Abolish Decision Latency in Your Firm',
       description: 'Engage our 90-Day Operating Transformation to restore single-threaded executive execution.'
     },
-    linkedInPostSummary: 'Consensus is corporate cowardice masquerading as collaboration.\n\nWhen every VP has to agree, your strategy is watered down until it offends nobody—and wins nothing.\n\n3 steps to break the consensus hostage crisis:\n1. Disband standing steering committees.\n2. Assign one single-threaded owner per strategic initiative.\n3. Enforce the Disagree & Commit covenant within 48 hours.\n\nStop managing alignment. Start executing with velocity. ⬇️'
+    linkedInPostSummary: 'Consensus is corporate cowardice masquerading as collaboration.\n\nWhen every VP has to agree, your strategy is watered down until it offends nobody—and wins nothing.\n\n3 steps to break the consensus hostage crisis:\n1. Disband standing steering committees.\n2. Assign one single-threaded owner per strategic initiative.\n3. Enforce the Disagree & Commit covenant within 48 hours.\n\nStop managing alignment. Start executing with velocity.'
   },
 
   // -------------------------------------------------------------
@@ -405,7 +405,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Audit Your Decision Architecture',
       description: 'Align enterprise software investments with real governance velocity.'
     },
-    linkedInPostSummary: 'Dropping $400k on Enterprise AI won’t fix your P&L if your vice presidents take 3 weeks to approve a contract.\n\nSoftware scales whatever architecture it touches.\nIf your architecture is broken, AI simply accelerates your internal confusion.\n\n3 steps to turn AI into EBITDA:\n1. Eliminate 50% of human approval gates before software deployment.\n2. Define autonomous execution thresholds without human re-review.\n3. Track decision throughput rather than vanity tool usage.\n\nRead the full strategic breakdown. ⬇️'
+    linkedInPostSummary: 'Dropping $400k on Enterprise AI won’t fix your P&L if your vice presidents take 3 weeks to approve a contract.\n\nSoftware scales whatever architecture it touches.\nIf your architecture is broken, AI simply accelerates your internal confusion.\n\n3 steps to turn AI into EBITDA:\n1. Eliminate 50% of human approval gates before software deployment.\n2. Define autonomous execution thresholds without human re-review.\n3. Track decision throughput rather than vanity tool usage.\n\nRead the full strategic breakdown.'
   },
 
   // -------------------------------------------------------------
@@ -483,7 +483,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Build an Autonomous Executive Bench',
       description: 'Decouple daily operations through our 90-Day Sovereign Embedding.'
     },
-    linkedInPostSummary: 'If your executive team can’t run the company for two weeks without you, you don’t have a leadership team.\n\nYou have an entourage.\n\n3 steps to fix upward delegation:\n1. Return any problem escalated without a recommended solution unread.\n2. Form a horizontal peer council that resolves conflict without you.\n3. Take a mandatory 14-day total blackout vacation.\n\nTest your real enterprise durability. ⬇️'
+    linkedInPostSummary: 'If your executive team can’t run the company for two weeks without you, you don’t have a leadership team.\n\nYou have an entourage.\n\n3 steps to fix upward delegation:\n1. Return any problem escalated without a recommended solution unread.\n2. Form a horizontal peer council that resolves conflict without you.\n3. Take a mandatory 14-day total blackout vacation.\n\nTest your real enterprise durability.'
   },
 
   // -------------------------------------------------------------
@@ -562,7 +562,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Codify Your Founder Judgment',
       description: 'Transfer your high standards into infallible operational systems.'
     },
-    linkedInPostSummary: 'Telling a founder to "just let go" is irresponsible nonsense.\n\nIf you delegate without codified rules, quality collapses, customers complain, and you end up working until midnight fixing it.\n\nThe 3-step solution:\n1. Extract your intuitive quality tests into written heuristics.\n2. Run a 14-day calibration where operators test their calls against yours.\n3. Grant absolute edge sovereignty once alignment hits 95%.\n\nNever compromise quality. Codify it. ⬇️'
+    linkedInPostSummary: 'Telling a founder to "just let go" is irresponsible nonsense.\n\nIf you delegate without codified rules, quality collapses, customers complain, and you end up working until midnight fixing it.\n\nThe 3-step solution:\n1. Extract your intuitive quality tests into written heuristics.\n2. Run a 14-day calibration where operators test their calls against yours.\n3. Grant absolute edge sovereignty once alignment hits 95%.\n\nNever compromise quality. Codify it.'
   },
 
   // -------------------------------------------------------------
@@ -641,7 +641,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Break the Heroic Founder Cycle',
       description: 'Install resilient operating systems that thrive without your personal intervention.'
     },
-    linkedInPostSummary: 'Every time you step in to save the day, you teach your executives that their accountability doesn’t matter.\n\nHeroic leadership isn’t dedication. It’s an addiction to being indispensable.\n\n3 steps to build resilient organizations:\n1. Institute a Sovereign Ceasefire on routine operational crises.\n2. Replace rescues with structured post-mortems.\n3. Reward system architects instead of celebrating firefighters.\n\nBuild an anti-fragile enterprise. ⬇️'
+    linkedInPostSummary: 'Every time you step in to save the day, you teach your executives that their accountability doesn’t matter.\n\nHeroic leadership isn’t dedication. It’s an addiction to being indispensable.\n\n3 steps to build resilient organizations:\n1. Institute a Sovereign Ceasefire on routine operational crises.\n2. Replace rescues with structured post-mortems.\n3. Reward system architects instead of celebrating firefighters.\n\nBuild an anti-fragile enterprise.'
   },
 
   // -------------------------------------------------------------
@@ -719,7 +719,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Purge Your Executive Calendar',
       description: 'Reclaim 15+ hours weekly through our proven Operating Transformation.'
     },
-    linkedInPostSummary: 'Your weekly executive meeting is costing you $45,000 every single week.\n\nAnd what do you get for it? Verbal updates that could have been a dashboard, and circular debates where nothing is decided.\n\nThe 3-step meeting purge:\n1. Delete every recurring sync immediately.\n2. Replace verbal status with asynchronous telemetry.\n3. Cap all live meetings at 30 minutes with a mandatory binding decision.\n\nStop talking about work. Start commanding results. ⬇️'
+    linkedInPostSummary: 'Your weekly executive meeting is costing you $45,000 every single week.\n\nAnd what do you get for it? Verbal updates that could have been a dashboard, and circular debates where nothing is decided.\n\nThe 3-step meeting purge:\n1. Delete every recurring sync immediately.\n2. Replace verbal status with asynchronous telemetry.\n3. Cap all live meetings at 30 minutes with a mandatory binding decision.\n\nStop talking about work. Start commanding results.'
   },
 
   // -------------------------------------------------------------
@@ -798,7 +798,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Restore Your Cognitive Solvency',
       description: 'Audit your mental load and install resilient operational boundaries.'
     },
-    linkedInPostSummary: 'You don’t need another wellness app or a weekend retreat.\n\nYou need unambiguous decision rights.\n\nFounders don’t burn out from hard work. They burn out from carrying the cognitive burden of unwritten systems and ambiguous authority lines.\n\n3 steps to cognitive solvency:\n1. Audit and transfer every open operational dilemma to a named owner.\n2. Filter out all notifications under $50k variance.\n3. Enforce technological radio silence after 7 PM.\n\nFix your architecture. Get your mind back. ⬇️'
+    linkedInPostSummary: 'You don’t need another wellness app or a weekend retreat.\n\nYou need unambiguous decision rights.\n\nFounders don’t burn out from hard work. They burn out from carrying the cognitive burden of unwritten systems and ambiguous authority lines.\n\n3 steps to cognitive solvency:\n1. Audit and transfer every open operational dilemma to a named owner.\n2. Filter out all notifications under $50k variance.\n3. Enforce technological radio silence after 7 PM.\n\nFix your architecture. Get your mind back.'
   },
 
   // -------------------------------------------------------------
@@ -876,7 +876,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Translate Strategy into Flawless Execution',
       description: 'Deploy our 90-Day Operating Transformation to align your entire enterprise.'
     },
-    linkedInPostSummary: 'Your strategy isn’t failing because competitors are smarter.\n\nIt’s failing because your intent loses 15% of its meaning at every layer of management.\n\nBy the time it hits the frontline, your $200k board offsite vision has devolved into business as usual.\n\n3 steps to stop the Translation Bleed:\n1. Distill your strategy into 3 non-negotiable tradeoff rules.\n2. Equip frontline managers with explicit deal-rejection criteria.\n3. Audit weekly capital and hours against stated strategic priorities.\n\nClose the gap between the boardroom and the edge. ⬇️'
+    linkedInPostSummary: 'Your strategy isn’t failing because competitors are smarter.\n\nIt’s failing because your intent loses 15% of its meaning at every layer of management.\n\nBy the time it hits the frontline, your $200k board offsite vision has devolved into business as usual.\n\n3 steps to stop the Translation Bleed:\n1. Distill your strategy into 3 non-negotiable tradeoff rules.\n2. Equip frontline managers with explicit deal-rejection criteria.\n3. Audit weekly capital and hours against stated strategic priorities.\n\nClose the gap between the boardroom and the edge.'
   },
 
   // -------------------------------------------------------------
@@ -955,7 +955,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Empower Your Executive Bench',
       description: 'Install sovereign territory covenants across your C-suite.'
     },
-    linkedInPostSummary: 'Stop firing your vice presidents and blaming their "cultural fit."\n\nWhen a star executive underperforms, it’s rarely their capability. It’s your unwritten decision architecture.\n\n3 steps to unlock executive talent:\n1. Deliver a written Sovereign Territory Covenant on Day 1.\n2. Ban public founder reversals: never backseat drive.\n3. Measure early success by autonomous decisions executed without you.\n\nGive your leaders real territory. ⬇️'
+    linkedInPostSummary: 'Stop firing your vice presidents and blaming their "cultural fit."\n\nWhen a star executive underperforms, it’s rarely their capability. It’s your unwritten decision architecture.\n\n3 steps to unlock executive talent:\n1. Deliver a written Sovereign Territory Covenant on Day 1.\n2. Ban public founder reversals: never backseat drive.\n3. Measure early success by autonomous decisions executed without you.\n\nGive your leaders real territory.'
   },
 
   // -------------------------------------------------------------
@@ -1033,7 +1033,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Take the Sovereign Operating Audit',
       description: 'Discover your company’s decoupling score in under 60 seconds.'
     },
-    linkedInPostSummary: 'If your business needs your Wi-Fi connection while you’re on vacation, you don’t own a company.\n\nYou own an exhausting job.\n\nHow to pass the 14-Day Vacation Test:\n1. Run a 30-day escalation freeze before you leave.\n2. Empower an interim 3-person peer council for emergencies.\n3. Turn off your phone and enforce total radio silence.\n\nBuild an enterprise that compounds without you. ⬇️'
+    linkedInPostSummary: 'If your business needs your Wi-Fi connection while you’re on vacation, you don’t own a company.\n\nYou own an exhausting job.\n\nHow to pass the 14-Day Vacation Test:\n1. Run a 30-day escalation freeze before you leave.\n2. Empower an interim 3-person peer council for emergencies.\n3. Turn off your phone and enforce total radio silence.\n\nBuild an enterprise that compounds without you.'
   },
 
   // -------------------------------------------------------------
@@ -1111,7 +1111,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Compile Your Operating Architecture',
       description: 'Turn unwritten founder intuition into permanent institutional capital.'
     },
-    linkedInPostSummary: 'Software engineers would never run uncompiled code in production.\n\nWhy are you running a $40M business on unwritten human memory?\n\nEvery time a leader leaves, your hard drive is wiped.\n\n3 steps to compile your enterprise:\n1. Deconstruct the top 5 revenue loops into explicit algorithms.\n2. Build a living digital operating playbook.\n3. Certify new hires via simulated decision scenarios.\n\nOwn your systems. Don\'t rent them. ⬇️'
+    linkedInPostSummary: 'Software engineers would never run uncompiled code in production.\n\nWhy are you running a $40M business on unwritten human memory?\n\nEvery time a leader leaves, your hard drive is wiped.\n\n3 steps to compile your enterprise:\n1. Deconstruct the top 5 revenue loops into explicit algorithms.\n2. Build a living digital operating playbook.\n3. Certify new hires via simulated decision scenarios.\n\nOwn your systems. Don\'t rent them.'
   },
 
   // -------------------------------------------------------------
@@ -1188,7 +1188,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Codify Your Decision DNA',
       description: 'Transform abstract company values into permanent operating standards.'
     },
-    linkedInPostSummary: 'Wall posters and offsite retreats don’t build company culture.\n\nCulture is the mathematical sum of the tradeoffs your people make under pressure.\n\nIf your values don’t tell a VP what contract to reject when revenue is on the line, they’re just marketing.\n\n3 steps to real culture:\n1. Translate abstract values into binary behavioral rules.\n2. Tie promotions strictly to covenant fidelity under stress.\n3. Run monthly peer accountability conclaves.\n\nStop preaching. Start architecting. ⬇️'
+    linkedInPostSummary: 'Wall posters and offsite retreats don’t build company culture.\n\nCulture is the mathematical sum of the tradeoffs your people make under pressure.\n\nIf your values don’t tell a VP what contract to reject when revenue is on the line, they’re just marketing.\n\n3 steps to real culture:\n1. Translate abstract values into binary behavioral rules.\n2. Tie promotions strictly to covenant fidelity under stress.\n3. Run monthly peer accountability conclaves.\n\nStop preaching. Start architecting.'
   },
 
   // -------------------------------------------------------------
@@ -1265,7 +1265,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Cross the Chairman\'s Threshold',
       description: 'Transition from operational operator to sovereign institutional statesman.'
     },
-    linkedInPostSummary: 'You don’t have to choose between micromanaging every deal and letting your company drift.\n\nTrue power isn’t running daily operations. It’s architecting the rules that govern them.\n\n3 steps to the Chairman’s Threshold:\n1. Establish the Reserved Powers Doctrine: capital, talent, and covenants.\n2. Appoint an Operating President with single-point execution authority.\n3. Shift from daily pings to a 90-minute monthly telemetry review.\n\nStep back from execution. Cement real control. ⬇️'
+    linkedInPostSummary: 'You don’t have to choose between micromanaging every deal and letting your company drift.\n\nTrue power isn’t running daily operations. It’s architecting the rules that govern them.\n\n3 steps to the Chairman’s Threshold:\n1. Establish the Reserved Powers Doctrine: capital, talent, and covenants.\n2. Appoint an Operating President with single-point execution authority.\n3. Shift from daily pings to a 90-minute monthly telemetry review.\n\nStep back from execution. Cement real control.'
   },
 
   // -------------------------------------------------------------
@@ -1343,7 +1343,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Accelerate Enterprise Decision Velocity',
       description: 'Deploy our 90-Day Operating Transformation to outpace your market.'
     },
-    linkedInPostSummary: 'Capital is commoditized. Speed is not.\n\nThe company that takes 6 weeks to evaluate an opportunity will always be crushed by the one that moves in 72 hours.\n\n3 steps to cut decision latency by 80%:\n1. Separate reversible decisions from irreversible ones.\n2. Enforce the 70% information rule: make the call when you have 70% of the data.\n3. Track Decision Latency as an executive KPI.\n\nSpeed is your greatest economic moat. ⬇️'
+    linkedInPostSummary: 'Capital is commoditized. Speed is not.\n\nThe company that takes 6 weeks to evaluate an opportunity will always be crushed by the one that moves in 72 hours.\n\n3 steps to cut decision latency by 80%:\n1. Separate reversible decisions from irreversible ones.\n2. Enforce the 70% information rule: make the call when you have 70% of the data.\n3. Track Decision Latency as an executive KPI.\n\nSpeed is your greatest economic moat.'
   },
 
   // -------------------------------------------------------------
@@ -1421,7 +1421,7 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Experience In-Situ Advisory',
       description: 'Partner with senior enterprise architects who install real governance machinery.'
     },
-    linkedInPostSummary: 'If your consulting firm hands you a 150-slide deck, they didn’t fix your company.\n\nThey billed you for documenting it.\n\nTraditional consulting profits from complexity and prolonged dependency.\n\n3 steps to break the consulting trap:\n1. Ban strategic decks over 5 pages.\n2. Require advisors to embed in live executive decision cadences.\n3. Tie advisory compensation to hours reclaimed and velocity gained.\n\nStop buying decks. Start installing architecture. ⬇️'
+    linkedInPostSummary: 'If your consulting firm hands you a 150-slide deck, they didn’t fix your company.\n\nThey billed you for documenting it.\n\nTraditional consulting profits from complexity and prolonged dependency.\n\n3 steps to break the consulting trap:\n1. Ban strategic decks over 5 pages.\n2. Require advisors to embed in live executive decision cadences.\n3. Tie advisory compensation to hours reclaimed and velocity gained.\n\nStop buying decks. Start installing architecture.'
   },
 
   // -------------------------------------------------------------
@@ -1499,13 +1499,13 @@ const RAW_BLOG_POSTS: BlogPost[] = [
       primaryText: 'Scale Your Fund’s Portfolio Governance',
       description: 'Deploy our institutional architecture across your portfolio companies.'
     },
-    linkedInPostSummary: 'If your private equity operating partners are acting as interim COOs for struggling portfolio companies, your fund model is broken.\n\nPartners should be driving bolt-on M&A and high-alpha deals, not arbitrating customer complaints.\n\n3 steps to portfolio sovereignty:\n1. Install standardized decision covenants across all PortCos in their first 100 days.\n2. Track Decision Latency and Meeting Drag as leading indicators.\n3. Ban partner firefighting: force portfolio leadership to operate autonomously.\n\nTurn portfolio management into a compounding machine. ⬇️'
+    linkedInPostSummary: 'If your private equity operating partners are acting as interim COOs for struggling portfolio companies, your fund model is broken.\n\nPartners should be driving bolt-on M&A and high-alpha deals, not arbitrating customer complaints.\n\n3 steps to portfolio sovereignty:\n1. Install standardized decision covenants across all PortCos in their first 100 days.\n2. Track Decision Latency and Meeting Drag as leading indicators.\n3. Ban partner firefighting: force portfolio leadership to operate autonomously.\n\nTurn portfolio management into a compounding machine.'
   }
 ];
 
 export const BLOG_POSTS: BlogPost[] = RAW_BLOG_POSTS.map(post => {
   const insight = BLOG_INSIGHTS[post.id];
-  const image = DISPATCH_IMAGES[post.id] || 'https://images.unsplash.com/photo-1486406146926-c627a92ad1ab?auto=format&fit=crop&w=1200&q=80';
+  const image = DISPATCH_IMAGES[post.id] || '/assets/dispatches/dispatch-01.jpg';
   if (!insight) return { ...post, imageUrl: image };
   return {
     ...post,

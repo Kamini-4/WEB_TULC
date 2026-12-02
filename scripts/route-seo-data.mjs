@@ -4,6 +4,7 @@ import { createRequire } from 'node:module';
 
 export const SITE_URL = 'https://theunboundedleadership.com';
 export const DEFAULT_IMAGE = `${SITE_URL}/assets/tulc-gold-navy-crest.jpg`;
+export const LAST_MODIFIED_ISO = '2026-12-02T00:00:00+00:00';
 
 function escapeHtml(str) {
   return String(str || '')
@@ -19,11 +20,11 @@ function stripInlineMarkdown(str) {
 }
 
 let cachedBlogPosts = null;
+let cachedFaqItems = null;
 
 /**
  * Loads the live BLOG_POSTS array directly from src/data/blogData.ts + blogInsights.ts
- * using TypeScript's transpiler (installed in devDependencies) so pre-rendered article
- * pages never drift from the live React app.
+ * using TypeScript's transpiler so pre-rendered article pages never drift from the live React app.
  */
 export function loadLiveBlogPosts() {
   if (cachedBlogPosts) return cachedBlogPosts;
@@ -70,27 +71,60 @@ export function loadLiveBlogPosts() {
   }
 }
 
+/**
+ * Loads all 27 live FAQ items directly from src/data/faqData.ts so /faq static HTML
+ * and FAQPage JSON-LD always contain 100% of verified institutional answers.
+ */
+export function loadLiveFaqItems() {
+  if (cachedFaqItems) return cachedFaqItems;
+
+  try {
+    const require = createRequire(import.meta.url);
+    const ts = require('typescript');
+
+    const faqPath = path.resolve('src/data/faqData.ts');
+    const faqSrc = fs.readFileSync(faqPath, 'utf8');
+
+    const faqJs = ts.transpileModule(faqSrc, {
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        target: ts.ScriptTarget.ES2020,
+      },
+    }).outputText;
+
+    const faqMod = { exports: {} };
+    new Function('exports', 'module', faqJs)(faqMod.exports, faqMod);
+
+    cachedFaqItems = Array.isArray(faqMod.exports.FAQ_ITEMS) ? faqMod.exports.FAQ_ITEMS : [];
+    return cachedFaqItems;
+  } catch (err) {
+    console.warn('[SEO_PRERENDER_WARN] Failed to load live faqData.ts:', err.message);
+    return [];
+  }
+}
+
 const SHARED_NAV_HTML = `
-      <header style="padding: 1.5rem; background: #f8f6f0; border-bottom: 1px solid #e5decfe0;">
-        <nav aria-label="Main Navigation" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; font-weight: bold;">
-          <a href="/" style="color: #17181c; text-decoration: none;">Home</a>
-          <a href="/assessment" style="color: #17181c; text-decoration: none;">60-Sec Assessment</a>
-          <a href="/domains" style="color: #17181c; text-decoration: none;">5-Domain Model</a>
-          <a href="/services" style="color: #17181c; text-decoration: none;">Services &amp; Pricing</a>
-          <a href="/shop" style="color: #17181c; text-decoration: none;">Executive Toolkits</a>
-          <a href="/case-studies" style="color: #17181c; text-decoration: none;">Case Studies</a>
-          <a href="/briefing" style="color: #17181c; text-decoration: none;">Executive Briefing</a>
-          <a href="/library" style="color: #17181c; text-decoration: none;">Insights Library</a>
-          <a href="/about" style="color: #17181c; text-decoration: none;">About</a>
-          <a href="/faq" style="color: #17181c; text-decoration: none;">FAQ</a>
-          <a href="/booking" style="color: #17181c; text-decoration: none;">Book Briefing</a>
-          <a href="/contact" style="color: #9d7b38; text-decoration: none;">Contact</a>
+      <header style="padding: 1.5rem; background: #0d1526; color: #f8f6f0; border-bottom: 2px solid #d4af37;">
+        <nav aria-label="Main Navigation" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; font-weight: bold;">
+          <a href="/" style="color: #f8f6f0; text-decoration: none;">Home</a>
+          <a href="/assessment" style="color: #f8f6f0; text-decoration: none;">60-Sec Assessment</a>
+          <a href="/domains" style="color: #f8f6f0; text-decoration: none;">5-Domain Model</a>
+          <a href="/services" style="color: #f8f6f0; text-decoration: none;">Services &amp; Pricing</a>
+          <a href="/shop" style="color: #f8f6f0; text-decoration: none;">Executive Toolkits</a>
+          <a href="/case-studies" style="color: #f8f6f0; text-decoration: none;">Case Studies</a>
+          <a href="/comparison" style="color: #f8f6f0; text-decoration: none;">Comparison Ledger</a>
+          <a href="/briefing" style="color: #f8f6f0; text-decoration: none;">Executive Briefing</a>
+          <a href="/library" style="color: #f8f6f0; text-decoration: none;">Insights Library</a>
+          <a href="/about" style="color: #f8f6f0; text-decoration: none;">About</a>
+          <a href="/faq" style="color: #f8f6f0; text-decoration: none;">FAQ</a>
+          <a href="/booking" style="color: #f8f6f0; text-decoration: none;">Book Briefing</a>
+          <a href="/contact" style="color: #ebd071; text-decoration: none;">Contact</a>
         </nav>
-        <div style="font-size: 0.875rem; color: #4e5159; display: flex; gap: 1.25rem; flex-wrap: wrap;">
-          <span>Phone: <a href="tel:+919325346704" style="color: #9d7b38; font-weight: bold;">+91 9325346704</a></span>
-          <span>Email: <a href="mailto:suchita@theunboundedleadership.com" style="color: #9d7b38; font-weight: bold;">suchita@theunboundedleadership.com</a></span>
-          <span>LinkedIn: <a href="https://www.linkedin.com/in/suchita-sancheti" target="_blank" rel="noopener noreferrer" style="color: #9d7b38; font-weight: bold;">Suchita Sancheti</a></span>
-          <span>Instagram: <a href="https://www.instagram.com/transformingleadership" target="_blank" rel="noopener noreferrer" style="color: #9d7b38; font-weight: bold;">@transformingleadership</a></span>
+        <div style="font-size: 0.875rem; color: #cbd5e1; display: flex; gap: 1.25rem; flex-wrap: wrap;">
+          <span>Phone: <a href="tel:+919325346704" style="color: #ebd071; font-weight: bold;">+91 9325346704</a></span>
+          <span>Email: <a href="mailto:suchita@theunboundedleadership.com" style="color: #ebd071; font-weight: bold;">suchita@theunboundedleadership.com</a></span>
+          <span>LinkedIn: <a href="https://www.linkedin.com/in/suchita-sancheti" target="_blank" rel="noopener noreferrer" style="color: #ebd071; font-weight: bold;">Suchita Sancheti</a></span>
+          <span>Instagram: <a href="https://www.instagram.com/transformingleadership" target="_blank" rel="noopener noreferrer" style="color: #ebd071; font-weight: bold;">@transformingleadership</a></span>
         </div>
       </header>`;
 
@@ -103,16 +137,80 @@ const SHARED_FOOTER_HTML = `
           <a href="/services" style="color: #d4af37;">Services</a>
           <a href="/shop" style="color: #d4af37;">Toolkits</a>
           <a href="/case-studies" style="color: #d4af37;">Case Studies</a>
+          <a href="/comparison" style="color: #d4af37;">Comparison Ledger</a>
           <a href="/briefing" style="color: #d4af37;">Briefing</a>
           <a href="/library" style="color: #d4af37;">Insights</a>
           <a href="/about" style="color: #d4af37;">About</a>
-          <a href="/faq" style="color: #d4af37;">FAQ</a>
+          <a href="/faq" style="color: #d4af37;">FAQ (27 Q&amp;As)</a>
           <a href="/booking" style="color: #d4af37;">Booking</a>
           <a href="/contact" style="color: #d4af37;">Contact</a>
           <a href="/privacy" style="color: #d4af37;">Privacy Policy</a>
         </div>
         <p>© 2026 The Unbounded Leadership Co. Founded by Suchita Sancheti. All rights reserved.</p>
       </footer>`;
+
+const VISION_MISSION_HTML = `
+          <section style="margin-top: 2rem; margin-bottom: 2rem;">
+            <h2>Executive Vision, Mission &amp; Governance Philosophy</h2>
+            <h3>Our Executive Vision — Perpetual Autonomy</h3>
+            <p><strong>Enterprises Operating Beyond Founder Dependency.</strong> "A business world where great enterprises outlive the mortal stamina of their founders, executing with autonomous precision and moral gravity in perpetuity."</p>
+            <h3>Our Executive Mission — 90-Day Mandate</h3>
+            <p><strong>Permanent Founder Decoupling Within 90 Days.</strong> "To systematically liberate visionary builders from daily operational drag by codifying executive decision boundaries into an autonomous operating architecture that endures."</p>
+            <h3>The Governance Philosophy: Systems Engineering Meets Stewardship</h3>
+            <ol style="padding-left: 1.5rem;">
+              <li><strong>Architectural Rigor (Suchita Sancheti):</strong> Treating the leadership operating system as an engineering substrate. If an enterprise requires the founder's daily intervention to function, its architecture is flawed. We replace tacit instincts with invariant protocols.</li>
+              <li><strong>Executive Stewardship &amp; Governance Psychology:</strong> Aligning founder psychology with board governance. Decoupling requires intentional transition — shifting from tactical identity into high-altitude stewardship and compounding enterprise valuation.</li>
+            </ol>
+            <h3>Verified Institutional Metrics</h3>
+            <ul>
+              <li><strong>90 Days:</strong> Strict Runway with definitive Day-90 exit date</li>
+              <li><strong>20+ Hrs:</strong> Weekly strategic founder bandwidth reclaimed</li>
+              <li><strong>30%+ Bump:</strong> Enterprise valuation multiple expansion by removing key-person risk</li>
+              <li><strong>100.00%:</strong> Client IP owned forever (custom playbooks, delegation charters, and SOPs)</li>
+            </ul>
+          </section>`;
+
+const COMPARISON_TABLE_HTML = `
+          <section id="comparison" style="margin-top: 2rem; margin-bottom: 2rem;">
+            <h2>The Executive Decoupling Ledger: The Unbounded Leadership Co. vs. Traditional Advisory Firms</h2>
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left;">
+              <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">Side-by-side comparison of The Unbounded Leadership Co. (Suchita Sancheti) versus traditional consulting firms and executive coaches across five strategic dimensions.</caption>
+              <thead>
+                <tr style="border-bottom: 2px solid #0f1c2e; background: #f0eade;">
+                  <th scope="col" style="padding: 0.75rem;">Strategic Dimension</th>
+                  <th scope="col" style="padding: 0.75rem;">Other Advisory Firms &amp; Coaches</th>
+                  <th scope="col" style="padding: 0.75rem;">The Unbounded Leadership Co. (Suchita Sancheti)</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr style="border-bottom: 1px solid #d8cebe;">
+                  <th scope="row" style="padding: 0.75rem;">Primary Deliverable &amp; Outcome</th>
+                  <td style="padding: 0.75rem;"><strong>200-Slide Deck &amp; Theory:</strong> Unimplemented advice; you stay trapped in the daily firefighting machinery.</td>
+                  <td style="padding: 0.75rem;"><strong>Codified Decoupled OS in 90 Days:</strong> Autonomous infrastructure installed directly into your team with strict exit date.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #d8cebe;">
+                  <th scope="row" style="padding: 0.75rem;">Your Weekly Operational Drag</th>
+                  <td style="padding: 0.75rem;"><strong>+6–10 hrs/wk Added Overhead:</strong> More status check-ins and homework that add work just managing the consultants.</td>
+                  <td style="padding: 0.75rem;"><strong>Reclaims 20+ Hours Every Week:</strong> Dismantles 70% of consensus meetings with 14-day asynchronous execution loops.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #d8cebe;">
+                  <th scope="row" style="padding: 0.75rem;">Enterprise Valuation Impact</th>
+                  <td style="padding: 0.75rem;"><strong>Zero Multiple Impact:</strong> Acquirers and PE still penalize valuation due to heavy key-person dependency.</td>
+                  <td style="padding: 0.75rem;"><strong>30%–100%+ Multiple Expansion:</strong> Eliminates founder dependency, unlocking institutional-grade capital and top-quartile exit valuation.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #d8cebe;">
+                  <th scope="row" style="padding: 0.75rem;">Engagement Runway &amp; Dependency</th>
+                  <td style="padding: 0.75rem;"><strong>Indefinite &amp; Open-Ended:</strong> Incentivized to stay forever by billing hourly or monthly without finishing.</td>
+                  <td style="padding: 0.75rem;"><strong>Strict 90 Days With Exit Date:</strong> We build your self-running system, train your leads, and exit completely.</td>
+                </tr>
+                <tr style="border-bottom: 1px solid #d8cebe;">
+                  <th scope="row" style="padding: 0.75rem;">Who Sits In Your Boardroom</th>
+                  <td style="padding: 0.75rem;"><strong>Junior Analysts &amp; Associates:</strong> Sold by senior partners, but handed off to inexperienced recent graduates.</td>
+                  <td style="padding: 0.75rem;"><strong>Founder Suchita Sancheti Directly:</strong> Zero juniors. Direct 1-on-1 strategic immersion with proven enterprise architect.</td>
+                </tr>
+              </tbody>
+            </table>
+          </section>`;
 
 function wrapPageBody(mainInnerHtml) {
   return `${SHARED_NAV_HTML}
@@ -143,6 +241,7 @@ function buildBreadcrumbSchema(canonicalPath, pageName, parent) {
  */
 export function getCanonicalRoutes() {
   const posts = loadLiveBlogPosts();
+  const faqItems = loadLiveFaqItems();
 
   const libraryLinksHtml = posts
     .map(
@@ -158,34 +257,97 @@ export function getCanonicalRoutes() {
     )
     .join('');
 
+  const allFaqsHtml = faqItems
+    .map(
+      (faq) => `
+            <article id="${escapeHtml(faq.id)}" itemscope itemprop="mainEntity" itemtype="https://schema.org/Question" style="margin-bottom: 1.25rem; padding: 1rem 1.25rem; border: 1px solid #dfd7c8; border-left: 4px solid #0f1c2e; background: #ffffff;">
+              <p style="font-size: 0.8rem; color: #9d7b38; font-weight: bold; margin: 0 0 0.25rem 0;">
+                Question ${escapeHtml(faq.number)} · ${escapeHtml(faq.categoryLabel)}
+              </p>
+              <details open>
+                <summary style="cursor: pointer; list-style: none;">
+                  <h2 itemprop="name" style="font-size: 1.15rem; margin: 0 0 0.5rem 0; color: #0f1c2e; display: inline;">${escapeHtml(faq.question)}</h2>
+                </summary>
+                <div itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer" style="margin-top: 0.5rem; padding-top: 0.5rem; border-top: 1px solid #efe9dc;">
+                  <p itemprop="text" class="faq-answer-text" style="margin: 0; color: #2b2f38;">${escapeHtml(faq.answer)}</p>
+                </div>
+              </details>
+            </article>`
+    )
+    .join('');
+
   const primaryPages = [
     {
       path: '/assessment',
       name: '60-Second Executive Dependency Assessment',
       title: '60-Second Executive Dependency Assessment | The Unbounded Leadership Co.',
       description:
-        'Take the free 60-second Executive Dependency Assessment by Suchita Sancheti. Score autonomy 0-100 across 5 domains, quantify weekly lost hours & INR execution drag, and download your 90-day PDF roadmap.',
+        'Take the free 60-second Executive Dependency Assessment by Suchita Sancheti. Score autonomy 0-100 across 5 domains, quantify weekly lost hours & INR execution drag, and download your 4-page 90-day PDF Executive Report.',
       keywords:
         'founder dependency assessment, executive autonomy test, CEO bottleneck audit, 60-second leadership assessment, 90-day roadmap PDF, Suchita Sancheti',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Free Executive Diagnostic · Instant 0–100 Score</p>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Free Executive Diagnostic · Instant 0–100 Score · 4-Page PDF Report</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">60-Second Executive Dependency Assessment</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.25rem;">
-            Measure how much of your company's daily execution still routes through the founder's desk. Complete 5 focused executive questions in under 60 seconds to receive your 0–100 Executive Autonomy Score, estimated weekly hours lost to routine escalations, annual INR execution drag, and a tailored downloadable 90-day PDF roadmap.
+            Measure how much of your company's daily execution still routes through the founder's desk. Complete 5 focused executive questions (randomized answer ordering to prevent bias) in under 60 seconds to receive your 0–100 Executive Autonomy Score, estimated weekly hours lost to routine escalations, annual INR execution drag (modeled at ₹5429.15/hr executive opportunity cost across 48 operating weeks), and a tailored downloadable 4-page PDF Executive Report.
           </p>
-          <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">What the Free 60-Second Diagnostic Evaluates</h2>
+
+          <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">5-Domain Executive Scoring Rubric &amp; Financial Drag Model</h2>
+          <table style="width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; text-align: left;">
+            <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">The five operational domains scored in the 60-Second Executive Dependency Assessment.</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid #0f1c2e; background: #f0eade;">
+                <th scope="col" style="padding: 0.65rem;">Domain</th>
+                <th scope="col" style="padding: 0.65rem;">Diagnostic Focus</th>
+                <th scope="col" style="padding: 0.65rem;">High-Risk Bottleneck Signal</th>
+                <th scope="col" style="padding: 0.65rem;">Autonomous Benchmark</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #d8cebe;">
+                <th scope="row" style="padding: 0.65rem;">01 · Executive Focus</th>
+                <td style="padding: 0.65rem;">Founder calendar sovereignty &amp; strategic vs. tactical time</td>
+                <td style="padding: 0.65rem;">60%+ of calendar consumed by routine approvals &amp; firefighting</td>
+                <td style="padding: 0.65rem;">15–20+ strategic hours reclaimed weekly</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #d8cebe;">
+                <th scope="row" style="padding: 0.65rem;">02 · Delegation Fidelity</th>
+                <td style="padding: 0.65rem;">Written capital &amp; decision thresholds vs. verbal sign-offs</td>
+                <td style="padding: 0.65rem;">Managers escalate minor expenses and rework lands on CEO</td>
+                <td style="padding: 0.65rem;">Written ₹425000–₹4225000+ authority matrices</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #d8cebe;">
+                <th scope="row" style="padding: 0.65rem;">03 · Decision Speed</th>
+                <td style="padding: 0.65rem;">Cycle time from issue identification to owned execution</td>
+                <td style="padding: 0.65rem;">3–6 week consensus committee drift &amp; status sync loops</td>
+                <td style="padding: 0.65rem;">72-hour decision SLAs &amp; 14-day autonomous sprints</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #d8cebe;">
+                <th scope="row" style="padding: 0.65rem;">04 · Peer Accountability</th>
+                <td style="padding: 0.65rem;">Horizontal C-suite ownership without CEO mediation</td>
+                <td style="padding: 0.65rem;">Department heads escalate peer friction directly to founder</td>
+                <td style="padding: 0.65rem;">Weekly peer scorecards &amp; horizontal standard enforcement</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #d8cebe;">
+                <th scope="row" style="padding: 0.65rem;">05 · Business Independence</th>
+                <td style="padding: 0.65rem;">Enterprise resilience during extended founder absence</td>
+                <td style="padding: 0.65rem;">Pipeline, hiring, and delivery stall within 72 hours of absence</td>
+                <td style="padding: 0.65rem;">Validated 30-day live founder absence stress-test</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">Generated 90-Day Architectural Fix Roadmap</h2>
           <ol style="padding-left: 1.5rem; margin-bottom: 1.5rem;">
-            <li><strong>Executive Focus:</strong> Daily firefighting vs. high-leverage strategy and capital allocation.</li>
-            <li><strong>Delegation Fidelity:</strong> Whether managers hold written authority thresholds or escalate routine decisions back to the CEO.</li>
-            <li><strong>Decision Speed:</strong> Cycle time from issue identification to owned execution without committee stall.</li>
-            <li><strong>Peer Accountability:</strong> Whether department heads enforce standards with one another before work reaches the founder.</li>
-            <li><strong>Business Independence:</strong> Whether revenue, hiring, and delivery hold steady during a 30-day founder absence.</li>
+            <li><strong>Phase 1 (Days 1–30 · Stabilize &amp; Reclaim Time):</strong> Audit approval queues, deploy written ₹425000+ signing thresholds, and stop upward tactical escalations.</li>
+            <li><strong>Phase 2 (Days 31–60 · Install Decision Architecture):</strong> Replace status syncs with 14-day autonomous execution sprints and enforced 72-hour decision SLAs.</li>
+            <li><strong>Phase 3 (Days 61–90 · Independent Execution &amp; Clean Exit):</strong> Activate C-suite peer accountability scorecards, execute the live 30-day founder absence validation test, and hand over 100% IP ownership on Day 90.</li>
           </ol>
           <p>
-            Ready for a full leadership team forensic audit? Explore <a href="/services">Track 01 · Mandate Forensic Diagnostic</a> (Solo CEO ₹38450 | Group 3+ CXOs ₹89450) or inspect the <a href="/domains">5-Domain Operating Model</a>.
+            Ready for a full leadership team forensic audit? Explore <a href="/services">Track 01 · Mandate Forensic Diagnostic</a> (Solo CEO ₹38450 | Group 3+ CXOs ₹89450, including Council Chamber access) or inspect the <a href="/domains">5-Domain Operating Model</a>.
           </p>
         </article>
       `),
@@ -199,7 +361,7 @@ export function getCanonicalRoutes() {
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'All',
             description:
-              'Free 5-domain founder dependency audit that scores executive autonomy from 0 to 100, quantifies weekly lost hours and annual INR execution drag, and exports a downloadable 90-day PDF roadmap.',
+              'Free 5-domain founder dependency audit that scores executive autonomy from 0 to 100, quantifies weekly lost hours and annual INR execution drag (₹5429.15/hr × 48 weeks), and exports a downloadable 4-page 90-day PDF Executive Report.',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
             provider: { '@id': `${SITE_URL}/#organization` },
           },
@@ -255,7 +417,7 @@ export function getCanonicalRoutes() {
       name: 'Services & Transparent Pricing',
       title: 'Leadership Architecture Services & Pricing | The Unbounded Leadership Co.',
       description:
-        'Fixed INR & global FX pricing: Mandate Forensic Diagnostic (Solo CEO ₹38450 | Group 3+ CXOs ₹89450), 90-Day Operating Architecture Embedding (₹284650), Fractional COO Retainer (₹205350/Qtr with 0% instalments), and Advisory Conclave (₹24850).',
+        'Fixed INR & global FX pricing: Mandate Forensic Diagnostic (Solo CEO ₹38450 | Group 3+ CXOs ₹89450 with Council Chamber access), 90-Day Operating Architecture Embedding (₹284650), Fractional COO Retainer (₹205350/Qtr with 0% instalments), and Advisory Conclave (₹24850).',
       keywords:
         'Fractional COO pricing India, executive leadership diagnostic pricing, 90-day organizational transformation, CXO cohort assessment, leadership consulting Mumbai Bengaluru, Suchita Sancheti',
       image: DEFAULT_IMAGE,
@@ -268,28 +430,78 @@ export function getCanonicalRoutes() {
             Every mandate at The Unbounded Leadership Co. has a fixed timeline, measurable execution deliverables, and transparent India INR and global USD, EUR, GBP, and AED pricing.
           </p>
 
-          <section style="margin-bottom: 1.5rem;">
+          <section style="margin-bottom: 2rem;">
             <h2>Track 01 · Mandate Forensic Diagnostic (14 Days — 1 Founder or 3+ Leaders Together)</h2>
+            <p><strong>Solo CEO / Founder Diagnostic:</strong> ₹38450 (ex-GST) | <strong>Group CXO Cohort Diagnostic (3+ Leaders):</strong> ₹89450 (ex-GST) — single full payment (no instalments). Includes direct access to the private Council Chamber.</p>
+            <h3>Key Outcomes</h3>
             <ul>
-              <li><strong>Solo CEO / Founder Diagnostic:</strong> ₹38450 (ex-GST) — single full payment (no instalments). Includes full 5-domain audit, bottleneck telemetry, written 90-day execution blueprint, and access to the private Council Chamber.</li>
-              <li><strong>Group CXO Cohort Diagnostic (3+ Leaders):</strong> ₹89450 (ex-GST) — single full payment (no instalments). Multi-executive alignment audit, cross-functional friction mapping, unified leadership roadmap, and access to the private Council Chamber.</li>
+              <li>Know with certainty whether drag is a systems issue, role design flaw, or talent gap.</li>
+              <li>Unlock direct access to the private Council Chamber for peer-level founder sparring.</li>
+              <li>Quantify exact weekly founder hours and annual margin leaking through approval queues.</li>
+              <li>Align 1 founder or 3+ senior leaders around one objective fix priority with zero politics.</li>
+            </ul>
+            <h3>What We Deliver</h3>
+            <ul>
+              <li>Built for 1 solo founder or a group of 3+ senior leaders (CEO &amp; CXOs) together</li>
+              <li>Included access to the private Council Chamber (Chatham House peer sparring room)</li>
+              <li>Full 5-Domain Forensic Audit of calendars, approval queues &amp; decision bottlenecks</li>
+              <li>Founder Dependency &amp; Margin-Leak Map detailing weekly hours &amp; stalled execution</li>
+              <li>Role Ownership &amp; Talent vs. Systems Verdict across senior leadership</li>
+              <li>Written 90-Day Fix Blueprint ranked by fastest cash, time &amp; execution impact</li>
+              <li>Private closed-door executive debrief directly with Suchita Sancheti</li>
             </ul>
           </section>
 
-          <section style="margin-bottom: 1.5rem;">
-            <h2>Track 02 · Operating Architecture Embedding (90 Days)</h2>
-            <p><strong>₹284650 (ex-GST)</strong> — 0% markup instalment options: 3 monthly instalments (₹94884 + ₹94883 + ₹94883), 2 bi-monthly instalments of ₹142325, or 25% kickoff lock ₹71162.50. Full installation of written delegation thresholds, 14-day autonomous execution sprints, leadership scorecards, live 30-day absence stress-test, and clean Day-90 handoff.</p>
+          <section style="margin-bottom: 2rem;">
+            <h2>Track 02 · Operating Architecture Embedding (Flagship 90-Day Transformation)</h2>
+            <p><strong>₹284650 (ex-GST)</strong> — 0% markup instalment options: 3 monthly instalments (₹94884 + ₹94883 + ₹94883), 2 bi-monthly instalments of ₹142325, or 25% kickoff lock ₹71162.50.</p>
+            <h3>Key Outcomes</h3>
+            <ul>
+              <li>Reclaim 15–20 hours every week from routine firefighting, approvals &amp; team hand-holding.</li>
+              <li>Cut cross-functional decisions from 4–6 weeks of committee drag down to 72 hours.</li>
+              <li>Replace circular status meetings with self-run 14-day leadership delivery sprints.</li>
+              <li>Prove company scales without the founder via a live 30-day absence test before Day-90 exit.</li>
+            </ul>
+            <h3>What We Deliver</h3>
+            <ul>
+              <li>Direct principal-led operating build with Suchita Sancheti (zero junior handoffs)</li>
+              <li>Written Delegation Charter &amp; single-owner spend and decision limits across leaders</li>
+              <li>Meeting Purge &amp; 14-Day Autonomous Execution Loops eliminating 70% of status syncs</li>
+              <li>Weekly C-Suite Peer Scorecards &amp; Accountability Cadence (no upward escalation)</li>
+              <li>Live 30-Day Founder Absence Stress-Test across sales, hiring &amp; client delivery</li>
+              <li>Direct leadership bench calibration so managers own outcomes cleanly end-to-end</li>
+              <li>100% ownership handover of custom playbooks, SOPs &amp; governance trackers on Day 90</li>
+            </ul>
           </section>
 
-          <section style="margin-bottom: 1.5rem;">
-            <h2>Track 03 · Fractional COO &amp; Strategic Retainer (Quarterly)</h2>
-            <p><strong>₹205350 / Quarter (ex-GST)</strong> — 0% markup instalment options: 3 monthly instalments of ₹68450, 2 bi-monthly instalments of ₹102675, or 30% quarter lock deposit of ₹61605.</p>
+          <section style="margin-bottom: 2rem;">
+            <h2>Track 03 · Fractional COO &amp; Strategic Retainer (Quarterly Mandate)</h2>
+            <p><strong>₹205350 / Quarter (ex-GST)</strong> (₹821400/year) — 0% markup instalment options: 3 monthly instalments of ₹68450, 2 bi-monthly instalments of ₹102675, or 30% quarter lock deposit of ₹61605.</p>
+            <h3>Key Outcomes</h3>
+            <ul>
+              <li>Maintain high execution speed through rapid scaling, new markets, or org transitions.</li>
+              <li>Pressure-test high-stakes hires, restructures &amp; board calls with an unbiased operator.</li>
+              <li>Prevent old founder-bottleneck habits and meeting bloat from creeping back in.</li>
+              <li>Protect succession depth and board confidence without a permanent full-time COO hire.</li>
+            </ul>
+            <h3>What We Deliver</h3>
+            <ul>
+              <li>Ongoing Fractional COO counsel directly with Suchita Sancheti</li>
+              <li>Bi-weekly C-suite operating cadence, scorecard &amp; accountability enforcement</li>
+              <li>4-hour emergency war-room response guarantee for critical crises or impasses</li>
+              <li>Quarterly in-camera succession, org-health &amp; key-person dependency audits</li>
+              <li>Senior CXO hiring bar calibration, role charters &amp; 90-day onboarding reviews</li>
+              <li>Pre-board operating pack review &amp; confidential strategic sparring before key meetings</li>
+              <li>Priority access to the private Council Chamber &amp; peer executive roundtables</li>
+            </ul>
           </section>
 
-          <section style="margin-bottom: 1.5rem;">
+          <section style="margin-bottom: 2rem;">
             <h2>Executive Advisory Board Conclave</h2>
-            <p><strong>₹24850 per seat (ex-GST)</strong> — Curated peer boardroom roundtable under Chatham House non-disclosure rules.</p>
+            <p><strong>₹24850 per seat (ex-GST)</strong> — Curated peer boardroom roundtable under Chatham House non-disclosure rules, 60-minute pre-briefing with Suchita Sancheti, and confidential peer dossier.</p>
           </section>
+
+          ${COMPARISON_TABLE_HTML}
 
           <p>
             Looking for self-paced playbooks? Visit the <a href="/shop">Executive Toolkits Store</a> (100% credited toward future mandates) or <a href="/booking">schedule a private executive briefing</a>.
@@ -327,10 +539,10 @@ export function getCanonicalRoutes() {
             Battle-tested governance blueprints, delegation covenants, and execution templates extracted directly from 90-day client engagements. Available in India INR and international USD, EUR, GBP, and AED checkout.
           </p>
           <ul>
-            <li style="margin-bottom: 1rem;"><h2>The ₹425000 Delegation Matrix — ₹6850</h2><p>Written financial and operational decision-rights framework empowering managers to approve and execute without founder bottlenecks.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>The 14-Day Autonomous Execution Loop — ₹9850</h2><p>Sprint cadence, scorecard architecture, and 72-hour SLA protocols that replace endless status meetings with measurable delivery.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>The Complete Founder Decoupling Suite — ₹14850</h2><p>End-to-end 90-day founder transition architecture, C-suite hiring rubrics, and 30-day absence stress-test playbooks.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>The Complete 3-Toolkit Sovereign Suite (25% Bundle Savings) — ₹23662.50</h2><p>All three institutional toolkits combined at 25% savings with 100% credit toward any diagnostic or 90-day advisory mandate.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>The ₹425000 Delegation Matrix — ₹6850</h2><p>Written financial and operational decision-rights framework empowering managers to approve and execute without founder bottlenecks. Includes 1-Page Delegation Rulebook, Reversible Capital Decision Matrix, and Emergency Escalation &amp; Audit Protocol.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>The 14-Day Autonomous Execution Loop — ₹9850</h2><p>Sprint cadence, scorecard architecture, and 72-hour SLA protocols that replace endless status meetings with measurable delivery. Includes Meeting-Free 14-Day Delivery Sprint Template, Asynchronous Weekly Check-In Protocol, and Single-Point Ownership &amp; Status Rubric.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>The Complete Founder Decoupling Suite — ₹14850</h2><p>End-to-end 90-day founder transition architecture, C-suite hiring rubrics, and 30-day absence stress-test playbooks. Includes 30-Day Founder Absence Runbook, C-Suite Governance Charter &amp; Decision Map, and Executive Authority &amp; Risk Firewall Kit.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>The Complete 3-Toolkit Sovereign Suite (25% Bundle Savings) — ₹23662.50</h2><p>All three institutional toolkits combined at 25% savings (₹7887.50 saved) with 100% credit toward any diagnostic or 90-day advisory mandate.</p></li>
           </ul>
           <p>Explore full <a href="/services">Advisory &amp; Fractional COO Services</a> or take the <a href="/assessment">Free 60-Second Assessment</a>.</p>
         </article>
@@ -354,22 +566,27 @@ export function getCanonicalRoutes() {
       name: 'About Suchita Sancheti & The Firm',
       title: 'About Suchita Sancheti & The Unbounded Leadership Co.',
       description:
-        'Meet Suchita Sancheti — Computer Science Engineer, Industrial Psychologist, and Founder of The Unbounded Leadership Co. Advising founders and CXOs globally on leadership architecture and Fractional COO execution.',
+        'Meet Suchita Sancheti — Computer Science Engineer, Industrial Psychologist, and Founder of The Unbounded Leadership Co. Explore our Vision, Mission, Governance Philosophy, and Executive Decoupling Comparison Ledger.',
       keywords:
-        'Suchita Sancheti, The Unbounded Leadership Co., Enterprise Architect, Fractional COO India, Industrial Psychologist leadership consultant, Mumbai Bengaluru advisory',
+        'Suchita Sancheti, The Unbounded Leadership Co., Enterprise Architect, Fractional COO India, Industrial Psychologist leadership consultant, Vision Mission leadership architecture',
       image: `${SITE_URL}/suchita-sancheti.jpg`,
       type: 'profile',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Founder &amp; Enterprise Architect</p>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Founder &amp; Enterprise Architect · The Fractional COO &amp; Decoupling Standard</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">About Suchita Sancheti &amp; The Unbounded Leadership Co.</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.25rem;">
             Suchita Sancheti is a Computer Science Engineer, Industrial Psychologist, and Founder of The Unbounded Leadership Co. She combines systems engineering discipline with organizational psychology to re-architect leadership operating systems for high-growth founders, CEOs, and C-suite teams across India, Dubai, London, Zurich, Singapore, and North America.
           </p>
-          <h2>Institutional Philosophy</h2>
-          <p>
-            Management is about compliance. Leadership is about courage. Most leadership consultancies sell open-ended executive coaching that creates permanent dependency. The Unbounded Leadership Co. operates on fixed 90-day architectural mandates: we audit decision bottlenecks, codify written authority matrices, install autonomous execution rhythms, verify performance through a live 30-day absence protocol, and exit cleanly with 100% client playbook ownership.
-          </p>
+          <h2>Four Concrete Sovereign Commitments</h2>
+          <ul>
+            <li>Direct 1-on-1 engagement (Zero junior staff handoffs)</li>
+            <li>Strict 90-day runway with definitive exit date</li>
+            <li>Patent-Pending L.O.S.-P721 Operating Diagnostic™</li>
+            <li>In-Camera Board Privilege &amp; Chatham House Protocol</li>
+          </ul>
+          ${VISION_MISSION_HTML}
+          ${COMPARISON_TABLE_HTML}
           <p style="margin-top: 1.25rem;">
             Read Suchita's <a href="/library">18 Executive Research Dispatches</a>, view <a href="/case-studies">Verified Client Case Studies</a>, or <a href="/contact">initiate a confidential inquiry</a>.
           </p>
@@ -389,27 +606,119 @@ export function getCanonicalRoutes() {
       },
     },
     {
+      path: '/comparison',
+      name: 'Executive Decoupling Comparison Ledger',
+      title: 'The Executive Decoupling Ledger: TULC vs. Traditional Advisory Firms | The Unbounded Leadership Co.',
+      description:
+        'Side-by-side comparison of The Unbounded Leadership Co. (Suchita Sancheti) versus traditional consulting firms and executive coaches across deliverables, weekly operational drag, enterprise valuation multiple, runway, and boardroom seniority.',
+      keywords:
+        'The Unbounded Leadership Co. vs consulting firms, leadership architecture vs executive coaching, Fractional COO comparison, founder decoupling ROI, valuation multiple expansion',
+      image: DEFAULT_IMAGE,
+      type: 'website',
+      bodyHtml: wrapPageBody(`
+        <article>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Institutional Benchmark · Tangible Executive Outcomes</p>
+          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">The Executive Decoupling Ledger: TULC vs. Traditional Advisory Firms &amp; Coaches</h1>
+          <p style="font-size: 1.1rem; margin-bottom: 1.25rem;">
+            Unlike conventional management consultancies that leave behind 200-slide theoretical decks or open-ended executive coaches who bill indefinitely without rewriting org mechanics, The Unbounded Leadership Co. installs a codified autonomous operating system in a strict 90-day mandate.
+          </p>
+          ${COMPARISON_TABLE_HTML}
+          ${VISION_MISSION_HTML}
+          <p>
+            See where your enterprise stands today with the <a href="/assessment">Free 60-Second Assessment</a> or review <a href="/services">Fixed-Scope Partnership Tracks</a>.
+          </p>
+        </article>
+      `),
+      jsonLd: {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebPage',
+            name: 'The Executive Decoupling Ledger: TULC vs. Traditional Advisory Firms',
+            url: `${SITE_URL}/comparison`,
+            description:
+              'Direct side-by-side matrix comparing The Unbounded Leadership Co. (Suchita Sancheti) against traditional advisory firms and executive coaches across five boardroom dimensions.',
+          },
+          {
+            '@type': 'Table',
+            about: 'Comparison between The Unbounded Leadership Co. and Traditional Advisory Firms & Executive Coaches',
+            name: 'The Executive Decoupling Ledger',
+          },
+          buildBreadcrumbSchema('/comparison', 'Executive Decoupling Comparison Ledger'),
+        ],
+      },
+    },
+    {
       path: '/case-studies',
       name: 'Verified Client Case Studies',
       title: 'Institutional Case Studies & Execution Outcomes | The Unbounded Leadership Co.',
       description:
-        'Quantitative outcomes and boardroom performance logs from 90-day leadership operating system transformations: reclaimed CEO hours, faster decision velocity, and autonomous C-suite execution.',
+        'Quantitative outcomes and boardroom performance logs from 90-day leadership operating system transformations: 84d to 11d capital decision velocity, 100% C-suite retention, +38% delivery speed, and 14mo to 21d regulatory clearance.',
       keywords:
         'leadership architecture case studies, founder decoupling results, Fractional COO outcomes, 90-day transformation metrics, executive delegation case study',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Empirical Performance Logs</p>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Empirical Performance Logs · 100% Attribution Verified</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Institutional Case Studies &amp; Verified Outcomes</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            Anonymized boardroom performance logs documented under Chatham House confidentiality covenants, tracking measurable shifts in founder bandwidth, decision cycle speed, peer accountability, and enterprise valuation readiness within 90 days.
+            Strategy without executive conviction is just expensive stationery. Documented boardroom transformations achieved under Chatham House privilege across fintech, pre-IPO robotics, and sovereign infrastructure enterprises.
           </p>
-          <ul>
-            <li><strong>Founder Strategic Bandwidth Reclaimed:</strong> 15+ hours per week shifted from routine operational approvals to capital allocation, M&amp;A, and market expansion.</li>
-            <li><strong>Decision Cycle Compression:</strong> Approval lag compressed from 2–3 weeks of consensus meetings to enforced 72-hour decision SLAs.</li>
-            <li><strong>30-Day Absence Validation:</strong> Live operational stress-tests confirming uninterrupted revenue delivery, hiring, and client retention without founder intervention.</li>
-          </ul>
+
+          <table style="width: 100%; border-collapse: collapse; margin: 1rem 0 2rem 0; text-align: left;">
+            <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">Summary of verified client transformation benchmarks across three enterprise mandates.</caption>
+            <thead>
+              <tr style="border-bottom: 2px solid #0f1c2e; background: #f0eade;">
+                <th scope="col" style="padding: 0.65rem;">Sector &amp; Scale</th>
+                <th scope="col" style="padding: 0.65rem;">Mandate Track</th>
+                <th scope="col" style="padding: 0.65rem;">Primary Outcome</th>
+                <th scope="col" style="padding: 0.65rem;">Secondary Outcome</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr style="border-bottom: 1px solid #d8cebe;">
+                <th scope="row" style="padding: 0.65rem;">Global Fintech &amp; Digital Banking (Enterprise Conglomerate)</th>
+                <td style="padding: 0.65rem;">Category 03 · Sovereign Strategic Counsel</td>
+                <td style="padding: 0.65rem;"><strong>84d → 11d</strong> capital allocation decision cycle compression</td>
+                <td style="padding: 0.65rem;"><strong>100% Deployed</strong> strategic capital without board veto</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #d8cebe;">
+                <th scope="row" style="padding: 0.65rem;">Autonomous Supply Chain Systems (Tier-1 Dual-Listing Pre-IPO)</th>
+                <td style="padding: 0.65rem;">Category 02 · Operating Architecture Embedding</td>
+                <td style="padding: 0.65rem;"><strong>100% Retained</strong> C-suite retention across 24-month restructuring</td>
+                <td style="padding: 0.65rem;"><strong>+38% Speed</strong> product milestone delivery velocity improvement</td>
+              </tr>
+              <tr style="border-bottom: 1px solid #d8cebe;">
+                <th scope="row" style="padding: 0.65rem;">Critical Energy &amp; Telecommunications (Sovereign-Scale Infrastructure)</th>
+                <td style="padding: 0.65rem;">Category 01 · Mandate Forensic Diagnostic</td>
+                <td style="padding: 0.65rem;"><strong>14 mo → 21d</strong> regulatory clearance &amp; capital commitment velocity</td>
+                <td style="padding: 0.65rem;"><strong>100% On-Time</strong> Phase 1 sovereign infrastructure commissioning</td>
+              </tr>
+            </tbody>
+          </table>
+
+          <section style="margin-bottom: 1.5rem;">
+            <h2>Case 01 · Global Fintech &amp; Digital Banking (Global FinCorp Holdings)</h2>
+            <p><strong>Challenge:</strong> A 9-month board stalemate over cloud transformation capital allocation froze executive initiatives, leading to 2 high-profile EVP resignations.</p>
+            <p><strong>Interventions:</strong> Drafted binding Sovereign Mandate Charter establishing explicit unilateral CEO capital deployment authority; neutralized two antagonistic PE sponsor factions by restructuring audit committee remit; enacted an asynchronous capital allocation gateway.</p>
+            <blockquote>"The Unbounded Leadership Co. didn't give us generic executive coaching; they re-architected our board charter and gave management back its conviction. That single intervention saved our year." — Marcus Vance, Lead Independent Director, Global FinCorp Holdings</blockquote>
+          </section>
+
+          <section style="margin-bottom: 1.5rem;">
+            <h2>Case 02 · Autonomous Supply Chain Systems (Kinesis Robotics)</h2>
+            <p><strong>Challenge:</strong> Founder-CEO operated on high-control intuitive decision loops that collapsed under pre-IPO compliance, triggering executive burnout across the top 12 leaders.</p>
+            <p><strong>Interventions:</strong> Transitioned the C-suite from reactive daily standups to disciplined 14-Day Executive Loops; eliminated 24 hours of recurring weekly executive meetings; architected cross-functional decision matrices between hardware engineering and corporate governance.</p>
+            <blockquote>"Before this architecture, I felt like the entire global enterprise was trapped in my inbox. The 14-day loop unlocked our executive team and let us execute the cleanest dual-listing in our sector." — Elena Rostova, Founder &amp; CEO, Kinesis Robotics</blockquote>
+          </section>
+
+          <section style="margin-bottom: 1.5rem;">
+            <h2>Case 03 · Critical Energy &amp; Telecommunications (Northern Infrastructure Authority)</h2>
+            <p><strong>Challenge:</strong> Bureaucratic inter-ministerial committees caused 14-month delays on mega-infrastructure capital deployment, triggering regulatory sanctions.</p>
+            <p><strong>Interventions:</strong> Conducted forensic diagnostic isolating the single committee holding 70% of systemic lag; established 3 Sovereign Mandate Pillars; designed a War Room decision protocol resolving regulatory deadlocks within 72 hours.</p>
+            <blockquote>"They pinpointed where decision velocity was diffusing across parliamentary protocol. In three weeks, we reclaimed two years of lost operational ground." — Sir Julian Sterling, Executive Chairman, Northern Infrastructure Authority</blockquote>
+          </section>
+
           <p style="margin-top: 1.25rem;">
             Evaluate where your organization stands today with the <a href="/assessment">Free 60-Second Assessment</a> or review <a href="/services">Partnership Tracks</a>.
           </p>
@@ -434,17 +743,17 @@ export function getCanonicalRoutes() {
       name: 'Executive Video Briefing',
       title: 'Executive Video Briefing by Suchita Sancheti | The Unbounded Leadership Co.',
       description:
-        'Watch the direct founder video briefing by Suchita Sancheti on the 90-day founder decoupling architecture, 5 operational domains, and how leadership teams scale without approval bottlenecks.',
+        'Watch the direct founder video briefing by Suchita Sancheti on the 90-day founder decoupling architecture, Executive Decoupling + Fractional COO Architecture, and how leadership teams scale without approval bottlenecks.',
       keywords:
         'executive video briefing, Suchita Sancheti briefing, 90-day founder decoupling methodology, sovereign operating architecture',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Direct Founder Briefing</p>
-          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Executive Video Briefing by Suchita Sancheti</h1>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Direct Founder Briefing · Suchita Sancheti</p>
+          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">When You Scale Without Architecture, You Just Scale Your Personal Exhaustion.</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            An unvarnished boardroom briefing explaining why high-growth companies hit an invisible ceiling when every critical decision routes through the founder, and how our 90-day operating system re-architecture removes that ceiling permanently.
+            An unvarnished boardroom briefing by Suchita Sancheti explaining our governing formula: <strong>Executive Decoupling + Fractional COO Architecture</strong>. We cultivate high-conviction senior leadership ownership while hard-coding decision thresholds, risk boundaries, and capital signing limits so founders reclaim 15+ hours weekly and eliminate late-night escalations.
           </p>
           <p>
             After watching the briefing, take the <a href="/assessment">60-Second Executive Assessment</a> or <a href="/booking">reserve a confidential 20-minute dialogue</a>.
@@ -480,7 +789,7 @@ export function getCanonicalRoutes() {
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">18 Institutional Research Dispatches by Suchita Sancheti</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Strategic Intelligence Library &amp; Executive Monographs</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            Direct boardroom diagnoses, architecture blueprints, and battle-tested governance remedies for founders, CEOs, and C-suite leaders scaling complex enterprises.
+            Direct boardroom diagnoses, architecture blueprints, system flow diagrams, empirical transformation tables, and battle-tested governance remedies for Series A/B fintech, enterprise tech, and semiconductor founders scaling $10M–$100M+ companies.
           </p>
           <ol style="padding-left: 1.5rem;">
             ${libraryLinksHtml}
@@ -509,28 +818,23 @@ export function getCanonicalRoutes() {
     {
       path: '/faq',
       name: 'Corporate FAQ & Leadership Architecture Guide',
-      title: 'Corporate FAQ & Leadership Architecture Guide | The Unbounded Leadership Co.',
+      title: 'Corporate FAQ & Leadership Architecture Guide (27 Answers) | The Unbounded Leadership Co.',
       description:
-        '27 verified institutional answers on founder dependency, 90-day operating system embedding, Solo CEO vs Group CXO diagnostic pricing, Fractional COO retainers, and global engagement terms.',
+        'Official 27-question institutional guide on founder dependency, leadership architecture, decision rights, global organizational alignment, Solo vs Group CXO diagnostics, and Fractional COO outcomes by Suchita Sancheti.',
       keywords:
-        'leadership architecture FAQ, founder dependency questions, Fractional COO FAQ India, 90-day transformation FAQ, Suchita Sancheti FAQ',
+        'leadership architecture FAQ, founder dependency questions, Fractional COO FAQ India, 90-day transformation FAQ, decision rights FAQ, Suchita Sancheti FAQ',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">27 Verified Institutional Answers</p>
-          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Corporate FAQ &amp; Leadership Architecture Guide</h1>
-          <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            Clear, direct answers on how The Unbounded Leadership Co. eliminates founder dependency in 90 days, structures Solo CEO (₹38450) and Group CXO (₹89450) diagnostics, delivers Fractional COO retainers with 0% instalments, and works with global leadership teams under Chatham House confidentiality.
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">${faqItems.length} Verified Institutional Answers · Schema.org FAQPage Validated</p>
+          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Leadership Architecture &amp; Governance FAQ</h1>
+          <p style="font-size: 1.1rem; margin-bottom: 1.75rem;">
+            Twenty-seven definitive institutional answers addressing founder dependency, decision bottlenecks, global alignment, and self-sustaining organizational structures by Suchita Sancheti and The Unbounded Leadership Co.
           </p>
-          <dl>
-            <dt style="font-weight: bold; margin-top: 1rem;">How is Leadership Architecture different from executive coaching?</dt>
-            <dd style="margin: 0.25rem 0 1rem 0;">Coaching focuses on personal habits over open-ended retainers. Leadership Architecture installs hard operating systems — written decision limits, 14-day delivery loops, leadership scorecards, and a 30-day absence stress-test — in a fixed 90-day mandate.</dd>
-            <dt style="font-weight: bold; margin-top: 1rem;">What is the difference between the Solo CEO Diagnostic and Group CXO Cohort Diagnostic?</dt>
-            <dd style="margin: 0.25rem 0 1rem 0;">The Solo CEO Diagnostic (₹38450 ex-GST) audits a single founder or CEO's bottleneck profile over 14 days. The Group CXO Cohort Diagnostic (₹89450 ex-GST) assesses 3 or more C-suite leaders together to uncover cross-functional misalignment and approval drag.</dd>
-            <dt style="font-weight: bold; margin-top: 1rem;">Do you work with companies outside India?</dt>
-            <dd style="margin: 0.25rem 0 1rem 0;">Yes. We advise founders and leadership teams across Dubai, London, Zurich, Singapore, Europe, and North America with automated USD, EUR, GBP, and AED checkout (0% export GST exempt).</dd>
-          </dl>
+          <section aria-label="All 27 Frequently Asked Questions">
+            ${allFaqsHtml}
+          </section>
           <p style="margin-top: 1.5rem;">Still have a specific boardroom question? <a href="/contact">Contact the Advisory Desk</a> or <a href="/booking">schedule a 20-minute briefing</a>.</p>
         </article>
       `),
@@ -539,8 +843,21 @@ export function getCanonicalRoutes() {
         '@graph': [
           {
             '@type': 'WebPage',
-            name: 'Corporate FAQ & Leadership Architecture Guide',
+            name: 'Leadership Architecture & Governance FAQ (27 Verified Answers)',
             url: `${SITE_URL}/faq`,
+          },
+          {
+            '@type': 'FAQPage',
+            '@id': `${SITE_URL}/faq#faqpage`,
+            name: 'Leadership Architecture & Governance FAQ',
+            mainEntity: faqItems.map((item) => ({
+              '@type': 'Question',
+              name: item.question,
+              acceptedAnswer: {
+                '@type': 'Answer',
+                text: item.answer,
+              },
+            })),
           },
           buildBreadcrumbSchema('/faq', 'Corporate FAQ'),
         ],
@@ -596,10 +913,10 @@ export function getCanonicalRoutes() {
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Direct Executive Calendar</p>
-          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Schedule a Private Executive Briefing</h1>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Direct Executive Calendar · Zero Intermediary Triage</p>
+          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Schedule a Private 20-Min Executive Briefing</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            Reserve a confidential 20-minute briefing with Suchita Sancheti to review your leadership bottlenecks, diagnostic scope (Solo CEO or Group 3+ CXOs), or 90-day operating system embedding timeline.
+            Reserve a confidential 20-minute briefing directly with Suchita Sancheti to review your leadership bottlenecks, diagnostic scope (Solo CEO or Group 3+ CXOs), or 90-day operating system embedding timeline under Chatham House privilege.
           </p>
           <p>
             Before our call, you can optionally complete the <a href="/assessment">Free 60-Second Executive Assessment</a> or review <a href="/services">Transparent Track Pricing</a>.
@@ -631,11 +948,11 @@ export function getCanonicalRoutes() {
       bodyHtml: wrapPageBody(`
         <article>
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Institutional Governance &amp; Confidentiality</p>
-          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Privacy Policy &amp; Data Covenant</h1>
+          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Privacy Policy &amp; Institutional Data Covenant</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.25rem;">
-            The Unbounded Leadership Co. enforces Chatham House confidentiality and zero third-party data resale across all executive assessments, inquiries, and advisory engagements. Assessment telemetry and inquiry records are used solely to deliver your requested diagnostic report or consultation.
+            The Unbounded Leadership Co. enforces Chatham House confidentiality, mutual NDAs, GDPR Article 17 / CCPA right to erasure, and zero third-party data resale across all executive assessments, inquiries, and advisory engagements.
           </p>
-          <p>For data access or deletion requests, email <a href="mailto:suchita@theunboundedleadership.com">suchita@theunboundedleadership.com</a>.</p>
+          <p>For data access or deletion requests, email <a href="mailto:privacy@theunboundedleadership.com">privacy@theunboundedleadership.com</a> or <a href="mailto:suchita@theunboundedleadership.com">suchita@theunboundedleadership.com</a>.</p>
         </article>
       `),
       jsonLd: {
@@ -680,7 +997,8 @@ export function getCanonicalRoutes() {
     },
   ];
 
-  // Dynamically generate full pre-rendered SEO route specs for all 18 live dispatches
+  // Dynamically generate full pre-rendered SEO/GEO/AEO route specs for all 18 live dispatches
+  // including EVERY section, case analysis, 3-step blueprint, ASCII flow diagram, metric table, Big Question & Book Excerpt
   const articlePages = posts.map((post) => {
     const canonicalPath = `/library/${post.slug}`;
     const articleImage = post.imageUrl
@@ -689,6 +1007,16 @@ export function getCanonicalRoutes() {
         : `${SITE_URL}${post.imageUrl}`
       : DEFAULT_IMAGE;
 
+    const conversationalLetterHtml = post.conversationalLetter
+      ? `
+          <section style="margin: 1.5rem 0; padding: 1.25rem; background: #0c0d14; color: #f4ecd8; border-left: 4px solid #d4af37;">
+            <h2 style="font-size: 1.1rem; color: #ebd071; margin: 0 0 0.5rem 0;">A 1-on-1 Note from Suchita Sancheti</h2>
+            <p style="font-style: italic; font-weight: bold; margin: 0 0 0.5rem 0;">"${escapeHtml(post.conversationalLetter.salutation)}"</p>
+            <p style="margin: 0 0 0.5rem 0;">${escapeHtml(post.conversationalLetter.openingScene)}</p>
+            <p style="margin: 0; font-style: italic; color: #f3e5ab;">${escapeHtml(post.conversationalLetter.heartfeltValidation)}</p>
+          </section>`
+      : '';
+
     const sectionsHtml = (post.bodySections || [])
       .map(
         (sec) => `
@@ -696,9 +1024,113 @@ export function getCanonicalRoutes() {
             <h2 style="font-size: 1.45rem; font-weight: bold; margin-bottom: 0.5rem;">${escapeHtml(sec.heading)}</h2>
             ${sec.subheading ? `<h3 style="font-size: 1rem; color: #9d7b38; margin-bottom: 0.5rem;">${escapeHtml(sec.subheading)}</h3>` : ''}
             ${(sec.content || []).map((p) => `<p style="margin-bottom: 0.85rem;">${escapeHtml(stripInlineMarkdown(p))}</p>`).join('')}
+            ${
+              sec.executiveFramework
+                ? `
+            <aside style="margin-top: 1rem; padding: 1rem; background: #0f1c2e; color: #f8f6f0; border-left: 4px solid #d4af37;">
+              <h4 style="margin: 0 0 0.5rem 0; color: #ebd071;">Executive In-Camera Case Analysis</h4>
+              <p style="margin: 0 0 0.5rem 0;"><strong>The Operational Tension:</strong> "${escapeHtml(sec.executiveFramework.problemStory)}"</p>
+              <p style="margin: 0 0 0.5rem 0;"><strong>Compounding Toll on Enterprise Valuation:</strong> ${escapeHtml(sec.executiveFramework.affects)}</p>
+              <p style="margin: 0;"><strong>The Sovereign Remedy:</strong> ${escapeHtml(sec.executiveFramework.solution)}</p>
+            </aside>`
+                : ''
+            }
           </section>`
       )
       .join('');
+
+    const problemMythHtml =
+      post.problemDirectCallout || post.mythBusted
+        ? `
+          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #faf3e8; border-left: 4px solid #b45309;">
+            ${
+              post.problemDirectCallout
+                ? `<h2 style="font-size: 1.25rem; margin-top: 0;">The Unvarnished Problem (Direct Boardroom Diagnosis)</h2>
+            <p>${escapeHtml(post.problemDirectCallout)}</p>`
+                : ''
+            }
+            ${
+              post.mythBusted
+                ? `<p style="margin-bottom: 0;"><strong>Myth Busted:</strong> ${escapeHtml(post.mythBusted)}</p>`
+                : ''
+            }
+          </section>`
+        : '';
+
+    const threeStepHtml = post.threeStepSolution
+      ? `
+          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #141416; color: #f8f6f0;">
+            <h2 style="font-size: 1.35rem; color: #ebd071; margin-top: 0;">Sovereign Execution Steps (3-Step Architectural Blueprint)</h2>
+            <ol style="padding-left: 1.5rem; margin-bottom: 0;">
+              <li style="margin-bottom: 0.75rem;">
+                <strong>${escapeHtml(post.threeStepSolution.step1.title)}:</strong> ${escapeHtml(post.threeStepSolution.step1.action)}
+                <br /><em>Deliverable:</em> ${escapeHtml(post.threeStepSolution.step1.deliverable)}
+              </li>
+              <li style="margin-bottom: 0.75rem;">
+                <strong>${escapeHtml(post.threeStepSolution.step2.title)}:</strong> ${escapeHtml(post.threeStepSolution.step2.action)}
+                <br /><em>Deliverable:</em> ${escapeHtml(post.threeStepSolution.step2.deliverable)}
+              </li>
+              <li style="margin-bottom: 0;">
+                <strong>${escapeHtml(post.threeStepSolution.step3.title)}:</strong> ${escapeHtml(post.threeStepSolution.step3.action)}
+                <br /><em>Deliverable:</em> ${escapeHtml(post.threeStepSolution.step3.deliverable)}
+              </li>
+            </ol>
+          </section>`
+      : '';
+
+    const diagramHtml = post.diagram
+      ? `
+          <figure style="margin: 1.75rem 0; padding: 1.25rem; background: #0b1322; color: #f8f6f0; border: 1px solid #2b3f5e;">
+            <h2 style="font-size: 1.3rem; color: #ebd071; margin-top: 0;">System Architecture Blueprint &amp; Empirical Transformation Benchmarks</h2>
+            <figcaption style="font-style: italic; color: #cbd5e1; margin-bottom: 0.75rem;">${escapeHtml(post.diagram.caption)}</figcaption>
+            <pre aria-label="System Architecture Flow Diagram" style="overflow-x: auto; padding: 1rem; background: #070b14; color: #ebd071; font-size: 0.85rem; line-height: 1.5;">${escapeHtml((post.diagram.asciiFlow || '').trim())}</pre>
+            ${
+              Array.isArray(post.diagram.metricComparison) && post.diagram.metricComparison.length > 0
+                ? `
+            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left; color: #f8f6f0;">
+              <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem; color: #cbd5e1;">Empirical Transformation Benchmarks for ${escapeHtml(post.title)}</caption>
+              <thead>
+                <tr style="border-bottom: 1px solid #334155;">
+                  <th scope="col" style="padding: 0.5rem;">Performance Dimension</th>
+                  <th scope="col" style="padding: 0.5rem;">Broken / Default State</th>
+                  <th scope="col" style="padding: 0.5rem;">Systems-Driven Scale</th>
+                </tr>
+              </thead>
+              <tbody>
+                ${post.diagram.metricComparison
+                  .map(
+                    (row) => `
+                <tr style="border-bottom: 1px solid #1e293b;">
+                  <th scope="row" style="padding: 0.5rem;">${escapeHtml(row.label)}</th>
+                  <td style="padding: 0.5rem;">${escapeHtml(row.brokenState)}</td>
+                  <td style="padding: 0.5rem; color: #ebd071; font-weight: bold;">${escapeHtml(row.sovereignState)}</td>
+                </tr>`
+                  )
+                  .join('')}
+              </tbody>
+            </table>`
+                : ''
+            }
+          </figure>`
+      : '';
+
+    const bigQuestionHtml = post.theBigQuestion
+      ? `
+          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #141416; color: #f8f6f0; border: 2px solid #d4af37;">
+            <h2 style="font-size: 1.3rem; color: #ebd071; margin-top: 0;">The Big Question Answered: "${escapeHtml(post.theBigQuestion.question)}"</h2>
+            <p>${escapeHtml(post.theBigQuestion.answer)}</p>
+            <p style="margin-bottom: 0;"><strong>The Strategic Shift:</strong> ${escapeHtml(post.theBigQuestion.actionableShift)}</p>
+          </section>`
+      : '';
+
+    const bookExcerptHtml = post.bookExcerpt
+      ? `
+          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #faf6ee; border-left: 4px solid #9d7b38;">
+            <h2 style="font-size: 1.2rem; margin-top: 0;">From Suchita's Book (Systems-Driven Scale): ${escapeHtml(post.bookExcerpt.chapter)}</h2>
+            <blockquote style="font-style: italic; margin: 0.5rem 0;">"${escapeHtml(post.bookExcerpt.passage)}"</blockquote>
+            <p style="margin-bottom: 0;"><strong>Introspective Reflection:</strong> ${escapeHtml(post.bookExcerpt.reflectionPrompt)}</p>
+          </section>`
+      : '';
 
     const takeawaysHtml = (post.keyTakeaways || []).length
       ? `
@@ -707,6 +1139,7 @@ export function getCanonicalRoutes() {
             <ul style="padding-left: 1.25rem; margin-bottom: 0;">
               ${post.keyTakeaways.map((t) => `<li style="margin-bottom: 0.4rem;">${escapeHtml(t)}</li>`).join('')}
             </ul>
+            ${post.introspectiveQuestion ? `<p style="margin-top: 1rem; font-style: italic;"><strong>Boardroom Introspective Prompt:</strong> "${escapeHtml(post.introspectiveQuestion)}"</p>` : ''}
           </section>`
       : '';
 
@@ -728,9 +1161,9 @@ export function getCanonicalRoutes() {
 
     const directAnswerHtml = post.aeoDirectAnswer
       ? `
-          <div style="background: #faf6ee; border-left: 4px solid #9d7b38; padding: 1.15rem; margin: 1.25rem 0;">
+          <div style="background: #eef3f9; border-left: 4px solid #0f1c2e; padding: 1.15rem; margin: 1.25rem 0;">
             <p style="font-weight: bold; margin: 0 0 0.5rem 0;">${escapeHtml(post.aeoDirectAnswer.coreDefinition)}</p>
-            <p style="margin: 0; font-size: 0.95rem; color: #4e5159;"><strong>Actionable Protocol:</strong> ${escapeHtml(post.aeoDirectAnswer.executiveActionSnippet)}</p>
+            <p style="margin: 0; font-size: 0.95rem; color: #334155;"><strong>Actionable Protocol:</strong> ${escapeHtml(post.aeoDirectAnswer.executiveActionSnippet)}</p>
           </div>`
       : '';
 
@@ -742,7 +1175,7 @@ export function getCanonicalRoutes() {
         description: post.executiveSummary || post.subtitle,
         image: articleImage,
         datePublished: '2026-08-01T08:00:00+00:00',
-        dateModified: '2026-11-18T00:00:00+00:00',
+        dateModified: LAST_MODIFIED_ISO,
         articleSection: post.category,
         keywords: (post.keywords || []).join(', '),
         inLanguage: 'en',
@@ -758,6 +1191,46 @@ export function getCanonicalRoutes() {
         path: '/library',
       }),
     ];
+
+    if (post.threeStepSolution) {
+      graphNodes.push({
+        '@type': 'HowTo',
+        name: `3-Step Sovereign Execution Protocol: ${post.title}`,
+        description: post.problemDirectCallout || post.executiveSummary,
+        step: [
+          {
+            '@type': 'HowToStep',
+            position: 1,
+            name: post.threeStepSolution.step1.title,
+            text: `${post.threeStepSolution.step1.action} Deliverable: ${post.threeStepSolution.step1.deliverable}`,
+          },
+          {
+            '@type': 'HowToStep',
+            position: 2,
+            name: post.threeStepSolution.step2.title,
+            text: `${post.threeStepSolution.step2.action} Deliverable: ${post.threeStepSolution.step2.deliverable}`,
+          },
+          {
+            '@type': 'HowToStep',
+            position: 3,
+            name: post.threeStepSolution.step3.title,
+            text: `${post.threeStepSolution.step3.action} Deliverable: ${post.threeStepSolution.step3.deliverable}`,
+          },
+        ],
+      });
+    }
+
+    if (post.diagram && Array.isArray(post.diagram.metricComparison) && post.diagram.metricComparison.length > 0) {
+      graphNodes.push({
+        '@type': 'Dataset',
+        name: `Empirical Transformation Benchmarks — ${post.title}`,
+        description: post.diagram.caption,
+        creator: { '@id': `${SITE_URL}/#suchita-sancheti` },
+        variableMeasured: post.diagram.metricComparison.map(
+          (row) => `${row.label}: Broken State (${row.brokenState}) vs. Systems-Driven Scale (${row.sovereignState})`
+        ),
+      });
+    }
 
     if (post.faqItems && post.faqItems.length > 0) {
       graphNodes.push({
@@ -788,9 +1261,16 @@ export function getCanonicalRoutes() {
           </p>
           <h1 style="font-size: 2.2rem; font-weight: bold; margin: 0.5rem 0 0.75rem; line-height: 1.2;">${escapeHtml(post.title)}</h1>
           <p style="font-size: 1.1rem; font-style: italic; color: #57534e; margin-bottom: 1.25rem;">${escapeHtml(post.subtitle)}</p>
+          ${post.imageUrl ? `<img src="${escapeHtml(post.imageUrl)}" alt="${escapeHtml(post.title)}" style="width: 100%; max-height: 420px; object-fit: cover; margin-bottom: 1.25rem;" />` : ''}
           ${directAnswerHtml}
+          ${conversationalLetterHtml}
           ${post.controversialOpening ? `<blockquote style="margin: 1.25rem 0; padding-left: 1rem; border-left: 3px solid #9d7b38; font-style: italic;">"${escapeHtml(post.controversialOpening)}"</blockquote>` : ''}
           ${sectionsHtml}
+          ${problemMythHtml}
+          ${threeStepHtml}
+          ${diagramHtml}
+          ${bigQuestionHtml}
+          ${bookExcerptHtml}
           ${takeawaysHtml}
           ${faqHtml}
           <nav aria-label="Library Navigation" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ded6c5; display: flex; gap: 1.5rem; flex-wrap: wrap;">

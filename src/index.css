@@ -245,6 +245,156 @@
   animation: revealSlideIn 0.32s cubic-bezier(0.16, 1, 0.3, 1) forwards;
 }
 
+/* Front-Page Eye-Catching Architectural Motion Graphics (GPU-Only, Zero Pulsing) */
+@keyframes heroGlideUp {
+  from {
+    opacity: 0;
+    transform: translateY(16px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes architecturalDrift {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(28px, -16px, 0) scale(1.06);
+  }
+}
+
+@keyframes architecturalDriftReverse {
+  0%, 100% {
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+  50% {
+    transform: translate3d(-24px, 18px, 0) scale(1.05);
+  }
+}
+
+@keyframes hairlineTraverse {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  15% {
+    opacity: 0.9;
+  }
+  85% {
+    opacity: 0.9;
+  }
+  100% {
+    transform: translateX(100%);
+    opacity: 0;
+  }
+}
+
+@keyframes highlightReveal {
+  from {
+    background-size: 0% 100%;
+  }
+  to {
+    background-size: 100% 100%;
+  }
+}
+
+.hero-reveal-1 {
+  animation: heroGlideUp 0.55s cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.hero-reveal-2 {
+  animation: heroGlideUp 0.65s cubic-bezier(0.16, 1, 0.3, 1) 0.1s both;
+}
+
+.hero-reveal-3 {
+  animation: heroGlideUp 0.7s cubic-bezier(0.16, 1, 0.3, 1) 0.2s both;
+}
+
+.hero-reveal-4 {
+  animation: heroGlideUp 0.75s cubic-bezier(0.16, 1, 0.3, 1) 0.3s both;
+}
+
+.hero-ambient-beam {
+  animation: architecturalDrift 18s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-ambient-beam-reverse {
+  animation: architecturalDriftReverse 22s ease-in-out infinite;
+  will-change: transform;
+}
+
+.hero-hairline-sweep {
+  animation: hairlineTraverse 6.5s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.editorial-highlight-dark {
+  background-image: linear-gradient(120deg, rgba(212, 175, 55, 0.24) 0%, rgba(212, 175, 55, 0.12) 100%);
+  background-repeat: no-repeat;
+  background-position: 0 85%;
+  padding: 0.05em 0.3em;
+  border-bottom: 2px solid rgba(212, 175, 55, 0.75);
+  border-radius: 2px;
+  animation: highlightReveal 0.85s cubic-bezier(0.16, 1, 0.3, 1) 0.35s both;
+}
+
+.editorial-highlight-light {
+  background-image: linear-gradient(120deg, rgba(212, 175, 55, 0.32) 0%, rgba(212, 175, 55, 0.16) 100%);
+  background-repeat: no-repeat;
+  background-position: 0 88%;
+  padding: 0.04em 0.28em;
+  border-bottom: 2px solid #b58d34;
+  border-radius: 2px;
+}
+
+.metric-hover-card {
+  position: relative;
+  overflow: hidden;
+  transition: transform 0.32s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.32s ease, box-shadow 0.32s ease;
+}
+
+.metric-hover-card::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: linear-gradient(90deg, transparent, #e5c158, transparent);
+  transform: translateX(-100%);
+  transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.metric-hover-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+}
+
+.metric-hover-card:hover::before {
+  transform: translateX(0%);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .hero-reveal-1,
+  .hero-reveal-2,
+  .hero-reveal-3,
+  .hero-reveal-4,
+  .hero-ambient-beam,
+  .hero-ambient-beam-reverse,
+  .hero-hairline-sweep,
+  .editorial-highlight-dark,
+  .btn-motion-sheen::after,
+  .reveal-pointer-item {
+    animation: none !important;
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
+
 /* Custom subtle scrollbars */
 ::-webkit-scrollbar {
   width: 6px;

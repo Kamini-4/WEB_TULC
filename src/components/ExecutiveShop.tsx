@@ -4,7 +4,7 @@ import {
   ArrowLeft,
   CreditCard,
   Percent,
-  Sparkles,
+  Layers,
 } from 'lucide-react';
 import { PaymentModal, PaymentItem } from './payment/PaymentModal';
 import { formatExactAmount } from '../utils/pricing';
@@ -86,6 +86,39 @@ const BUNDLE_INDIVIDUAL_SUM = Number((6850.00 + 9850.00 + 14850.00).toFixed(2));
 const BUNDLE_DISCOUNT_AMOUNT = Number((BUNDLE_INDIVIDUAL_SUM * 0.25).toFixed(2)); // ₹7887.50 exact
 const BUNDLE_FINAL_PRICE = Number((BUNDLE_INDIVIDUAL_SUM - BUNDLE_DISCOUNT_AMOUNT).toFixed(2)); // ₹23662.50 exact
 
+const TOOLKIT_THEMES = [
+  {
+    ribbonBg: 'bg-[#0f1c2e] text-[#ebd071] border-b border-[#d4af37]/30',
+    ribbonLabel: 'CAPITAL AUTHORITY PROTOCOL',
+    cardBorder: 'border-t-4 border-t-[#0f1c2e] border-[#d8cebe] hover:border-[#0f1c2e]',
+    badgeColor: 'text-[#1d4e89]',
+    bestForBg: 'bg-[#f1f5f9] border-[#cbd5e1]',
+    bestForLabel: 'text-[#0f1c2e]',
+    checkColor: 'text-[#1d4e89]',
+    ctaBg: 'bg-[#0f1c2e] hover:bg-[#172b47] text-[#f8f6f0] border-[#d4af37]/40',
+  },
+  {
+    ribbonBg: 'bg-[#141416] text-[#ebd071] border-b border-[#d4af37]/50',
+    ribbonLabel: 'HIGHEST-VELOCITY SELECTION',
+    cardBorder: 'border-2 border-[#141416] ring-1 ring-[#d4af37]/60',
+    badgeColor: 'text-[#9d7b38]',
+    bestForBg: 'bg-[#faf6ec] border-[#e6d5a9]',
+    bestForLabel: 'text-[#8c6708]',
+    checkColor: 'text-[#9d7b38]',
+    ctaBg: 'bg-gradient-to-r from-[#d4af37] to-[#b8860b] hover:from-[#e5be48] hover:to-[#c99518] text-[#141416] border-[#d4af37]',
+  },
+  {
+    ribbonBg: 'bg-[#0e221d] text-[#a7f3d0] border-b border-emerald-500/30',
+    ribbonLabel: 'BOARD-READY CONTINUITY SUITE',
+    cardBorder: 'border-t-4 border-t-[#0e221d] border-[#d8cebe] hover:border-[#0e221d]',
+    badgeColor: 'text-[#166534]',
+    bestForBg: 'bg-[#f0fdf4] border-[#bbf7d0]',
+    bestForLabel: 'text-[#0e221d]',
+    checkColor: 'text-[#166534]',
+    ctaBg: 'bg-[#0e221d] hover:bg-[#15352d] text-[#f8f6f0] border-emerald-400/30',
+  },
+];
+
 interface ExecutiveShopProps {
   onBackToHome: () => void;
   onExploreServices: () => void;
@@ -125,72 +158,73 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
   };
 
   return (
-    <div className="min-h-screen bg-[#f8f6f0] text-[#17181c] py-6 sm:py-8 px-4 sm:px-6">
-      <div className="max-w-6xl mx-auto space-y-6">
-        {/* Top Utility Strip */}
-        <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#d8cebe]">
-          <button
-            type="button"
-            onClick={onBackToHome}
-            className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-[#17181c] hover:text-[#9d7b38] transition-colors cursor-pointer"
-          >
-            <ArrowLeft className="w-3.5 h-3.5 text-[#9d7b38]" />
-            <span>Back to Overview</span>
-          </button>
+    <div className="min-h-screen bg-[#efe8d8] text-[#17181c]">
+      {/* Sovereign Deep Midnight-Navy Header Band */}
+      <div className="bg-gradient-to-br from-[#0b1322] via-[#111e35] to-[#0d1526] text-[#f8f6f0] border-b border-[#d4af37]/30 py-8 sm:py-10 px-4 sm:px-6 relative overflow-hidden">
+        <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-60" />
+        <div className="max-w-6xl mx-auto space-y-5 relative z-10">
+          {/* Top Utility Strip */}
+          <div className="flex flex-wrap items-center justify-between gap-3 pb-4 border-b border-white/10">
+            <button
+              type="button"
+              onClick={onBackToHome}
+              className="inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-[#f8f6f0] hover:text-[#ebd071] transition-colors cursor-pointer"
+            >
+              <ArrowLeft className="w-3.5 h-3.5 text-[#ebd071]" />
+              <span>Back to Overview</span>
+            </button>
 
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#141416] border border-[#d4af37]/60 rounded-xs text-[11px] font-mono text-[#d4af37] font-bold">
-            <Percent className="w-3 h-3 text-[#d4af37] shrink-0" />
-            <span>100.00% Advisory Credit: Every Rupee Credited Toward Future Mandates</span>
+            <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#141416] border border-[#d4af37]/60 rounded-xs text-[11px] font-mono text-[#ebd071] font-bold">
+              <Percent className="w-3 h-3 text-[#ebd071] shrink-0" />
+              <span>100.00% Advisory Credit: Every Rupee Credited Toward Future Mandates</span>
+            </div>
+
+            <button
+              type="button"
+              onClick={onExploreServices}
+              className="text-xs font-mono font-bold uppercase text-[#ebd071] hover:text-white transition-colors cursor-pointer"
+            >
+              <span>Explore Services →</span>
+            </button>
           </div>
 
-          <button
-            type="button"
-            onClick={onExploreServices}
-            className="text-xs font-mono font-bold uppercase text-[#9d7b38] hover:text-[#17181c] transition-colors cursor-pointer"
-          >
-            <span>Explore Services →</span>
-          </button>
+          {/* Header */}
+          <div className="text-center space-y-2 max-w-3xl mx-auto pt-1">
+            <span className="inline-block px-3 py-1 bg-[#172844] border border-[#d4af37]/40 text-[11px] font-mono uppercase tracking-wider text-[#ebd071] font-bold rounded-xs">
+              Executive Toolkits · Fixed INR Pricing
+            </span>
+            <h1 className="text-2xl sm:text-4xl font-bold font-serif text-white tracking-tight">
+              Executive Toolkits &amp; <span className="editorial-highlight-dark text-[#ebd071]">Delegation Systems</span>
+            </h1>
+            <p className="text-xs sm:text-sm text-[#cbd5e1] max-w-2xl mx-auto leading-relaxed">
+              Ready-to-deploy delegation rules, decision templates, and meeting-free execution frameworks engineered by{' '}
+              <strong className="text-[#ebd071] font-bold">Suchita Sancheti</strong>. Priced in INR (+ 18.00% GST at checkout; multi-currency settlement supported).
+            </p>
+          </div>
         </div>
+      </div>
 
-        {/* Header */}
-        <div className="text-center space-y-1.5">
-          <span className="text-[11px] font-mono uppercase tracking-wider text-[#9d7b38] font-bold block">
-            Executive Toolkits · Fixed INR Pricing
-          </span>
-          <h1 className="text-2xl sm:text-4xl font-bold font-serif text-[#17181c] tracking-tight">
-            Executive Toolkits &amp; <span className="text-[#9d7b38]">Delegation Systems</span>
-          </h1>
-          <p className="text-xs sm:text-sm text-[#4e5159] max-w-2xl mx-auto">
-            Ready-to-deploy delegation rules, decision templates, and meeting-free execution frameworks engineered by{' '}
-            <strong className="text-[#9d7b38] font-bold">Suchita Sancheti</strong>. Priced in INR (+ 18.00% GST at checkout; multi-currency settlement supported).
-          </p>
-        </div>
-
-        {/* 3 Toolkit Cards */}
+      {/* Main Content Surface */}
+      <div className="max-w-6xl mx-auto py-8 sm:py-10 px-4 sm:px-6 space-y-7">
+        {/* 3 Color-Varied Toolkit Cards */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
-          {TOOLKITS.map((item) => {
-            const isPopular = item.isPopular;
+          {TOOLKITS.map((item, index) => {
+            const theme = TOOLKIT_THEMES[index] || TOOLKIT_THEMES[0];
 
             return (
               <div
                 key={item.id}
-                className={`bg-white rounded-md flex flex-col justify-between transition-all duration-150 relative shadow-2xs ${
-                  isPopular
-                    ? 'border-2 border-[#17181c] ring-1 ring-[#d4af37]/50'
-                    : 'border border-[#d8cebe] hover:border-[#9d7b38]'
-                }`}
+                className={`bg-white rounded-md flex flex-col justify-between transition-all duration-200 relative shadow-sm fluid-card-lift overflow-hidden ${theme.cardBorder}`}
               >
-                {isPopular && (
-                  <div className="bg-[#17181c] text-[#d4af37] text-[10px] font-mono uppercase font-black tracking-wider px-4 py-1.5 rounded-t-sm flex items-center justify-center gap-1.5">
-                    <Sparkles className="w-3 h-3 text-[#d4af37]" />
-                    <span>HIGHEST-VELOCITY SELECTION</span>
-                  </div>
-                )}
+                <div className={`${theme.ribbonBg} text-[10px] font-mono uppercase font-black tracking-wider px-4 py-1.5 flex items-center justify-center gap-1.5`}>
+                  <Layers className="w-3 h-3 shrink-0" />
+                  <span>{theme.ribbonLabel}</span>
+                </div>
 
                 <div className="p-5 space-y-3.5">
                   <div className="flex items-start justify-between border-b border-[#ebdcc0] pb-3 gap-2">
                     <div>
-                      <span className="text-[11px] font-mono font-black text-[#9d7b38] uppercase block">
+                      <span className={`text-[11px] font-mono font-black uppercase block ${theme.badgeColor}`}>
                         Toolkit {item.tierNumber}
                       </span>
                       <span className="text-[10px] font-mono text-[#6b6e76] block mt-0.5">
@@ -198,7 +232,7 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
                       </span>
                     </div>
                     <div className="text-right shrink-0">
-                      <span className="text-sm font-mono font-bold text-[#9d7b38] tabular-nums">
+                      <span className="text-sm font-mono font-bold text-[#17181c] tabular-nums">
                         {formatExactAmount(item.priceINR)}
                       </span>
                       <span className="text-[10px] font-mono text-[#6b6e76] block">
@@ -214,8 +248,8 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
                     <p className="text-xs text-[#4e5159] leading-relaxed">{item.subtitle}</p>
                   </div>
 
-                  <div className="p-3 bg-[#faf8f4] border border-[#e2d8c9] rounded-xs space-y-0.5">
-                    <span className="text-[10px] font-mono uppercase text-[#9d7b38] font-bold tracking-wider block">
+                  <div className={`p-3 border rounded-xs space-y-0.5 ${theme.bestForBg}`}>
+                    <span className={`text-[10px] font-mono uppercase font-bold tracking-wider block ${theme.bestForLabel}`}>
                       Best For
                     </span>
                     <p className="text-xs text-[#17181c] font-medium leading-snug">
@@ -224,13 +258,13 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
                   </div>
 
                   <div className="space-y-1.5 pt-1">
-                    <span className="text-[10px] font-mono uppercase text-[#9d7b38] font-bold tracking-wider block">
+                    <span className={`text-[10px] font-mono uppercase font-bold tracking-wider block ${theme.badgeColor}`}>
                       Included Deliverables
                     </span>
                     <ul className="space-y-1.5 text-xs text-[#17181c]">
                       {item.deliverables.map((del, idx) => (
                         <li key={idx} className="flex items-start gap-2">
-                          <CheckCircle2 className="w-3.5 h-3.5 text-[#9d7b38] shrink-0 mt-0.5" />
+                          <CheckCircle2 className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${theme.checkColor}`} />
                           <span className="font-medium leading-snug">{del}</span>
                         </li>
                       ))}
@@ -242,9 +276,9 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
                   <button
                     type="button"
                     onClick={() => handleRequisition(item)}
-                    className="w-full py-2.5 px-3 bg-[#17181c] hover:bg-[#282a30] text-[#f8f6f0] font-bold text-xs font-mono uppercase tracking-wider rounded-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer border border-[#d4af37]/40"
+                    className={`w-full py-2.5 px-3 font-bold text-xs font-mono uppercase tracking-wider rounded-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer border ${theme.ctaBg}`}
                   >
-                    <CreditCard className="w-3.5 h-3.5 text-[#d4af37]" />
+                    <CreditCard className="w-3.5 h-3.5 shrink-0" />
                     <span>Acquire Now · {formatExactAmount(item.priceINR)}</span>
                   </button>
                   <span className="text-[10px] font-mono text-[#6b6e76] text-center block mt-1.5">
@@ -256,18 +290,18 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
           })}
         </div>
 
-        {/* Complete Bundle Strip — Exact 25.00% Sum Calculation */}
-        <div className="p-5 sm:p-6 rounded-md bg-[#141416] border border-[#d4af37] text-white shadow-md flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
+        {/* Complete Bundle Strip — Deep Midnight Navy & Champagne Gold */}
+        <div className="p-5 sm:p-6 rounded-md bg-gradient-to-r from-[#0d1526] via-[#141416] to-[#0e221d] border border-[#d4af37] text-white shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left">
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#d4af37] font-bold">
-              <Sparkles className="w-3 h-3 text-[#d4af37]" />
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#ebd071] font-bold">
+              <Percent className="w-3 h-3 text-[#ebd071]" />
               <span>
                 Exact 25.00% Bundle Calculation · Save {formatExactAmount(BUNDLE_DISCOUNT_AMOUNT)}
               </span>
             </div>
             <h3 className="text-base sm:text-lg font-bold font-serif text-[#f4ecd8]">
               Complete 3-Toolkit Sovereign Suite:{' '}
-              <span className="text-sm font-mono font-bold text-[#d4af37] tabular-nums">
+              <span className="text-sm font-mono font-bold text-[#ebd071] tabular-nums">
                 {formatExactAmount(BUNDLE_FINAL_PRICE)} INR
               </span>
             </h3>
@@ -277,16 +311,16 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
                 {formatExactAmount(BUNDLE_INDIVIDUAL_SUM)}
               </span>
               ) with 25.00% suite savings applied:{' '}
-              <strong className="text-[#d4af37] font-mono">{formatExactAmount(BUNDLE_FINAL_PRICE)} INR</strong>
+              <strong className="text-[#ebd071] font-mono">{formatExactAmount(BUNDLE_FINAL_PRICE)} INR</strong>
             </p>
           </div>
 
           <button
             type="button"
             onClick={handleBuyAllBundle}
-            className="px-5 py-3 bg-[#d4af37] hover:bg-[#e3c04f] text-[#141416] font-black text-xs uppercase font-mono tracking-wider rounded-xs transition-all shrink-0 cursor-pointer flex items-center gap-2 whitespace-nowrap"
+            className="px-5 py-3 bg-[#d4af37] hover:bg-[#ebd071] text-[#0d1526] font-black text-xs uppercase font-mono tracking-wider rounded-xs transition-all shrink-0 cursor-pointer flex items-center gap-2 whitespace-nowrap shadow-md"
           >
-            <CreditCard className="w-4 h-4 text-[#141416]" />
+            <CreditCard className="w-4 h-4 text-[#0d1526]" />
             <span>Acquire Suite · {formatExactAmount(BUNDLE_FINAL_PRICE)}</span>
           </button>
         </div>

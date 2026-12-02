@@ -2,7 +2,6 @@ import React, { useState, useEffect } from 'react';
 import {
   Menu,
   X,
-  Zap,
   ArrowRight,
   Lock,
   CreditCard,
@@ -101,8 +100,7 @@ export const Header: React.FC<HeaderProps> = ({
                 : 'text-[#484b54] hover:text-[#17181c] border-transparent hover:border-[#9d7b38]'
             }`}
           >
-            <Zap className="w-3.5 h-3.5 text-[#9d7b38] shrink-0" />
-            <span>Assessment & Model</span>
+            <span>Assessment &amp; Model</span>
           </a>
 
           <a
@@ -162,7 +160,6 @@ export const Header: React.FC<HeaderProps> = ({
             }}
             className="hidden sm:inline-flex px-4 py-2 text-xs font-bold uppercase text-[#f8f6f0] bg-[#17181c] hover:bg-[#282a30] transition-all rounded-sm shadow-xs whitespace-nowrap shrink-0 active:scale-[0.98] min-h-[38px] items-center gap-1.5 cursor-pointer border border-[#9d7b38]/40"
           >
-            <Zap className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
             <span>60-Sec Assessment</span>
           </button>
 
@@ -205,10 +202,7 @@ export const Header: React.FC<HeaderProps> = ({
                 }}
                 className="p-3 rounded-xs bg-[#17181c] text-[#f8f6f0] border border-[#d4af37]/60 hover:bg-[#282a30] flex items-center justify-between transition-colors"
               >
-                <span className="flex items-center gap-2">
-                  <Zap className="w-4 h-4 text-[#d4af37]" />
-                  <span>60-Sec Assessment & Model</span>
-                </span>
+                <span>60-Sec Assessment &amp; Model</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#d4af37]" />
               </a>
 

@@ -5,7 +5,6 @@ import {
   RotateCcw,
   TrendingDown,
   Clock,
-  Sparkles,
   CreditCard,
   Calendar,
   FileDown,
@@ -438,29 +437,30 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
   return (
     <section
       id="assessment-hub"
-      className="py-8 sm:py-10 px-4 sm:px-6 lg:px-8 bg-[#f8f6f0] text-[#17181c] border-b border-[#dfd7c8]"
+      className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-white text-[#17181c] border-b border-[#dfd7c8]"
     >
-      <div className="max-w-5xl mx-auto space-y-6">
+      <div className="max-w-3xl mx-auto space-y-5">
         {/* Unified Section Header & Mode Switcher */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#dfd7c8] pb-4">
-          <div className="space-y-1">
-            <span className="text-[11px] font-mono uppercase tracking-wider text-[#9d7b38] font-bold block">
-              Diagnostic & Operational Model · One Unified View
+        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#e5ded1] pb-4">
+          <div className="space-y-1.5">
+            <span className="inline-block px-2.5 py-0.5 bg-[#0f1c2e] text-[#ebd071] text-[10px] font-mono uppercase tracking-wider font-bold rounded-xs">
+              Diagnostic &amp; Operational Model · One Unified View
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#17181c] leading-tight">
-              Pinpoint the Bottleneck. <span className="text-[#9d7b38]">See the 90-Day Fix.</span>
+            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0f1c2e] leading-tight">
+              Pinpoint the Bottleneck.{' '}
+              <span className="editorial-highlight-light text-[#8c6925]">See the 90-Day Fix.</span>
             </h2>
           </div>
 
           {/* Interactive Workspace Toggle */}
-          <div className="inline-flex p-1 bg-[#ede5d6] border border-[#d8cebe] rounded-sm shrink-0 self-start md:self-auto">
+          <div className="inline-flex p-1 bg-[#f2ede3] border border-[#d8cebe] rounded-sm shrink-0 self-start md:self-auto">
             <button
               type="button"
               onClick={() => setActiveWorkspace('assessment')}
-              className={`px-3.5 py-2 text-xs font-mono font-bold uppercase rounded-xs transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 text-xs font-mono font-bold uppercase rounded-xs transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 activeWorkspace === 'assessment'
-                  ? 'bg-[#17181c] text-[#f8f6f0]'
-                  : 'text-[#4e5159] hover:text-[#17181c]'
+                  ? 'bg-[#0f1c2e] text-[#f8f6f0] shadow-xs'
+                  : 'text-[#4e5159] hover:text-[#0f1c2e]'
               }`}
             >
               <Activity className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -469,10 +469,10 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
             <button
               type="button"
               onClick={() => setActiveWorkspace('model')}
-              className={`px-3.5 py-2 text-xs font-mono font-bold uppercase rounded-xs transition-colors cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`px-3.5 py-2 text-xs font-mono font-bold uppercase rounded-xs transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 activeWorkspace === 'model'
-                  ? 'bg-[#17181c] text-[#f8f6f0]'
-                  : 'text-[#4e5159] hover:text-[#17181c]'
+                  ? 'bg-[#0f1c2e] text-[#f8f6f0] shadow-xs'
+                  : 'text-[#4e5159] hover:text-[#0f1c2e]'
               }`}
             >
               <Layers className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -486,7 +486,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
         {/* ===================================================================== */}
         {activeWorkspace === 'assessment' ? (
           !isCompleted ? (
-            <div className="bg-white rounded-md border border-[#d8cebe] p-5 sm:p-7 shadow-xs space-y-5">
+            <div className="max-w-2xl mx-auto bg-white rounded-md border border-[#d8cebe] p-4 sm:p-6 shadow-xs space-y-4">
               {/* Top Progress Header */}
               <div className="flex items-center justify-between pb-3 border-b border-[#ebdcc0]">
                 <div className="flex items-center gap-2.5">
@@ -528,11 +528,11 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                         key={`${currentQ.id}-${originalOptIdx}`}
                         type="button"
                         onClick={() => handleSelectOption(originalOptIdx)}
-                        className="w-full text-left p-4 rounded-sm bg-[#faf8f4] hover:bg-[#17181c] text-[#17181c] hover:text-white border border-[#dfd7c8] hover:border-[#d4af37] transition-all cursor-pointer group flex items-start justify-between gap-3"
+                        className="w-full text-left p-4 rounded-sm bg-[#faf8f4] hover:bg-[#0f1c2e] text-[#17181c] hover:text-white border border-[#dfd7c8] hover:border-[#d4af37] hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer group flex items-start justify-between gap-3"
                       >
                         <div className="space-y-1 flex-1">
                           <div className="flex items-center gap-2.5">
-                            <span className="w-5 h-5 rounded-xs bg-[#ebdcc0] text-[#17181c] group-hover:bg-[#d4af37] text-[11px] font-mono font-black flex items-center justify-center shrink-0">
+                            <span className="w-5 h-5 rounded-xs bg-[#0f1c2e] text-[#ebd071] group-hover:bg-[#d4af37] group-hover:text-[#0f1c2e] text-[11px] font-mono font-black flex items-center justify-center shrink-0 transition-colors">
                               {String.fromCharCode(65 + displayIdx)}
                             </span>
                             <span className="text-sm sm:text-base font-bold group-hover:text-[#f3e5ab] transition-colors">
@@ -544,7 +544,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                           </p>
                         </div>
 
-                        <ArrowRight className="w-4 h-4 text-[#9d7b38] group-hover:text-[#d4af37] group-hover:translate-x-0.5 transition-transform shrink-0 mt-1" />
+                        <ArrowRight className="w-4 h-4 text-[#9d7b38] group-hover:text-[#d4af37] group-hover:translate-x-1 transition-transform shrink-0 mt-1" />
                       </button>
                     );
                   }
@@ -858,7 +858,6 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1 max-w-2xl">
                     <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#d4af37] font-bold">
-                      <Sparkles className="w-3 h-3 text-[#d4af37]" />
                       <span>Recommended Next Step · {recommendedTrackName}</span>
                     </div>
                     <h4 className="text-lg sm:text-xl font-bold font-serif text-[#f4ecd8]">

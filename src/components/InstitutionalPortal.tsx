@@ -1,5 +1,5 @@
 import React, { useState, useEffect, useCallback } from 'react';
-import { Lock, ArrowRight, ShieldCheck, AlertCircle, Sparkles, CheckCircle2, Clock, Building2, KeyRound, Shield, ExternalLink } from 'lucide-react';
+import { Lock, ArrowRight, ShieldCheck, AlertCircle, CheckCircle2, Clock, Building2, KeyRound, Shield, ExternalLink } from 'lucide-react';
 
 const TARGET_APP_URL = "https://institutional-assessment.ai.studio/";
 
@@ -112,10 +112,10 @@ export const InstitutionalPortal: React.FC<InstitutionalPortalProps> = ({
   };
 
   return (
-    <div className="bg-[#111114] text-[#f8f6f0] min-h-[calc(100vh-140px)] py-12 md:py-16 px-4 sm:px-6 relative overflow-hidden font-serif">
+    <div className="bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0d1526] text-[#f8f6f0] min-h-[calc(100vh-140px)] py-12 md:py-16 px-4 sm:px-6 relative overflow-hidden font-serif">
       {/* Background ambient lighting */}
-      <div className="absolute inset-0 bg-[radial-gradient(ellipse_at_top,_var(--tw-gradient-stops))] from-[#9d7b38]/15 via-[#17181c] to-[#0c0d0f] pointer-events-none" />
-      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#9d7b38]/40 to-transparent" />
+      <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-65" />
+      <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/50 to-transparent" />
 
       <div className="max-w-xl w-full mx-auto relative z-10">
         
@@ -253,8 +253,8 @@ export const InstitutionalPortal: React.FC<InstitutionalPortalProps> = ({
               </div>
 
               <div>
-                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#9d7b38]/20 text-[#d4af37] text-[10px] font-mono uppercase tracking-widest font-bold mb-3 border border-[#9d7b38]/40 rounded-xs">
-                  <Sparkles className="w-3.5 h-3.5" />
+                <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0e221d] text-emerald-300 text-[10px] font-mono uppercase tracking-widest font-bold mb-3 border border-emerald-400/40 rounded-xs">
+                  <ShieldCheck className="w-3.5 h-3.5" />
                   Institutional Clearance Verified
                 </div>
                 <h2 className="text-2xl font-bold text-white mb-2">

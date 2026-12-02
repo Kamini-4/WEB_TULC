@@ -5,7 +5,6 @@ import {
   CheckCircle2,
   Download,
   ShieldCheck,
-  Sparkles,
   Check,
   CreditCard,
   CalendarClock,
@@ -14,6 +13,7 @@ import {
   ChevronDown,
   Target,
   Layers,
+  X,
 } from 'lucide-react';
 import { PaymentModal, PaymentItem } from './payment/PaymentModal';
 import {
@@ -382,19 +382,20 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
   return (
     <section
       id="partnerships"
-      className="py-10 sm:py-12 border-b border-[#d4af37]/30 bg-[#f4efe4] relative"
+      className="py-12 sm:py-14 border-b border-[#d4af37]/30 bg-[#f8f7f3] relative"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header — Black & Gold Authority Framing */}
-        <div className="max-w-3xl mb-7">
+        <div className="max-w-3xl mb-8">
           <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#141416] text-[#d4af37] border border-[#d4af37]/50 rounded-xs text-[10px] font-mono uppercase font-black tracking-wider mb-2.5">
             <ShieldCheck className="w-3.5 h-3.5 text-[#d4af37]" />
             <span>Fixed Scope · Direct Principal Execution · Clean Day-90 Exit</span>
           </div>
           <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#141416] leading-tight">
-            How Leaders Partner <span className="text-[#9d7b38]">With Us</span>
+            How Leaders Partner{' '}
+            <span className="editorial-highlight-light text-[#8a6723]">With Us</span>
           </h2>
-          <p className="mt-1.5 text-xs sm:text-sm text-[#3f424a] leading-relaxed">
+          <p className="mt-2 text-xs sm:text-sm text-[#3f424a] leading-relaxed">
             Click <strong className="text-[#141416]">Key Outcomes</strong> or{' '}
             <strong className="text-[#141416]">What We Deliver</strong> on any track to reveal the full breakdown. Open{' '}
             <strong className="text-[#141416]">Full Scope, Outcomes &amp; Fee</strong> for group pricing (Track 01), 0% instalment schedules (Tracks 02 &amp; 03), and currency conversion.
@@ -414,10 +415,10 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
             return (
               <div
                 key={model.id}
-                className={`rounded-md flex flex-col justify-between transition-all duration-200 relative ${
+                className={`fluid-card-lift rounded-md flex flex-col justify-between transition-all duration-300 relative ${
                   isEmbedding
                     ? 'bg-[#141416] text-white border-2 border-[#d4af37] shadow-xl ring-1 ring-[#d4af37]/30'
-                    : 'bg-white text-[#141416] border border-[#141416]/25 hover:border-[#d4af37] shadow-sm'
+                    : 'bg-white text-[#141416] border border-[#141416]/25 hover:border-[#d4af37] shadow-sm hover:shadow-lg'
                 }`}
               >
                 {isDiagnostic && (
@@ -429,7 +430,6 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
 
                 {isEmbedding && (
                   <div className="bg-gradient-to-r from-[#c89f2c] via-[#f0d878] to-[#c89f2c] text-[#141416] text-[10px] font-mono uppercase font-black tracking-wider px-4 py-2 rounded-t-xs flex items-center justify-center gap-1.5">
-                    <Sparkles className="w-3 h-3 text-[#141416]" />
                     <span>FLAGSHIP 90-DAY BUILD · 0% INSTALMENTS</span>
                   </div>
                 )}
@@ -720,7 +720,6 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
         >
           <div className="space-y-1">
             <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#d4af37] font-bold">
-              <Sparkles className="w-3 h-3 text-[#d4af37]" />
               <span>Executive Advisory Board Conclave</span>
             </div>
             <h4 className="text-base sm:text-lg font-bold font-serif text-[#f4ecd8]">
@@ -773,10 +772,10 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
               <button
                 type="button"
                 onClick={() => setShowSpecModal(null)}
-                className="text-[#d4af37] hover:text-white text-xl font-bold p-1 cursor-pointer"
+                className="text-[#d4af37] hover:text-white p-1.5 cursor-pointer rounded-xs transition-colors"
                 aria-label="Close Fee and Scope"
               >
-                ✕
+                <X className="w-5 h-5" />
               </button>
             </div>
 

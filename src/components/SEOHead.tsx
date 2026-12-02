@@ -114,15 +114,31 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         'url': canonicalUrl,
         'name': fullTitle,
         'description': description,
+        'inLanguage': 'en',
+        'isAccessibleForFree': true,
+        'dateModified': articleData?.dateModified || '2026-12-02T00:00:00+00:00',
         'isPartOf': {
           '@id': `${BASE_URL}/#website`
+        },
+        'author': {
+          '@id': `${BASE_URL}/#suchita-sancheti`
         },
         'publisher': {
           '@type': 'Organization',
           '@id': `${BASE_URL}/#organization`,
           'name': 'The Unbounded Leadership Co.',
           'url': BASE_URL,
-          'logo': `${BASE_URL}/logo.png`
+          'logo': {
+            '@type': 'ImageObject',
+            'url': DEFAULT_IMAGE
+          }
+        },
+        'copyrightHolder': {
+          '@id': `${BASE_URL}/#organization`
+        },
+        'speakable': {
+          '@type': 'SpeakableSpecification',
+          'cssSelector': ['h1', '.faq-answer-text', '.article-direct-answer', '.article-thesis']
         }
       }
     ];
@@ -149,21 +165,25 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         'headline': title,
         'description': description,
         'image': image,
+        'inLanguage': 'en',
+        'isAccessibleForFree': true,
         'datePublished': articleData.datePublished || '2026-07-10T00:00:00+00:00',
-        'dateModified': articleData.dateModified || '2026-10-16T00:00:00+00:00',
+        'dateModified': articleData.dateModified || '2026-12-02T00:00:00+00:00',
         'author': {
           '@type': 'Person',
+          '@id': `${BASE_URL}/#suchita-sancheti`,
           'name': articleData.authorName || 'Suchita Sancheti',
           'jobTitle': 'Principal Enterprise Architect & Founder',
           'url': `${BASE_URL}/about`
         },
         'publisher': {
           '@type': 'Organization',
+          '@id': `${BASE_URL}/#organization`,
           'name': 'The Unbounded Leadership Co.',
           'url': BASE_URL,
           'logo': {
             '@type': 'ImageObject',
-            'url': `${BASE_URL}/logo.png`
+            'url': DEFAULT_IMAGE
           }
         },
         'mainEntityOfPage': {
@@ -171,7 +191,6 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
           '@id': canonicalUrl
         },
         'wordCount': articleData.wordCount ? String(articleData.wordCount).replace(/,/g, '') : '1400',
-        // AEO Voice / Answer Engine Hook
         'speakable': {
           '@type': 'SpeakableSpecification',
           'cssSelector': ['.article-thesis', '.article-takeaways', '.article-direct-answer']
@@ -179,11 +198,19 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
       });
     }
 
-    // FAQPage Schema (for Answer Engines / Voice Search)
+    // FAQPage Schema (for Answer Engines / Voice Search / AI Retrieval)
     if (faqData && faqData.length > 0) {
       graph.push({
         '@type': 'FAQPage',
         '@id': `${canonicalUrl}#faq`,
+        'url': canonicalUrl,
+        'inLanguage': 'en',
+        'author': {
+          '@id': `${BASE_URL}/#suchita-sancheti`
+        },
+        'publisher': {
+          '@id': `${BASE_URL}/#organization`
+        },
         'mainEntity': faqData.map((item) => ({
           '@type': 'Question',
           'name': item.question,

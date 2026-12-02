@@ -13,97 +13,156 @@ export const HeroSection: React.FC<HeroProps> = ({
   return (
     <section
       id="top"
-      className="relative pt-8 pb-8 sm:pt-10 sm:pb-12 border-b border-[#e5decfe0] bg-[#f8f6f0] overflow-hidden"
+      className="relative pt-10 pb-10 sm:pt-12 sm:pb-14 border-b-2 border-[#d4af37]/60 bg-gradient-to-b from-[#0b101b] via-[#111726] to-[#0d121d] text-[#f8f5ec] overflow-hidden"
     >
+      {/* Subtle Architectural Atmosphere (GPU-Only Smooth Drift, Zero Pulsing) */}
+      <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
+        <div
+          className="hero-ambient-beam absolute -top-28 -left-24 w-[460px] h-[460px] rounded-full opacity-25 blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(212,175,55,0.42) 0%, rgba(212,175,55,0.06) 55%, transparent 75%)',
+          }}
+        />
+        <div
+          className="hero-ambient-beam-reverse absolute -bottom-32 -right-24 w-[520px] h-[520px] rounded-full opacity-25 blur-3xl"
+          style={{
+            background:
+              'radial-gradient(circle, rgba(38,92,168,0.45) 0%, rgba(16,66,54,0.22) 50%, transparent 75%)',
+          }}
+        />
+        <div
+          className="absolute inset-0 opacity-[0.06]"
+          style={{
+            backgroundImage:
+              'linear-gradient(to right, #d4af37 1px, transparent 1px), linear-gradient(to bottom, #d4af37 1px, transparent 1px)',
+            backgroundSize: '64px 64px',
+          }}
+        />
+        {/* Crisp Architectural Gold Hairline Sweep */}
+        <div className="absolute top-0 left-0 right-0 h-[1px] overflow-hidden">
+          <div className="hero-hairline-sweep w-1/2 h-full bg-gradient-to-r from-transparent via-[#ebd071] to-transparent" />
+        </div>
+      </div>
+
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Immediate Point — Authoritative Frontpage Manifesto */}
-        <div className="max-w-4xl mx-auto text-center space-y-4">
-          <h1 className="text-2xl sm:text-3xl md:text-[2.15rem] italic font-bold text-[#17181c] leading-[1.2] tracking-tight font-serif [text-wrap:balance]">
+        <div className="max-w-4xl mx-auto text-center space-y-5">
+          <h1 className="hero-reveal-1 text-2xl sm:text-3xl md:text-[2.15rem] italic font-bold text-[#faf6ec] leading-[1.24] tracking-tight font-serif [text-wrap:balance]">
             Management is about compliance.{' '}
-            <span className="text-[#9d7b38] block sm:inline">Leadership is about courage.</span>
+            <span className="text-[#ebd071] block sm:inline">Leadership is about courage.</span>
           </h1>
 
-          <div className="space-y-3 max-w-3xl mx-auto">
-            <p className="text-base sm:text-lg text-[#2b2e36] font-normal leading-relaxed">
+          <div className="hero-reveal-2 space-y-3.5 max-w-3xl mx-auto">
+            <p className="text-base sm:text-lg text-[#e7e2d6] font-normal leading-relaxed">
               When organizations stall, it is rarely a strategy problem. It is almost always an{' '}
-              <strong className="font-bold text-[#9d7b38]">architecture problem.</strong>{' '}
+              <strong className="editorial-highlight-dark font-bold text-[#f6df8c]">
+                architecture problem.
+              </strong>{' '}
               Consensus diffuses authority across endless decks. Decisive mandate demands{' '}
-              <strong className="font-bold text-[#9d7b38]">sovereign clarity.</strong>
+              <strong className="editorial-highlight-dark font-bold text-[#f6df8c]">
+                sovereign clarity.
+              </strong>
             </p>
 
-            <p className="text-sm sm:text-base text-[#3f424a] font-normal leading-relaxed max-w-2xl mx-auto">
+            <p className="text-sm sm:text-base text-[#c4c8d4] font-normal leading-relaxed max-w-2xl mx-auto">
               We re-architect the operating system in{' '}
-              <strong className="font-bold text-[#9d7b38]">90 days</strong> so leadership operates
-              with <strong className="font-bold text-[#9d7b38]">total velocity</strong> — without
-              endless consensus committees, bureaucratic approval bottlenecks, and key-person
-              operational drag.
+              <strong className="editorial-highlight-dark font-bold text-[#f6df8c]">90 days</strong>{' '}
+              so leadership operates with{' '}
+              <strong className="editorial-highlight-dark font-bold text-[#f6df8c]">
+                total velocity
+              </strong>{' '}
+              — without endless consensus committees, bureaucratic approval bottlenecks, and
+              key-person operational drag.
             </p>
           </div>
 
           {/* Primary & Secondary Action */}
-          <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
+          <div className="hero-reveal-3 pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
             <button
               type="button"
               onClick={onLaunchDiagnostic}
-              className="px-6 sm:px-8 py-3.5 text-xs font-bold uppercase tracking-wider text-[#f8f6f0] bg-[#17181c] hover:bg-[#282a30] border border-[#d4af37]/50 transition-all rounded-sm flex items-center justify-center gap-2 shadow-md active:scale-[0.98] min-h-[48px] w-full sm:w-auto cursor-pointer whitespace-nowrap"
+              className="btn-motion-sheen px-6 sm:px-8 py-3.5 text-xs font-black uppercase tracking-wider text-[#0c0f17] bg-gradient-to-r from-[#c99e2d] via-[#f0d878] to-[#c99e2d] hover:brightness-105 border border-[#f5e39e] transition-all rounded-sm flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] min-h-[48px] w-full sm:w-auto cursor-pointer whitespace-nowrap"
             >
               <span>Take the 60-Sec Assessment</span>
-              <ArrowRight className="w-4 h-4 text-[#d4af37]" />
+              <ArrowRight className="w-4 h-4 text-[#0c0f17]" />
             </button>
 
             <button
               type="button"
               onClick={onExplorePartnerships}
-              className="px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#17181c] bg-white hover:bg-[#faf7f0] border border-[#9d7b38]/60 hover:border-[#9d7b38] transition-all rounded-sm text-center min-h-[48px] flex items-center justify-center cursor-pointer w-full sm:w-auto whitespace-nowrap"
+              className="px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#f8f5ec] bg-[#162033]/90 hover:bg-[#1e2c45] border border-[#d4af37]/60 hover:border-[#ebd071] transition-all rounded-sm text-center min-h-[48px] flex items-center justify-center cursor-pointer w-full sm:w-auto whitespace-nowrap shadow-sm"
             >
-              <span>See Services & Fractional COO</span>
+              <span>See Services &amp; Fractional COO</span>
             </button>
           </div>
 
-          <div className="pt-1 flex items-center justify-center gap-2 text-xs text-[#6e727c]">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#9d7b38] shrink-0" />
+          <div className="hero-reveal-3 pt-1 flex items-center justify-center gap-2 text-xs text-[#b7bccb]">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#ebd071] shrink-0" />
             <span>
               Fractional COO &amp; Operating Architecture by{' '}
-              <strong className="text-[#9d7b38] font-bold">Suchita Sancheti</strong> · Confidential &amp; Non-Advisory
+              <strong className="text-[#f3df90] font-bold">Suchita Sancheti</strong> · Confidential
+              &amp; Non-Advisory
             </span>
           </div>
         </div>
 
-        {/* 3 Concrete Numbers — Immediately Explain the Stakes */}
-        <div className="mt-8 pt-6 border-t border-[#e5decfe0] grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
-          <div className="p-4 sm:p-5 rounded-md bg-[#141416] border border-[#d4af37]/30 text-white space-y-1.5">
-            <div className="text-2xl sm:text-3xl font-black text-[#d4af37] tabular-nums">
+        {/* 3 Color-Varied Concrete Proof Cards — Immediate Executive Stakes */}
+        <div className="hero-reveal-4 mt-9 pt-7 border-t border-[#d4af37]/25 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+          <div className="metric-hover-card p-5 rounded-md bg-gradient-to-br from-[#171821] to-[#111218] border border-[#d4af37]/45 hover:border-[#ebd071] text-white space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase font-bold text-[#ebd071] px-2 py-0.5 bg-[#d4af37]/12 border border-[#d4af37]/30 rounded-xs">
+                Executive Capacity
+              </span>
+              <span className="text-[10px] font-mono text-[#9ca3b5]">01</span>
+            </div>
+            <div className="text-2xl sm:text-3xl font-black text-[#ebd071] tabular-nums">
               15–20 hrs/wk
             </div>
-            <div className="text-sm font-bold text-[#f3e5ab]">
+            <div className="text-sm font-bold text-[#faf4e4]">
               Reclaimed From Daily Firefighting
             </div>
-            <p className="text-xs text-[#a6a9b2] leading-relaxed">
-              Stop answering routine team questions and start giving managers clear decision & spending boundaries.
+            <p className="text-xs text-[#b8becd] leading-relaxed">
+              Stop answering routine team questions and start giving managers clear decision &amp;
+              spending boundaries.
             </p>
           </div>
 
-          <div className="p-4 sm:p-5 rounded-md bg-[#141416] border border-[#d4af37]/30 text-white space-y-1.5">
-            <div className="text-2xl sm:text-3xl font-black text-[#d4af37] tabular-nums">
+          <div className="metric-hover-card p-5 rounded-md bg-gradient-to-br from-[#112038] to-[#0d1729] border border-[#5f96db]/45 hover:border-[#ebd071] text-white space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase font-bold text-[#9ac6ff] px-2 py-0.5 bg-[#5f96db]/15 border border-[#5f96db]/35 rounded-xs">
+                Decision Speed
+              </span>
+              <span className="text-[10px] font-mono text-[#9ca3b5]">02</span>
+            </div>
+            <div className="text-2xl sm:text-3xl font-black text-[#ebd071] tabular-nums">
               72 Hours
             </div>
-            <div className="text-sm font-bold text-[#f3e5ab]">
+            <div className="text-sm font-bold text-[#faf4e4]">
               Decision Velocity vs. 6-Week Committees
             </div>
-            <p className="text-xs text-[#a6a9b2] leading-relaxed">
-              Replace circular status meetings with single-owner 14-day execution sprints and clear accountability.
+            <p className="text-xs text-[#b8c6db] leading-relaxed">
+              Replace circular status meetings with single-owner 14-day execution sprints and clear
+              accountability.
             </p>
           </div>
 
-          <div className="p-4 sm:p-5 rounded-md bg-[#141416] border border-[#d4af37]/30 text-white space-y-1.5">
-            <div className="text-2xl sm:text-3xl font-black text-[#d4af37] tabular-nums">
+          <div className="metric-hover-card p-5 rounded-md bg-gradient-to-br from-[#0f241f] to-[#0b1916] border border-[#4ca882]/45 hover:border-[#ebd071] text-white space-y-2">
+            <div className="flex items-center justify-between">
+              <span className="text-[10px] font-mono uppercase font-bold text-[#7ad9b0] px-2 py-0.5 bg-[#4ca882]/15 border border-[#4ca882]/35 rounded-xs">
+                Definitive Exit
+              </span>
+              <span className="text-[10px] font-mono text-[#9ca3b5]">03</span>
+            </div>
+            <div className="text-2xl sm:text-3xl font-black text-[#ebd071] tabular-nums">
               90 Days
             </div>
-            <div className="text-sm font-bold text-[#f3e5ab]">
+            <div className="text-sm font-bold text-[#faf4e4]">
               Complete System Install With Exit Date
             </div>
-            <p className="text-xs text-[#a6a9b2] leading-relaxed">
-              We build the operating playbook directly with your leadership bench and exit cleanly—no permanent dependency.
+            <p className="text-xs text-[#b2cbc1] leading-relaxed">
+              We build the operating playbook directly with your leadership bench and exit
+              cleanly—no permanent dependency.
             </p>
           </div>
         </div>

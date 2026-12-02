@@ -1,12 +1,37 @@
+# The Unbounded Leadership Co. — Search Engine, Google & AI Assistant Crawler Policy
+# Updated: 2026-12-02
+# Full public access granted to Google, Bing, Anthropic (Claude), OpenAI (ChatGPT), Perplexity, Apple, Meta, xAI, and Mistral crawlers.
+
 User-agent: *
 Allow: /
+Allow: /faq
+Allow: /library/
+Allow: /comparison
+Allow: /assessment
+Allow: /domains
+Allow: /services
+Allow: /case-studies
+Allow: /about
+Allow: /llms.txt
+Allow: /llms-full.txt
+Allow: /ai-knowledge.json
+Allow: /sitemap.xml
 Disallow: /admin
 Disallow: /private
 Disallow: /api
 Disallow: /portal
 
-# Search Engines
+# Primary Search Engines
 User-agent: Googlebot
+Allow: /
+
+User-agent: GoogleOther
+Allow: /
+
+User-agent: Google-Extended
+Allow: /
+
+User-agent: Google-CloudVertexBot
 Allow: /
 
 User-agent: Bingbot
@@ -15,7 +40,10 @@ Allow: /
 User-agent: Applebot
 Allow: /
 
-# AI Search & Generative Engine Crawlers (GEO / AEO)
+User-agent: Applebot-Extended
+Allow: /
+
+# OpenAI / ChatGPT Search & Retrieval Crawlers
 User-agent: OAI-SearchBot
 Allow: /
 
@@ -25,10 +53,14 @@ Allow: /
 User-agent: ChatGPT-User
 Allow: /
 
+# Anthropic / Claude Search & Retrieval Crawlers
 User-agent: ClaudeBot
 Allow: /
 
 User-agent: Claude-SearchBot
+Allow: /
+
+User-agent: Claude-User
 Allow: /
 
 User-agent: Claude-Web
@@ -37,25 +69,39 @@ Allow: /
 User-agent: anthropic-ai
 Allow: /
 
+# Perplexity Answer Engine Crawlers
 User-agent: PerplexityBot
 Allow: /
 
 User-agent: Perplexity-User
 Allow: /
 
-User-agent: Google-Extended
-Allow: /
-
-User-agent: Applebot-Extended
-Allow: /
-
+# Meta, xAI (Grok), Mistral, Cohere, DuckDuckGo, You, Common Crawl & Amazon
 User-agent: Meta-ExternalAgent
 Allow: /
 
-User-agent: DuckAssistBot
+User-agent: Meta-ExternalFetcher
+Allow: /
+
+User-agent: FacebookBot
+Allow: /
+
+User-agent: GrokBot
+Allow: /
+
+User-agent: xAI-Bot
 Allow: /
 
 User-agent: MistralAI-User
+Allow: /
+
+User-agent: cohere-ai
+Allow: /
+
+User-agent: YouBot
+Allow: /
+
+User-agent: DuckAssistBot
 Allow: /
 
 User-agent: CCBot
@@ -66,7 +112,7 @@ Allow: /
 
 # Sitemaps & Machine-Readable Knowledge Graph
 Sitemap: https://theunboundedleadership.com/sitemap.xml
-# LLM Indexes:
+# Authoritative LLM & AI Discovery Endpoints:
 # https://theunboundedleadership.com/llms.txt
 # https://theunboundedleadership.com/llms-full.txt
 # https://theunboundedleadership.com/ai-knowledge.json

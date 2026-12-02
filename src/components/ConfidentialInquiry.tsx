@@ -1,6 +1,6 @@
 import React, { useState, useRef, useEffect } from 'react';
 import { ConsultationInquiry, PartnershipModelId } from '../types';
-import { Lock, ShieldCheck, CheckCircle2, Send, Clock, FileText, Loader2, Phone, Mail, ArrowLeft, ArrowRight, Sparkles, Calendar } from 'lucide-react';
+import { Lock, ShieldCheck, CheckCircle2, Send, Clock, FileText, Loader2, Phone, Mail, ArrowLeft, ArrowRight, Calendar } from 'lucide-react';
 import { LinkedinIcon, InstagramIcon } from './SocialIcons';
 import { CalendlyModal } from './CalendlyModal';
 
@@ -146,58 +146,58 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
   const progressPercent = Math.round(((step + 1) / TOTAL_STEPS) * 100);
 
   return (
-    <section id="contact" className="py-10 sm:py-12 lg:py-14 bg-[#f5f1e8] border-b border-[#e5decfe0]">
+    <section id="contact" className="py-12 sm:py-14 lg:py-16 bg-gradient-to-b from-[#0d1526] to-[#11192b] border-b border-[#d4af37]/40">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
           
           {/* Left 5 Columns: Confidential Protocol & Trust Anchors */}
           <div className="lg:col-span-5 space-y-4 sm:space-y-6">
             <div>
-              <div className="flex items-center gap-2 text-xs uppercase text-[#9d7b38] font-bold mb-2">
-                <Lock className="w-4 h-4 text-[#9d7b38]" />
+              <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#18243b] border border-[#d4af37]/45 rounded-xs text-[11px] uppercase text-[#ebd071] font-bold mb-2.5">
+                <Lock className="w-3.5 h-3.5 text-[#ebd071]" />
                 <span>Strict In-Camera Protocol</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#17181c] leading-tight">
+              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#faf6ec] leading-tight">
                 Initiate{' '}
-                <span className="text-[#9d7b38]">Confidential Mandate Dialogue</span>
+                <span className="editorial-highlight-dark text-[#f5df8c]">Confidential Mandate Dialogue</span>
               </h2>
-              <p className="mt-2 text-sm sm:text-base text-[#4e5159] leading-relaxed italic">
+              <p className="mt-2.5 text-sm sm:text-base text-[#c5cede] leading-relaxed italic">
                 Leadership is a choice, not a title. When you are ready to stop managing compliance and start installing sovereign authority, we are ready to convene.
               </p>
             </div>
 
             {/* Protocol Guarantees */}
-            <div className="p-4 sm:p-5 rounded-lg bg-[#141416] text-white border border-[#d4af37]/50 shadow-lg space-y-3">
-              <div className="text-[11px] uppercase text-[#d4af37] font-bold">
-                Privilege & Protocol Commitments
+            <div className="p-4 sm:p-5 rounded-lg bg-[#090d16] text-white border border-[#d4af37]/55 shadow-xl space-y-3">
+              <div className="text-[11px] uppercase text-[#ebd071] font-bold">
+                Privilege &amp; Protocol Commitments
               </div>
               
               <div className="space-y-2.5">
                 <div className="flex items-start gap-2.5">
-                  <ShieldCheck className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
+                  <ShieldCheck className="w-4 h-4 text-[#ebd071] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-[#f3e5ab]">Chatham House & Attorney-Client Privilege</div>
-                    <div className="text-[11px] text-[#a6a9b2] mt-0.5 italic">
+                    <div className="text-xs font-bold text-[#f3e5ab]">Chatham House &amp; Attorney-Client Privilege</div>
+                    <div className="text-[11px] text-[#aeb6c7] mt-0.5 italic">
                       Zero disclosure to market analysts, external press, or advisory intermediaries.
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <Clock className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
+                  <Clock className="w-4 h-4 text-[#ebd071] shrink-0 mt-0.5" />
                   <div>
                     <div className="text-xs font-bold text-[#f3e5ab]">Direct Senior Partner Response Within 4 Hours</div>
-                    <div className="text-[11px] text-[#a6a9b2] mt-0.5 italic">
+                    <div className="text-[11px] text-[#aeb6c7] mt-0.5 italic">
                       Every inquiry is triaged exclusively by senior principal counsel.
                     </div>
                   </div>
                 </div>
 
                 <div className="flex items-start gap-2.5">
-                  <FileText className="w-4 h-4 text-[#d4af37] shrink-0 mt-0.5" />
+                  <FileText className="w-4 h-4 text-[#ebd071] shrink-0 mt-0.5" />
                   <div>
                     <div className="text-xs font-bold text-[#f3e5ab]">Immediate Mutual Sovereign NDA Execution</div>
-                    <div className="text-[11px] text-[#a6a9b2] mt-0.5 italic">
+                    <div className="text-[11px] text-[#aeb6c7] mt-0.5 italic">
                       Automated digital execution of institutional confidentiality before any strategic disclosures.
                     </div>
                   </div>
@@ -206,47 +206,47 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
             </div>
 
             {/* Direct Concierge Contact with Clickable Tel and Mailto Links */}
-            <div className="p-4 sm:p-5 rounded-lg bg-white border border-[#e5decfe0] shadow-xs space-y-3">
+            <div className="p-4 sm:p-5 rounded-lg bg-[#162136] border border-[#d4af37]/35 shadow-sm space-y-3 text-[#f4f0e6]">
               <div>
-                <div className="text-xs font-bold text-[#17181c] uppercase mb-0.5">
+                <div className="text-xs font-bold text-[#ebd071] uppercase mb-0.5">
                   Executive Concierge Desk
                 </div>
-                <div className="text-xs text-[#54575f] leading-relaxed">
+                <div className="text-xs text-[#c5cede] leading-relaxed">
                   Direct private line for Lead Directors, Nominating Committee Chairs, and Sovereign Fund Principals.
                 </div>
               </div>
 
-              <div className="pt-2 border-t border-[#f0eade] space-y-2 text-xs">
+              <div className="pt-2 border-t border-[#263654] space-y-2 text-xs">
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-[#9d7b38] font-bold block">Direct Telephone</span>
-                  <a href="tel:+919325346704" className="flex items-center gap-1.5 text-sm font-bold text-[#17181c] hover:text-[#9d7b38] transition-colors mt-0.5">
-                    <Phone className="w-4 h-4 text-[#9d7b38]" />
+                  <span className="text-[10px] font-mono uppercase text-[#ebd071] font-bold block">Direct Telephone</span>
+                  <a href="tel:+919325346704" className="flex items-center gap-1.5 text-sm font-bold text-[#faf6ec] hover:text-[#ebd071] transition-colors mt-0.5">
+                    <Phone className="w-4 h-4 text-[#ebd071]" />
                     <span>+91 9325346704</span>
                   </a>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-[#9d7b38] font-bold block">Executive Advisory</span>
-                  <a href="mailto:suchita@theunboundedleadership.com" className="flex items-center gap-1.5 text-[#17181c] hover:text-[#9d7b38] font-semibold transition-colors mt-0.5">
-                    <Mail className="w-3.5 h-3.5 text-[#9d7b38]" />
+                  <span className="text-[10px] font-mono uppercase text-[#ebd071] font-bold block">Executive Advisory</span>
+                  <a href="mailto:suchita@theunboundedleadership.com" className="flex items-center gap-1.5 text-[#faf6ec] hover:text-[#ebd071] font-semibold transition-colors mt-0.5">
+                    <Mail className="w-3.5 h-3.5 text-[#ebd071]" />
                     <span>suchita@theunboundedleadership.com</span>
                   </a>
                 </div>
 
                 <div>
-                  <span className="text-[10px] font-mono uppercase text-[#9d7b38] font-bold block">Direct Founder Desk</span>
-                  <a href="mailto:suchita@theunboundedleadership.com" className="flex items-center gap-1.5 text-[#17181c] hover:text-[#9d7b38] font-semibold transition-colors mt-0.5">
-                    <Mail className="w-3.5 h-3.5 text-[#9d7b38]" />
+                  <span className="text-[10px] font-mono uppercase text-[#ebd071] font-bold block">Direct Founder Desk</span>
+                  <a href="mailto:suchita@theunboundedleadership.com" className="flex items-center gap-1.5 text-[#faf6ec] hover:text-[#ebd071] font-semibold transition-colors mt-0.5">
+                    <Mail className="w-3.5 h-3.5 text-[#ebd071]" />
                     <span>suchita@theunboundedleadership.com</span>
                   </a>
                 </div>
 
-                <div className="pt-2 border-t border-[#f0eade] flex items-center gap-4 text-xs font-semibold">
-                  <a href="https://www.linkedin.com/in/suchita-sancheti" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#0077b5] hover:underline">
+                <div className="pt-2 border-t border-[#263654] flex items-center gap-4 text-xs font-semibold">
+                  <a href="https://www.linkedin.com/in/suchita-sancheti" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#8bc5ff] hover:underline">
                     <LinkedinIcon className="w-3.5 h-3.5" />
                     <span>Suchita Sancheti</span>
                   </a>
-                  <a href="https://www.instagram.com/transformingleadership" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#e4405f] hover:underline">
+                  <a href="https://www.instagram.com/transformingleadership" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#ff9bb0] hover:underline">
                     <InstagramIcon className="w-3.5 h-3.5" />
                     <span>@transformingleadership</span>
                   </a>
@@ -354,7 +354,6 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
                 <div className="p-3 bg-[#141416] text-white border border-[#d4af37] rounded-md flex flex-col md:flex-row items-center justify-between gap-2.5">
                   <div className="space-y-0.5 text-center md:text-left">
                     <div className="flex items-center justify-center md:justify-start gap-1 text-[10px] font-mono uppercase text-[#d4af37] font-black">
-                      <Sparkles className="w-3 h-3 text-[#d4af37]" />
                       <span>Direct Executive Scheduling</span>
                     </div>
                     <span className="text-xs font-bold text-[#f8f6f0] block">

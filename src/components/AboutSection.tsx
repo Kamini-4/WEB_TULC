@@ -1,24 +1,16 @@
-import React, { useState } from 'react';
-import { 
-  Compass, 
-  ShieldCheck, 
-  ArrowRight, 
-  ArrowLeft,
-  CheckCircle2, 
-  Sparkles, 
-  Target, 
-  Eye, 
-  Phone, 
+import React from 'react';
+import {
+  Compass,
+  ShieldCheck,
+  ArrowRight,
+  CheckCircle2,
+  Target,
+  Phone,
   Mail,
   Scale,
-  Zap, 
-  Clock, 
-  Building2, 
-  Check, 
-  X, 
-  Lock, 
-  ChevronDown, 
-  ChevronUp
+  Building2,
+  Check,
+  X,
 } from 'lucide-react';
 import { LinkedinIcon, InstagramIcon } from './SocialIcons';
 
@@ -27,60 +19,61 @@ interface AboutSectionProps {
 }
 
 export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }) => {
-  const [showFullVision, setShowFullVision] = useState(false);
-
   return (
-    <section id="about" className="py-4 sm:py-6 px-3 sm:px-6 lg:px-8 border-b border-[#dfd7c8] bg-[#f8f6f0] text-black relative">
-      <div className="max-w-[1440px] mx-auto space-y-4 sm:space-y-5">
-        
+    <section
+      id="about"
+      className="py-10 sm:py-12 px-3 sm:px-6 lg:px-8 border-b border-[#d9ceb8] bg-[#efe8d8] text-black relative"
+    >
+      <div className="max-w-[1440px] mx-auto space-y-6 sm:space-y-7">
         {/* Section Header — Balanced Architectural Dignity */}
-        <div className="max-w-3xl mx-auto text-center space-y-1">
-          <div className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-black text-[#d4af37] rounded-xs text-[10px] font-mono uppercase font-bold shadow-xs">
-            <Compass className="w-3 h-3 text-[#d4af37]" />
-            <span>The Fractional COO & Decoupling Standard</span>
+        <div className="max-w-3xl mx-auto text-center space-y-2">
+          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0f1c2e] text-[#ebd071] border border-[#d4af37]/50 rounded-xs text-[10px] font-mono uppercase font-bold shadow-xs">
+            <Compass className="w-3 h-3 text-[#ebd071]" />
+            <span>The Fractional COO &amp; Decoupling Standard</span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-black tracking-tight leading-tight">
-            "You Didn't Build An Empire To{' '}
-            <span className="text-[#9d7b38]">Remain Trapped In Its Machinery.</span>"
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#12141a] tracking-tight leading-tight">
+            &ldquo;You Didn&apos;t Build An Empire To{' '}
+            <span className="editorial-highlight-light text-[#8a6723]">
+              Remain Trapped In Its Machinery.
+            </span>
+            &rdquo;
           </h2>
 
-          <p className="text-xs sm:text-[13px] text-zinc-900 leading-relaxed italic max-w-xl mx-auto">
-            Founded by <strong className="text-[#9d7b38] not-italic font-bold">Suchita Sancheti</strong> — eliminating founder dependency, scaling without the founder, and installing Fractional COO operating systems in{' '}
-            <strong className="text-[#9d7b38] not-italic font-bold">90 days</strong>.
+          <p className="text-xs sm:text-[13.5px] text-[#2d3038] leading-relaxed italic max-w-xl mx-auto">
+            Founded by <strong className="text-[#8a6723] not-italic font-bold">Suchita Sancheti</strong>{' '}
+            — eliminating founder dependency, scaling without the founder, and installing Fractional
+            COO operating systems in{' '}
+            <strong className="text-[#8a6723] not-italic font-bold">90 days</strong>.
           </p>
         </div>
 
         {/* ========================================================================= */}
         {/* PART 1: FOUNDER TRUST CARD & LETTER (BALANCED OBSIDIAN & IVORY HARMONY)   */}
         {/* ========================================================================= */}
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-4 sm:gap-5 items-stretch">
-          
-          {/* Left Column: Official Executive Insignia & Direct Contact Card (Obsidian Black & Gold Anchor) */}
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
+          {/* Left Column: Official Executive Insignia & Direct Contact Card */}
           <div className="lg:col-span-4 bg-[#0c0d14] border-2 border-[#d4af37] rounded-md p-4 sm:p-5 shadow-xl flex flex-col justify-between space-y-3.5 text-[#f5ebd7] relative">
-            
-            {/* Official Heraldic Seal & Founder Emblem Frame — Locked Executive Insignia */}
+            {/* Official Heraldic Seal & Founder Emblem Frame */}
             <div className="relative w-full aspect-[4/3] max-w-[310px] mx-auto rounded-xs overflow-hidden border-2 border-[#d4af37] shadow-2xl bg-[#050608] flex items-center justify-center p-3">
-              <img 
-                src="/assets/tulc-gold-navy-crest.jpg" 
-                alt="Official Executive Crest — The Unbounded Leadership Co. | Suchita Sancheti" 
+              <img
+                src="/assets/tulc-gold-navy-crest.jpg"
+                alt="Official Executive Crest — The Unbounded Leadership Co. | Suchita Sancheti"
                 className="w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(212,175,55,0.25)]"
                 width="360"
                 height="270"
                 loading="eager"
               />
 
-              {/* Ambient Vignette for Premium Depth */}
-              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#06070a]/80 via-transparent to-transparent"></div>
+              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#06070a]/80 via-transparent to-transparent" />
 
-              {/* Status & Name Banner with Black Background & Golden Text */}
               <div className="absolute bottom-2 left-2 right-2 bg-[#0a0b0f]/95 backdrop-blur-md px-3 py-1.5 rounded-xs border border-[#d4af37]/70 flex items-center justify-between pointer-events-none shadow-xl">
                 <div>
                   <div className="text-xs font-mono uppercase tracking-wider text-[#f3e5ab] font-bold">
                     Suchita Sancheti
                   </div>
                   <div className="text-[9px] font-mono uppercase tracking-widest text-[#d4af37]">
-                    Founder & Enterprise Architect
+                    Founder &amp; Enterprise Architect
                   </div>
                 </div>
                 <span className="text-[8px] font-mono text-[#d4af37] uppercase tracking-widest font-bold">
@@ -95,18 +88,21 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 Suchita Sancheti
               </div>
               <div className="text-xs font-bold text-[#d4af37] uppercase font-mono tracking-wider">
-                Founder & Fractional COO Architect
+                Founder &amp; Fractional COO Architect
               </div>
               <p className="text-xs text-[#ded8cb] leading-relaxed">
-                Eliminating founder dependency through Fractional COO operating systems, executive cadences, and autonomous scaling across India, the Middle East, and globally.
+                Eliminating founder dependency through Fractional COO operating systems, executive
+                cadences, and autonomous scaling across India, the Middle East, and globally.
               </p>
             </div>
 
             {/* 4 Concrete Sovereign Commitments */}
-            <div className="py-2 px-2.5 rounded-xs bg-[#111219] border border-[#d4af37]/40 space-y-1.5 text-[11px] text-[#f5ebd7]">
+            <div className="py-2.5 px-3 rounded-xs bg-[#11131c] border border-[#d4af37]/40 space-y-1.5 text-[11px] text-[#f5ebd7]">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
-                <span className="font-semibold text-[#f3e5ab]">Direct 1-on-1 engagement (Zero junior staff handoffs)</span>
+                <span className="font-semibold text-[#f3e5ab]">
+                  Direct 1-on-1 engagement (Zero junior staff handoffs)
+                </span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
@@ -118,33 +114,51 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
-                <span>In-Camera Board Privilege & Chatham House Protocol</span>
+                <span>In-Camera Board Privilege &amp; Chatham House Protocol</span>
               </div>
             </div>
 
             {/* Verified Direct Channels & Consultation Trigger */}
             <div className="space-y-2 pt-1">
-              <div className="p-2.5 rounded-xs bg-[#111219] border border-[#d4af37]/50 space-y-1.5 text-[11px]">
+              <div className="p-2.5 rounded-xs bg-[#11131c] border border-[#d4af37]/50 space-y-1.5 text-[11px]">
                 <div className="flex items-center justify-between border-b border-[#d4af37]/30 pb-1">
                   <span className="text-[10px] font-mono uppercase tracking-widest text-[#d4af37] font-bold">
                     Direct Advisory Desk
                   </span>
                   <div className="flex items-center gap-2.5">
-                    <a href="https://www.linkedin.com/in/suchita-sancheti" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" className="text-[#d4af37] hover:text-[#f3e5ab] transition-colors">
+                    <a
+                      href="https://www.linkedin.com/in/suchita-sancheti"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="LinkedIn"
+                      className="text-[#d4af37] hover:text-[#f3e5ab] transition-colors"
+                    >
                       <LinkedinIcon className="w-3.5 h-3.5" />
                     </a>
-                    <a href="https://www.instagram.com/transformingleadership" target="_blank" rel="noopener noreferrer" aria-label="Instagram" className="text-[#d4af37] hover:text-[#f3e5ab] transition-colors">
+                    <a
+                      href="https://www.instagram.com/transformingleadership"
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      aria-label="Instagram"
+                      className="text-[#d4af37] hover:text-[#f3e5ab] transition-colors"
+                    >
                       <InstagramIcon className="w-3.5 h-3.5" />
                     </a>
                   </div>
                 </div>
 
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]">
-                  <a href="tel:+919325346704" className="flex items-center gap-1.5 text-[#f3e5ab] hover:text-[#d4af37] font-bold">
+                  <a
+                    href="tel:+919325346704"
+                    className="flex items-center gap-1.5 text-[#f3e5ab] hover:text-[#d4af37] font-bold"
+                  >
                     <Phone className="w-3 h-3 text-[#d4af37] shrink-0" />
                     <span>+91 9325346704</span>
                   </a>
-                  <a href="mailto:suchita@theunboundedleadership.com" className="flex items-center gap-1.5 text-[#ded8cb] hover:text-[#f3e5ab] font-medium truncate">
+                  <a
+                    href="mailto:suchita@theunboundedleadership.com"
+                    className="flex items-center gap-1.5 text-[#ded8cb] hover:text-[#f3e5ab] font-medium truncate"
+                  >
                     <Mail className="w-3 h-3 text-[#d4af37] shrink-0" />
                     <span className="truncate">suchita@theunboundedleadership.com</span>
                   </a>
@@ -152,205 +166,326 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
               </div>
 
               <button
+                type="button"
                 onClick={onOpenConsultation}
-                className="w-full py-2.5 px-3 bg-gradient-to-r from-[#d4af37] via-[#f5e6b3] to-[#d4af37] hover:brightness-110 text-[#0c0d12] text-xs font-mono font-black uppercase tracking-wider rounded-xs transition-all flex items-center justify-center gap-1.5 shadow-md cursor-pointer active:scale-98"
+                className="btn-motion-sheen w-full py-2.5 px-3 bg-gradient-to-r from-[#d4af37] via-[#f5e6b3] to-[#d4af37] hover:brightness-105 text-[#0c0d12] text-xs font-mono font-black uppercase tracking-wider rounded-xs transition-all flex items-center justify-center gap-1.5 shadow-md cursor-pointer active:scale-98"
               >
                 <span>Initiate Private Dialogue</span>
                 <ArrowRight className="w-3.5 h-3.5 text-[#0c0d12]" />
               </button>
             </div>
-
           </div>
 
-          {/* Right Column: Personal Letter & Core Architecture Metrics (Warm Ivory Paper Card) */}
-          <div className="lg:col-span-8 bg-white border-2 border-[#d8cebe] rounded-md p-4 sm:p-6 shadow-sm flex flex-col justify-between space-y-3.5 text-black">
-            
+          {/* Right Column: Personal Letter & Color-Varied Core Architecture Metrics */}
+          <div className="lg:col-span-8 bg-white border-2 border-[#d8cebe] rounded-md p-5 sm:p-6 shadow-sm flex flex-col justify-between space-y-4 text-black">
             {/* Top Bar of Personal Letter */}
-            <div className="flex items-center justify-between border-b border-[#ebdcc0] pb-2">
+            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#ebdcc0] pb-2.5">
               <div className="flex items-center gap-2">
-                <Sparkles className="w-4 h-4 text-[#9d7b38]" />
-                <span className="text-[11px] font-mono uppercase tracking-widest text-black font-black">
+                <span className="w-2 h-2 bg-[#9d7b38] shrink-0" aria-hidden="true" />
+                <span className="text-[11px] font-mono uppercase tracking-widest text-[#0f1c2e] font-black">
                   A Personal Letter From Suchita Sancheti
                 </span>
               </div>
-              <span className="text-[10px] font-mono uppercase tracking-wider text-black bg-[#faf8f4] px-2.5 py-0.5 rounded-xs border border-[#d8cebe] font-bold">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#0f1c2e] bg-[#f4efe3] px-2.5 py-0.5 rounded-xs border border-[#d8cebe] font-bold">
                 Executive In-Camera Brief
               </span>
             </div>
 
-            {/* The Letter Body — Conversational, Direct, Jet Black Text */}
-            <div className="space-y-2.5 text-xs sm:text-[13.5px] text-black font-serif leading-relaxed">
+            {/* The Letter Body */}
+            <div className="space-y-3 text-xs sm:text-[13.5px] text-[#17181c] font-serif leading-relaxed">
               <p>
-                <strong className="text-black text-sm sm:text-base font-bold">Dear Founder & Executive Leader,</strong>
+                <strong className="text-[#0f1c2e] text-sm sm:text-base font-bold">
+                  Dear Founder &amp; Executive Leader,
+                </strong>
               </p>
               <p>
-                You built your organization with extraordinary vision, grit, and personal instinct. In the early days, being in every room and approving every decision was your greatest competitive advantage.
+                You built your organization with extraordinary vision, grit, and personal instinct.
+                In the early days, being in every room and approving every decision was your
+                greatest competitive advantage.
               </p>
               <p>
-                But past $5M or $20M in revenue, that exact superpower becomes your single biggest operational bottleneck. You hired smart, capable leaders. You pay top compensation. Yet somehow, every complex issue still reaches your desk at 8:00 PM. Your team hesitates not from lack of ambition, but because your decision boundaries are stored in your head rather than hard-coded into the architecture.
+                But past $5M or $20M in revenue, that exact superpower becomes your single biggest
+                operational bottleneck. You hired smart, capable leaders. You pay top compensation.
+                Yet somehow, every complex issue still reaches your desk at 8:00 PM. Your team
+                hesitates not from lack of ambition, but because your decision boundaries are stored
+                in your head rather than hard-coded into the architecture.
               </p>
-              <p className="italic text-black bg-[#faf8f4] p-3.5 rounded-xs border border-[#d4af37]/70 font-semibold">
-                "When you scale without architecture, you just scale your personal exhaustion. True leadership isn't being indispensable to daily operations—it is building an enterprise that executes with{' '}
-                <span className="text-[#9d7b38] font-bold">sovereign clarity</span> whether you are in the boardroom or halfway across the globe."
+              <p className="italic text-[#0f1c2e] bg-[#faf6ee] p-3.5 rounded-xs border-l-4 border-[#c99e2d] border-y border-r border-y-[#e6dac0] border-r-[#e6dac0] font-semibold">
+                &ldquo;When you scale without architecture, you just scale your personal exhaustion.
+                True leadership isn&apos;t being indispensable to daily operations—it is building an
+                enterprise that executes with{' '}
+                <span className="editorial-highlight-light text-[#8a6723] font-bold">
+                  sovereign clarity
+                </span>{' '}
+                whether you are in the boardroom or halfway across the globe.&rdquo;
               </p>
               <p>
                 We do not deliver theoretical slide decks. We partner with you directly for{' '}
-                <strong className="text-[#9d7b38]">90 days</strong> to codify decision rights, install asynchronous execution cadences, and build an autonomous operating system that returns your life and accelerates your company's valuation.
+                <strong className="editorial-highlight-light text-[#8a6723]">90 days</strong> to
+                codify decision rights, install asynchronous execution cadences, and build an
+                autonomous operating system that returns your life and accelerates your
+                company&apos;s valuation.
               </p>
             </div>
 
-            {/* 4 Quantitative Sovereign Metrics Grid — Balanced High Contrast */}
-            <div className="pt-3 border-t border-[#ebdcc0] grid grid-cols-2 sm:grid-cols-4 gap-2 text-center">
-              <div className="p-2.5 rounded-xs bg-[#141416] border border-[#d4af37]/50 shadow-2xs">
-                <div className="font-mono text-lg font-black text-[#d4af37] tabular-nums">90 Days</div>
-                <div className="text-[10px] font-mono uppercase text-[#f3e5ab] font-bold">Strict Runway</div>
+            {/* 4 Quantitative Sovereign Metrics Grid — Refined Sovereign Color Variation */}
+            <div className="pt-3.5 border-t border-[#ebdcc0] grid grid-cols-2 sm:grid-cols-4 gap-2.5 text-center">
+              <div className="metric-hover-card p-3 rounded-xs bg-[#141416] border border-[#d4af37]/55 shadow-xs">
+                <div className="font-mono text-lg font-black text-[#ebd071] tabular-nums">
+                  90 Days
+                </div>
+                <div className="text-[10px] font-mono uppercase text-[#f3e5ab] font-bold">
+                  Strict Runway
+                </div>
               </div>
-              <div className="p-2.5 rounded-xs bg-[#141416] border border-[#d4af37]/50 shadow-2xs">
-                <div className="font-mono text-lg font-black text-[#d4af37] tabular-nums">20+ Hrs</div>
-                <div className="text-[10px] font-mono uppercase text-[#f3e5ab] font-bold">Weekly Reclaimed</div>
+              <div className="metric-hover-card p-3 rounded-xs bg-[#0f1c2e] border border-[#5f96db]/50 shadow-xs">
+                <div className="font-mono text-lg font-black text-[#ebd071] tabular-nums">
+                  20+ Hrs
+                </div>
+                <div className="text-[10px] font-mono uppercase text-[#b8d4fa] font-bold">
+                  Weekly Reclaimed
+                </div>
               </div>
-              <div className="p-2.5 rounded-xs bg-[#141416] border border-[#d4af37]/50 shadow-2xs">
-                <div className="font-mono text-lg font-black text-[#d4af37] tabular-nums">30%+ Bump</div>
-                <div className="text-[10px] font-mono uppercase text-[#f3e5ab] font-bold">Valuation Multiple</div>
+              <div className="metric-hover-card p-3 rounded-xs bg-[#0f231e] border border-[#4ca882]/50 shadow-xs">
+                <div className="font-mono text-lg font-black text-[#ebd071] tabular-nums">
+                  30%+ Bump
+                </div>
+                <div className="text-[10px] font-mono uppercase text-[#a8e6ca] font-bold">
+                  Valuation Multiple
+                </div>
               </div>
-              <div className="p-2.5 rounded-xs bg-[#141416] border border-[#d4af37]/50 shadow-2xs">
-                <div className="font-mono text-lg font-black text-[#d4af37] tabular-nums">100.00%</div>
-                <div className="text-[10px] font-mono uppercase text-[#f3e5ab] font-bold">IP Owned Forever</div>
+              <div className="metric-hover-card p-3 rounded-xs bg-[#241a12] border border-[#d4af37]/55 shadow-xs">
+                <div className="font-mono text-lg font-black text-[#ebd071] tabular-nums">
+                  100.00%
+                </div>
+                <div className="text-[10px] font-mono uppercase text-[#f3d9a4] font-bold">
+                  IP Owned Forever
+                </div>
               </div>
             </div>
-
           </div>
-
         </div>
 
         {/* ========================================================================= */}
-        {/* PART 2: THE COMPARISON TABLE (BALANCED ARCHITECTURAL LEDGER)               */}
+        {/* PART 2: EXECUTIVE MISSION, VISION & GOVERNANCE PHILOSOPHY (ALWAYS VISIBLE) */}
         {/* ========================================================================= */}
-        <div id="comparison" className="bg-white border-2 border-[#d8cebe] rounded-md shadow-sm overflow-hidden scroll-mt-20">
-          
+        <div className="space-y-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
+            {/* Vision Statement — Deep Sovereign Midnight Navy */}
+            <div className="metric-hover-card p-5 sm:p-6 rounded-md bg-gradient-to-br from-[#0e192b] to-[#13223a] border-2 border-[#d4af37]/60 text-white shadow-md space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#ebd071] font-black tracking-wider">
+                  <Target className="w-4 h-4 text-[#ebd071]" />
+                  <span>Our Executive Vision</span>
+                </div>
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#f3e5ab] rounded-xs font-bold">
+                  Perpetual Autonomy
+                </span>
+              </div>
+              <h3 className="text-base sm:text-lg font-bold text-[#faf4e4] font-serif leading-snug">
+                Enterprises Operating Beyond Founder Dependency.
+              </h3>
+              <p className="text-xs sm:text-[13.5px] text-[#d5deed] leading-relaxed italic">
+                &ldquo;A business world where great enterprises outlive the mortal stamina of their
+                founders, executing with autonomous precision and moral gravity in perpetuity.&rdquo;
+              </p>
+            </div>
+
+            {/* Mission Statement — Deep Sovereign Emerald-Obsidian */}
+            <div className="metric-hover-card p-5 sm:p-6 rounded-md bg-gradient-to-br from-[#0e221d] to-[#132e27] border-2 border-[#d4af37]/60 text-white shadow-md space-y-2">
+              <div className="flex items-center justify-between">
+                <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#ebd071] font-black tracking-wider">
+                  <Building2 className="w-4 h-4 text-[#ebd071]" />
+                  <span>Our Executive Mission</span>
+                </div>
+                <span className="text-[10px] font-mono uppercase px-2 py-0.5 bg-[#4ca882]/20 border border-[#4ca882]/45 text-[#a8e6ca] rounded-xs font-bold">
+                  90-Day Mandate
+                </span>
+              </div>
+              <h3 className="text-base sm:text-lg font-bold text-[#faf4e4] font-serif leading-snug">
+                Permanent Founder Decoupling Within 90 Days.
+              </h3>
+              <p className="text-xs sm:text-[13.5px] text-[#cfe3da] leading-relaxed italic">
+                &ldquo;To systematically liberate visionary builders from daily operational drag by
+                codifying executive decision boundaries into an autonomous operating architecture
+                that endures.&rdquo;
+              </p>
+            </div>
+          </div>
+
+          {/* Governance Philosophy Strip */}
+          <div className="p-4 sm:p-5 rounded-md bg-white border-2 border-[#d8cebe] shadow-xs space-y-2.5">
+            <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#8a6723] font-black tracking-wider">
+              <ShieldCheck className="w-4 h-4 text-[#8a6723]" />
+              <span>The Governance Philosophy: Systems Engineering Meets Stewardship</span>
+            </div>
+            <div className="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs sm:text-[13px] text-[#2d3038] font-serif leading-relaxed">
+              <div className="p-3 rounded-xs bg-[#faf7f0] border border-[#e5dcc9]">
+                <strong className="text-[#0f1c2e] block mb-1">
+                  1. Architectural Rigor (Suchita Sancheti):
+                </strong>
+                Treating the leadership operating system as an engineering substrate. If an
+                enterprise requires the founder&apos;s daily intervention to function, its
+                architecture is flawed. We replace tacit instincts with invariant protocols.
+              </div>
+              <div className="p-3 rounded-xs bg-[#faf7f0] border border-[#e5dcc9]">
+                <strong className="text-[#0f1c2e] block mb-1">
+                  2. Executive Stewardship &amp; Governance Psychology:
+                </strong>
+                Aligning founder psychology with board governance. Decoupling requires intentional
+                transition—shifting from tactical identity into high-altitude stewardship and
+                compounding enterprise valuation.
+              </div>
+            </div>
+          </div>
+        </div>
+
+        {/* ========================================================================= */}
+        {/* PART 3: THE COMPARISON TABLE (BALANCED ARCHITECTURAL LEDGER)               */}
+        {/* ========================================================================= */}
+        <div
+          id="comparison"
+          className="bg-white border-2 border-[#d8cebe] rounded-md shadow-sm overflow-hidden scroll-mt-20"
+        >
           {/* Header Bar of the Comparison Table */}
-          <div className="py-2.5 px-3 sm:px-4 bg-[#17181c] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#d4af37]">
+          <div className="py-3 px-4 bg-[#0f1c2e] text-white flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b-2 border-[#d4af37]">
             <div>
               <div className="flex items-center gap-1.5">
-                <Scale className="w-4 h-4 text-[#d4af37]" />
-                <span className="text-[10px] font-mono uppercase tracking-widest text-[#d4af37] font-bold">
+                <Scale className="w-4 h-4 text-[#ebd071]" />
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#ebd071] font-bold">
                   The Executive Decoupling Ledger
                 </span>
               </div>
-              <h3 className="font-serif text-sm sm:text-base font-bold text-[#f3e5ab] mt-0.5">
+              <h3 className="font-serif text-sm sm:text-base font-bold text-[#faf4e4] mt-0.5">
                 What You Get: The Unbounded Leadership Co. vs. Traditional Advisory Firms
               </h3>
             </div>
-            <span className="text-[10px] font-mono uppercase tracking-wider text-[#d4af37] bg-[#0c0d14] px-2.5 py-0.5 rounded-xs border border-[#d4af37]/60 shrink-0 self-start sm:self-auto font-bold">
+            <span className="text-[10px] font-mono uppercase tracking-wider text-[#ebd071] bg-[#09111d] px-2.5 py-0.5 rounded-xs border border-[#d4af37]/60 shrink-0 self-start sm:self-auto font-bold">
               Tangible Executive Outcomes
             </span>
           </div>
 
-          {/* Compact Desktop Side-by-Side Table (Jet Black fonts, clear contrast) */}
+          {/* Compact Desktop Side-by-Side Table */}
           <div className="overflow-x-auto">
             <table className="w-full text-left border-collapse min-w-[620px]">
               <thead>
                 <tr className="border-b border-[#d8cebe] bg-[#f0eade]">
-                  <th className="py-2 px-3 text-[10px] font-mono uppercase tracking-wider text-black font-bold w-[22%]">
+                  <th className="py-2.5 px-3 text-[10px] font-mono uppercase tracking-wider text-black font-bold w-[22%]">
                     Strategic Dimension
                   </th>
-                  <th className="py-2 px-3 text-[10px] font-mono uppercase tracking-wider text-rose-900 font-bold w-[39%] bg-[#fdf2f2] border-x border-[#ebdcc0]">
+                  <th className="py-2.5 px-3 text-[10px] font-mono uppercase tracking-wider text-rose-900 font-bold w-[39%] bg-[#fdf2f2] border-x border-[#ebdcc0]">
                     <div className="flex items-center gap-1">
                       <X className="w-3 h-3 text-rose-700" />
-                      <span>Other Advisory Firms & Coaches</span>
+                      <span>Other Advisory Firms &amp; Coaches</span>
                     </div>
                   </th>
-                  <th className="py-2 px-3 text-[10px] font-mono uppercase tracking-wider text-black font-black w-[39%] bg-white border-l-2 border-[#d4af37]">
+                  <th className="py-2.5 px-3 text-[10px] font-mono uppercase tracking-wider text-black font-black w-[39%] bg-white border-l-2 border-[#d4af37]">
                     <div className="flex items-center gap-1">
-                      <Check className="w-3.5 h-3.5 text-emerald-600" />
+                      <Check className="w-3.5 h-3.5 text-emerald-700" />
                       <span>The Unbounded Leadership Co. (Suchita Sancheti)</span>
                     </div>
                   </th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#ebdcc0] text-xs leading-snug text-black">
-                
-                {/* Row 1: Deliverable */}
                 <tr className="bg-white hover:bg-[#faf8f4] transition-colors">
-                  <td className="py-2 px-3 font-serif font-bold text-black">
-                    Primary Deliverable & Outcome
+                  <td className="py-2.5 px-3 font-serif font-bold text-black">
+                    Primary Deliverable &amp; Outcome
                   </td>
-                  <td className="py-2 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
-                    <span className="font-semibold text-rose-700 block mb-0.5">200-Slide Slide Deck & Theory</span>
+                  <td className="py-2.5 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
+                    <span className="font-semibold text-rose-700 block mb-0.5">
+                      200-Slide Deck &amp; Theory
+                    </span>
                     Unimplemented advice; you stay trapped in the daily firefighting machinery.
                   </td>
-                  <td className="py-2 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
-                    <span className="font-bold text-[#9d7b38] block mb-0.5">Codified Decoupled OS in 90 Days</span>
-                    Autonomous infrastructure installed directly into your team with strict exit date.
+                  <td className="py-2.5 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
+                    <span className="font-bold text-[#8a6723] block mb-0.5">
+                      Codified Decoupled OS in 90 Days
+                    </span>
+                    Autonomous infrastructure installed directly into your team with strict exit
+                    date.
                   </td>
                 </tr>
 
-                {/* Row 2: Time Drag */}
                 <tr className="bg-[#faf8f4] hover:bg-white transition-colors">
-                  <td className="py-2 px-3 font-serif font-bold text-black">
+                  <td className="py-2.5 px-3 font-serif font-bold text-black">
                     Your Weekly Operational Drag
                   </td>
-                  <td className="py-2 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
-                    <span className="font-semibold text-rose-700 block mb-0.5">+6–10 hrs/wk Added Overhead</span>
+                  <td className="py-2.5 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
+                    <span className="font-semibold text-rose-700 block mb-0.5">
+                      +6–10 hrs/wk Added Overhead
+                    </span>
                     More status check-ins and homework that add work just managing the consultants.
                   </td>
-                  <td className="py-2 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
-                    <span className="font-bold text-[#9d7b38] block mb-0.5">Reclaims 20+ Hours Every Week</span>
+                  <td className="py-2.5 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
+                    <span className="font-bold text-[#8a6723] block mb-0.5">
+                      Reclaims 20+ Hours Every Week
+                    </span>
                     Dismantles 70% of consensus meetings with 14-day asynchronous execution loops.
                   </td>
                 </tr>
 
-                {/* Row 3: Valuation */}
                 <tr className="bg-white hover:bg-[#faf8f4] transition-colors">
-                  <td className="py-2 px-3 font-serif font-bold text-black">
+                  <td className="py-2.5 px-3 font-serif font-bold text-black">
                     Enterprise Valuation Impact
                   </td>
-                  <td className="py-2 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
-                    <span className="font-semibold text-rose-700 block mb-0.5">Zero Multiple Impact</span>
+                  <td className="py-2.5 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
+                    <span className="font-semibold text-rose-700 block mb-0.5">
+                      Zero Multiple Impact
+                    </span>
                     Acquirers and PE still penalize valuation due to heavy key-person dependency.
                   </td>
-                  <td className="py-2 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
-                    <span className="font-bold text-[#9d7b38] block mb-0.5">30%–100%+ Multiple Expansion</span>
-                    Eliminates founder dependency, unlocking institutional-grade capital and top-quartile exit valuation.
+                  <td className="py-2.5 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
+                    <span className="font-bold text-[#8a6723] block mb-0.5">
+                      30%–100%+ Multiple Expansion
+                    </span>
+                    Eliminates founder dependency, unlocking institutional-grade capital and
+                    top-quartile exit valuation.
                   </td>
                 </tr>
 
-                {/* Row 4: Engagement Runway */}
                 <tr className="bg-[#faf8f4] hover:bg-white transition-colors">
-                  <td className="py-2 px-3 font-serif font-bold text-black">
-                    Engagement Runway & Dependency
+                  <td className="py-2.5 px-3 font-serif font-bold text-black">
+                    Engagement Runway &amp; Dependency
                   </td>
-                  <td className="py-2 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
-                    <span className="font-semibold text-rose-700 block mb-0.5">Indefinite & Open-Ended</span>
+                  <td className="py-2.5 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
+                    <span className="font-semibold text-rose-700 block mb-0.5">
+                      Indefinite &amp; Open-Ended
+                    </span>
                     Incentivized to stay forever by billing hourly or monthly without finishing.
                   </td>
-                  <td className="py-2 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
-                    <span className="font-bold text-[#9d7b38] block mb-0.5">Strict 90 Days With Exit Date</span>
+                  <td className="py-2.5 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
+                    <span className="font-bold text-[#8a6723] block mb-0.5">
+                      Strict 90 Days With Exit Date
+                    </span>
                     We build your self-running system, train your leads, and exit completely.
                   </td>
                 </tr>
 
-                {/* Row 5: Who Does The Work */}
                 <tr className="bg-white hover:bg-[#faf8f4] transition-colors">
-                  <td className="py-2 px-3 font-serif font-bold text-black">
+                  <td className="py-2.5 px-3 font-serif font-bold text-black">
                     Who Sits In Your Boardroom
                   </td>
-                  <td className="py-2 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
-                    <span className="font-semibold text-rose-700 block mb-0.5">Junior Analysts & Associates</span>
+                  <td className="py-2.5 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
+                    <span className="font-semibold text-rose-700 block mb-0.5">
+                      Junior Analysts &amp; Associates
+                    </span>
                     Sold by senior partners, but handed off to inexperienced recent graduates.
                   </td>
-                  <td className="py-2 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
-                    <span className="font-bold text-[#9d7b38] block mb-0.5">Founder Suchita Sancheti Directly</span>
-                    Zero juniors. Direct 1-on-1 strategic immersion with proven enterprise architect.
+                  <td className="py-2.5 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
+                    <span className="font-bold text-[#8a6723] block mb-0.5">
+                      Founder Suchita Sancheti Directly
+                    </span>
+                    Zero juniors. Direct 1-on-1 strategic immersion with proven enterprise
+                    architect.
                   </td>
                 </tr>
-
               </tbody>
             </table>
           </div>
 
           {/* Action Row Inside the Comparison Table */}
-          <div className="py-2.5 px-3 sm:px-4 bg-[#faf8f4] border-t border-[#ebdcc0] flex flex-col sm:flex-row items-center justify-between gap-2.5">
+          <div className="py-3 px-4 bg-[#faf8f4] border-t border-[#ebdcc0] flex flex-col sm:flex-row items-center justify-between gap-2.5">
             <span className="text-xs text-black font-medium">
               Want to see exactly where your company lands on this matrix?
             </span>
@@ -365,11 +500,12 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                   } catch {}
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="px-3 py-1.5 bg-black text-[#d4af37] hover:bg-zinc-800 text-xs font-mono uppercase font-bold rounded-xs transition-colors cursor-pointer"
+                className="px-3.5 py-1.5 bg-[#0f1c2e] text-[#ebd071] hover:bg-[#192c47] text-xs font-mono uppercase font-bold rounded-xs transition-colors cursor-pointer"
               >
                 Take Assessment (Free)
               </a>
               <button
+                type="button"
                 onClick={onOpenConsultation}
                 className="px-3.5 py-1.5 bg-[#9d7b38] hover:bg-[#88692c] text-white text-xs font-mono uppercase font-bold rounded-xs transition-colors cursor-pointer"
               >
@@ -377,74 +513,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
               </button>
             </div>
           </div>
-
         </div>
-
-        {/* Collapsible Executive Vision & Philosophy Accordion (Compact) */}
-        <div className="pt-1 text-center">
-          <button
-            onClick={() => setShowFullVision(!showFullVision)}
-            className="inline-flex items-center gap-1.5 px-3 py-1 bg-white hover:bg-[#faf8f4] border border-[#d8cebe] rounded-xs text-xs font-mono font-bold text-black transition-colors cursor-pointer shadow-2xs"
-          >
-            <span>{showFullVision ? 'Collapse Institutional Philosophy' : 'Read Institutional Philosophy & Core Values'}</span>
-            {showFullVision ? <ChevronUp className="w-3.5 h-3.5 text-[#9d7b38]" /> : <ChevronDown className="w-3.5 h-3.5 text-[#9d7b38]" />}
-          </button>
-
-          {showFullVision && (
-            <div className="mt-3 bg-white border-2 border-[#d8cebe] rounded-md p-4 sm:p-5 text-left space-y-4 animate-in fade-in duration-200 shadow-sm text-black">
-              
-              <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
-                
-                <div className="p-3.5 rounded-xs bg-[#faf8f4] border border-[#d8cebe] space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-mono uppercase text-[#9d7b38] font-bold">
-                    <Target className="w-3.5 h-3.5 text-[#9d7b38]" />
-                    <span>Our Executive Vision</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-black font-serif">
-                    Enterprises Operating Beyond Founder Dependency.
-                  </h4>
-                  <p className="text-xs text-zinc-800 leading-relaxed italic">
-                    “A business world where great enterprises outlive the mortal stamina of their founders, executing with autonomous precision and moral gravity in perpetuity.”
-                  </p>
-                </div>
-
-                <div className="p-3.5 rounded-xs bg-[#faf8f4] border border-[#d8cebe] space-y-1">
-                  <div className="flex items-center gap-1.5 text-xs font-mono uppercase text-[#9d7b38] font-bold">
-                    <Building2 className="w-3.5 h-3.5 text-[#9d7b38]" />
-                    <span>Our Executive Mission</span>
-                  </div>
-                  <h4 className="text-sm font-bold text-black font-serif">
-                    Permanent Founder Decoupling Within 90 Days.
-                  </h4>
-                  <p className="text-xs text-zinc-800 leading-relaxed italic">
-                    “To systematically liberate visionary builders from daily operational drag by codifying executive decision boundaries into an autonomous operating architecture that endures.”
-                  </p>
-                </div>
-
-              </div>
-
-              {/* Architectural Philosophy Statement */}
-              <div className="p-3.5 rounded-xs bg-[#faf8f4] border border-[#d8cebe] space-y-2">
-                <div className="flex items-center gap-1.5 text-xs font-mono uppercase text-[#9d7b38] font-bold">
-                  <ShieldCheck className="w-3.5 h-3.5 text-[#9d7b38]" />
-                  <span>The Governance Philosophy: Systems Engineering Meets Stewardship</span>
-                </div>
-                <div className="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs text-zinc-800 font-serif">
-                  <div>
-                    <strong className="text-black block mb-0.5">1. Architectural Rigor (Suchita Sancheti):</strong>
-                    Treating the leadership operating system as an engineering substrate. If an enterprise requires the founder's daily intervention to function, its architecture is flawed. We replace tacit instincts with invariant protocols.
-                  </div>
-                  <div>
-                    <strong className="text-black block mb-0.5">2. Executive Stewardship & Governance Psychology:</strong>
-                    Aligning founder psychology with board governance. Decoupling requires intentional transition—shifting from tactical identity into high-altitude stewardship and compounding enterprise valuation.
-                  </div>
-                </div>
-              </div>
-
-            </div>
-          )}
-        </div>
-
       </div>
     </section>
   );
