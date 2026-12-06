@@ -1,20 +1,12 @@
 import { jsPDF } from 'jspdf';
-import { formatExactInrPdf } from './pricing';
+import { formatExactAmount } from './pricing';
 
-/**
- * Sanitizes strings for jsPDF built-in Helvetica / Times WinAnsi encoding
- * so no garbled Unicode glyphs ever appear across PDF viewers.
- */
-const sanitizePdfText = (text: string): string =>
-  String(text || '')
-    .replace(/₹/g, 'INR ')
-    .replace(/[—–]/g, ' - ')
-    .replace(/[“”]/g, '"')
-    .replace(/[‘’]/g, "'")
-    .replace(/·/g, ' | ')
-    .replace(/×/g, 'x')
-    .replace(/→/g, '->')
-    .replace(/[^\x20-\x7E\n]/g, '');
+const EXECUTIVE_HOURLY_RATE_INR = 5429.15;
+const ANNUAL_WORKING_WEEKS = 48;
+
+function formatExactInrNumber(amount: number): string {
+  return formatExactAmount(amount, 'INR').replace(/₹\s*/g, '').trim();
+}
 
 export interface DomainResultEntry {
   domainNumber: string;
@@ -28,7 +20,10 @@ export interface DomainResultEntry {
   delayCost: number;
 }
 
-export interface AssessmentPdfPayload {
+export interface DownloadAssessmentPdfInput {
+  executiveName?: string;
+  companyName?: string;
+  executiveEmail?: string;
   totalScore: number;
   totalLostHours: number;
   totalTimeCost: number;
@@ -45,852 +40,1335 @@ export interface AssessmentPdfPayload {
   recommendedTrackSummary: string;
 }
 
-interface DomainDeepInsight {
-  symptomNow: string;
-  inactionRisk90Days: string;
-  architecturalRemedy: string;
+export interface PdfDomainBreakdown {
+  domain: string;
+  score: number;
+  maxScore: number;
+  lostHours: number;
+  annualCost: number;
+  selectedLabel: string;
 }
 
-function getDomainInsight(domainName: string, score: number): DomainDeepInsight {
-  const key = domainName.toLowerCase();
-  const isCritical = score <= 8;
-  const isModerate = score > 8 && score <= 14;
+export interface PdfAssessmentData {
+  executiveName?: string;
+  companyName?: string;
+  executiveEmail?: string;
+  totalScore: number;
+  statusTitle: string;
+  verdictHeadline: string;
+  totalLostHours: number;
+  totalTimeCost?: number;
+  totalDragCost?: number;
+  totalDelayCost: number;
+  weakestDomains: PdfDomainBreakdown[];
+  allDomains: PdfDomainBreakdown[];
+  generatedAt?: string;
+}
+
+type RgbColor = [number, number, number];
+
+const NAVY: RgbColor = [15, 28, 46]; // #0f1c2e
+const NAVY_MID: RgbColor = [24, 44, 71]; // #182c47
+const GOLD: RgbColor = [157, 123, 56]; // #9d7b38
+const GOLD_LIGHT: RgbColor = [212, 175, 55]; // #d4af37
+const EMERALD: RgbColor = [14, 90, 70]; // #0e5a46
+const EMERALD_SOFT: RgbColor = [237, 247, 242];
+const BURGUNDY: RgbColor = [139, 30, 45]; // #8b1e2d
+const BURGUNDY_SOFT: RgbColor = [254, 244, 245];
+const AMBER_SOFT: RgbColor = [253, 247, 232];
+const IVORY: RgbColor = [250, 248, 244]; // #faf8f4
+const STONE: RgbColor = [243, 239, 231]; // #f3efe7
+const BORDER: RgbColor = [216, 207, 192]; // #d8cfc0
+const INK: RgbColor = [23, 25, 31]; // #17191f
+const MUTED: RgbColor = [90, 97, 110]; // #5a616e
+const WHITE: RgbColor = [255, 255, 255];
+
+/**
+ * Sanitizes strings for jsPDF standard Type1 fonts (Helvetica/Times WinAnsi)
+ * so no garbled Unicode glyphs ever appear in any PDF reader.
+ */
+function sanitizePdfText(raw: string): string {
+  return String(raw || '')
+    .replace(/₹\s*/g, 'INR ')
+    .replace(/[—–]/g, ' - ')
+    .replace(/[‘’]/g, "'")
+    .replace(/[“”]/g, '"')
+    .replace(/…/g, '...')
+    .replace(/·/g, ' | ')
+    .replace(/•/g, '-')
+    .replace(/×/g, 'x')
+    .replace(/→/g, '->')
+    .replace(/✓|✔/g, '[OK]')
+    .replace(/\u00A0/g, ' ')
+    .replace(/[^\x20-\x7E\n]/g, '')
+    .replace(/[ \t]{2,}/g, ' ')
+    .trim();
+}
+
+function fmtInr(amount: number): string {
+  return `INR ${formatExactInrNumber(amount)}`;
+}
+
+interface DomainForensicProfile {
+  canonicalName: string;
+  subLens: string;
+  whatWeSee: string;
+  costIfUnchanged: string;
+  howWeSolve: string;
+}
+
+function getDomainProfile(domain: PdfDomainBreakdown): DomainForensicProfile {
+  const key = domain.domain.toLowerCase();
+  const isStrong = domain.score >= 16;
 
   if (key.includes('focus')) {
     return {
-      symptomNow: isCritical
-        ? 'Your highest-value strategic hours are being consumed by daily operational triage, escalations, and approvals that belong two levels below the CEO desk.'
-        : isModerate
-        ? 'Strategic work happens in fragmented windows between recurring interruptions, forcing key growth initiatives to slip from week to week.'
-        : 'Your calendar protects strategic work well, though undocumented escalation boundaries can quietly erode bandwidth during rapid expansion.',
-      inactionRisk90Days: isCritical
-        ? 'Another 90 days of daily firefighting compounds executive exhaustion, delays high-margin commercial decisions, and trains managers to escalate instead of solve.'
-        : 'Incremental creep in calendar load will silently pull you back into operational review loops whenever headcount or revenue jumps.',
-      architecturalRemedy:
-        'We audit every calendar block and escalation queue in Weeks 1-2, then install explicit intake gates and single-threaded ownership so routine operational fires never reach your desk.',
+      canonicalName: 'Executive Focus',
+      subLens: 'Quiet Burnout & Cognitive Clarity',
+      whatWeSee: isStrong
+        ? 'Your weekly schedule already protects meaningful strategic blocks. The priority now is guarding that clarity as headcount and market demands expand.'
+        : 'Too many operational interruptions are crossing your desk each week. This constant context-switching creates quiet burnout and leaves your highest-leverage strategy work compressed into late evenings.',
+      costIfUnchanged:
+        'Over the next 90 days, fragmented attention compounds cognitive fatigue (UC Irvine research shows 23+ minutes lost per interruption) and delays high-value capital, customer, and growth decisions.',
+      howWeSolve:
+        'We trace every recurring interruption for 14 days, establish protected executive focus windows, and re-route routine triage to clear functional owners so you reclaim 15-20+ hours weekly.',
     };
   }
 
   if (key.includes('delegation')) {
     return {
-      symptomNow: isCritical
-        ? 'Delegation currently operates on verbal trust rather than written decision rights. Work comes back half-finished or off-standard, forcing you to redo it personally.'
-        : isModerate
-        ? 'Managers handle routine execution but hesitate on financial or cross-functional calls, bouncing trade-offs back to you for final validation.'
-        : 'Delegation standards are strong; the priority is codifying them into permanent institutional charters that survive executive turnover.',
-      inactionRisk90Days: isCritical
-        ? 'High-agency managers burn out waiting for sign-off and leave. The managers who stay are the ones comfortable waiting for permission - locking you into permanent rework.'
-        : 'Unwritten approval ceilings will continue creating invisible rework loops and slow every new senior hire you bring onboard.',
-      architecturalRemedy:
-        'We extract your unspoken quality bar into a written Delegation Matrix (INR 425000 to INR 4225000+ autonomous authority bands) and clear Done Criteria so work ships right the first time.',
+      canonicalName: 'Delegation Fidelity',
+      subLens: 'AI Judgment & Written Authority',
+      whatWeSee: isStrong
+        ? 'Your managers operate with healthy clarity on quality standards and authority limits. The next step is codifying AI-era review rules so speed never erodes judgment.'
+        : 'Capable managers are still checking back with you or returning work that requires your edits. In an AI-accelerated workplace, faster drafts without written judgment criteria quietly double your review burden.',
+      costIfUnchanged:
+        'Your team stays hesitant to act independently, rework keeps boomeranging upward, and senior leaders gradually lose initiative because authority feels informal rather than explicit.',
+      howWeSolve:
+        'We install written Boundary Covenants (INR 425000 to INR 4225000+ authority bands) paired with explicit AI Judgment Guardrails defining what tools draft, what managers approve, and what truly warrants CEO review.',
     };
   }
 
-  if (key.includes('decision')) {
+  if (key.includes('decision') || key.includes('speed')) {
     return {
-      symptomNow: isCritical
-        ? 'Important decisions stall in circular meetings, Slack threads, and polite consensus loops while faster competitors capture market share.'
-        : isModerate
-        ? 'Operational calls move, but tough resource, pricing, or people trade-offs are repeatedly deferred or re-opened after alignment meetings.'
-        : 'Decision velocity is healthy; formalizing 72-hour SLAs guarantees speed holds as organizational layers multiply.',
-      inactionRisk90Days: isCritical
-        ? 'Every 14-day approval delay cascades across product, hiring, and client delivery - compounding missed quarterly revenue and eroding team urgency.'
-        : 'Decision lag will quietly stretch from days to weeks as more stakeholders enter the room without a single decision owner.',
-      architecturalRemedy:
-        'We replace consensus committees with single-owner decision rights, enforced 72-hour decision SLAs, and 14-day autonomous delivery sprints.',
+      canonicalName: 'Decision Speed',
+      subLens: 'Regenerative Speed & 72-Hour Velocity',
+      whatWeSee: isStrong
+        ? 'Decisions move quickly across your leadership layer without excessive meetings. Protecting single-threaded ownership will keep velocity sustainable as complexity grows.'
+        : 'Important operating calls are waiting in circular syncs or multi-layer sign-off queues. Teams end up working longer hours just to feel busy, eroding regenerative speed and momentum.',
+      costIfUnchanged:
+        'Commercial opportunities cool down while approvals wait, calendars fill with recurring status meetings, and your best operators experience exhaustion without seeing proportionate progress.',
+      howWeSolve:
+        'We retire up to 70% of status meetings, install asynchronous 14-Day Autonomous Execution Loops, and enforce 72-Hour Decision SLAs so speed becomes calm, repeatable, and regenerative.',
     };
   }
 
-  if (key.includes('accountability') || key.includes('peer')) {
+  if (key.includes('alignment') || key.includes('accountability') || key.includes('peer')) {
     return {
-      symptomNow: isCritical
-        ? 'Department heads avoid challenging one another directly. Missed commitments flow upward to you to police, making you the sole enforcement mechanism.'
-        : isModerate
-        ? 'Functional silos protect their own metrics while cross-functional handoffs drop, requiring your intervention to resolve friction.'
-        : 'Peer ownership is mature; embedding formal weekly scorecards keeps standards self-policing under stress.',
-      inactionRisk90Days: isCritical
-        ? 'Without peer accountability, scaling headcount multiplies political friction rather than output, forcing you into constant mediation.'
-        : 'Cross-functional misses will continue hiding behind status updates until they become visible customer or margin problems.',
-      architecturalRemedy:
-        'We install transparent weekly leadership scorecards and live peer-review cadences so senior leaders hold each other to standard before issues ever reach the founder.',
+      canonicalName: 'Peer Accountability',
+      subLens: 'Influence Without Rank & Fragile Trust',
+      whatWeSee: isStrong
+        ? 'Your leadership bench resolves cross-functional trade-offs constructively at the peer level. Ongoing scorecards will keep that trust durable through scale.'
+        : 'Cross-functional friction or missed handoffs are routing upward to your desk for mediation. When expectations are unspoken, fragile trust makes leaders rely on your rank rather than peer influence.',
+      costIfUnchanged:
+        'Every quarter without horizontal peer standards increases quiet politics, slows cross-department launches, and forces you to act as the full-time tie-breaker between capable leaders.',
+      howWeSolve:
+        'We establish transparent weekly C-suite peer scorecards, explicit cross-functional handoff agreements, and Influence Without Rank protocols that strengthen psychological safety and peer ownership.',
     };
   }
 
-  // Business Independence / Default
   return {
-    symptomNow: isCritical
-      ? 'Revenue closing, critical hiring, or client escalations still depend on your personal presence. Taking 30 days completely offline would trigger visible operational slowdown.'
-      : isModerate
-      ? 'Day-to-day operations survive brief absences, but major deals, strategic pivots, and senior people decisions pause whenever you step away.'
-      : 'Core operations run independently; documenting succession governance locks in an institutional valuation premium.',
-    inactionRisk90Days: isCritical
-      ? 'Institutional buyers, investors, and boards apply steep key-person valuation discounts to founder-dependent firms. Worse, one personal or health disruption puts the entire enterprise at risk.'
-      : 'Leaving key-person risk unverified caps your enterprise multiple and limits your capacity to pursue M&A, new geographies, or board-level growth.',
-    architecturalRemedy:
-      'In Days 61-90 we execute a structured, live 30-day founder step-away validation protocol to prove sales, hiring, and delivery hold without you - then hand over 100% of the playbooks.',
+    canonicalName: 'Business Independence',
+    subLens: 'Stalled Pipelines & Sovereign Continuity',
+    whatWeSee: isStrong
+      ? 'Your operating rhythm holds steady even when you step back from daily threads. Periodic continuity audits will protect this advantage for future board or investor milestones.'
+      : 'Critical revenue pipelines, hiring bar decisions, or client escalations still lean heavily on your personal presence. Even a brief two-week step away feels risky rather than restful.',
+    costIfUnchanged:
+      'Stalled pipelines during executive travel limit enterprise growth capacity, keep personal pressure chronically high, and invite institutional key-person discounts from boards or investors.',
+    howWeSolve:
+      'We decouple commercial pipelines, hiring calibration, and client delivery from founder presence, then prove continuity through a supervised live 30-day absence validation test before Day-90 handover.',
   };
 }
 
-export function downloadAssessmentPdfReport(payload: AssessmentPdfPayload): void {
+export function generateAssessmentPdf(data: PdfAssessmentData): void {
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'pt',
     format: 'a4',
   });
 
-  const pageWidth = doc.internal.pageSize.getWidth();
-  const pageHeight = doc.internal.pageSize.getHeight();
-  const marginX = 42;
-  const contentWidth = pageWidth - marginX * 2;
-  let cursorY = 0;
+  const pageWidth = doc.internal.pageSize.getWidth(); // 595.28
+  const pageHeight = doc.internal.pageSize.getHeight(); // 841.89
+  const margin = 46;
+  const contentWidth = pageWidth - margin * 2;
+  const bottomLimit = pageHeight - 54;
 
-  // Color palette (Executive Navy / Charcoal / Antique Gold / Ivory)
-  const C = {
-    inkDark: [20, 20, 22] as const,
-    inkPrimary: [23, 24, 28] as const,
-    inkBody: [62, 66, 74] as const,
-    inkMuted: [110, 114, 124] as const,
-    gold: [157, 123, 56] as const,
-    goldBright: [212, 175, 55] as const,
-    ivoryBg: [250, 248, 244] as const,
-    creamBg: [245, 241, 232] as const,
-    borderWarm: [216, 206, 190] as const,
-    redBg: [253, 244, 244] as const,
-    redBorder: [215, 165, 165] as const,
-    redText: [153, 27, 27] as const,
-    amberText: [146, 64, 14] as const,
-    greenText: [21, 128, 61] as const,
-    white: [255, 255, 255] as const,
-  };
+  const auditDate =
+    data.generatedAt ||
+    new Date().toLocaleDateString('en-IN', {
+      day: '2-digit',
+      month: 'short',
+      year: 'numeric',
+    });
 
-  const drawContinuationHeader = () => {
-    doc.setFillColor(...C.inkDark);
+  const reportRef = `TULC-${Math.abs(
+    Math.round(data.totalScore * 137 + data.totalLostHours * 79)
+  )
+    .toString(36)
+    .toUpperCase()
+    .slice(0, 6)
+    .padStart(5, 'A')}`;
+
+  const exactDailyCost = Math.round((data.totalDelayCost / (ANNUAL_WORKING_WEEKS * 5)) * 100) / 100;
+  const exactMonthlyCost = Math.round((data.totalDelayCost / 12) * 100) / 100;
+  const exactQuarterlyCost = Math.round((data.totalDelayCost / 4) * 100) / 100;
+  const exactTwoYearCost = Math.round(data.totalDelayCost * 2 * 100) / 100;
+  const annualLostHours = Math.round(data.totalLostHours * ANNUAL_WORKING_WEEKS);
+
+  const diagPaybackDays =
+    exactDailyCost > 0 ? Math.max(1, Math.ceil(38450 / exactDailyCost)) : 5;
+  const embedPaybackDays =
+    exactDailyCost > 0 ? Math.max(1, Math.ceil(284650 / exactDailyCost)) : 30;
+
+  const sortedDomains = [...data.allDomains].sort((a, b) => a.score - b.score);
+  const topPriorityDomains = sortedDomains.slice(0, 2);
+  const topPriorityNames = topPriorityDomains
+    .map((d) => getDomainProfile(d).canonicalName)
+    .join(' and ');
+
+  const statusColor: RgbColor =
+    data.totalScore < 50 ? BURGUNDY : data.totalScore < 75 ? GOLD : EMERALD;
+
+  const statusBg: RgbColor =
+    data.totalScore < 50 ? BURGUNDY_SOFT : data.totalScore < 75 ? AMBER_SOFT : EMERALD_SOFT;
+
+  let y = 0;
+
+  const drawRunningHeader = () => {
+    doc.setFillColor(...NAVY);
     doc.rect(0, 0, pageWidth, 34, 'F');
-    doc.setDrawColor(...C.goldBright);
-    doc.setLineWidth(1.2);
-    doc.line(0, 34, pageWidth, 34);
+    doc.setFillColor(...GOLD_LIGHT);
+    doc.rect(0, 34, pageWidth, 2, 'F');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(7.5);
-    doc.setTextColor(...C.goldBright);
-    doc.text('THE UNBOUNDED LEADERSHIP CO.', marginX, 21);
+    doc.setTextColor(...GOLD_LIGHT);
+    doc.text('THE UNBOUNDED LEADERSHIP CO.', margin, 21);
 
     doc.setFont('helvetica', 'normal');
-    doc.setTextColor(195, 198, 206);
+    doc.setFontSize(7.5);
+    doc.setTextColor(215, 222, 232);
     doc.text(
-      'CONFIDENTIAL EXECUTIVE DIAGNOSTIC & COST-OF-INACTION BRIEF',
-      pageWidth - marginX,
+      sanitizePdfText(`EXECUTIVE ARCHITECTURE BRIEF  |  REF ${reportRef}  |  ${auditDate}`),
+      pageWidth - margin,
       21,
       { align: 'right' }
     );
   };
 
-  const checkPageBreak = (neededHeight: number) => {
-    if (cursorY + neededHeight > pageHeight - 48) {
-      doc.addPage();
-      drawContinuationHeader();
-      cursorY = 54;
+  const addNewPage = () => {
+    doc.addPage();
+    drawRunningHeader();
+    y = 54;
+  };
+
+  const ensureSpace = (neededHeight: number) => {
+    if (y + neededHeight > bottomLimit) {
+      addNewPage();
     }
   };
 
-  const drawSectionEyebrow = (eyebrow: string, heading: string) => {
-    checkPageBreak(42);
+  const drawSectionHeader = (num: string, title: string, subtitle?: string) => {
+    ensureSpace(subtitle ? 58 : 44);
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8);
-    doc.setTextColor(...C.gold);
-    doc.text(sanitizePdfText(eyebrow.toUpperCase()), marginX, cursorY);
-    cursorY += 15;
+    doc.setTextColor(...GOLD);
+    doc.text(sanitizePdfText(`SECTION ${num}`), margin, y);
+    y += 14;
 
     doc.setFont('times', 'bold');
-    doc.setFontSize(14.5);
-    doc.setTextColor(...C.inkPrimary);
-    const hLines = doc.splitTextToSize(sanitizePdfText(heading), contentWidth);
-    doc.text(hLines, marginX, cursorY);
-    cursorY += hLines.length * 17 + 4;
+    doc.setFontSize(16);
+    doc.setTextColor(...NAVY);
+    doc.text(sanitizePdfText(title), margin, y);
+    y += 6;
 
-    doc.setDrawColor(...C.borderWarm);
-    doc.setLineWidth(0.75);
-    doc.line(marginX, cursorY, pageWidth - marginX, cursorY);
-    cursorY += 12;
+    doc.setDrawColor(...GOLD_LIGHT);
+    doc.setLineWidth(1.2);
+    doc.line(margin, y, margin + 62, y);
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.5);
+    doc.line(margin + 66, y, pageWidth - margin, y);
+    y += 12;
+
+    if (subtitle) {
+      doc.setFont('helvetica', 'normal');
+      doc.setFontSize(9.2);
+      doc.setTextColor(...MUTED);
+      const subLines = doc.splitTextToSize(sanitizePdfText(subtitle), contentWidth);
+      doc.text(subLines, margin, y);
+      y += subLines.length * 12.5 + 8;
+    } else {
+      y += 4;
+    }
   };
 
-  // Pre-compute truthful financial math from the user's exact inputs
-  const annualCost = Math.max(0, payload.totalDelayCost);
-  const monthlyCost = Number((annualCost / 12).toFixed(2));
-  const quarterlyCost = Number((annualCost / 4).toFixed(2));
-  const twoYearCost = Number((annualCost * 2).toFixed(2));
-  const workingDaysPerYear = payload.annualWorkingWeeks * 5;
-  const dailyCost = workingDaysPerYear > 0 ? Number((annualCost / workingDaysPerYear).toFixed(2)) : 0;
-  const annualLostHours = Math.round(payload.totalLostHours * payload.annualWorkingWeeks);
-  const fullWorkWeeksLost = Number((annualLostHours / 40).toFixed(1));
+  // =========================================================================
+  // PAGE 1: CLEAN EXECUTIVE COVER, TELEMETRY & "WE SEE YOU" MIRROR
+  // =========================================================================
+  doc.setFillColor(...NAVY);
+  doc.rect(0, 0, pageWidth, 128, 'F');
+  doc.setFillColor(...GOLD_LIGHT);
+  doc.rect(0, 128, pageWidth, 3, 'F');
 
-  // Exact catalog pricing (matching src/utils/pricing.ts & server.js 1:1)
-  const SOLO_DIAGNOSTIC_INR = 38450;
-  const GROUP_DIAGNOSTIC_INR = 89450;
-  const EMBEDDING_90_DAY_INR = 284650;
-  const RETAINER_QTR_INR = 205350;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8);
+  doc.setTextColor(...GOLD_LIGHT);
+  doc.text('THE UNBOUNDED LEADERSHIP CO.  |  CONFIDENTIAL EXECUTIVE BRIEF', margin, 32);
 
-  const diagnosticPaybackDays =
-    dailyCost > 0 ? Math.max(1, Math.ceil(SOLO_DIAGNOSTIC_INR / dailyCost)) : 0;
-  const embeddingPaybackDays =
-    dailyCost > 0 ? Math.max(1, Math.ceil(EMBEDDING_90_DAY_INR / dailyCost)) : 0;
-  const embeddingRoiMultiple =
-    annualCost > 0 ? Number((annualCost / EMBEDDING_90_DAY_INR).toFixed(1)) : 0;
+  doc.setFont('times', 'bold');
+  doc.setFontSize(22);
+  doc.setTextColor(...WHITE);
+  doc.text('Executive Autonomy & 90-Day Architecture Report', margin, 60);
 
-  const dateStr = new Date().toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'long',
-    day: 'numeric',
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(9.5);
+  doc.setTextColor(216, 224, 236);
+  doc.text(
+    '5-Domain Operating Audit  |  Today\'s 6 Leadership Realities  |  Cost of Inaction & Installation Blueprint',
+    margin,
+    80
+  );
+
+  // Prepared-for metadata strip inside header
+  const preparedName = data.executiveName?.trim()
+    ? sanitizePdfText(data.executiveName.trim())
+    : 'Founder / Senior Executive';
+  const preparedOrg = data.companyName?.trim()
+    ? `  |  ${sanitizePdfText(data.companyName.trim())}`
+    : '';
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.2);
+  doc.setTextColor(235, 208, 113);
+  doc.text(
+    sanitizePdfText(`PREPARED FOR: ${preparedName}${preparedOrg}`),
+    margin,
+    108
+  );
+  doc.setFont('helvetica', 'normal');
+  doc.setTextColor(195, 205, 220);
+  doc.text(
+    sanitizePdfText(`REF: ${reportRef}  |  DATE: ${auditDate}`),
+    pageWidth - margin,
+    108,
+    { align: 'right' }
+  );
+
+  y = 148;
+
+  // 3-KPI PRECISION EXECUTIVE STRIP
+  const kpiGap = 10;
+  const kpiW = (contentWidth - kpiGap * 2) / 3;
+  const kpiH = 74;
+
+  const kpis = [
+    {
+      label: 'AUTONOMY SCORE',
+      value: `${data.totalScore} / 100`,
+      sub: sanitizePdfText(data.statusTitle),
+      accent: statusColor,
+      bg: statusBg,
+    },
+    {
+      label: 'WEEKLY BANDWIDTH TRAPPED',
+      value: `${data.totalLostHours.toFixed(1)} hrs/wk`,
+      sub: `${annualLostHours} executive hrs / yr`,
+      accent: NAVY,
+      bg: IVORY,
+    },
+    {
+      label: 'ANNUAL EXECUTION DRAG',
+      value: fmtInr(data.totalDelayCost),
+      sub: `${fmtInr(exactMonthlyCost)} / month`,
+      accent: BURGUNDY,
+      bg: BURGUNDY_SOFT,
+    },
+  ];
+
+  kpis.forEach((k, idx) => {
+    const x = margin + idx * (kpiW + kpiGap);
+    doc.setFillColor(...k.bg);
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.75);
+    doc.roundedRect(x, y, kpiW, kpiH, 4, 4, 'FD');
+
+    doc.setFillColor(...k.accent);
+    doc.rect(x, y, kpiW, 3.5, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.2);
+    doc.setTextColor(...MUTED);
+    doc.text(k.label, x + 10, y + 19);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(idx === 2 ? 13.5 : 17);
+    doc.setTextColor(...k.accent);
+    doc.text(sanitizePdfText(k.value), x + 10, y + 42);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(...INK);
+    doc.text(sanitizePdfText(k.sub), x + 10, y + 59);
   });
 
-  // ============================================================================
-  // PAGE 1: EXECUTIVE COVER HEADER + VERDICT + EXACT BLEED TELEMETRY
-  // ============================================================================
-  doc.setFillColor(...C.inkDark);
-  doc.rect(0, 0, pageWidth, 104, 'F');
-  doc.setDrawColor(...C.goldBright);
-  doc.setLineWidth(2.2);
-  doc.line(0, 104, pageWidth, 104);
+  y += kpiH + 10;
 
-  doc.setTextColor(...C.goldBright);
+  // Transparent Formula Caption
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(7.8);
+  doc.setTextColor(...MUTED);
+  doc.text(
+    sanitizePdfText(
+      `Audit Formula: ${data.totalLostHours.toFixed(1)} hrs/wk x ${ANNUAL_WORKING_WEEKS} operating weeks x ${fmtInr(
+        EXECUTIVE_HOURLY_RATE_INR
+      )}/hr conservative executive opportunity benchmark.`
+    ),
+    margin,
+    y
+  );
+  y += 18;
+
+  // EMPATHIC MIRROR BOX ("The Art of Persuasion" Core Principle: It's About Their Problem)
+  const mirrorTitle = 'WE SEE WHAT YOU ARE CARRYING - AND WHY THIS HAPPENS';
+  const mirrorLead =
+    data.totalScore >= 80
+      ? `Your score of ${data.totalScore}/100 reflects rare operational discipline. Yet even strong enterprises quietly lose ${data.totalLostHours.toFixed(
+          1
+        )} strategic hours every week when informal habits creep back into ${topPriorityNames}.`
+      : `Your score of ${data.totalScore}/100 tells a story we see in high-performing, fast-growing companies every week. You built a real enterprise through personal standards and speed - yet right now, ${data.totalLostHours.toFixed(
+          1
+        )} hours every week are being pulled back into ${topPriorityNames}.`;
+
+  const mirrorBody =
+    'This is never a sign that you lack leadership skill or hired the wrong people. It happens because your company grew faster than its written decision agreements. Capable executives hesitate when authority feels unspoken, AI tools speed up output without clear judgment rules, and trust feels fragile when expectations live in memory instead of architecture. Our work exists for one purpose: to see your exact bottleneck clearly, lift this daily weight off your shoulders without losing your standards, and hand you back a self-running enterprise in 90 days.';
+
+  const leadLines = doc.splitTextToSize(sanitizePdfText(mirrorLead), contentWidth - 28);
+  const bodyLines = doc.splitTextToSize(sanitizePdfText(mirrorBody), contentWidth - 28);
+  const mirrorH = 32 + leadLines.length * 13 + 6 + bodyLines.length * 12 + 14;
+
+  doc.setFillColor(...IVORY);
+  doc.setDrawColor(...GOLD);
+  doc.setLineWidth(0.9);
+  doc.roundedRect(margin, y, contentWidth, mirrorH, 4, 4, 'FD');
+  doc.setFillColor(...GOLD);
+  doc.rect(margin, y, 4, mirrorH, 'F');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.2);
+  doc.setTextColor(...GOLD);
+  doc.text(mirrorTitle, margin + 15, y + 18);
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9.6);
+  doc.setTextColor(...NAVY);
+  doc.text(leadLines, margin + 15, y + 34);
+
+  const bodyStartY = y + 34 + leadLines.length * 13 + 4;
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.8);
+  doc.setTextColor(...INK);
+  doc.text(bodyLines, margin + 15, bodyStartY);
+
+  y += mirrorH + 18;
+
+  // VISUAL 5-DOMAIN + 6 SUB-LENS SCORE SNAPSHOT (Right on Page 1!)
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.5);
-  doc.text('THE UNBOUNDED LEADERSHIP CO.  |  CONFIDENTIAL BOARDROOM DIAGNOSTIC', marginX, 28);
+  doc.setTextColor(...NAVY);
+  doc.text('5-DOMAIN OPERATING TELEMETRY  |  MAPPED TO TODAY\'S 6 LEADERSHIP REALITIES', margin, y);
+  y += 10;
 
-  doc.setTextColor(248, 246, 240);
-  doc.setFont('times', 'bold');
-  doc.setFontSize(19.5);
-  doc.text('Founder Dependency, Cost-of-Inaction &', marginX, 52);
-  doc.text('90-Day Operating Architecture Report', marginX, 74);
+  doc.setFillColor(...WHITE);
+  doc.setDrawColor(...BORDER);
+  doc.setLineWidth(0.6);
+  const matrixH = data.allDomains.length * 40 + 20;
+  doc.roundedRect(margin, y, contentWidth, matrixH, 4, 4, 'FD');
 
-  doc.setTextColor(186, 190, 200);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.2);
-  doc.text(
-    `Prepared Confidentially  |  ${dateStr}  |  Principal Architect: Suchita Sancheti  |  Chatham House Protocol`,
-    marginX,
-    92
+  let rowY = y + 18;
+  data.allDomains.forEach((d, index) => {
+    const prof = getDomainProfile(d);
+    const pct = Math.max(0, Math.min(1, d.score / d.maxScore));
+    const barColor: RgbColor = d.score < 10 ? BURGUNDY : d.score < 16 ? GOLD : EMERALD;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.8);
+    doc.setTextColor(...NAVY);
+    doc.text(sanitizePdfText(`0${index + 1}. ${prof.canonicalName}`), margin + 12, rowY);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.6);
+    doc.setTextColor(...MUTED);
+    doc.text(sanitizePdfText(`Sub-Lens: ${prof.subLens}`), margin + 12, rowY + 12);
+
+    // Visual Progress Bar
+    const barX = margin + 235;
+    const barW = 148;
+    const barH = 8;
+    doc.setFillColor(232, 227, 217);
+    doc.roundedRect(barX, rowY - 5, barW, barH, 3, 3, 'F');
+    doc.setFillColor(...barColor);
+    doc.roundedRect(barX, rowY - 5, Math.max(6, barW * pct), barH, 3, 3, 'F');
+
+    // Score & Annual Drag Right Aligned
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.8);
+    doc.setTextColor(...barColor);
+    doc.text(`${d.score}/${d.maxScore}`, barX + barW + 14, rowY + 2);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(7.8);
+    doc.setTextColor(...INK);
+    doc.text(
+      sanitizePdfText(`${d.lostHours.toFixed(1)}h/wk  |  ${fmtInr(d.annualCost)}/yr`),
+      pageWidth - margin - 12,
+      rowY + 2,
+      { align: 'right' }
+    );
+
+    if (index < data.allDomains.length - 1) {
+      doc.setDrawColor(236, 232, 224);
+      doc.setLineWidth(0.5);
+      doc.line(margin + 12, rowY + 21, pageWidth - margin - 12, rowY + 21);
+    }
+    rowY += 40;
+  });
+
+  // =========================================================================
+  // PAGE 2: SECTION 01 - WHAT WAITING COSTS YOU STARTING TODAY
+  // =========================================================================
+  addNewPage();
+
+  drawSectionHeader(
+    '01',
+    'What Waiting Costs You Starting Today',
+    'Unresolved operating friction rarely stays flat. Every week that passes quietly compounds measurable executive time loss, slower pipelines, and invisible team fatigue.'
   );
 
-  cursorY = 122;
-
-  // Primary KPI Telemetry Box
-  doc.setFillColor(...C.ivoryBg);
-  doc.setDrawColor(...C.borderWarm);
-  doc.setLineWidth(1);
-  doc.roundedRect(marginX, cursorY, contentWidth, 114, 3, 3, 'FD');
-
-  const colW = contentWidth / 3;
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(7.6);
-  doc.setTextColor(...C.gold);
-  doc.text('EXECUTIVE AUTONOMY SCORE', marginX + 14, cursorY + 20);
-  doc.text('FOUNDER BANDWIDTH TRAPPED', marginX + colW + 8, cursorY + 20);
-  doc.text('MEASURED ANNUAL DRAG', marginX + colW * 2 + 4, cursorY + 20);
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(18);
-  if (payload.totalScore < 50) doc.setTextColor(...C.redText);
-  else if (payload.totalScore < 80) doc.setTextColor(...C.amberText);
-  else doc.setTextColor(...C.greenText);
-  doc.text(`${payload.totalScore} / 100`, marginX + 14, cursorY + 44);
-
-  doc.setTextColor(...C.inkPrimary);
-  doc.text(`${payload.totalLostHours.toFixed(1)} Hrs / Wk`, marginX + colW + 8, cursorY + 44);
-
-  doc.setFontSize(13.5);
-  doc.setTextColor(...C.redText);
-  doc.text(`${formatExactInrPdf(annualCost)} / yr`, marginX + colW * 2 + 4, cursorY + 44);
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.6);
-  doc.setTextColor(...C.inkBody);
-  doc.text(
-    `${annualLostHours} hrs/yr (${fullWorkWeeksLost} full 40-hr work weeks lost)`,
-    marginX + colW + 8,
-    cursorY + 58
-  );
-  doc.text(`${formatExactInrPdf(monthlyCost)} / month bleed`, marginX + colW * 2 + 4, cursorY + 58);
-
-  doc.setDrawColor(230, 222, 208);
-  doc.line(marginX + 14, cursorY + 69, pageWidth - marginX - 14, cursorY + 69);
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(7.6);
-  doc.setTextColor(...C.inkMuted);
-  const formulaLine = sanitizePdfText(
-    `Audit Math: ${payload.totalLostHours.toFixed(1)} hrs/wk x ${payload.annualWorkingWeeks} wks x ${formatExactInrPdf(
-      payload.hourlyOpportunityRate
-    )}/hr (${formatExactInrPdf(payload.totalTimeCost)} executive time) + ${formatExactInrPdf(
-      payload.totalDragCost
-    )} decision & rework drag = ${formatExactInrPdf(annualCost)}/yr.`
-  );
-  doc.text(doc.splitTextToSize(formulaLine, contentWidth - 28), marginX + 14, cursorY + 82);
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8.2);
-  doc.setTextColor(...C.gold);
-  doc.text(
-    sanitizePdfText(`DIAGNOSTIC CLASSIFICATION: ${payload.statusLabel.toUpperCase()}`),
-    marginX + 14,
-    cursorY + 104
-  );
-
-  cursorY += 130;
-
-  // Unvarnished Executive Verdict
-  doc.setFont('times', 'bold');
-  doc.setFontSize(14.5);
-  doc.setTextColor(...C.inkPrimary);
-  const headlineLines = doc.splitTextToSize(sanitizePdfText(payload.verdictHeadline), contentWidth);
-  doc.text(headlineLines, marginX, cursorY);
-  cursorY += headlineLines.length * 17 + 6;
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9.6);
-  doc.setTextColor(...C.inkBody);
-  const summaryLines = doc.splitTextToSize(sanitizePdfText(payload.verdictSummary), contentWidth);
-  doc.text(summaryLines, marginX, cursorY);
-  cursorY += summaryLines.length * 13.5 + 10;
-
-  // Candid Truth Note
-  const truthNote =
-    payload.totalScore < 80
-      ? 'The uncomfortable truth most advisors will not tell you: this is not a talent shortage, and it will not self-correct next quarter. When an organization runs on unwritten founder judgment instead of codified operating architecture, every new hire, every new product line, and every jump in revenue routes MORE escalations back to your desk. Waiting for things to "calm down" before fixing the system guarantees they never will.'
-      : 'Your team already demonstrates strong operational maturity, which puts you in the top decile of founder-led firms. The hidden risk at your stage is institutional fragility: unless unwritten norms are codified into written delegation covenants and verified through a formal absence protocol, a single senior departure or rapid scale-up can quietly pull operations back onto your desk.';
-  const truthLines = doc.splitTextToSize(truthNote, contentWidth - 24);
-  const truthBoxH = truthLines.length * 13 + 26;
-  checkPageBreak(truthBoxH + 12);
-
-  doc.setFillColor(...C.redBg);
-  doc.setDrawColor(...C.redBorder);
-  doc.setLineWidth(1);
-  doc.roundedRect(marginX, cursorY, contentWidth, truthBoxH, 3, 3, 'FD');
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8.2);
-  doc.setTextColor(...C.redText);
-  doc.text('UNVARNISHED BOARDROOM REALITY', marginX + 12, cursorY + 15);
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9);
-  doc.setTextColor(80, 26, 26);
-  doc.text(truthLines, marginX + 12, cursorY + 29);
-  cursorY += truthBoxH + 16;
-
-  // ============================================================================
-  // SECTION 2: THE TRUE COST OF INACTION (EXACT TIMEFRAME TABLE + 4 HIDDEN COSTS)
-  // ============================================================================
-  drawSectionEyebrow(
-    'SECTION 01  |  THE COMPOUNDING COST OF WAITING',
-    'What Doing Nothing Actually Costs Your Business Starting Today'
-  );
-
-  const introInaction = sanitizePdfText(
-    annualCost > 0
-      ? `Inaction is not free, and it is not neutral. Based on your own inputs, your current operating bottleneck is draining ${formatExactInrPdf(
-          dailyCost
-        )} every single working day (${formatExactInrPdf(
-          monthlyCost
-        )} every 30 days). Below is the exact financial bleed if you defer architectural intervention by 30 days, one quarter, one year, or two years:`
-      : 'Even high-autonomy companies lose margin when unwritten leadership norms drift under growth. Codifying governance early prevents key-person dependency from returning as headcount doubles.'
-  );
-  const introInactionLines = doc.splitTextToSize(introInaction, contentWidth);
-  checkPageBreak(introInactionLines.length * 13 + 115);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9.3);
-  doc.setTextColor(...C.inkBody);
-  doc.text(introInactionLines, marginX, cursorY);
-  cursorY += introInactionLines.length * 13 + 10;
-
-  // 4-Column Compounding Cost Strip
-  const periods = [
-    { label: 'EVERY WORKING DAY', value: formatExactInrPdf(dailyCost), sub: 'Lost today' },
-    { label: 'NEXT 30 DAYS', value: formatExactInrPdf(monthlyCost), sub: '1-month deferral' },
-    { label: 'NEXT 90 DAYS', value: formatExactInrPdf(quarterlyCost), sub: '1 quarter waiting' },
-    { label: 'NEXT 24 MONTHS', value: formatExactInrPdf(twoYearCost), sub: '2-year compounding' },
+  // 4-Horizon Cost of Inaction Table
+  const horizons = [
+    {
+      label: 'EVERY WORKING DAY',
+      amount: fmtInr(exactDailyCost),
+      note: 'Absorbed daily in routine triage',
+      accent: NAVY_MID,
+    },
+    {
+      label: '30 DAYS OF DELAY',
+      amount: fmtInr(exactMonthlyCost),
+      note: `${Math.round(data.totalLostHours * 4)} founder hours lost`,
+      accent: GOLD,
+    },
+    {
+      label: '90 DAYS (1 QUARTER)',
+      amount: fmtInr(exactQuarterlyCost),
+      note: 'Same window as full fix',
+      accent: BURGUNDY,
+    },
+    {
+      label: '24 MONTHS UNRESOLVED',
+      amount: fmtInr(exactTwoYearCost),
+      note: 'Before compounding growth drag',
+      accent: BURGUNDY,
+    },
   ];
-  const cardGap = 8;
-  const cardW = (contentWidth - cardGap * 3) / 4;
-  checkPageBreak(68);
-  periods.forEach((p, idx) => {
-    const x = marginX + idx * (cardW + cardGap);
-    const isLast = idx === 3;
-    const bg: readonly [number, number, number] = isLast ? C.inkDark : C.ivoryBg;
-    const border: readonly [number, number, number] = isLast ? C.goldBright : C.borderWarm;
-    const labelColor: readonly [number, number, number] = isLast ? C.goldBright : C.gold;
-    const valColor: readonly [number, number, number] = isLast ? C.white : C.redText;
-    const subColor: readonly [number, number, number] = isLast ? [190, 194, 204] : C.inkMuted;
 
-    doc.setFillColor(bg[0], bg[1], bg[2]);
-    doc.setDrawColor(border[0], border[1], border[2]);
-    doc.setLineWidth(isLast ? 1.2 : 0.8);
-    doc.roundedRect(x, cursorY, cardW, 56, 3, 3, 'FD');
+  const colGap = 8;
+  const colW = (contentWidth - colGap * 3) / 4;
+  const colH = 66;
+
+  horizons.forEach((h, i) => {
+    const x = margin + i * (colW + colGap);
+    doc.setFillColor(i >= 2 ? 254 : 250, i >= 2 ? 245 : 248, i >= 2 ? 245 : 244);
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.7);
+    doc.roundedRect(x, y, colW, colH, 3, 3, 'FD');
+
+    doc.setFillColor(...h.accent);
+    doc.rect(x, y, colW, 3, 'F');
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(6.8);
-    doc.setTextColor(labelColor[0], labelColor[1], labelColor[2]);
-    doc.text(p.label, x + 8, cursorY + 15);
+    doc.setTextColor(...MUTED);
+    doc.text(h.label, x + 8, y + 17);
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.5);
-    doc.setTextColor(valColor[0], valColor[1], valColor[2]);
-    doc.text(p.value, x + 8, cursorY + 34);
+    doc.setFontSize(10.5);
+    doc.setTextColor(...h.accent);
+    doc.text(sanitizePdfText(h.amount), x + 8, y + 37);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.2);
-    doc.setTextColor(subColor[0], subColor[1], subColor[2]);
-    doc.text(p.sub, x + 8, cursorY + 47);
+    doc.setFontSize(7.3);
+    doc.setTextColor(...INK);
+    doc.text(sanitizePdfText(h.note), x + 8, y + 53);
   });
-  cursorY += 70;
 
-  // Direct ROI Contrast Banner (Honest comparison without cluttering prices everywhere)
-  if (annualCost > 0) {
-    const roiText =
-      `Truthful Investment Comparison: Your current operating drag costs roughly ${formatExactInrPdf(
-        dailyCost
-      )} every working day. Our 14-Day Forensic Diagnostic equals roughly ${diagnosticPaybackDays} working day${
-        diagnosticPaybackDays === 1 ? '' : 's'
-      } of that bleed, and a full 90-Day Operating Architecture Embedding pays for itself in approximately ${embeddingPaybackDays} working days (${embeddingRoiMultiple}x annual trapped value vs. mandate fee). Doing nothing is far more expensive than fixing the architecture.`;
-    const roiLines = doc.splitTextToSize(roiText, contentWidth - 22);
-    const roiH = roiLines.length * 12.8 + 24;
-    checkPageBreak(roiH + 12);
+  y += colH + 14;
 
-    doc.setFillColor(...C.inkDark);
-    doc.setDrawColor(...C.goldBright);
-    doc.setLineWidth(1.2);
-    doc.roundedRect(marginX, cursorY, contentWidth, roiH, 3, 3, 'FD');
+  // Payback Contrast Banner (Loss Aversion vs. Precision Investment)
+  const paybackText =
+    `At your measured run rate of ${fmtInr(
+      exactDailyCost
+    )} per working day, leaving this architecture unfixed for a single quarter (${fmtInr(
+      exactQuarterlyCost
+    )}) costs more than solving the root bottleneck permanently. A 14-day Solo Forensic Diagnostic (${fmtInr(
+      38450
+    )}) reaches full economic payback in approximately ${diagPaybackDays} working day${
+      diagPaybackDays === 1 ? '' : 's'
+    }, and the complete 90-Day Operating Architecture Embedding (${fmtInr(
+      284650
+    )}) reaches payback in roughly ${embedPaybackDays} working days - while transferring 100% client-owned IP permanently.`;
 
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8);
-    doc.setTextColor(...C.goldBright);
-    doc.text('COST OF FIXING VS. COST OF DELAYING', marginX + 11, cursorY + 14);
+  const paybackLines = doc.splitTextToSize(sanitizePdfText(paybackText), contentWidth - 26);
+  const paybackH = 26 + paybackLines.length * 12.2 + 10;
 
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.8);
-    doc.setTextColor(244, 236, 216);
-    doc.text(roiLines, marginX + 11, cursorY + 28);
-    cursorY += roiH + 14;
-  }
+  doc.setFillColor(...NAVY);
+  doc.roundedRect(margin, y, contentWidth, paybackH, 4, 4, 'F');
+  doc.setFillColor(...GOLD_LIGHT);
+  doc.rect(margin, y, 4, paybackH, 'F');
 
-  // The 4 Silent Enterprise Costs Beyond the Spreadsheet
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8);
+  doc.setTextColor(...GOLD_LIGHT);
+  doc.text('ECONOMIC PAYBACK REALITY  |  COST OF WAITING VS. COST OF SOLVING', margin + 14, y + 17);
+
+  doc.setFont('helvetica', 'normal');
+  doc.setFontSize(8.7);
+  doc.setTextColor(238, 242, 248);
+  doc.text(paybackLines, margin + 14, y + 32);
+
+  y += paybackH + 18;
+
+  // 6 Silent Compounding Costs (Mapped to Today's 6 Leadership Realities + Research Citations)
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9.5);
+  doc.setTextColor(...NAVY);
+  doc.text('Six Silent Costs Compounding Beneath the Balance Sheet (Research-Backed)', margin, y);
+  y += 14;
+
   const silentCosts = [
     {
-      title: '1. A-Player Attrition & Quiet Compliance',
-      body: 'High-agency executives do not stay in organizations where every consequential decision requires founder approval. Within 6-12 months they leave for autonomy elsewhere, leaving behind compliant managers who escalate even more decisions to you.',
+      title: '1. Quiet Burnout & Cognitive Debt',
+      lens: 'Executive Focus',
+      body: 'Harvard Business Review (Porter & Nohria, 27-CEO longitudinal study) found executives lose most of their week to reactive coordination. UC Irvine research (Gloria Mark) confirms each interruption takes 23 minutes to recover deep focus - creating quiet burnout long before performance visibly slips.',
     },
     {
-      title: '2. Invisible Strategic Opportunity Cost',
-      body: `Losing ${payload.totalLostHours.toFixed(
-        1
-      )} hours weekly (${fullWorkWeeksLost} full work weeks a year) is not just an efficiency leak. It is the enterprise partnerships never negotiated, the M&A or expansion initiatives postponed, and the strategic category lead conceded while you clear operational bottlenecks.`,
+      title: '2. AI Judgment Gaps & Review Bottlenecks',
+      lens: 'Delegation Fidelity',
+      body: 'MIT Sloan Management Review and BCG (2024) show generative AI accelerates draft creation dramatically, yet without written human judgment criteria, teams escalate more outputs for founder sign-off - multiplying review queues instead of freeing leadership capacity.',
     },
     {
-      title: '3. Severe Enterprise Valuation Discount (Key-Person Risk)',
-      body: 'Private equity buyers, acquirers, and institutional boards run one ruthless diligence question: "What happens to EBITDA if the founder steps away for 90 days?" Founder-dependent businesses routinely suffer 25%-40% valuation multiple compression.',
+      title: '3. Regenerative Speed Collapse',
+      lens: 'Decision Speed',
+      body: 'McKinsey Global Survey data reports 61% of executive decision time is spent in low-effectiveness review loops. Teams mistake busy calendars for momentum, trading calm regenerative speed for chronic urgency.',
     },
     {
-      title: '4. Executive Burnout & Decision Fatigue',
-      body: 'Making hundreds of micro-approvals every week degrades the cognitive quality of the 5-10 high-stakes calls per year that actually determine whether your company breaks through or plateaus.',
+      title: '4. Fragile Trust & Influence Without Rank Drift',
+      lens: 'Peer Accountability',
+      body: 'Harvard Business School research (Amy Edmondson) demonstrates that psychological safety requires structural clarity. When peer ownership is vague, capable leaders protect their lanes and escalate horizontal disagreements upward.',
+    },
+    {
+      title: '5. Stalled Pipelines & Institutional Valuation Drag',
+      lens: 'Business Independence',
+      body: 'Bain & Company (HBR) and Stanford GSB (Larcker & Tayan) confirm that enterprise resilience and institutional multiples hinge on leader-independent execution. When key deals or hires pause during founder travel, growth stalls silently.',
+    },
+    {
+      title: '6. Quiet Disengagement of High-Agency Talent',
+      lens: 'Retention & Bench Depth',
+      body: 'Harvard Business Review (Leslie Perlow) and Gallup workplace studies show top performers rarely leave because expectations are high; they disengage when given heavy accountability without clear written authority to act.',
     },
   ];
 
   silentCosts.forEach((item) => {
-    const bLines = doc.splitTextToSize(sanitizePdfText(item.body), contentWidth - 16);
-    const blockH = bLines.length * 12.2 + 20;
-    checkPageBreak(blockH + 6);
+    const textLines = doc.splitTextToSize(sanitizePdfText(item.body), contentWidth - 22);
+    const boxH = 22 + textLines.length * 11.4 + 10;
+    ensureSpace(boxH + 8);
 
-    doc.setFillColor(...C.goldBright);
-    doc.rect(marginX, cursorY + 2, 3, blockH - 6, 'F');
+    doc.setFillColor(...WHITE);
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.55);
+    doc.roundedRect(margin, y, contentWidth, boxH, 3, 3, 'FD');
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.2);
-    doc.setTextColor(...C.inkPrimary);
-    doc.text(item.title, marginX + 10, cursorY + 11);
-
-    doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.8);
-    doc.setTextColor(...C.inkBody);
-    doc.text(bLines, marginX + 10, cursorY + 23);
-
-    cursorY += blockH + 4;
-  });
-
-  cursorY += 8;
-
-  // ============================================================================
-  // SECTION 3: DEEP FIVE-DOMAIN FORENSIC SCORECARD
-  // ============================================================================
-  drawSectionEyebrow(
-    'SECTION 02  |  FIVE-DOMAIN FORENSIC DIAGNOSIS',
-    'Where Your Operating System Is Holding vs. Where It Is Leaking'
-  );
-
-  payload.domainResults.forEach((d) => {
-    const insight = getDomainInsight(d.domainName, d.score);
-    const tierText =
-      d.score <= 8 ? 'CRITICAL DRAG' : d.score <= 14 ? 'MODERATE FRICTION' : 'AUTONOMOUS';
-    const symptomLines = doc.splitTextToSize(
-      `Current Reality: ${sanitizePdfText(insight.symptomNow)}`,
-      contentWidth - 22
-    );
-    const riskLines = doc.splitTextToSize(
-      `If Left Unfixed (Next 90 Days): ${sanitizePdfText(insight.inactionRisk90Days)}`,
-      contentWidth - 22
-    );
-    const fixLines = doc.splitTextToSize(
-      `TULC Architectural Fix: ${sanitizePdfText(insight.architecturalRemedy)}`,
-      contentWidth - 22
-    );
-
-    const cardH =
-      36 +
-      symptomLines.length * 11.5 +
-      riskLines.length * 11.5 +
-      fixLines.length * 11.5 +
-      22;
-    checkPageBreak(cardH + 8);
-
-    doc.setFillColor(...C.white);
-    doc.setDrawColor(...C.borderWarm);
-    doc.setLineWidth(0.8);
-    doc.roundedRect(marginX, cursorY, contentWidth, cardH, 3, 3, 'FD');
-
-    // Domain top strip
-    doc.setFillColor(...C.ivoryBg);
-    doc.rect(marginX + 0.5, cursorY + 0.5, contentWidth - 1, 28, 'F');
+    doc.setTextColor(...NAVY);
+    doc.text(sanitizePdfText(item.title), margin + 11, y + 15);
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.5);
-    doc.setTextColor(...C.inkPrimary);
-    doc.text(`${d.domainNumber}. ${sanitizePdfText(d.domainName)}`, marginX + 10, cursorY + 13);
-
-    doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.6);
-    doc.setTextColor(...C.inkMuted);
-    doc.text(
-      sanitizePdfText(
-        `Response: ${d.selectedLabel}  |  ${d.lostHours.toFixed(1)} hrs/wk  |  ${formatExactInrPdf(
-          d.delayCost
-        )}/yr drag`
-      ),
-      marginX + 10,
-      cursorY + 24
-    );
-
-    doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.4);
-    if (d.score <= 8) doc.setTextColor(...C.redText);
-    else if (d.score <= 14) doc.setTextColor(...C.amberText);
-    else doc.setTextColor(...C.greenText);
-    doc.text(`${d.score}/${d.maxScore}  (${tierText})`, pageWidth - marginX - 10, cursorY + 17, {
+    doc.setFontSize(7.3);
+    doc.setTextColor(...GOLD);
+    doc.text(sanitizePdfText(item.lens.toUpperCase()), pageWidth - margin - 11, y + 15, {
       align: 'right',
     });
 
-    let innerY = cursorY + 41;
     doc.setFont('helvetica', 'normal');
     doc.setFontSize(8.4);
-    doc.setTextColor(...C.inkBody);
-    doc.text(symptomLines, marginX + 11, innerY);
-    innerY += symptomLines.length * 11.5 + 4;
+    doc.setTextColor(...INK);
+    doc.text(textLines, margin + 11, y + 29);
 
-    doc.setTextColor(...C.redText);
-    doc.text(riskLines, marginX + 11, innerY);
-    innerY += riskLines.length * 11.5 + 4;
-
-    doc.setTextColor(26, 75, 45);
-    doc.text(fixLines, marginX + 11, innerY);
-
-    cursorY += cardH + 8;
+    y += boxH + 7;
   });
 
-  cursorY += 8;
+  // =========================================================================
+  // SECTION 02: FORENSIC 5-DOMAIN + 6 SUB-LENS BREAKDOWN (PRIORITY ORDER)
+  // =========================================================================
+  addNewPage();
 
-  // ============================================================================
-  // SECTION 4: WHY ONBOARDING WITH TULC IS NECESSARY (TRUTHFUL ALTERNATIVES AUDIT)
-  // ============================================================================
-  drawSectionEyebrow(
-    'SECTION 03  |  WHY ONBOARD WITH THE UNBOUNDED LEADERSHIP CO.',
-    'Why Hiring Another VP, Coaching, or DIY Committees Fail Without Architecture'
+  drawSectionHeader(
+    '02',
+    'Precision 5-Domain & Leadership Sub-Lens Diagnostic',
+    'Ordered from highest immediate leverage (lowest score) to strongest existing asset, so you know exactly where relief starts first without bloating your operating rhythm.'
   );
 
-  const whyIntro =
-    'Most capable founders try three conventional fixes before coming to us - and all three fail for structural reasons, not because of lack of effort:';
-  const whyIntroLines = doc.splitTextToSize(whyIntro, contentWidth);
-  checkPageBreak(whyIntroLines.length * 13 + 175);
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(9.2);
-  doc.setTextColor(...C.inkBody);
-  doc.text(whyIntroLines, marginX, cursorY);
-  cursorY += whyIntroLines.length * 13 + 8;
+  sortedDomains.forEach((d, idx) => {
+    const prof = getDomainProfile(d);
+    const isUrgent = d.score < 10;
+    const isModerate = d.score >= 10 && d.score < 16;
+    const accent: RgbColor = isUrgent ? BURGUNDY : isModerate ? GOLD : EMERALD;
+    const tierLabel = isUrgent
+      ? 'PRIORITY 01 - IMMEDIATE LEVERAGE'
+      : isModerate
+      ? 'PRIORITY 02 - STRUCTURAL FRICTION'
+      : 'STRONG ASSET - PROTECT & SCALE';
 
-  const alternatives = [
+    const seeLines = doc.splitTextToSize(
+      sanitizePdfText(`What We See Today: ${prof.whatWeSee}`),
+      contentWidth - 24
+    );
+    const costLines = doc.splitTextToSize(
+      sanitizePdfText(`90-Day Cost If Unchanged: ${prof.costIfUnchanged}`),
+      contentWidth - 24
+    );
+    const solveLines = doc.splitTextToSize(
+      sanitizePdfText(`How We Solve It With You: ${prof.howWeSolve}`),
+      contentWidth - 24
+    );
+
+    const cardH =
+      46 +
+      seeLines.length * 11.4 +
+      6 +
+      costLines.length * 11.4 +
+      6 +
+      solveLines.length * 11.4 +
+      14;
+
+    ensureSpace(cardH + 10);
+
+    doc.setFillColor(...IVORY);
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.65);
+    doc.roundedRect(margin, y, contentWidth, cardH, 4, 4, 'FD');
+    doc.setFillColor(...accent);
+    doc.rect(margin, y, 4, cardH, 'F');
+
+    // Card Top Bar
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(10.2);
+    doc.setTextColor(...NAVY);
+    doc.text(
+      sanitizePdfText(`${idx + 1}. ${prof.canonicalName}  |  Sub-Lens: ${prof.subLens}`),
+      margin + 13,
+      y + 18
+    );
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.2);
+    doc.setTextColor(...accent);
+    doc.text(
+      sanitizePdfText(
+        `${d.score}/${d.maxScore}  |  ${d.lostHours.toFixed(1)} hrs/wk  |  ${fmtInr(
+          d.annualCost
+        )}/yr`
+      ),
+      pageWidth - margin - 12,
+      y + 18,
+      { align: 'right' }
+    );
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.2);
+    doc.setTextColor(...accent);
+    doc.text(tierLabel, margin + 13, y + 31);
+
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.45);
+    doc.line(margin + 13, y + 37, pageWidth - margin - 12, y + 37);
+
+    let innerY = y + 50;
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.4);
+    doc.setTextColor(...INK);
+    doc.text(seeLines, margin + 13, innerY);
+    innerY += seeLines.length * 11.4 + 6;
+
+    doc.setTextColor(105, 42, 48);
+    doc.text(costLines, margin + 13, innerY);
+    innerY += costLines.length * 11.4 + 6;
+
+    doc.setTextColor(...EMERALD);
+    doc.text(solveLines, margin + 13, innerY);
+
+    y += cardH + 10;
+  });
+
+  // =========================================================================
+  // SECTION 03: WHY NOW IS THE BEST TIME TO ONBOARD
+  // =========================================================================
+  addNewPage();
+
+  drawSectionHeader(
+    '03',
+    'Why Now Is the Best Time to Onboard',
+    'Most leaders consider waiting for a quieter quarter. In practice, operating complexity expands every month - making this quarter the lowest-cost, highest-leverage moment to install sovereign architecture.'
+  );
+
+  const timingReasons = [
     {
-      option: 'Option A: Hire a Senior VP / Full-Time COO (INR 60L - INR 1.5Cr+/yr)',
-      truth:
-        'Dropping an expensive executive into an uncodified decision-rights vacuum creates immediate friction. Without written authority limits and clear scorecards, a new COO either duplicates your bottlenecks or leaves inside 9 months - after costing you 6 months of search and ramp time.',
+      num: '01',
+      title: 'Immediate Relief Begins Inside Weeks 1-2 (Not Day 90)',
+      body: 'You do not wait three months to breathe again. Our Phase 0 Forensic Audit identifies and offloads routine Tier-1 approval queues within your first 14 days, reclaiming 4-6 strategic hours weekly before deeper system work even peaks.',
     },
     {
-      option: 'Option B: Traditional Executive Coaching or Advisory Retainers',
-      truth:
-        'Weekly reflection calls improve mindset, not organizational wiring. Coaches rarely inspect live approval queues, draft binding financial delegation matrices, sit inside your C-suite reviews to break peer politicking, or commit to exiting on Day 90.',
+      num: '02',
+      title: 'AI-Era Speed Demands Written Human Judgment Now',
+      body: 'Teams are adopting AI tools every week. Installing AI Judgment Guardrails and written decision bands today ensures technology amplifies executive quality rather than flooding your inbox with polished work that still requires your rewrite.',
     },
     {
-      option: 'Option C: Fix It Internally ("We Will Write SOPs Next Quarter")',
-      truth:
-        'You cannot re-engineer the operating system from inside the very calendar bottleneck that prevents strategic work. Internal committees default to consensus and soft language, leaving real authority unchanged while another quarter bleeds away.',
+      num: '03',
+      title: 'Every Quarter of Delay Costs More Than the Fix',
+      body: `At your audited telemetry, postponing action by one quarter quietly absorbs ${fmtInr(
+        exactQuarterlyCost
+      )} in executive drag while entrenching informal escalations and quiet burnout across your leadership bench.`,
     },
     {
-      option: 'The TULC Difference: Direct Principal-Led Architecture in 90 Days',
-      truth:
-        'Founded by Suchita Sancheti (Computer Science Engineer + Industrial Psychologist), The Unbounded Leadership Co. combines hard systems engineering with executive behavioral psychology. Zero junior analysts, zero slide-deck theater, zero permanent dependency: we audit live queues, codify written authority, embed directly with your leadership bench to install 14-day execution loops, stress-test with a live absence protocol, and hand over 100% ownership on Day 90.',
-      highlight: true,
+      num: '04',
+      title: 'Zero-Guesswork Entry & Principal-Led Capacity',
+      body: 'Every architecture build is led personally by Founder Suchita Sancheti (Computer Science Engineer & Industrial Psychologist) with zero junior analyst handoffs. Quarterly capacity is strictly capped, and Track 01 (14-Day Forensic Diagnostic) removes all guesswork before committing to 90 days.',
+    },
+    {
+      num: '05',
+      title: 'Fixed 90-Day Exit Engineered for Total Independence',
+      body: 'Unlike open-ended retainers that thrive on dependency, our mandate ends cleanly on Day 90 after a live absence stress-test - leaving 100% of playbooks, authority charters, and scorecards permanently inside your enterprise.',
     },
   ];
 
-  alternatives.forEach((alt) => {
-    const tLines = doc.splitTextToSize(alt.truth, contentWidth - 22);
-    const boxH = tLines.length * 12.2 + 28;
-    checkPageBreak(boxH + 8);
+  timingReasons.forEach((r) => {
+    const rLines = doc.splitTextToSize(sanitizePdfText(r.body), contentWidth - 44);
+    const rH = 22 + rLines.length * 11.5 + 10;
+    ensureSpace(rH + 8);
 
-    if (alt.highlight) {
-      doc.setFillColor(...C.ivoryBg);
-      doc.setDrawColor(...C.goldBright);
-      doc.setLineWidth(1.3);
-    } else {
-      doc.setFillColor(...C.white);
-      doc.setDrawColor(...C.borderWarm);
-      doc.setLineWidth(0.75);
-    }
-    doc.roundedRect(marginX, cursorY, contentWidth, boxH, 3, 3, 'FD');
+    doc.setFillColor(...WHITE);
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.6);
+    doc.roundedRect(margin, y, contentWidth, rH, 3, 3, 'FD');
 
-    const headingColor: readonly [number, number, number] = alt.highlight ? C.gold : C.inkPrimary;
+    doc.setFillColor(...NAVY);
+    doc.roundedRect(margin + 10, y + 10, 22, 18, 2, 2, 'F');
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(9.1);
-    doc.setTextColor(headingColor[0], headingColor[1], headingColor[2]);
-    doc.text(alt.option, marginX + 11, cursorY + 15);
+    doc.setFontSize(8.2);
+    doc.setTextColor(...GOLD_LIGHT);
+    doc.text(r.num, margin + 21, y + 22, { align: 'center' });
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(9.2);
+    doc.setTextColor(...NAVY);
+    doc.text(sanitizePdfText(r.title), margin + 40, y + 19);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.6);
-    doc.setTextColor(...C.inkBody);
-    doc.text(tLines, marginX + 11, cursorY + 29);
+    doc.setFontSize(8.4);
+    doc.setTextColor(...INK);
+    doc.text(rLines, margin + 40, y + 33);
 
-    cursorY += boxH + 7;
+    y += rH + 7;
   });
 
-  cursorY += 8;
+  y += 6;
+  ensureSpace(190);
 
-  // ============================================================================
-  // SECTION 5: THE 90-DAY ARCHITECTURAL INSTALLATION ROADMAP
-  // ============================================================================
-  drawSectionEyebrow(
-    'SECTION 04  |  YOUR 90-DAY TRANSFORMATION BLUEPRINT',
-    'Exactly What Gets Installed When You Onboard With Us'
+  // Objective Comparison of Your 4 Realistic Options (Classy, Zero Salaries)
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9.5);
+  doc.setTextColor(...NAVY);
+  doc.text('Honest Evaluation of Your Four Strategic Paths Forward', margin, y);
+  y += 12;
+
+  const paths = [
+    {
+      name: 'Option A: Continue Internally Without Structural Change',
+      verdict: 'HIGHEST SILENT COST',
+      color: BURGUNDY,
+      bg: BURGUNDY_SOFT,
+      desc: `Zero cash outlay today, yet preserves ${fmtInr(
+        data.totalDelayCost
+      )}/yr in measured operating drag, deepens quiet burnout, and keeps pipelines tied to personal bandwidth.`,
+    },
+    {
+      name: 'Option B: Recruit a Senior Operating Executive First',
+      verdict: 'LONG SEARCH & RAMP RISK',
+      color: GOLD,
+      bg: AMBER_SOFT,
+      desc: 'Executive search, notice periods, and cultural ramp often consume 6-9 months. Without written decision rights and peer scorecards first, senior hires frequently inherit the same unwritten approval loops.',
+    },
+    {
+      name: 'Option C: Mindset-Only Coaching or Strategy Slide Decks',
+      verdict: 'INSIGHT WITHOUT ARCHITECTURE',
+      color: MUTED,
+      bg: STONE,
+      desc: 'Valuable for personal reflection, yet rarely dismantles daily approval queues, installs AI judgment guardrails, or tests real operational continuity during founder absence.',
+    },
+    {
+      name: 'Option D: 90-Day Operating Architecture Embedding (Recommended)',
+      verdict: 'FASTEST PERMANENT ROI',
+      color: EMERALD,
+      bg: EMERALD_SOFT,
+      desc: 'Re-architects decision rights, regenerative 14-day loops, and peer scorecards around your existing leaders in 90 days - proven live before clean Day-90 handover with 100% client-owned IP.',
+    },
+  ];
+
+  paths.forEach((p) => {
+    const pLines = doc.splitTextToSize(sanitizePdfText(p.desc), contentWidth - 24);
+    const pH = 24 + pLines.length * 11.2 + 8;
+    ensureSpace(pH + 6);
+
+    doc.setFillColor(...p.bg);
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.55);
+    doc.roundedRect(margin, y, contentWidth, pH, 3, 3, 'FD');
+    doc.setFillColor(...p.color);
+    doc.rect(margin, y, 3.5, pH, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(8.7);
+    doc.setTextColor(...NAVY);
+    doc.text(sanitizePdfText(p.name), margin + 12, y + 15);
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7);
+    doc.setTextColor(...p.color);
+    doc.text(p.verdict, pageWidth - margin - 10, y + 15, { align: 'right' });
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.2);
+    doc.setTextColor(...INK);
+    doc.text(pLines, margin + 12, y + 28);
+
+    y += pH + 6;
+  });
+
+  // =========================================================================
+  // SECTION 04: EXPANDED 90-DAY ARCHITECTURAL INSTALLATION ROADMAP (5 PHASES)
+  // =========================================================================
+  addNewPage();
+
+  drawSectionHeader(
+    '04',
+    'Your Expanded 90-Day Architectural Installation Roadmap',
+    'A week-by-week, five-phase blueprint tailored around your weakest operating domains and today\'s six leadership realities - engineered for immediate relief and permanent ownership.'
   );
 
   const roadmapPhases = [
     {
-      phase: 'DAYS 1-14  |  FORENSIC AUDIT & BOTTLENECK TELEMETRY',
-      deliverable: 'Deliverable: Written Bottleneck Map + 90-Day Decoupling Blueprint',
-      detail:
-        'We examine live calendars, approval queues, financial sign-offs, and C-suite handoffs directly. Zero generic surveys - we pinpoint the exact decisions, people, and missing guardrails creating your weekly time drain.',
+      phase: 'PHASE 0  |  WEEKS 1-2 (DAYS 1-14)',
+      title: 'Forensic Operating Audit & Immediate Calendar Relief',
+      subLenses: 'Quiet Burnout  |  Baseline Autonomy Telemetry',
+      milestones:
+        'Week 1: Live 14-day audit of founder calendar, upward messages, and approval queues plus confidential 1-on-1 interviews with senior leaders. Week 2: Deliver Margin-Leak Map, objective Talent vs. Systems verdict, and execute emergency offload of top Tier-1 routine approvals.',
+      deliverables:
+        '5-Domain Forensic Dossier, Priority 90-Day Fix Sequence, Tier-1 Calendar Protection Protocol, Private Council Chamber Access.',
+      targetShift:
+        '4-6 hrs/wk reclaimed immediately; complete boardroom clarity on root structural causes with zero blame.',
+      accent: NAVY,
     },
     {
-      phase: 'DAYS 15-45  |  DECISION RIGHTS & DELEGATION ARCHITECTURE',
-      deliverable: 'Deliverable: Written INR 425000+ Delegation Matrix & Single-Owner Charters',
-      detail:
-        'We codify your unspoken judgment into clear spending ceilings, risk boundaries, and non-negotiable quality standards. Routine fires stop escalating to your desk immediately.',
+      phase: 'PHASE 1  |  WEEKS 3-4 (DAYS 15-30)',
+      title: 'Written Authority Matrix & AI Judgment Guardrails',
+      subLenses: 'AI Judgment  |  Delegation Fidelity',
+      milestones:
+        'Week 3: Codify written INR 425000 to INR 4225000+ capital and operational decision thresholds for each senior role. Week 4: Install explicit Definition-of-Done standards and AI Judgment Guardrails separating AI-assisted drafting from accountable human sign-off.',
+      deliverables:
+        'Signed Boundary Covenants, Written Delegation Matrix, AI Judgment & Quality Standard Charter.',
+      targetShift:
+        '60%+ drop in routine permission requests and rework loops; managers decide cleanly within written limits.',
+      accent: GOLD,
     },
     {
-      phase: 'DAYS 46-75  |  14-DAY AUTONOMOUS SPRINT & PEER ACCOUNTABILITY INSTALL',
-      deliverable: 'Deliverable: Live Leadership Scorecards & 72-Hour Decision SLAs',
-      detail:
-        'Suchita Sancheti sits directly in your leadership cadences to retire low-value status meetings, establish 14-day autonomous delivery loops, and resolve cross-functional avoidance live until peer accountability holds on its own.',
+      phase: 'PHASE 2  |  WEEKS 5-7 (DAYS 31-50)',
+      title: 'Regenerative Speed, Meeting Purge & 14-Day Autonomous Loops',
+      subLenses: 'Regenerative Speed  |  Executive Focus',
+      milestones:
+        'Week 5: Retire up to 70% of recurring status meetings and overlapping review forums. Week 6: Launch asynchronous 14-Day Autonomous Execution Loops with single-threaded owners. Week 7: Activate 72-Hour Decision SLAs and exception-only executive reporting.',
+      deliverables:
+        '14-Day Async Sprint Architecture, 72-Hour Decision SLA Charter, Protected Founder Deep-Work Schedule.',
+      targetShift:
+        '12-15+ hrs/wk reclaimed; cross-functional decisions compress from 3-6 weeks to under 72 hours without team exhaustion.',
+      accent: EMERALD,
     },
     {
-      phase: 'DAYS 76-90  |  30-DAY ABSENCE STRESS-TEST & CLEAN EXIT',
-      deliverable: 'Deliverable: 100% Permanent Client Playbook Ownership',
-      detail:
-        'We validate that revenue operations, hiring, and client delivery continue cleanly without founder intervention. Your company retains every system and template in perpetuity, and we exit cleanly on Day 90.',
+      phase: 'PHASE 3  |  WEEKS 8-10 (DAYS 51-72)',
+      title: 'Influence Without Rank, Fragile Trust Repair & Peer Scorecards',
+      subLenses: 'Influence Without Rank  |  Fragile Trust  |  Peer Accountability',
+      milestones:
+        'Week 8: Deploy transparent weekly C-suite peer scorecards tracking outcomes rather than activity. Week 9: Install cross-functional handoff covenants and horizontal conflict-resolution rules so leaders exercise influence without escalating to CEO rank. Week 10: Calibrate peer reviews to replace fragile trust with predictable fairness.',
+      deliverables:
+        'Weekly Leadership Scorecard System, Cross-Functional Handoff Covenants, Horizontal Escalation & Trust Charter.',
+      targetShift:
+        'Substandard deliverables and peer trade-offs are resolved cleanly at the C-suite layer before reaching your desk.',
+      accent: NAVY_MID,
+    },
+    {
+      phase: 'PHASE 4  |  WEEKS 11-12 (DAYS 73-90)',
+      title: 'Stalled Pipeline Independence, Absence Stress-Test & 100% IP Handover',
+      subLenses: 'Stalled Pipelines  |  Business Independence',
+      milestones:
+        'Week 11: Decouple commercial pipelines, key client reviews, and senior hiring calibration from founder dependency. Week 12: Execute supervised Founder Absence Validation Protocol (14-to-30-day continuity verification), finalize playbook vault, and complete clean Day-90 advisory exit.',
+      deliverables:
+        'Sovereign Continuity Playbook, Live Absence Stress-Test Audit Log, 100% Client-Owned IP Vault.',
+      targetShift:
+        '15-20+ hrs/wk permanently reclaimed; verified pipeline, hiring, and delivery continuity without daily founder presence.',
+      accent: EMERALD,
     },
   ];
 
-  roadmapPhases.forEach((item) => {
-    const dLines = doc.splitTextToSize(item.detail, contentWidth - 22);
-    const boxH = dLines.length * 12.2 + 40;
-    checkPageBreak(boxH + 7);
+  roadmapPhases.forEach((p) => {
+    const mLines = doc.splitTextToSize(sanitizePdfText(`Weekly Milestones: ${p.milestones}`), contentWidth - 24);
+    const dLines = doc.splitTextToSize(sanitizePdfText(`Client-Owned Deliverables: ${p.deliverables}`), contentWidth - 24);
+    const sLines = doc.splitTextToSize(sanitizePdfText(`Measurable Shift: ${p.targetShift}`), contentWidth - 24);
 
-    doc.setFillColor(...C.ivoryBg);
-    doc.setDrawColor(...C.borderWarm);
-    doc.setLineWidth(0.8);
-    doc.roundedRect(marginX, cursorY, contentWidth, boxH, 3, 3, 'FD');
+    const pH = 44 + mLines.length * 11.2 + 5 + dLines.length * 11.2 + 5 + sLines.length * 11.2 + 12;
+    ensureSpace(pH + 9);
+
+    doc.setFillColor(...WHITE);
+    doc.setDrawColor(...BORDER);
+    doc.setLineWidth(0.65);
+    doc.roundedRect(margin, y, contentWidth, pH, 4, 4, 'FD');
+    doc.setFillColor(...p.accent);
+    doc.rect(margin, y, 4.5, pH, 'F');
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8.8);
-    doc.setTextColor(...C.gold);
-    doc.text(item.phase, marginX + 11, cursorY + 15);
+    doc.setFontSize(7.4);
+    doc.setTextColor(...p.accent);
+    doc.text(sanitizePdfText(p.phase), margin + 13, y + 14);
 
     doc.setFont('helvetica', 'bold');
-    doc.setFontSize(8);
-    doc.setTextColor(...C.inkPrimary);
-    doc.text(item.deliverable, marginX + 11, cursorY + 27);
+    doc.setFontSize(7.2);
+    doc.setTextColor(...GOLD);
+    doc.text(sanitizePdfText(`SUB-LENSES: ${p.subLenses}`), pageWidth - margin - 11, y + 14, {
+      align: 'right',
+    });
 
+    doc.setFont('times', 'bold');
+    doc.setFontSize(11.5);
+    doc.setTextColor(...NAVY);
+    doc.text(sanitizePdfText(p.title), margin + 13, y + 29);
+
+    doc.setDrawColor(235, 230, 220);
+    doc.setLineWidth(0.45);
+    doc.line(margin + 13, y + 35, pageWidth - margin - 11, y + 35);
+
+    let py = y + 47;
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(8.6);
-    doc.setTextColor(...C.inkBody);
-    doc.text(dLines, marginX + 11, cursorY + 40);
+    doc.setFontSize(8.2);
+    doc.setTextColor(...INK);
+    doc.text(mLines, margin + 13, py);
+    py += mLines.length * 11.2 + 5;
 
-    cursorY += boxH + 7;
+    doc.setTextColor(...NAVY_MID);
+    doc.text(dLines, margin + 13, py);
+    py += dLines.length * 11.2 + 5;
+
+    doc.setFont('helvetica', 'bold');
+    doc.setTextColor(...EMERALD);
+    doc.text(sLines, margin + 13, py);
+
+    y += pH + 9;
   });
 
-  cursorY += 8;
+  // FUTURE-PACING SNAPSHOT: WHAT YOUR WEEK FEELS LIKE AT DAY 30, 60, AND 90
+  ensureSpace(125);
+  y += 4;
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(9.2);
+  doc.setTextColor(...NAVY);
+  doc.text('Future-Pacing Snapshot: What Your Operating Week Feels Like Ahead', margin, y);
+  y += 10;
 
-  // ============================================================================
-  // SECTION 6: TRANSPARENT ONBOARDING PATHWAYS & URGENCY PROTOCOL
-  // ============================================================================
-  drawSectionEyebrow(
-    'SECTION 05  |  TRANSPARENT ENGAGEMENT PATHWAYS & NEXT 72 HOURS',
-    'How to Start Immediately - Fixed Scope, Zero Ambiguity'
-  );
-
-  const pathways = [
+  const fpItems = [
     {
-      name: 'Track 01: Mandate Forensic Diagnostic (14 Days) - Solo Founder or 3+ Senior Leaders',
-      desc: `Full single payment (no instalments). Solo Founder / CEO: ${formatExactInrPdf(
-        SOLO_DIAGNOSTIC_INR
-      )} ex-GST. Group CXO Analysis (3+ senior leaders together): ${formatExactInrPdf(
-        GROUP_DIAGNOSTIC_INR
-      )} ex-GST. Delivers an exact bottleneck map, 90-day fix plan, and closed-door debrief with Suchita Sancheti.`,
+      day: 'DAY 30',
+      headline: 'Calm Clarity Returns',
+      body: 'Written authority bands and AI judgment standards are live. Your inbox is noticeably quieter, routine approvals stop landing on your desk, and 6-8 hrs/wk return immediately.',
     },
     {
-      name: `Track 02: 90-Day Operating Architecture Embedding - ${formatExactInrPdf(
-        EMBEDDING_90_DAY_INR
-      )} ex-GST`,
-      desc: '0% instalments available: 3 monthly instalments (INR 94884 + INR 94883 x 2), 2 bi-monthly split (INR 142325 x 2), or 25% kickoff lock (INR 71162.50) + 2 milestones.',
+      day: 'DAY 60',
+      headline: 'Regenerative Momentum',
+      body: '14-day autonomous loops and 72-hour decision SLAs run without your push. Leaders solve cross-functional issues horizontally with peer scorecards and restored trust.',
     },
     {
-      name: `Track 03: Fractional COO & Strategic Retainer - ${formatExactInrPdf(
-        RETAINER_QTR_INR
-      )} / Quarter ex-GST`,
-      desc: '0% instalments available: 3 monthly instalments of INR 68450, 2 bi-monthly split of INR 102675, or 30% quarter lock (INR 61605). Convert to USD/EUR/GBP/AED inside Fee & Scope on our website.',
+      day: 'DAY 90',
+      headline: 'Verified Sovereignty',
+      body: 'Sales pipelines, hiring, and delivery hold steady through a live absence stress-test. You own 100% of the architecture IP and reclaim 15-20+ strategic hours every week.',
     },
   ];
 
-  pathways.forEach((p) => {
-    const pLines = doc.splitTextToSize(p.desc, contentWidth - 20);
-    const rowH = pLines.length * 11.4 + 23;
-    checkPageBreak(rowH + 6);
+  const fpGap = 10;
+  const fpW = (contentWidth - fpGap * 2) / 3;
+  const fpH = 92;
 
-    doc.setFillColor(...C.white);
-    doc.setDrawColor(...C.borderWarm);
-    doc.setLineWidth(0.75);
-    doc.roundedRect(marginX, cursorY, contentWidth, rowH, 2.5, 2.5, 'FD');
+  fpItems.forEach((fp, i) => {
+    const x = margin + i * (fpW + fpGap);
+    doc.setFillColor(...IVORY);
+    doc.setDrawColor(...GOLD);
+    doc.setLineWidth(0.65);
+    doc.roundedRect(x, y, fpW, fpH, 4, 4, 'FD');
+
+    doc.setFillColor(...NAVY);
+    doc.rect(x, y, fpW, 18, 'F');
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.8);
+    doc.setTextColor(...GOLD_LIGHT);
+    doc.text(`${fp.day}  |  ${fp.headline.toUpperCase()}`, x + 8, y + 12);
+
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8);
+    doc.setTextColor(...INK);
+    const fLines = doc.splitTextToSize(sanitizePdfText(fp.body), fpW - 16);
+    doc.text(fLines, x + 8, y + 31);
+  });
+
+  y += fpH + 14;
+
+  // =========================================================================
+  // SECTION 05: TRANSPARENT ONBOARDING PATHWAYS & NEXT 72-HOUR PROTOCOL
+  // =========================================================================
+  addNewPage();
+
+  drawSectionHeader(
+    '05',
+    'Transparent Onboarding Pathways & Next 72-Hour Protocol',
+    'Fixed INR scope, zero hidden hourly billing, 0% instalment flexibility on 90-day and quarterly tracks, and 100% client-owned IP. International clients checkout in USD, EUR, GBP, or AED (0% export GST).'
+  );
+
+  // Personalized Recommendation Banner
+  const recommendedTrack =
+    data.totalScore < 55
+      ? 'RECOMMENDED FOR YOUR SCORE: Start with Track 01 (14-Day Forensic Diagnostic) or move directly into Track 02 (90-Day Operating Architecture Embedding) to stop daily drag fastest.'
+      : data.totalScore < 80
+      ? 'RECOMMENDED FOR YOUR SCORE: Start with Track 01 (14-Day Mandate Forensic Diagnostic - Solo or Group 3+ CXOs) to pinpoint your top two friction domains before 90-day embedding.'
+      : 'RECOMMENDED FOR YOUR SCORE: Track 03 (Quarterly Fractional COO & Strategic Retainer) to safeguard autonomy, AI judgment standards, and board-level succession depth.';
+
+  const recLines = doc.splitTextToSize(sanitizePdfText(recommendedTrack), contentWidth - 24);
+  const recH = 18 + recLines.length * 11.5 + 8;
+
+  doc.setFillColor(...EMERALD_SOFT);
+  doc.setDrawColor(...EMERALD);
+  doc.setLineWidth(0.8);
+  doc.roundedRect(margin, y, contentWidth, recH, 4, 4, 'FD');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.5);
+  doc.setTextColor(...EMERALD);
+  doc.text(recLines, margin + 12, y + 17);
+
+  y += recH + 14;
+
+  // Exact Pricing Catalog Cards (Strictly preserving catalog pricing & instalment terms)
+  const tracks = [
+    {
+      tag: 'TRACK 01  |  14 DAYS  |  SINGLE FULL PAYMENT (NO INSTALMENTS)',
+      name: 'Mandate Forensic Diagnostic (Solo Founder or Group 3+ CXOs)',
+      fee: 'Solo CEO: INR 38450 (ex-GST)   |   Group 3+ CXOs: INR 89450 (ex-GST)',
+      detail:
+        'Full 5-Domain + 6 Sub-Lens Forensic Audit, Margin-Leak Map, Talent vs. Systems Verdict, Written 90-Day Fix Blueprint, Private Executive Debrief with Suchita Sancheti, and direct access to the private Council Chamber.',
+      highlight: data.totalScore >= 55 && data.totalScore < 80,
+    },
+    {
+      tag: 'TRACK 02  |  FLAGSHIP 90-DAY MANDATE  |  0% INSTALMENTS AVAILABLE',
+      name: 'Operating Architecture Embedding (Complete 5-Phase Installation)',
+      fee: 'INR 284650 (ex-GST)  |  3x Monthly (94884 / 94883 / 94883) or 2x 142325 or 25% Lock 71162.50',
+      detail:
+        'Direct principal-led installation by Suchita Sancheti (zero juniors): Written Delegation Charter, AI Judgment Guardrails, 70% Meeting Purge & 14-Day Loops, Weekly Peer Scorecards, Live 30-Day Absence Stress-Test, and 100% IP Handover on Day 90.',
+      highlight: data.totalScore < 55,
+    },
+    {
+      tag: 'TRACK 03  |  QUARTERLY MANDATE  |  0% INSTALMENTS AVAILABLE',
+      name: 'Fractional COO & Strategic Retainer',
+      fee: 'INR 205350 / Quarter (ex-GST)  |  3x Monthly 68450 or 2x 102675 or 30% Lock 61605',
+      detail:
+        'Ongoing Fractional COO counsel with Suchita Sancheti, bi-weekly C-suite scorecard enforcement, 4-hour emergency war-room response guarantee, quarterly succession & continuity audits, CXO hiring calibration, and priority Council Chamber access.',
+      highlight: data.totalScore >= 80,
+    },
+  ];
+
+  tracks.forEach((t) => {
+    const dLines = doc.splitTextToSize(sanitizePdfText(t.detail), contentWidth - 24);
+    const tH = 54 + dLines.length * 11.2 + 10;
+    ensureSpace(tH + 8);
+
+    doc.setFillColor(...(t.highlight ? IVORY : WHITE));
+    doc.setDrawColor(...(t.highlight ? GOLD : BORDER));
+    doc.setLineWidth(t.highlight ? 1.1 : 0.6);
+    doc.roundedRect(margin, y, contentWidth, tH, 4, 4, 'FD');
+
+    doc.setFillColor(...(t.highlight ? GOLD : NAVY));
+    doc.rect(margin, y, 4, tH, 'F');
+
+    doc.setFont('helvetica', 'bold');
+    doc.setFontSize(7.2);
+    doc.setTextColor(...(t.highlight ? GOLD : MUTED));
+    doc.text(sanitizePdfText(t.tag), margin + 13, y + 15);
+
+    doc.setFont('times', 'bold');
+    doc.setFontSize(11.5);
+    doc.setTextColor(...NAVY);
+    doc.text(sanitizePdfText(t.name), margin + 13, y + 30);
 
     doc.setFont('helvetica', 'bold');
     doc.setFontSize(8.3);
-    doc.setTextColor(...C.inkPrimary);
-    doc.text(p.name, marginX + 10, cursorY + 13.5);
+    doc.setTextColor(...EMERALD);
+    doc.text(sanitizePdfText(t.fee), margin + 13, y + 44);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.9);
-    doc.setTextColor(...C.inkBody);
-    doc.text(pLines, marginX + 10, cursorY + 25);
+    doc.setFontSize(8.1);
+    doc.setTextColor(...INK);
+    doc.text(dLines, margin + 13, y + 58);
 
-    cursorY += rowH + 6;
+    y += tH + 8;
   });
 
-  cursorY += 8;
+  // Self-Paced Entry Mention
+  ensureSpace(34);
+  doc.setFont('helvetica', 'italic');
+  doc.setFontSize(8.1);
+  doc.setTextColor(...MUTED);
+  doc.text(
+    sanitizePdfText(
+      'Prefer to test our architecture frameworks first? Deployable Executive Toolkits start at INR 6850 (Complete 3-Toolkit Sovereign Suite: INR 23662.50) at theunboundedleadership.com/shop - 100% credited toward any advisory mandate.'
+    ),
+    margin,
+    y + 8,
+    { maxWidth: contentWidth }
+  );
+  y += 30;
 
-  // Final High-Urgency Executive Call-to-Action Box
-  const recommendedLine = sanitizePdfText(
-    `Recommended Track For Your Score (${payload.totalScore}/100): ${payload.recommendedTrackName} - ${payload.recommendedTrackSummary}`
-  );
-  const urgencyBody = sanitizePdfText(
-    `Why Act Within the Next 72 Hours: Every week you defer this overhaul costs your company ${payload.totalLostHours.toFixed(
-      1
-    )} executive hours and ${formatExactInrPdf(
-      Number((dailyCost * 5).toFixed(2))
-    )} in operational drag. Because Suchita Sancheti leads every diagnostic and 90-day embedding directly with zero junior handoffs, active mandate slots per quarter are strictly limited. Lock your confidential 20-minute Executive Briefing now while your diagnostic numbers are fresh.`
-  );
-  const stepLines = [
-    'Step 1 (Today): Reserve your 20-min Confidential Review at theunboundedleadership.com/booking',
-    'Step 2 (Within 72 Hrs): Select Track 01 (Solo or 3+ Leaders), Track 02 (90-Day Build), or Track 03 (Retainer)',
-    'Step 3 (Week 1): Execute Chatham House NDA and launch your Forensic Operating Audit',
+  // NEXT 72-HOUR DECISION PROTOCOL & DIRECT EXECUTIVE DESK
+  ensureSpace(168);
+
+  doc.setFillColor(...NAVY);
+  doc.roundedRect(margin, y, contentWidth, 152, 5, 5, 'F');
+  doc.setFillColor(...GOLD_LIGHT);
+  doc.rect(margin, y, contentWidth, 3.5, 'F');
+
+  doc.setFont('helvetica', 'bold');
+  doc.setFontSize(8.5);
+  doc.setTextColor(...GOLD_LIGHT);
+  doc.text('YOUR NEXT 72-HOUR DECISION PROTOCOL  |  CHATHAM HOUSE CONFIDENTIAL', margin + 16, y + 22);
+
+  doc.setFont('times', 'bold');
+  doc.setFontSize(14);
+  doc.setTextColor(...WHITE);
+  doc.text('Turn This Diagnostic Into Measured Relief This Week', margin + 16, y + 41);
+
+  const steps = [
+    'Step 1 (Today): Share Section 01 and Section 02 with one trusted co-founder or senior leader to align on your top two friction domains.',
+    'Step 2 (Within 48 Hours): Book your private 20-minute Executive Debrief directly with Founder Suchita Sancheti - zero pitch deck, pure clarity on your numbers.',
+    'Step 3 (Within 72 Hours): Lock your quarterly Track 01 (14-Day Forensic Diagnostic) or Track 02 (90-Day Embedding) start window while principal-led capacity is open.',
   ];
 
-  const recLines = doc.splitTextToSize(recommendedLine, contentWidth - 26);
-  const urgLines = doc.splitTextToSize(urgencyBody, contentWidth - 26);
-  const ctaBoxH =
-    34 + recLines.length * 12 + urgLines.length * 12 + stepLines.length * 13.5 + 42;
-  checkPageBreak(ctaBoxH + 14);
-
-  doc.setFillColor(...C.inkDark);
-  doc.setDrawColor(...C.goldBright);
-  doc.setLineWidth(1.6);
-  doc.roundedRect(marginX, cursorY, contentWidth, ctaBoxH, 4, 4, 'FD');
-
-  let ctaY = cursorY + 19;
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(9.2);
-  doc.setTextColor(...C.goldBright);
-  doc.text('IMMEDIATE EXECUTIVE ACTION PROTOCOL', marginX + 13, ctaY);
-  ctaY += 15;
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8.7);
-  doc.setTextColor(...C.white);
-  doc.text(recLines, marginX + 13, ctaY);
-  ctaY += recLines.length * 12 + 7;
-
-  doc.setFont('helvetica', 'normal');
-  doc.setFontSize(8.5);
-  doc.setTextColor(236, 228, 210);
-  doc.text(urgLines, marginX + 13, ctaY);
-  ctaY += urgLines.length * 12 + 10;
-
-  doc.setFont('helvetica', 'bold');
-  doc.setFontSize(8.3);
-  doc.setTextColor(...C.goldBright);
-  stepLines.forEach((line) => {
-    doc.text(line, marginX + 13, ctaY);
-    ctaY += 13.5;
+  let sy = y + 58;
+  steps.forEach((st) => {
+    const sLines = doc.splitTextToSize(sanitizePdfText(st), contentWidth - 32);
+    doc.setFont('helvetica', 'normal');
+    doc.setFontSize(8.3);
+    doc.setTextColor(225, 232, 242);
+    doc.text(sLines, margin + 16, sy);
+    sy += sLines.length * 11.2 + 4;
   });
 
-  ctaY += 6;
-  doc.setDrawColor(75, 72, 62);
-  doc.setLineWidth(0.7);
-  doc.line(marginX + 13, ctaY, pageWidth - marginX - 13, ctaY);
-  ctaY += 14;
+  doc.setDrawColor(62, 82, 110);
+  doc.setLineWidth(0.6);
+  doc.line(margin + 16, y + 123, pageWidth - margin - 16, y + 123);
 
   doc.setFont('helvetica', 'bold');
   doc.setFontSize(8.2);
-  doc.setTextColor(...C.white);
+  doc.setTextColor(...GOLD_LIGHT);
   doc.text(
-    'Direct Advisory Desk: suchita@theunboundedleadership.com  |  +91 9325346704  |  theunboundedleadership.com/services',
-    marginX + 13,
-    ctaY
+    'BOOK PRIVATE DEBRIEF: https://theunboundedleadership.com/booking   |   DIRECT: +91 9325346704   |   suchita@theunboundedleadership.com',
+    margin + 16,
+    y + 139
   );
 
-  // Page footer on all pages
+  // =========================================================================
+  // UNIFORM FOOTERS ON ALL PAGES
+  // =========================================================================
   const totalPages = doc.getNumberOfPages();
-  for (let i = 1; i <= totalPages; i++) {
-    doc.setPage(i);
-    doc.setDrawColor(...C.borderWarm);
+  for (let p = 1; p <= totalPages; p++) {
+    doc.setPage(p);
+    doc.setDrawColor(...BORDER);
     doc.setLineWidth(0.5);
-    doc.line(marginX, pageHeight - 34, pageWidth - marginX, pageHeight - 34);
+    doc.line(margin, pageHeight - 36, pageWidth - margin, pageHeight - 36);
 
     doc.setFont('helvetica', 'normal');
-    doc.setFontSize(7.6);
-    doc.setTextColor(...C.inkMuted);
+    doc.setFontSize(7.5);
+    doc.setTextColor(...MUTED);
     doc.text(
-      'The Unbounded Leadership Co.  |  Confidential Executive Assessment Report (Chatham House Rules)',
-      marginX,
-      pageHeight - 21
+      sanitizePdfText(
+        `The Unbounded Leadership Co.  |  Suchita Sancheti  |  Confidential Executive Brief (${reportRef})`
+      ),
+      margin,
+      pageHeight - 23
     );
-    doc.text(`Page ${i} of ${totalPages}`, pageWidth - marginX, pageHeight - 21, {
-      align: 'right',
-    });
+    doc.text(
+      `Page ${p} of ${totalPages}  |  theunboundedleadership.com`,
+      pageWidth - margin,
+      pageHeight - 23,
+      { align: 'right' }
+    );
   }
 
-  doc.save('TULC-Founder-Bottleneck-90-Day-Report.pdf');
+  const safeSlug = (data.companyName || data.executiveName || 'Executive')
+    .replace(/[^a-zA-Z0-9]+/g, '-')
+    .replace(/^-+|-+$/g, '')
+    .slice(0, 32);
+
+  doc.save(`TULC-90-Day-Executive-Architecture-Report-${safeSlug || 'Brief'}.pdf`);
 }
+
+export function downloadAssessmentPdfReport(input: DownloadAssessmentPdfInput): void {
+  const allDomains: PdfDomainBreakdown[] = input.domainResults.map((d) => ({
+    domain: d.domainName,
+    score: d.score,
+    maxScore: d.maxScore,
+    lostHours: d.lostHours,
+    annualCost: d.delayCost,
+    selectedLabel: d.selectedLabel,
+  }));
+
+  const weakestDomains = allDomains.filter((d) =>
+    input.weakestDomains.includes(d.domain)
+  );
+
+  generateAssessmentPdf({
+    executiveName: input.executiveName,
+    companyName: input.companyName,
+    executiveEmail: input.executiveEmail,
+    totalScore: input.totalScore,
+    statusTitle: input.statusLabel,
+    verdictHeadline: input.verdictHeadline,
+    totalLostHours: input.totalLostHours,
+    totalTimeCost: input.totalTimeCost,
+    totalDragCost: input.totalDragCost,
+    totalDelayCost: input.totalDelayCost,
+    weakestDomains: weakestDomains.length > 0 ? weakestDomains : allDomains.slice(0, 2),
+    allDomains,
+  });
+}
+

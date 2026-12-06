@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 
 export const SITE_URL = 'https://theunboundedleadership.com';
 export const DEFAULT_IMAGE = `${SITE_URL}/assets/tulc-gold-navy-crest.jpg`;
-export const LAST_MODIFIED_ISO = '2026-12-04T00:00:00+00:00';
+export const LAST_MODIFIED_ISO = '2026-12-06T00:00:00+00:00';
 
 function escapeHtml(str) {
   return String(str || '')
@@ -33,37 +33,41 @@ export function loadLiveBlogPosts() {
     const require = createRequire(import.meta.url);
     const ts = require('typescript');
 
-    const insightsPath = path.resolve('src/data/blogInsights.ts');
-    const blogDataPath = path.resolve('src/data/blogData.ts');
-
-    const insightsSrc = fs.readFileSync(insightsPath, 'utf8');
-    const blogSrc = fs.readFileSync(blogDataPath, 'utf8');
-
-    const insightsJs = ts.transpileModule(insightsSrc, {
-      compilerOptions: {
-        module: ts.ModuleKind.CommonJS,
-        target: ts.ScriptTarget.ES2020,
-      },
-    }).outputText;
-
-    const blogJs = ts.transpileModule(blogSrc, {
-      compilerOptions: {
-        module: ts.ModuleKind.CommonJS,
-        target: ts.ScriptTarget.ES2020,
-      },
-    }).outputText;
-
-    const insightsMod = { exports: {} };
-    new Function('exports', 'module', insightsJs)(insightsMod.exports, insightsMod);
-
-    const blogMod = { exports: {} };
-    const customRequire = (specifier) => {
-      if (specifier === './blogInsights') return insightsMod.exports;
-      throw new Error(`Unexpected import in blogData.ts: ${specifier}`);
+    const transpileFile = (relPath) => {
+      const fullPath = path.resolve(relPath);
+      const src = fs.readFileSync(fullPath, 'utf8');
+      return ts.transpileModule(src, {
+        compilerOptions: {
+          module: ts.ModuleKind.CommonJS,
+          target: ts.ScriptTarget.ES2020,
+        },
+      }).outputText;
     };
-    new Function('exports', 'require', 'module', blogJs)(blogMod.exports, customRequire, blogMod);
 
-    cachedBlogPosts = Array.isArray(blogMod.exports.BLOG_POSTS) ? blogMod.exports.BLOG_POSTS : [];
+    const runMod = (jsCode, reqFn) => {
+      const mod = { exports: {} };
+      new Function('exports', 'require', 'module', jsCode)(mod.exports, reqFn, mod);
+      return mod.exports;
+    };
+
+    const insightsExports = runMod(transpileFile('src/data/blogInsights.ts'), () => {
+      throw new Error('Unexpected import in blogInsights.ts');
+    });
+    const part1Exports = runMod(transpileFile('src/data/dispatchesPart1.ts'), () => {
+      throw new Error('Unexpected import in dispatchesPart1.ts');
+    });
+    const part2Exports = runMod(transpileFile('src/data/dispatchesPart2.ts'), () => {
+      throw new Error('Unexpected import in dispatchesPart2.ts');
+    });
+
+    const blogExports = runMod(transpileFile('src/data/blogData.ts'), (specifier) => {
+      if (specifier === './blogInsights') return insightsExports;
+      if (specifier === './dispatchesPart1') return part1Exports;
+      if (specifier === './dispatchesPart2') return part2Exports;
+      throw new Error(`Unexpected import in blogData.ts: ${specifier}`);
+    });
+
+    cachedBlogPosts = Array.isArray(blogExports.BLOG_POSTS) ? blogExports.BLOG_POSTS : [];
     return cachedBlogPosts;
   } catch (err) {
     console.warn('[SEO_PRERENDER_WARN] Failed to load live blogData.ts:', err.message);
@@ -282,69 +286,71 @@ export function getCanonicalRoutes() {
       name: '60-Second Executive Dependency Assessment',
       title: '60-Second Executive Dependency Assessment | The Unbounded Leadership Co.',
       description:
-        'Take the free 60-second Executive Dependency Assessment by Suchita Sancheti. Score autonomy 0-100 across 5 domains, quantify weekly lost hours & INR execution drag, and download your 4-page 90-day PDF Executive Report.',
+        'Take the free 60-second Executive Dependency Assessment by Suchita Sancheti. Score autonomy 0-100 across 5 domains and today\'s 6 leadership realities (AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed), quantify daily & annual INR cost of inaction, and download your expanded 5-phase 90-day Executive Architecture PDF report.',
       keywords:
-        'founder dependency assessment, executive autonomy test, CEO bottleneck audit, 60-second leadership assessment, 90-day roadmap PDF, Suchita Sancheti',
+        'founder dependency assessment, executive autonomy test, CEO bottleneck audit, AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed, 60-second leadership assessment, 90-day roadmap PDF, Suchita Sancheti',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Free Executive Diagnostic · Instant 0–100 Score · 4-Page PDF Report</p>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Free Executive Diagnostic · Instant 0–100 Score · Expanded 5-Phase 90-Day PDF Report</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">60-Second Executive Dependency Assessment</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.25rem;">
-            Measure how much of your company's daily execution still routes through the founder's desk. Complete 5 focused executive questions (randomized answer ordering to prevent bias) in under 60 seconds to receive your 0–100 Executive Autonomy Score, estimated weekly hours lost to routine escalations, annual INR execution drag (modeled at ₹5429.15/hr executive opportunity cost across 48 operating weeks), and a tailored downloadable 4-page PDF Executive Report.
+            Measure how much of your company's daily execution still routes through the founder's desk — covering today's six leadership realities (<strong>AI judgment</strong>, <strong>influence without rank</strong>, <strong>quiet burnout</strong>, <strong>fragile trust</strong>, <strong>stalled pipelines</strong>, and <strong>regenerative speed</strong>) inside five crisp domains without bloating diagnostic clarity. Complete 5 focused questions in under 60 seconds to receive your 0–100 Executive Autonomy Score, daily/monthly/quarterly/annual cost of inaction in INR (modeled at ₹5429.15/hr across 48 operating weeks), and a tailored downloadable multi-page Executive Architecture PDF Report.
           </p>
 
-          <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">5-Domain Executive Scoring Rubric &amp; Financial Drag Model</h2>
+          <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">5-Domain + 6 Contemporary Sub-Lens Scoring Rubric</h2>
           <table style="width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; text-align: left;">
-            <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">The five operational domains scored in the 60-Second Executive Dependency Assessment.</caption>
+            <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">The five operational domains and six contemporary leadership sub-lenses scored in the 60-Second Executive Dependency Assessment.</caption>
             <thead>
               <tr style="border-bottom: 2px solid #0f1c2e; background: #f0eade;">
-                <th scope="col" style="padding: 0.65rem;">Domain</th>
+                <th scope="col" style="padding: 0.65rem;">Domain &amp; Contemporary Sub-Lens</th>
                 <th scope="col" style="padding: 0.65rem;">Diagnostic Focus</th>
-                <th scope="col" style="padding: 0.65rem;">High-Risk Bottleneck Signal</th>
+                <th scope="col" style="padding: 0.65rem;">What We See Today</th>
                 <th scope="col" style="padding: 0.65rem;">Autonomous Benchmark</th>
               </tr>
             </thead>
             <tbody>
               <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">01 · Executive Focus</th>
-                <td style="padding: 0.65rem;">Founder calendar sovereignty &amp; strategic vs. tactical time</td>
-                <td style="padding: 0.65rem;">60%+ of calendar consumed by routine approvals &amp; firefighting</td>
+                <th scope="row" style="padding: 0.65rem;">01 · Executive Focus<br/><small>Sub-Lens: Quiet Burnout</small></th>
+                <td style="padding: 0.65rem;">Founder calendar sovereignty &amp; cognitive clarity</td>
+                <td style="padding: 0.65rem;">Constant pings &amp; routine approvals creating quiet burnout</td>
                 <td style="padding: 0.65rem;">15–20+ strategic hours reclaimed weekly</td>
               </tr>
               <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">02 · Delegation Fidelity</th>
-                <td style="padding: 0.65rem;">Written capital &amp; decision thresholds vs. verbal sign-offs</td>
-                <td style="padding: 0.65rem;">Managers escalate minor expenses and rework lands on CEO</td>
-                <td style="padding: 0.65rem;">Written ₹425000–₹4225000+ authority matrices</td>
+                <th scope="row" style="padding: 0.65rem;">02 · Delegation Fidelity<br/><small>Sub-Lens: AI Judgment</small></th>
+                <td style="padding: 0.65rem;">Written authority bands &amp; AI judgment review guardrails</td>
+                <td style="padding: 0.65rem;">Managers escalate minor calls or submit AI drafts needing founder rework</td>
+                <td style="padding: 0.65rem;">Written ₹425000–₹4225000+ authority matrices &amp; AI guardrails</td>
               </tr>
               <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">03 · Decision Speed</th>
-                <td style="padding: 0.65rem;">Cycle time from issue identification to owned execution</td>
-                <td style="padding: 0.65rem;">3–6 week consensus committee drift &amp; status sync loops</td>
-                <td style="padding: 0.65rem;">72-hour decision SLAs &amp; 14-day autonomous sprints</td>
+                <th scope="row" style="padding: 0.65rem;">03 · Decision Speed<br/><small>Sub-Lens: Regenerative Speed</small></th>
+                <td style="padding: 0.65rem;">Cycle time from issue identification to sustainable execution</td>
+                <td style="padding: 0.65rem;">3–6 week consensus committee drift &amp; frantic meeting overload</td>
+                <td style="padding: 0.65rem;">72-hour decision SLAs &amp; regenerative 14-day autonomous loops</td>
               </tr>
               <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">04 · Peer Accountability</th>
-                <td style="padding: 0.65rem;">Horizontal C-suite ownership without CEO mediation</td>
-                <td style="padding: 0.65rem;">Department heads escalate peer friction directly to founder</td>
-                <td style="padding: 0.65rem;">Weekly peer scorecards &amp; horizontal standard enforcement</td>
+                <th scope="row" style="padding: 0.65rem;">04 · Peer Accountability<br/><small>Sub-Lens: Influence Without Rank &amp; Fragile Trust</small></th>
+                <td style="padding: 0.65rem;">Horizontal C-suite alignment without CEO rank mediation</td>
+                <td style="padding: 0.65rem;">Fragile trust drives turf protection &amp; upward escalations</td>
+                <td style="padding: 0.65rem;">Weekly peer scorecards &amp; horizontal handoff covenants</td>
               </tr>
               <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">05 · Business Independence</th>
-                <td style="padding: 0.65rem;">Enterprise resilience during extended founder absence</td>
-                <td style="padding: 0.65rem;">Pipeline, hiring, and delivery stall within 72 hours of absence</td>
-                <td style="padding: 0.65rem;">Validated 30-day live founder absence stress-test</td>
+                <th scope="row" style="padding: 0.65rem;">05 · Business Independence<br/><small>Sub-Lens: Stalled Pipelines</small></th>
+                <td style="padding: 0.65rem;">Commercial pipeline, hiring &amp; delivery continuity during absence</td>
+                <td style="padding: 0.65rem;">Stalled pipelines, paused hires, and halted approvals when founder travels</td>
+                <td style="padding: 0.65rem;">Validated live 30-day founder absence stress-test</td>
               </tr>
             </tbody>
           </table>
 
-          <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">Generated 90-Day Architectural Fix Roadmap</h2>
+          <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">Expanded 5-Phase 90-Day Architectural Fix Roadmap (Included in PDF)</h2>
           <ol style="padding-left: 1.5rem; margin-bottom: 1.5rem;">
-            <li><strong>Phase 1 (Days 1–30 · Stabilize &amp; Reclaim Time):</strong> Audit approval queues, deploy written ₹425000+ signing thresholds, and stop upward tactical escalations.</li>
-            <li><strong>Phase 2 (Days 31–60 · Install Decision Architecture):</strong> Replace status syncs with 14-day autonomous execution sprints and enforced 72-hour decision SLAs.</li>
-            <li><strong>Phase 3 (Days 61–90 · Independent Execution &amp; Clean Exit):</strong> Activate C-suite peer accountability scorecards, execute the live 30-day founder absence validation test, and hand over 100% IP ownership on Day 90.</li>
+            <li><strong>Phase 0 (Weeks 1–2 · Days 1–14):</strong> Forensic Operating Audit &amp; Immediate Calendar Relief — trace live approval queues, ease quiet burnout, and offload Tier-1 routine sign-offs to reclaim 4–6 hrs/wk inside 14 days.</li>
+            <li><strong>Phase 1 (Weeks 3–4 · Days 15–30):</strong> Written Authority Matrix &amp; AI Judgment Guardrails — deploy ₹425000–₹4225000+ decision limits and written AI-era review standards to eliminate rework.</li>
+            <li><strong>Phase 2 (Weeks 5–7 · Days 31–50):</strong> Regenerative Speed, Meeting Purge &amp; 14-Day Autonomous Loops — retire up to 70% of status meetings and lock 72-hour decision SLAs without exhaustion.</li>
+            <li><strong>Phase 3 (Weeks 8–10 · Days 51–72):</strong> Influence Without Rank, Fragile Trust Repair &amp; Peer Scorecards — establish weekly C-suite peer scorecards and horizontal handoff agreements.</li>
+            <li><strong>Phase 4 (Weeks 11–12 · Days 73–90):</strong> Stalled Pipeline Independence, Live Absence Stress-Test &amp; 100% IP Handover — validate revenue, hiring, and delivery continuity live and exit cleanly on Day 90.</li>
           </ol>
           <p>
             Ready for a full leadership team forensic audit? Explore <a href="/services">Track 01 · Mandate Forensic Diagnostic</a> (Solo CEO ₹38450 | Group 3+ CXOs ₹89450, including Council Chamber access) or inspect the <a href="/domains">5-Domain Operating Model</a>.
@@ -361,7 +367,7 @@ export function getCanonicalRoutes() {
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'All',
             description:
-              'Free 5-domain founder dependency audit that scores executive autonomy from 0 to 100, quantifies weekly lost hours and annual INR execution drag (₹5429.15/hr × 48 weeks), and exports a downloadable 4-page 90-day PDF Executive Report.',
+              'Free 5-domain founder dependency audit covering today\'s 6 leadership realities (AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed). Scores executive autonomy 0 to 100, quantifies daily/monthly/quarterly/annual INR cost of inaction, and exports an expanded 5-phase 90-day Executive Architecture PDF report.',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
             provider: { '@id': `${SITE_URL}/#organization` },
           },
@@ -374,27 +380,27 @@ export function getCanonicalRoutes() {
       name: '5-Domain Executive Operating Model',
       title: 'The 5-Domain Executive Operating Model | The Unbounded Leadership Co.',
       description:
-        'Explore the 5 operational domains — Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence — used to eliminate founder dependency in 90 days.',
+        'Explore the 5 operational domains and today\'s 6 contemporary leadership sub-lenses — AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, and regenerative speed — installed in 90 days.',
       keywords:
-        '5-domain operating model, executive operating system, decision rights framework, delegation fidelity, peer accountability, business independence, leadership architecture',
+        '5-domain operating model, executive operating system, AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed, decision rights framework, delegation fidelity, peer accountability, business independence, leadership architecture',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Proprietary Operating Architecture</p>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Proprietary Operating Architecture · 5 Domains + 6 Contemporary Sub-Lenses</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">The 5-Domain Executive Operating Model</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            When scaling companies stall, the root cause is rarely strategy or talent — it is operating architecture. The Unbounded Leadership Co. re-engineers five structural domains in 90 days so senior leaders execute with clarity, speed, and full ownership.
+            When scaling companies stall, the root cause is rarely strategy or talent — it is operating architecture. The Unbounded Leadership Co. covers today's six leadership realities (<strong>AI judgment</strong>, <strong>influence without rank</strong>, <strong>quiet burnout</strong>, <strong>fragile trust</strong>, <strong>stalled pipelines</strong>, and <strong>regenerative speed</strong>) inside five crisp structural domains without losing diagnostic depth or bloating your operating rhythm.
           </p>
           <ol style="padding-left: 1.5rem;">
-            <li style="margin-bottom: 1rem;"><h2>1. Executive Focus</h2><p>Eliminates daily firefighting and approval queues so founders reclaim 15+ strategic hours every week.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>2. Delegation Fidelity</h2><p>Replaces verbal delegation with written ₹425000–₹4225000+ authority limits and quality gates for zero founder rework.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>3. Decision Speed</h2><p>Installs single-threaded ownership, 72-hour decision SLAs, and 14-day autonomous execution sprints.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>4. Peer Accountability</h2><p>Establishes weekly leadership scorecards and peer reviews so missed commitments are resolved across the C-suite without CEO mediation.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>5. Business Independence</h2><p>Stress-tests sales, hiring, and client delivery through a live 30-day founder absence validation protocol.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>1. Executive Focus — Sub-Lens: Quiet Burnout &amp; Cognitive Clarity</h2><p>Eliminates daily firefighting, constant interruptions, and quiet burnout so founders reclaim 15–20+ strategic hours every week.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>2. Delegation Fidelity — Sub-Lens: AI Judgment &amp; Written Authority</h2><p>Replaces verbal delegation with written ₹425000–₹4225000+ authority limits and explicit AI judgment guardrails for zero founder rework.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>3. Decision Speed — Sub-Lens: Regenerative Speed &amp; 72-Hour Velocity</h2><p>Installs single-threaded ownership, 72-hour decision SLAs, and sustainable 14-day autonomous loops that replace frantic meeting overload with regenerative speed.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>4. Peer Accountability — Sub-Lens: Influence Without Rank &amp; Fragile Trust Repair</h2><p>Establishes weekly leadership scorecards and cross-functional handoff covenants so peers exercise influence without rank and repair fragile trust without CEO mediation.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>5. Business Independence — Sub-Lens: Stalled Pipelines &amp; Sovereign Continuity</h2><p>Eliminates stalled pipelines during executive travel and validates sales, hiring, and client delivery through a live 30-day founder absence stress-test.</p></li>
           </ol>
           <p style="margin-top: 1.5rem;">
-            Benchmark your company across all five domains in 60 seconds on our <a href="/assessment">Free Executive Assessment</a> or review <a href="/services">90-Day Embedding &amp; Fractional COO tracks</a>.
+            Benchmark your company across all five domains and six leadership realities in 60 seconds on our <a href="/assessment">Free Executive Assessment</a> or review <a href="/services">90-Day Embedding &amp; Fractional COO tracks</a>.
           </p>
         </article>
       `),
@@ -406,7 +412,7 @@ export function getCanonicalRoutes() {
             name: 'The 5-Domain Executive Operating Model',
             url: `${SITE_URL}/domains`,
             description:
-              'The 5-domain leadership architecture methodology developed by Suchita Sancheti to decouple founder bottlenecks in 90 days.',
+              'The 5-domain leadership architecture methodology developed by Suchita Sancheti covering AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, and regenerative speed.',
           },
           buildBreadcrumbSchema('/domains', '5-Domain Operating Model'),
         ],
@@ -1010,10 +1016,18 @@ export function getCanonicalRoutes() {
     const conversationalLetterHtml = post.conversationalLetter
       ? `
           <section style="margin: 1.5rem 0; padding: 1.25rem; background: #0c0d14; color: #f4ecd8; border-left: 4px solid #d4af37;">
-            <h2 style="font-size: 1.1rem; color: #ebd071; margin: 0 0 0.5rem 0;">A 1-on-1 Note from Suchita Sancheti</h2>
-            <p style="font-style: italic; font-weight: bold; margin: 0 0 0.5rem 0;">"${escapeHtml(post.conversationalLetter.salutation)}"</p>
+            <h2 style="font-size: 1.15rem; color: #ebd071; margin: 0 0 0.5rem 0;">Start With Why · ${escapeHtml(post.conversationalLetter.salutation)}</h2>
             <p style="margin: 0 0 0.5rem 0;">${escapeHtml(post.conversationalLetter.openingScene)}</p>
             <p style="margin: 0; font-style: italic; color: #f3e5ab;">${escapeHtml(post.conversationalLetter.heartfeltValidation)}</p>
+          </section>`
+      : '';
+
+    const researchCitationHtml = post.researchCitation
+      ? `
+          <section style="margin: 1.5rem 0; padding: 1.15rem; background: #edf6f2; color: #0e221d; border-left: 4px solid #0e5a46;">
+            <h2 style="font-size: 1.1rem; color: #0e5a46; margin: 0 0 0.35rem 0;">Verified Research Foundation · ${escapeHtml(post.researchCitation.source)}</h2>
+            <p style="margin: 0 0 0.35rem 0; font-size: 0.9rem;"><strong>Study:</strong> ${escapeHtml(post.researchCitation.paper)}</p>
+            <p style="margin: 0; font-weight: bold;">${escapeHtml(post.researchCitation.finding)}</p>
           </section>`
       : '';
 
@@ -1024,17 +1038,6 @@ export function getCanonicalRoutes() {
             <h2 style="font-size: 1.45rem; font-weight: bold; margin-bottom: 0.5rem;">${escapeHtml(sec.heading)}</h2>
             ${sec.subheading ? `<h3 style="font-size: 1rem; color: #9d7b38; margin-bottom: 0.5rem;">${escapeHtml(sec.subheading)}</h3>` : ''}
             ${(sec.content || []).map((p) => `<p style="margin-bottom: 0.85rem;">${escapeHtml(stripInlineMarkdown(p))}</p>`).join('')}
-            ${
-              sec.executiveFramework
-                ? `
-            <aside style="margin-top: 1rem; padding: 1rem; background: #0f1c2e; color: #f8f6f0; border-left: 4px solid #d4af37;">
-              <h4 style="margin: 0 0 0.5rem 0; color: #ebd071;">Executive In-Camera Case Analysis</h4>
-              <p style="margin: 0 0 0.5rem 0;"><strong>The Operational Tension:</strong> "${escapeHtml(sec.executiveFramework.problemStory)}"</p>
-              <p style="margin: 0 0 0.5rem 0;"><strong>Compounding Toll on Enterprise Valuation:</strong> ${escapeHtml(sec.executiveFramework.affects)}</p>
-              <p style="margin: 0;"><strong>The Sovereign Remedy:</strong> ${escapeHtml(sec.executiveFramework.solution)}</p>
-            </aside>`
-                : ''
-            }
           </section>`
       )
       .join('');
@@ -1042,38 +1045,49 @@ export function getCanonicalRoutes() {
     const problemMythHtml =
       post.problemDirectCallout || post.mythBusted
         ? `
-          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #faf3e8; border-left: 4px solid #b45309;">
+          <section style="margin-top: 1.5rem; padding: 1.25rem; background: #faf6ee; border-left: 4px solid #8c6723;">
             ${
               post.problemDirectCallout
-                ? `<h2 style="font-size: 1.25rem; margin-top: 0;">The Unvarnished Problem (Direct Boardroom Diagnosis)</h2>
+                ? `<h2 style="font-size: 1.2rem; margin-top: 0; color: #684d17;">Why This Pattern Emerges Naturally</h2>
             <p>${escapeHtml(post.problemDirectCallout)}</p>`
                 : ''
             }
             ${
               post.mythBusted
-                ? `<p style="margin-bottom: 0;"><strong>Myth Busted:</strong> ${escapeHtml(post.mythBusted)}</p>`
+                ? `<p style="margin-bottom: 0;"><strong>An Assumption Worth Questioning:</strong> ${escapeHtml(post.mythBusted)}</p>`
                 : ''
             }
           </section>`
         : '';
 
+    const paraStoryHtml = post.paraStory
+      ? `
+          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #0f1c2e; color: #f8f6f0; border: 1px solid #d4af37;">
+            <h2 style="font-size: 1.25rem; color: #ebd071; margin-top: 0;">Real-World Story · The PARA Framework</h2>
+            <p style="margin: 0 0 0.5rem 0;"><strong>Point:</strong> ${escapeHtml(post.paraStory.point)}</p>
+            <p style="margin: 0 0 0.5rem 0;"><strong>Action:</strong> ${escapeHtml(post.paraStory.action)}</p>
+            <p style="margin: 0 0 0.5rem 0;"><strong>Result:</strong> ${escapeHtml(post.paraStory.result)}</p>
+            <p style="margin: 0; font-style: italic; color: #f3e5ab;"><strong>Ask:</strong> ${escapeHtml(post.paraStory.ask)}</p>
+          </section>`
+      : '';
+
     const threeStepHtml = post.threeStepSolution
       ? `
           <section class="article-how-to" style="margin-top: 1.75rem; padding: 1.25rem; background: #fcfbf8; color: #17181c; border-top: 4px solid #0e221d; border: 1px solid #d8cebe;">
-            <h2 style="font-size: 1.35rem; color: #0f1c2e; margin-top: 0;">How You Can Solve This Yourself — Starting This Week (3-Step Self-Implementation Playbook)</h2>
-            <p style="margin-bottom: 1rem;">You do not need a massive reorganization to break this pattern. Most leadership teams can reclaim momentum in 14 days by putting these three practical shifts into writing together:</p>
+            <h2 style="font-size: 1.35rem; color: #0f1c2e; margin-top: 0;">${escapeHtml(post.powerOfThreeTitle || 'The Power of 3 · Practical Guide')}</h2>
+            <p style="margin-bottom: 1rem;">Small, kind adjustments create lasting relief. Try these three practical steps with your team this week.</p>
             <ol style="padding-left: 1.5rem; margin-bottom: 0;">
               <li style="margin-bottom: 0.75rem;">
                 <strong>${escapeHtml(post.threeStepSolution.step1.title)}:</strong> ${escapeHtml(post.threeStepSolution.step1.action)}
-                <br /><em>What You Walk Away With:</em> ${escapeHtml(post.threeStepSolution.step1.deliverable)}
+                <br /><em>What You Gain:</em> ${escapeHtml(post.threeStepSolution.step1.deliverable)}
               </li>
               <li style="margin-bottom: 0.75rem;">
                 <strong>${escapeHtml(post.threeStepSolution.step2.title)}:</strong> ${escapeHtml(post.threeStepSolution.step2.action)}
-                <br /><em>What You Walk Away With:</em> ${escapeHtml(post.threeStepSolution.step2.deliverable)}
+                <br /><em>What You Gain:</em> ${escapeHtml(post.threeStepSolution.step2.deliverable)}
               </li>
               <li style="margin-bottom: 0;">
                 <strong>${escapeHtml(post.threeStepSolution.step3.title)}:</strong> ${escapeHtml(post.threeStepSolution.step3.action)}
-                <br /><em>What You Walk Away With:</em> ${escapeHtml(post.threeStepSolution.step3.deliverable)}
+                <br /><em>What You Gain:</em> ${escapeHtml(post.threeStepSolution.step3.deliverable)}
               </li>
             </ol>
           </section>`
@@ -1082,19 +1096,19 @@ export function getCanonicalRoutes() {
     const diagramHtml = post.diagram
       ? `
           <figure style="margin: 1.75rem 0; padding: 1.25rem; background: #0b1322; color: #f8f6f0; border: 1px solid #2b3f5e;">
-            <h2 style="font-size: 1.3rem; color: #ebd071; margin-top: 0;">System Architecture Blueprint &amp; Empirical Transformation Benchmarks</h2>
+            <h2 style="font-size: 1.3rem; color: #ebd071; margin-top: 0;">Visual Shift Blueprint &amp; Research Benchmarks</h2>
             <figcaption style="font-style: italic; color: #cbd5e1; margin-bottom: 0.75rem;">${escapeHtml(post.diagram.caption)}</figcaption>
-            <pre aria-label="System Architecture Flow Diagram" style="overflow-x: auto; padding: 1rem; background: #070b14; color: #ebd071; font-size: 0.85rem; line-height: 1.5;">${escapeHtml((post.diagram.asciiFlow || '').trim())}</pre>
+            <pre aria-label="Operating Shift Diagram" style="overflow-x: auto; padding: 1rem; background: #070b14; color: #ebd071; font-size: 0.85rem; line-height: 1.5;">${escapeHtml((post.diagram.asciiFlow || '').trim())}</pre>
             ${
               Array.isArray(post.diagram.metricComparison) && post.diagram.metricComparison.length > 0
                 ? `
             <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left; color: #f8f6f0;">
-              <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem; color: #cbd5e1;">Empirical Transformation Benchmarks for ${escapeHtml(post.title)}</caption>
+              <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem; color: #cbd5e1;">Observed Research Shifts for ${escapeHtml(post.title)}</caption>
               <thead>
                 <tr style="border-bottom: 1px solid #334155;">
                   <th scope="col" style="padding: 0.5rem;">Performance Dimension</th>
-                  <th scope="col" style="padding: 0.5rem;">Broken / Default State</th>
-                  <th scope="col" style="padding: 0.5rem;">Systems-Driven Scale</th>
+                  <th scope="col" style="padding: 0.5rem;">Current Pattern</th>
+                  <th scope="col" style="padding: 0.5rem;">Evolved Design</th>
                 </tr>
               </thead>
               <tbody>
@@ -1118,29 +1132,29 @@ export function getCanonicalRoutes() {
     const bigQuestionHtml = post.theBigQuestion
       ? `
           <section style="margin-top: 1.75rem; padding: 1.25rem; background: #141416; color: #f8f6f0; border: 2px solid #d4af37;">
-            <h2 style="font-size: 1.3rem; color: #ebd071; margin-top: 0;">The Big Question Answered: "${escapeHtml(post.theBigQuestion.question)}"</h2>
+            <h2 style="font-size: 1.3rem; color: #ebd071; margin-top: 0;">The Deeper Question: "${escapeHtml(post.theBigQuestion.question)}"</h2>
             <p>${escapeHtml(post.theBigQuestion.answer)}</p>
-            <p style="margin-bottom: 0;"><strong>The Strategic Shift:</strong> ${escapeHtml(post.theBigQuestion.actionableShift)}</p>
+            <p style="margin-bottom: 0;"><strong>Gentle Shift:</strong> ${escapeHtml(post.theBigQuestion.actionableShift)}</p>
           </section>`
       : '';
 
     const bookExcerptHtml = post.bookExcerpt
       ? `
           <section style="margin-top: 1.75rem; padding: 1.25rem; background: #faf6ee; border-left: 4px solid #9d7b38;">
-            <h2 style="font-size: 1.2rem; margin-top: 0;">From Suchita's Book (Systems-Driven Scale): ${escapeHtml(post.bookExcerpt.chapter)}</h2>
+            <h2 style="font-size: 1.2rem; margin-top: 0;">${escapeHtml(post.bookExcerpt.chapter)}</h2>
             <blockquote style="font-style: italic; margin: 0.5rem 0;">"${escapeHtml(post.bookExcerpt.passage)}"</blockquote>
-            <p style="margin-bottom: 0;"><strong>Introspective Reflection:</strong> ${escapeHtml(post.bookExcerpt.reflectionPrompt)}</p>
+            <p style="margin-bottom: 0;"><strong>Reflection:</strong> ${escapeHtml(post.bookExcerpt.reflectionPrompt)}</p>
           </section>`
       : '';
 
     const takeawaysHtml = (post.keyTakeaways || []).length
       ? `
           <section class="article-takeaways" style="margin-top: 1.75rem; padding: 1.25rem; background: #faf8f5; border: 1px solid #ded6c5;">
-            <h2 style="font-size: 1.25rem; margin-top: 0;">Key Strategic Takeaways</h2>
+            <h2 style="font-size: 1.25rem; margin-top: 0;">Three Insights Worth Keeping</h2>
             <ul style="padding-left: 1.25rem; margin-bottom: 0;">
               ${post.keyTakeaways.map((t) => `<li style="margin-bottom: 0.4rem;">${escapeHtml(t)}</li>`).join('')}
             </ul>
-            ${post.introspectiveQuestion ? `<p style="margin-top: 1rem; font-style: italic;"><strong>A Quiet Question to Sit With This Week:</strong> "${escapeHtml(post.introspectiveQuestion)}"</p>` : ''}
+            ${post.introspectiveQuestion ? `<p style="margin-top: 1rem; font-style: italic;"><strong>A Quiet Question to Sit With:</strong> "${escapeHtml(post.introspectiveQuestion)}"</p>` : ''}
           </section>`
       : '';
 
@@ -1166,15 +1180,16 @@ export function getCanonicalRoutes() {
       ? `
           <div class="article-direct-answer" style="background: #eef3f9; border-left: 4px solid #0f1c2e; padding: 1.15rem; margin: 1.25rem 0;">
             <p style="font-weight: bold; margin: 0 0 0.5rem 0;">${escapeHtml(post.aeoDirectAnswer.coreDefinition)}</p>
-            <p style="margin: 0; font-size: 0.95rem; color: #334155;"><strong>Actionable Protocol:</strong> ${escapeHtml(post.aeoDirectAnswer.executiveActionSnippet)}</p>
+            <p style="margin: 0; font-size: 0.95rem; color: #334155;"><strong>Practical Shift:</strong> ${escapeHtml(post.aeoDirectAnswer.executiveActionSnippet)}</p>
           </div>`
       : '';
 
     const newsletterClosingHtml = `
           <section style="margin-top: 1.75rem; padding: 1.25rem; background: #0b1322; color: #f8f6f0; border-left: 4px solid #d4af37;">
-            <h2 style="font-size: 1.2rem; color: #ebd071; margin-top: 0;">Newsletter Closing Note — Start Small This Week</h2>
-            <p style="margin: 0 0 0.75rem 0;">Pick one recurring decision that keeps bouncing back to you, write down the rule together with your leadership bench, and let them own it cleanly for the next 14 days.</p>
-            <p style="margin: 0; color: #cbd5e1;"><strong>A swift note on implementation:</strong> ${escapeHtml(post.tulcSolutionCallout || 'Whenever you want a seasoned operator beside you to implement, embed, and stress-test this operating system with your leadership team in 90 days, The Unbounded Leadership Co. can help.')}</p>
+            <h2 style="font-size: 1.2rem; color: #ebd071; margin-top: 0;">Newsletter Closing &amp; Next Thread</h2>
+            <p style="margin: 0 0 0.75rem 0;">Pick one small habit from the Power of 3 above. Test it kindly with your team for two calm weeks.</p>
+            ${post.curiosityNextLoop ? `<p style="margin: 0 0 0.75rem 0; font-style: italic; color: #f3e5ab;"><strong>Coming Up Next:</strong> ${escapeHtml(post.curiosityNextLoop)}</p>` : ''}
+            <p style="margin: 0; color: #cbd5e1;"><strong>Need help implementing and embedding this?</strong> ${escapeHtml(post.tulcSolutionCallout || 'Want calm support embedding these rhythms with your team? We are ready whenever you wish.')}</p>
           </section>`;
 
     const graphNodes = [
@@ -1214,26 +1229,26 @@ export function getCanonicalRoutes() {
     if (post.threeStepSolution) {
       graphNodes.push({
         '@type': 'HowTo',
-        name: `3-Step Sovereign Execution Protocol: ${post.title}`,
-        description: post.problemDirectCallout || post.executiveSummary,
+        name: post.powerOfThreeTitle || `Practical 3-Step Guide: ${post.title}`,
+        description: post.executiveSummary || post.subtitle,
         step: [
           {
             '@type': 'HowToStep',
             position: 1,
             name: post.threeStepSolution.step1.title,
-            text: `${post.threeStepSolution.step1.action} Deliverable: ${post.threeStepSolution.step1.deliverable}`,
+            text: `${post.threeStepSolution.step1.action} Outcome: ${post.threeStepSolution.step1.deliverable}`,
           },
           {
             '@type': 'HowToStep',
             position: 2,
             name: post.threeStepSolution.step2.title,
-            text: `${post.threeStepSolution.step2.action} Deliverable: ${post.threeStepSolution.step2.deliverable}`,
+            text: `${post.threeStepSolution.step2.action} Outcome: ${post.threeStepSolution.step2.deliverable}`,
           },
           {
             '@type': 'HowToStep',
             position: 3,
             name: post.threeStepSolution.step3.title,
-            text: `${post.threeStepSolution.step3.action} Deliverable: ${post.threeStepSolution.step3.deliverable}`,
+            text: `${post.threeStepSolution.step3.action} Outcome: ${post.threeStepSolution.step3.deliverable}`,
           },
         ],
       });
@@ -1242,11 +1257,11 @@ export function getCanonicalRoutes() {
     if (post.diagram && Array.isArray(post.diagram.metricComparison) && post.diagram.metricComparison.length > 0) {
       graphNodes.push({
         '@type': 'Dataset',
-        name: `Empirical Transformation Benchmarks — ${post.title}`,
+        name: `Observed Research Shifts — ${post.title}`,
         description: post.diagram.caption,
         creator: { '@id': `${SITE_URL}/#suchita-sancheti` },
         variableMeasured: post.diagram.metricComparison.map(
-          (row) => `${row.label}: Broken State (${row.brokenState}) vs. Systems-Driven Scale (${row.sovereignState})`
+          (row) => `${row.label}: Current Pattern (${row.brokenState}) vs. Evolved Design (${row.sovereignState})`
         ),
       });
     }
@@ -1276,7 +1291,7 @@ export function getCanonicalRoutes() {
       bodyHtml: wrapPageBody(`
         <article>
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">
-            ${escapeHtml(post.category)} · ${escapeHtml(post.readTime)} · Authored by Suchita Sancheti
+            ${escapeHtml(post.category)} · ${escapeHtml(post.readTime)} · Executive Leadership Newsletter
           </p>
           <h1 style="font-size: 2.2rem; font-weight: bold; margin: 0.5rem 0 0.75rem; line-height: 1.2;">${escapeHtml(post.title)}</h1>
           <p style="font-size: 1.1rem; font-style: italic; color: #57534e; margin-bottom: 1.25rem;">${escapeHtml(post.subtitle)}</p>
@@ -1284,8 +1299,10 @@ export function getCanonicalRoutes() {
           ${directAnswerHtml}
           ${conversationalLetterHtml}
           ${post.controversialOpening ? `<blockquote style="margin: 1.25rem 0; padding-left: 1rem; border-left: 3px solid #9d7b38; font-style: italic;">"${escapeHtml(post.controversialOpening)}"</blockquote>` : ''}
-          ${sectionsHtml}
+          ${researchCitationHtml}
           ${problemMythHtml}
+          ${sectionsHtml}
+          ${paraStoryHtml}
           ${threeStepHtml}
           ${diagramHtml}
           ${bigQuestionHtml}

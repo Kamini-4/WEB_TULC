@@ -8,7 +8,6 @@ import {
   CreditCard,
   Calendar,
   FileDown,
-  CheckCircle2,
   Brain,
   Cpu,
   Gauge,
@@ -32,6 +31,7 @@ interface DomainQuestion {
   id: string;
   domainNumber: string;
   domainName: string;
+  subLens: string;
   prompt: string;
   options: {
     label: string;
@@ -47,6 +47,7 @@ const FIVE_DOMAINS_QUESTIONS: DomainQuestion[] = [
     id: 'cognitive_clarity',
     domainNumber: '01',
     domainName: 'Executive Focus',
+    subLens: 'Quiet Burnout & Cognitive Clarity',
     prompt: 'Where does most of your time and focus go on an average work week?',
     options: [
       {
@@ -79,6 +80,7 @@ const FIVE_DOMAINS_QUESTIONS: DomainQuestion[] = [
     id: 'systemic_integrity',
     domainNumber: '02',
     domainName: 'Delegation Fidelity',
+    subLens: 'AI Judgment & Written Authority',
     prompt: 'When you hand off a major initiative to your leadership team, what happens?',
     options: [
       {
@@ -111,6 +113,7 @@ const FIVE_DOMAINS_QUESTIONS: DomainQuestion[] = [
     id: 'strategic_velocity',
     domainNumber: '03',
     domainName: 'Decision Speed',
+    subLens: 'Regenerative Speed & 72-Hour Velocity',
     prompt: 'How fast does your company make critical business decisions?',
     options: [
       {
@@ -143,6 +146,7 @@ const FIVE_DOMAINS_QUESTIONS: DomainQuestion[] = [
     id: 'moral_gravity',
     domainNumber: '04',
     domainName: 'Founder Absence',
+    subLens: 'Stalled Pipelines & Sovereign Continuity',
     prompt: 'What happens to your business if you take an unexpected 30-day absence?',
     options: [
       {
@@ -175,6 +179,7 @@ const FIVE_DOMAINS_QUESTIONS: DomainQuestion[] = [
     id: 'cultural_fidelity',
     domainNumber: '05',
     domainName: 'Team Alignment',
+    subLens: 'Influence Without Rank & Fragile Trust',
     prompt: 'How aligned is your senior leadership team on company priorities?',
     options: [
       {
@@ -209,51 +214,56 @@ const OPERATIONAL_MODEL_CIRCUITS = [
   {
     num: '01',
     name: 'Executive Focus',
+    subLens: 'Quiet Burnout & Cognitive Clarity',
     icon: Brain,
     activeClasses: 'bg-[#0f1c2e] text-white border-[#d4af37] shadow-md',
     badgeClass: 'text-[#0f1c2e]',
-    breaksToday: 'Routine tactical questions hit your desk all day, wiping out deep strategic work.',
-    whatWeInstall: 'Asynchronous escalation filters and protected focus blocks so managers solve frontline issues.',
+    breaksToday: 'Routine tactical questions and constant pings erode deep focus, creating quiet burnout long before quarterly numbers dip.',
+    whatWeInstall: 'Asynchronous escalation filters and protected focus blocks so managers resolve frontline issues cleanly.',
     outcome: '15+ hrs/wk reclaimed',
   },
   {
     num: '02',
     name: 'Delegation Fidelity',
+    subLens: 'AI Judgment & Written Authority',
     icon: Cpu,
     activeClasses: 'bg-[#0e221d] text-white border-[#d4af37] shadow-md',
     badgeClass: 'text-[#0e5a46]',
-    breaksToday: 'Teams hesitate or deliver half-baked work because your decision criteria live only in your head.',
-    whatWeInstall: 'Written authority thresholds (₹425000–₹4225000+) and clear quality charters teams follow without guessing.',
+    breaksToday: 'Teams hesitate or submit AI-accelerated drafts that miss unwritten standards, pulling you back into constant rewrites.',
+    whatWeInstall: 'Written authority thresholds (₹425000–₹4225000+) paired with AI Judgment Guardrails defining human sign-off criteria.',
     outcome: 'Zero founder rework',
   },
   {
     num: '03',
     name: 'Decision Speed',
+    subLens: 'Regenerative Speed & 72-Hour Velocity',
     icon: Gauge,
     activeClasses: 'bg-[#141416] text-white border-[#d4af37] shadow-md',
     badgeClass: 'text-[#8c6723]',
-    breaksToday: 'Initiatives stall in consensus meetings for 4–6 weeks while competitors move.',
-    whatWeInstall: 'Single-owner 14-day execution sprints with clear 72-hour decision SLAs.',
-    outcome: '3x faster execution',
+    breaksToday: 'Initiatives stall in consensus meetings for 4–6 weeks, trading calm regenerative speed for frantic busyness.',
+    whatWeInstall: 'Single-owner 14-day autonomous execution loops with enforced 72-hour decision SLAs that sustain velocity without exhaustion.',
+    outcome: '3x regenerative velocity',
   },
   {
     num: '04',
     name: 'Peer Accountability',
+    subLens: 'Influence Without Rank & Fragile Trust',
     icon: Shield,
     activeClasses: 'bg-[#102036] text-white border-[#d4af37] shadow-md',
     badgeClass: 'text-[#1e3a5f]',
-    breaksToday: 'Substandard work slips through unless you personally catch and fix it.',
-    whatWeInstall: 'Peer review standards and department scorecards caught before reaching the executive desk.',
+    breaksToday: 'When expectations are unspoken, trust feels fragile and cross-functional leaders escalate horizontal tension upward to your desk.',
+    whatWeInstall: 'Transparent weekly peer scorecards and Influence Without Rank handoff covenants that repair trust and self-correct standards.',
     outcome: 'Self-correcting standards',
   },
   {
     num: '05',
     name: 'Business Independence',
+    subLens: 'Stalled Pipelines & Sovereign Continuity',
     icon: Layers,
     activeClasses: 'bg-[#23180f] text-white border-[#d4af37] shadow-md',
     badgeClass: 'text-[#7c4d1a]',
-    breaksToday: 'Taking 2–4 weeks unplugged stalls revenue, client deals, and key hires.',
-    whatWeInstall: 'Decoupled leadership bench tested under a live 30-day absence protocol.',
+    breaksToday: 'Stepping away for 2–4 weeks creates stalled pipelines, paused hires, and delayed client approvals.',
+    whatWeInstall: 'Decoupled revenue, hiring, and delivery ownership validated through a live 30-day absence protocol prior to Day-90 exit.',
     outcome: 'Higher exit valuation',
   },
 ];
@@ -381,22 +391,22 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
   const isModerateFriction = totalScore >= 50 && totalScore < 80;
 
   const statusLabel = isSevereBottleneck
-    ? 'Critical Founder Bottleneck'
+    ? 'High Executive Load · Architecture Gap Identified'
     : isModerateFriction
     ? 'Moderate Approval & Alignment Drag'
     : 'High Operational Autonomy';
 
   const verdictHeadline = isSevereBottleneck
-    ? `You are the single point of failure across ${weakestDomains.length > 0 ? weakestDomains.join(' & ') : 'core operations'}.`
+    ? `We see what you are carrying: too much daily weight still routes through your desk across ${weakestDomains.length > 0 ? weakestDomains.join(' & ') : 'core operations'}.`
     : isModerateFriction
-    ? `Your team delivers daily work, but ${weakestDomains.length > 0 ? weakestDomains.join(' and ') : 'decision loops'} are throttling scale.`
-    : 'Your leadership team runs smoothly—now lock in institutional permanence.';
+    ? `Your team delivers strong daily work, yet unspoken decision loops in ${weakestDomains.length > 0 ? weakestDomains.join(' and ') : 'key domains'} are quietly slowing momentum.`
+    : 'Your leadership team runs with rare discipline — now protect that autonomy permanently.';
 
   const verdictSummary = isSevereBottleneck
-    ? `At a ${totalScore}/100 autonomy score, exactly ${totalLostHours.toFixed(1)} hours of your week and ${formatExactAmount(totalDelayCost)}/yr in delayed execution are trapped waiting on your personal sign-off. Without explicit decision rights and 14-day execution loops, hiring more senior managers will only increase your review load.`
+    ? `This is never a personal flaw — your business simply outgrew informal decision habits. At ${totalScore}/100, exactly ${totalLostHours.toFixed(1)} hrs/wk and ${formatExactAmount(totalDelayCost)}/yr are absorbed waiting for personal sign-off. Replacing unspoken expectations with written authority, AI judgment guardrails, and 14-day autonomous loops lifts this weight cleanly in 90 days.`
     : isModerateFriction
-    ? `At ${totalScore}/100, routine work moves, yet leadership hesitates on tough trade-offs and re-opens settled calls—costing ${totalLostHours.toFixed(1)} executive hours weekly and ${formatExactAmount(totalDelayCost)}/yr in stalled momentum. Codifying spending thresholds and peer accountability eliminates this drag within 90 days.`
-    : `At ${totalScore}/100, your organization already operates with strong autonomy. The priority over the next 90 days is formalizing written succession protocols and governance cadences so enterprise valuation commands a top-quartile multiple without founder reliance.`;
+    ? `At ${totalScore}/100, capable managers are working hard, yet implicit boundaries still absorb ${totalLostHours.toFixed(1)} executive hours weekly and ${formatExactAmount(totalDelayCost)}/yr in stalled momentum. Codifying spending thresholds, regenerative 14-day loops, and peer scorecards resolves this drag permanently in 90 days.`
+    : `At ${totalScore}/100, your organization already operates with strong autonomy. The priority over the next 90 days is formalizing written succession protocols, AI judgment standards, and board-ready governance cadences so growth stays protected.`;
 
   const recommendedTrackName = isSevereBottleneck
     ? 'Track 02 · Operating Architecture Embedding (90-Day Build)'
@@ -530,6 +540,11 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                     width: `${((currentStep + 1) / FIVE_DOMAINS_QUESTIONS.length) * 100}%`,
                   }}
                 />
+              </div>
+
+              {/* Sub-Lens Signal */}
+              <div className="text-[11px] font-mono text-[#0e5a46] font-semibold">
+                Leadership Reality Sub-Lens: <span className="text-[#8c6723]">{currentQ.subLens}</span>
               </div>
 
               {/* Question */}
@@ -761,90 +776,125 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                 </div>
               </div>
 
-              {/* Next 90-Day Roadmap */}
+              {/* Cost of Waiting & Why Onboard Now Strip */}
+              <div className="bg-[#fcfbf8] rounded-md border border-[#d4af37]/60 border-l-4 border-l-[#8c6723] p-5 space-y-3 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2">
+                  <div>
+                    <span className="text-[10px] font-mono uppercase text-[#8c6723] font-bold tracking-wider block">
+                      What Waiting Costs You Starting Today · Why Onboard Now
+                    </span>
+                    <h4 className="text-base sm:text-lg font-bold font-serif text-[#0f1c2e]">
+                      Delaying One Quarter Quietly Absorbs{' '}
+                      <span className="text-rose-800">{formatExactAmount(totalDelayCost / 4)}</span>
+                    </h4>
+                  </div>
+                  <span className="text-[11px] font-mono font-bold text-[#0e5a46] bg-[#edf6f2] border border-[#0e5a46]/30 px-2.5 py-1 rounded-xs self-start sm:self-auto">
+                    Relief Starts in Weeks 1–2
+                  </span>
+                </div>
+                <div className="grid grid-cols-1 sm:grid-cols-3 gap-2.5 text-xs">
+                  <div className="p-3 rounded-xs bg-[#fff5f5] border border-rose-200">
+                    <div className="text-[10px] font-mono uppercase text-rose-800 font-bold">
+                      Daily Operating Drag
+                    </div>
+                    <div className="text-sm font-black text-[#0f1c2e] tabular-nums mt-0.5">
+                      {formatExactAmount(totalDelayCost / (ANNUAL_WORKING_WEEKS * 5))} / working day
+                    </div>
+                  </div>
+                  <div className="p-3 rounded-xs bg-[#faf6ee] border border-[#d4af37]/40">
+                    <div className="text-[10px] font-mono uppercase text-[#8c6723] font-bold">
+                      30-Day Delay Cost
+                    </div>
+                    <div className="text-sm font-black text-[#0f1c2e] tabular-nums mt-0.5">
+                      {formatExactAmount(totalDelayCost / 12)} / month
+                    </div>
+                  </div>
+                  <div className="p-3 rounded-xs bg-[#edf6f2] border border-emerald-200">
+                    <div className="text-[10px] font-mono uppercase text-[#0e5a46] font-bold">
+                      Why Now Beats &ldquo;Next Quarter&rdquo;
+                    </div>
+                    <div className="text-[11px] text-[#234135] leading-snug mt-0.5">
+                      Principal-led capacity is capped; 14-day Forensic Audit delivers immediate relief before Day 14.
+                    </div>
+                  </div>
+                </div>
+              </div>
+
+              {/* Expanded 5-Phase 90-Day Roadmap Preview */}
               <div className="bg-[#fcfbf8] rounded-md border border-[#0f1c2e]/20 p-5 sm:p-6 space-y-4 shadow-xs">
                 <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e2d8c5] pb-3">
                   <div>
                     <span className="text-[11px] font-mono uppercase text-[#0e5a46] font-bold tracking-wider block">
-                      Your Action Plan
+                      Expanded 5-Phase Installation Blueprint
                     </span>
                     <h4 className="text-lg sm:text-xl font-bold font-serif text-[#0f1c2e]">
-                      Next <span className="text-[#8c6723]">90-Day Roadmap</span> to Eliminate Founder Dependency
+                      Your <span className="text-[#8c6723]">90-Day Architecture Roadmap</span> (Full Week-by-Week Plan in PDF)
                     </h4>
                   </div>
                   <span className="text-xs font-mono font-bold text-[#ebd071] bg-[#0f1c2e] border border-[#d4af37]/60 px-2.5 py-1 rounded-xs self-start sm:self-auto">
-                    Definitive 90-Day Runway
+                    5 Phases · Clean Day-90 Exit
                   </span>
                 </div>
 
-                <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-sm bg-[#eef3f9] border border-[#0f1c2e]/20 border-t-4 border-t-[#0f1c2e] space-y-2">
-                    <div className="text-xs font-mono font-black uppercase text-[#0f1c2e]">
-                      Days 1–30 · Stabilize &amp; Reclaim Time
+                <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-3.5">
+                  <div className="p-4 rounded-sm bg-[#eef3f9] border border-[#0f1c2e]/20 border-t-4 border-t-[#0f1c2e] space-y-1.5">
+                    <div className="text-[11px] font-mono font-black uppercase text-[#0f1c2e]">
+                      Phase 0 · Weeks 1–2 (Days 1–14)
                     </div>
                     <h5 className="text-sm font-bold text-[#0f1c2e]">
-                      Stop Routine Escalations &amp; Reclaim 10+ Hrs/Wk
+                      Forensic Audit &amp; Immediate Relief
                     </h5>
-                    <ul className="space-y-1.5 text-xs text-[#334155]">
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0f1c2e] shrink-0 mt-0.5" />
-                        <span>Audit every approval hitting your desk and eliminate non-essential sign-offs.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0f1c2e] shrink-0 mt-0.5" />
-                        <span>Grant managers clear ₹425000+ decision and spend limits immediately.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0f1c2e] shrink-0 mt-0.5" />
-                        <span>Assign single-threaded owners to resolve {weakestDomains[0] || 'priority drag'}.</span>
-                      </li>
-                    </ul>
+                    <p className="text-[11px] text-[#334155] leading-relaxed">
+                      Trace live approval queues, ease quiet burnout early, and offload Tier-1 routine sign-offs to reclaim 4–6 hrs/wk inside 14 days.
+                    </p>
                   </div>
 
-                  <div className="p-4 rounded-sm bg-[#faf6ee] border border-[#d4af37]/50 border-t-4 border-t-[#8c6723] space-y-2">
-                    <div className="text-xs font-mono font-black uppercase text-[#8c6723]">
-                      Days 31–60 · Install Decision Architecture
+                  <div className="p-4 rounded-sm bg-[#faf6ee] border border-[#d4af37]/50 border-t-4 border-t-[#8c6723] space-y-1.5">
+                    <div className="text-[11px] font-mono font-black uppercase text-[#8c6723]">
+                      Phase 1 · Weeks 3–4 (Days 15–30)
                     </div>
                     <h5 className="text-sm font-bold text-[#141416]">
-                      Kill Status Meetings &amp; Lock 14-Day Sprints
+                      Written Authority &amp; AI Judgment Guardrails
                     </h5>
-                    <ul className="space-y-1.5 text-xs text-[#3f424a]">
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#8c6723] shrink-0 mt-0.5" />
-                        <span>Codify your operating standards into written rules so work ships without rework.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#8c6723] shrink-0 mt-0.5" />
-                        <span>Replace circular weekly meetings with 14-day delivery commitments.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#8c6723] shrink-0 mt-0.5" />
-                        <span>Enforce 72-hour decision SLAs across leadership.</span>
-                      </li>
-                    </ul>
+                    <p className="text-[11px] text-[#3f424a] leading-relaxed">
+                      Install ₹425000–₹4225000+ written authority bands and AI judgment review standards to halt rework on {weakestDomains[0] || 'priority drag'}.
+                    </p>
                   </div>
 
-                  <div className="p-4 rounded-sm bg-[#edf6f2] border border-[#0e221d]/25 border-t-4 border-t-[#0e221d] space-y-2">
-                    <div className="text-xs font-mono font-black uppercase text-[#0e5a46]">
-                      Days 61–90 · Independent Execution
+                  <div className="p-4 rounded-sm bg-[#edf6f2] border border-[#0e221d]/25 border-t-4 border-t-[#0e5a46] space-y-1.5">
+                    <div className="text-[11px] font-mono font-black uppercase text-[#0e5a46]">
+                      Phase 2 · Weeks 5–7 (Days 31–50)
                     </div>
                     <h5 className="text-sm font-bold text-[#0e221d]">
-                      Run the 30-Day Absence Test &amp; Exit
+                      Regenerative Speed &amp; 14-Day Loops
                     </h5>
-                    <ul className="space-y-1.5 text-xs text-[#284237]">
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0e5a46] shrink-0 mt-0.5" />
-                        <span>Activate peer accountability reviews so low-grade work never reaches you.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0e5a46] shrink-0 mt-0.5" />
-                        <span>Stress-test pipeline, hiring, and client delivery without founder intervention.</span>
-                      </li>
-                      <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0e5a46] shrink-0 mt-0.5" />
-                        <span>Transfer 100% ownership of playbooks and complete our Day-90 exit.</span>
-                      </li>
-                    </ul>
+                    <p className="text-[11px] text-[#284237] leading-relaxed">
+                      Retire up to 70% of status meetings, deploy 14-day autonomous loops, and enforce 72-hour decision SLAs without team exhaustion.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-sm bg-[#eef3f9] border border-[#1e3a5f]/25 border-t-4 border-t-[#1e3a5f] space-y-1.5">
+                    <div className="text-[11px] font-mono font-black uppercase text-[#1e3a5f]">
+                      Phase 3 · Weeks 8–10 (Days 51–72)
+                    </div>
+                    <h5 className="text-sm font-bold text-[#0f1c2e]">
+                      Influence Without Rank &amp; Fragile Trust Repair
+                    </h5>
+                    <p className="text-[11px] text-[#334155] leading-relaxed">
+                      Install weekly peer scorecards and cross-functional handoff covenants so leaders resolve friction horizontally with restored trust.
+                    </p>
+                  </div>
+
+                  <div className="p-4 rounded-sm bg-[#edf6f2] border border-[#0e221d]/25 border-t-4 border-t-[#0e221d] space-y-1.5 md:col-span-2 lg:col-span-2">
+                    <div className="text-[11px] font-mono font-black uppercase text-[#0e5a46]">
+                      Phase 4 · Weeks 11–12 (Days 73–90)
+                    </div>
+                    <h5 className="text-sm font-bold text-[#0e221d]">
+                      Stalled Pipeline Independence, Live Absence Stress-Test &amp; 100% IP Handover
+                    </h5>
+                    <p className="text-[11px] text-[#284237] leading-relaxed">
+                      Uncouple revenue pipelines, hiring calibration, and client delivery from founder presence, verify continuity through a live absence stress-test, and transfer 100% client-owned playbooks on Day 90.
+                    </p>
                   </div>
                 </div>
               </div>
@@ -971,11 +1021,14 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
               <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e2d8c5] pb-4">
                 <div>
                   <span className="text-[11px] font-mono uppercase text-[#0e5a46] font-bold tracking-wider block">
-                    The Operating Model
+                    The Operating Model · 5 Domains + Today&apos;s 6 Leadership Realities
                   </span>
                   <h3 className="text-lg sm:text-xl font-bold font-serif text-[#0f1c2e]">
                     Five Core Operating Circuits That Remove Founder Dependency
                   </h3>
+                  <p className="text-xs text-[#475569] mt-1">
+                    Covers AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, and regenerative speed without bloating diagnostic clarity.
+                  </p>
                 </div>
                 <button
                   type="button"
@@ -1010,16 +1063,29 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                         <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#ebd071]' : c.badgeClass}`} />
                       </div>
                       <div className="text-xs font-bold leading-snug">{c.name}</div>
+                      <div className={`text-[10px] mt-1 leading-tight ${active ? 'text-[#cbd5e1]' : 'text-[#5a616e]'}`}>
+                        {c.subLens}
+                      </div>
                     </button>
                   );
                 })}
+              </div>
+
+              {/* Active Domain Sub-Lens Banner */}
+              <div className="px-3.5 py-2 rounded-xs bg-[#eef3f9] border border-[#0f1c2e]/15 text-xs font-mono text-[#0f1c2e] flex flex-wrap items-center justify-between gap-2">
+                <span>
+                  <strong className="text-[#8c6723]">Domain {selectedCircuit.num}:</strong> {selectedCircuit.name}
+                </span>
+                <span className="text-[#0e5a46] font-bold">
+                  Sub-Lens: {selectedCircuit.subLens}
+                </span>
               </div>
 
               {/* Active Domain Comparison Detail */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
                 <div className="p-4 rounded-sm bg-[#fff5f5] border border-rose-200 border-t-4 border-t-rose-700 space-y-1.5">
                   <div className="text-[11px] font-mono font-bold uppercase text-rose-800">
-                    What Breaks Today
+                    What We See Today
                   </div>
                   <p className="text-xs sm:text-sm text-[#3f424a] leading-relaxed">
                     {selectedCircuit.breaksToday}

@@ -481,9 +481,9 @@ export const App: React.FC = () => {
           <>
             <SEOHead
               title="The Unbounded Leadership Co. | Scale Beyond Founder Dependency · Fractional COO"
-              description="Eliminate founder dependency, scale beyond founder bottlenecks, and install Fractional COO executive operating systems in 90 days."
+              description="Re-architect your operating system in 90 days across 5 domains covering AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, and regenerative speed."
               canonicalPath="/"
-              keywords="founder dependency, scale beyond founder dependency, fractional COO, eliminate founder bottlenecks, executive operating systems, leadership architecture"
+              keywords="founder dependency, scale beyond founder dependency, fractional COO, leadership architecture, AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed, executive operating systems"
             />
 
             <HeroSection
@@ -549,18 +549,19 @@ export const App: React.FC = () => {
               }
               description={
                 assessmentTab === 'model'
-                  ? 'Explore the 5 operational domains — Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence — used to eliminate founder dependency in 90 days.'
-                  : 'Evaluate key-person risk, decision lag, and organizational drag with our free 60-second executive assessment and downloadable 90-day PDF roadmap.'
+                  ? 'Explore the 5 operational domains and 6 contemporary leadership sub-lenses — AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, and regenerative speed.'
+                  : 'Score executive autonomy 0–100 across 5 domains and today’s 6 leadership realities (AI judgment, quiet burnout, fragile trust, stalled pipelines, regenerative speed, influence without rank) and export your 90-day Executive Architecture PDF.'
               }
               canonicalPath={assessmentTab === 'model' ? '/domains' : '/assessment'}
+              keywords="5-domain operating model, founder dependency assessment, AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed, 90-day roadmap PDF"
             />
             {renderSubpageBreadcrumb(
               assessmentTab === 'model'
                 ? '5-Domain Executive Operating Model'
                 : '60-Sec Assessment & Operational Model',
               assessmentTab === 'model'
-                ? 'Focus · Delegation · Decision Speed · Accountability · Independence'
-                : 'Instant Score · 90-Day Roadmap · PDF Report',
+                ? 'Quiet Burnout · AI Judgment · Regenerative Speed · Fragile Trust · Stalled Pipelines'
+                : 'Instant Score · Cost of Inaction · 5-Phase 90-Day PDF Report',
               assessmentTab === 'model' ? '/domains' : '/assessment'
             )}
             <Suspense

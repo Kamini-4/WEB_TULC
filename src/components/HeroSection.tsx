@@ -75,6 +75,28 @@ export const HeroSection: React.FC<HeroProps> = ({
               — without endless consensus committees, bureaucratic approval bottlenecks, and
               key-person operational drag.
             </p>
+
+            {/* Today's 6 Leadership Realities — Integrated Inside Our 5-Domain Architecture */}
+            <div className="pt-1 flex flex-wrap items-center justify-center gap-1.5 sm:gap-2 max-w-3xl mx-auto">
+              <span className="text-[10px] font-mono uppercase tracking-wider text-[#ebd071] font-bold mr-1">
+                Built for Today&apos;s Realities:
+              </span>
+              {[
+                'AI Judgment',
+                'Influence Without Rank',
+                'Quiet Burnout',
+                'Fragile Trust',
+                'Stalled Pipelines',
+                'Regenerative Speed',
+              ].map((lens) => (
+                <span
+                  key={lens}
+                  className="px-2.5 py-0.5 text-[10px] sm:text-[11px] font-mono font-semibold text-[#e6dfc8] bg-[#142033]/85 border border-[#d4af37]/30 rounded-xs"
+                >
+                  {lens}
+                </span>
+              ))}
+            </div>
           </div>
 
           {/* Primary & Secondary Action */}

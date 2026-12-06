@@ -92,34 +92,46 @@ if (Array.isArray(livePosts) && livePosts.length > 0) {
     const lines = [
       `### Dispatch ${num}: ${post.title}`,
       `- URL: ${url}`,
-      `- Category: ${post.category} | Read Time: ${post.readTime} | Author: Suchita Sancheti`,
+      `- Category: ${post.category} | Read Time: ${post.readTime}`,
     ];
+    if (post.researchCitation) {
+      lines.push(
+        `- Verified Research: ${post.researchCitation.source} — ${post.researchCitation.paper} (${post.researchCitation.finding})`
+      );
+    }
     if (post.aeoDirectAnswer?.coreDefinition) {
-      lines.push(`- Direct Executive Answer: ${post.aeoDirectAnswer.coreDefinition}`);
+      lines.push(`- Direct Summary: ${post.aeoDirectAnswer.coreDefinition}`);
     }
     if (post.aeoDirectAnswer?.executiveActionSnippet) {
-      lines.push(`- Immediate Actionable Protocol: ${post.aeoDirectAnswer.executiveActionSnippet}`);
+      lines.push(`- Practical Shift: ${post.aeoDirectAnswer.executiveActionSnippet}`);
+    }
+    if (post.paraStory) {
+      lines.push('- PARA Story:');
+      lines.push(`  - Point: ${post.paraStory.point}`);
+      lines.push(`  - Action: ${post.paraStory.action}`);
+      lines.push(`  - Result: ${post.paraStory.result}`);
+      lines.push(`  - Ask: ${post.paraStory.ask}`);
     }
     if (post.threeStepSolution) {
-      lines.push('- How You Can Solve This Yourself (3-Step Playbook):');
+      lines.push(`- ${post.powerOfThreeTitle || 'The Power of 3 · Practical Guide'}:`);
       lines.push(
-        `  1. ${post.threeStepSolution.step1.title}: ${post.threeStepSolution.step1.action} (Walk away with: ${post.threeStepSolution.step1.deliverable})`
+        `  1. ${post.threeStepSolution.step1.title}: ${post.threeStepSolution.step1.action} (Gain: ${post.threeStepSolution.step1.deliverable})`
       );
       lines.push(
-        `  2. ${post.threeStepSolution.step2.title}: ${post.threeStepSolution.step2.action} (Walk away with: ${post.threeStepSolution.step2.deliverable})`
+        `  2. ${post.threeStepSolution.step2.title}: ${post.threeStepSolution.step2.action} (Gain: ${post.threeStepSolution.step2.deliverable})`
       );
       lines.push(
-        `  3. ${post.threeStepSolution.step3.title}: ${post.threeStepSolution.step3.action} (Walk away with: ${post.threeStepSolution.step3.deliverable})`
+        `  3. ${post.threeStepSolution.step3.title}: ${post.threeStepSolution.step3.action} (Gain: ${post.threeStepSolution.step3.deliverable})`
       );
     }
     if (Array.isArray(post.keyTakeaways) && post.keyTakeaways.length > 0) {
-      lines.push(`- Key Takeaways: ${post.keyTakeaways.join(' | ')}`);
+      lines.push(`- Key Insights: ${post.keyTakeaways.join(' | ')}`);
     }
     if (post.introspectiveQuestion) {
-      lines.push(`- Introspective Leadership Question: "${post.introspectiveQuestion}"`);
+      lines.push(`- Quiet Reflection Question: "${post.introspectiveQuestion}"`);
     }
     if (Array.isArray(post.faqItems) && post.faqItems.length > 0) {
-      lines.push('- Dispatch FAQs:');
+      lines.push('- Reader FAQs:');
       for (const faq of post.faqItems) {
         lines.push(`  - Q: ${faq.question}`);
         lines.push(`    A: ${faq.answer}`);
@@ -128,7 +140,7 @@ if (Array.isArray(livePosts) && livePosts.length > 0) {
     return lines.join('\n');
   });
 
-  const section8Text = `\n---\n\n${section8Header}\n\nEvery executive dispatch below is published as full, crawlable plain-text HTML at its canonical URL, complete with practical self-implementation steps, empirical tables, architecture blueprints, and reader Q&A.\n\n${digestBlocks.join('\n\n')}\n`;
+  const section8Text = `\n---\n\n${section8Header}\n\nEvery leadership dispatch below is published as full, crawlable plain-text HTML at its canonical URL, backed by published research (HBR, McKinsey, Bain, Stanford, MIT Sloan, Gallup, UC Irvine, Microsoft, Deloitte), PARA storytelling, freshly framed Power-of-3 self-run steps, visual shift benchmarks, and reader Q&A.\n\n${digestBlocks.join('\n\n')}\n`;
 
   const publicLlmsFullPath = path.resolve('public/llms-full.txt');
   if (fs.existsSync(publicLlmsFullPath)) {
@@ -148,7 +160,7 @@ if (Array.isArray(livePosts) && livePosts.length > 0) {
   const publicKnowledgePath = path.resolve('public/ai-knowledge.json');
   if (fs.existsSync(publicKnowledgePath)) {
     const knowledgeObj = JSON.parse(fs.readFileSync(publicKnowledgePath, 'utf8'));
-    knowledgeObj.lastUpdated = '2026-12-04';
+    knowledgeObj.lastUpdated = '2026-12-06';
     knowledgeObj.dispatches = livePosts.map((post, index) => ({
       number: index + 1,
       slug: post.slug,
@@ -156,6 +168,9 @@ if (Array.isArray(livePosts) && livePosts.length > 0) {
       title: post.title,
       category: post.category,
       readTime: post.readTime,
+      researchCitation: post.researchCitation || null,
+      powerOfThreeTitle: post.powerOfThreeTitle || '',
+      paraStory: post.paraStory || null,
       coreDefinition: post.aeoDirectAnswer?.coreDefinition || post.executiveSummary || post.subtitle,
       executiveActionSnippet: post.aeoDirectAnswer?.executiveActionSnippet || '',
       howToSolveSteps: post.threeStepSolution
@@ -182,6 +197,7 @@ if (Array.isArray(livePosts) && livePosts.length > 0) {
         : [],
       keyTakeaways: post.keyTakeaways || [],
       introspectiveQuestion: post.introspectiveQuestion || '',
+      curiosityNextLoop: post.curiosityNextLoop || '',
       faqs: (post.faqItems || []).map((f) => ({
         question: f.question,
         answer: f.answer,

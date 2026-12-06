@@ -340,7 +340,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: 'approach',
     categoryLabel: 'Our Approach & Engagements',
     question: 'What are the five aligned domains of leadership?',
-    answer: 'The Unbounded Leadership Co.’s five aligned domains are Cognitive Clarity, Systemic Integrity, Strategic Velocity, Moral Gravity and Cultural Fidelity. Together, they provide a framework for examining decision-making, organisational structure, execution, ethical foundations and the connection between leadership intent and everyday behaviour.',
+    answer: 'The Unbounded Leadership Co.’s five aligned domains are Cognitive Clarity (Executive Focus), Systemic Integrity (Delegation Fidelity), Strategic Velocity (Decision Speed), Moral Gravity (Peer Accountability), and Cultural Fidelity (Business Independence). Without bloating diagnostic depth, these five circuits also diagnose today’s six contemporary leadership realities: quiet burnout, AI judgment guardrails, regenerative speed, influence without rank, fragile trust repair, and stalled pipelines.',
     relevantLink: {
       label: 'Explore Architecture Guide & Domains',
       target: 'domains',
