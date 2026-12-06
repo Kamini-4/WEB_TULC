@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 
 export const SITE_URL = 'https://theunboundedleadership.com';
 export const DEFAULT_IMAGE = `${SITE_URL}/assets/tulc-gold-navy-crest.jpg`;
-export const LAST_MODIFIED_ISO = '2026-12-02T00:00:00+00:00';
+export const LAST_MODIFIED_ISO = '2026-12-04T00:00:00+00:00';
 
 function escapeHtml(str) {
   return String(str || '')
@@ -1059,20 +1059,21 @@ export function getCanonicalRoutes() {
 
     const threeStepHtml = post.threeStepSolution
       ? `
-          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #141416; color: #f8f6f0;">
-            <h2 style="font-size: 1.35rem; color: #ebd071; margin-top: 0;">Sovereign Execution Steps (3-Step Architectural Blueprint)</h2>
+          <section class="article-how-to" style="margin-top: 1.75rem; padding: 1.25rem; background: #fcfbf8; color: #17181c; border-top: 4px solid #0e221d; border: 1px solid #d8cebe;">
+            <h2 style="font-size: 1.35rem; color: #0f1c2e; margin-top: 0;">How You Can Solve This Yourself — Starting This Week (3-Step Self-Implementation Playbook)</h2>
+            <p style="margin-bottom: 1rem;">You do not need a massive reorganization to break this pattern. Most leadership teams can reclaim momentum in 14 days by putting these three practical shifts into writing together:</p>
             <ol style="padding-left: 1.5rem; margin-bottom: 0;">
               <li style="margin-bottom: 0.75rem;">
                 <strong>${escapeHtml(post.threeStepSolution.step1.title)}:</strong> ${escapeHtml(post.threeStepSolution.step1.action)}
-                <br /><em>Deliverable:</em> ${escapeHtml(post.threeStepSolution.step1.deliverable)}
+                <br /><em>What You Walk Away With:</em> ${escapeHtml(post.threeStepSolution.step1.deliverable)}
               </li>
               <li style="margin-bottom: 0.75rem;">
                 <strong>${escapeHtml(post.threeStepSolution.step2.title)}:</strong> ${escapeHtml(post.threeStepSolution.step2.action)}
-                <br /><em>Deliverable:</em> ${escapeHtml(post.threeStepSolution.step2.deliverable)}
+                <br /><em>What You Walk Away With:</em> ${escapeHtml(post.threeStepSolution.step2.deliverable)}
               </li>
               <li style="margin-bottom: 0;">
                 <strong>${escapeHtml(post.threeStepSolution.step3.title)}:</strong> ${escapeHtml(post.threeStepSolution.step3.action)}
-                <br /><em>Deliverable:</em> ${escapeHtml(post.threeStepSolution.step3.deliverable)}
+                <br /><em>What You Walk Away With:</em> ${escapeHtml(post.threeStepSolution.step3.deliverable)}
               </li>
             </ol>
           </section>`
@@ -1134,25 +1135,27 @@ export function getCanonicalRoutes() {
 
     const takeawaysHtml = (post.keyTakeaways || []).length
       ? `
-          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #faf8f5; border: 1px solid #ded6c5;">
+          <section class="article-takeaways" style="margin-top: 1.75rem; padding: 1.25rem; background: #faf8f5; border: 1px solid #ded6c5;">
             <h2 style="font-size: 1.25rem; margin-top: 0;">Key Strategic Takeaways</h2>
             <ul style="padding-left: 1.25rem; margin-bottom: 0;">
               ${post.keyTakeaways.map((t) => `<li style="margin-bottom: 0.4rem;">${escapeHtml(t)}</li>`).join('')}
             </ul>
-            ${post.introspectiveQuestion ? `<p style="margin-top: 1rem; font-style: italic;"><strong>Boardroom Introspective Prompt:</strong> "${escapeHtml(post.introspectiveQuestion)}"</p>` : ''}
+            ${post.introspectiveQuestion ? `<p style="margin-top: 1rem; font-style: italic;"><strong>A Quiet Question to Sit With This Week:</strong> "${escapeHtml(post.introspectiveQuestion)}"</p>` : ''}
           </section>`
       : '';
 
     const faqHtml = (post.faqItems || []).length
       ? `
-          <section style="margin-top: 1.75rem;">
-            <h2 style="font-size: 1.35rem;">Executive Inquiries &amp; Frequently Asked Questions</h2>
+          <section style="margin-top: 1.75rem;" itemscope itemtype="https://schema.org/FAQPage">
+            <h2 style="font-size: 1.35rem;">Reader Questions &amp; Practical Answers</h2>
             <dl>
               ${post.faqItems
                 .map(
                   (f) => `
-                <dt style="font-weight: bold; margin-top: 0.9rem;">${escapeHtml(f.question)}</dt>
-                <dd style="margin: 0.25rem 0 0.75rem 0;">${escapeHtml(f.answer)}</dd>`
+                <div itemscope itemprop="mainEntity" itemtype="https://schema.org/Question">
+                  <dt itemprop="name" style="font-weight: bold; margin-top: 0.9rem;">${escapeHtml(f.question)}</dt>
+                  <dd itemscope itemprop="acceptedAnswer" itemtype="https://schema.org/Answer" style="margin: 0.25rem 0 0.75rem 0;"><span class="faq-answer-text" itemprop="text">${escapeHtml(f.answer)}</span></dd>
+                </div>`
                 )
                 .join('')}
             </dl>
@@ -1161,11 +1164,18 @@ export function getCanonicalRoutes() {
 
     const directAnswerHtml = post.aeoDirectAnswer
       ? `
-          <div style="background: #eef3f9; border-left: 4px solid #0f1c2e; padding: 1.15rem; margin: 1.25rem 0;">
+          <div class="article-direct-answer" style="background: #eef3f9; border-left: 4px solid #0f1c2e; padding: 1.15rem; margin: 1.25rem 0;">
             <p style="font-weight: bold; margin: 0 0 0.5rem 0;">${escapeHtml(post.aeoDirectAnswer.coreDefinition)}</p>
             <p style="margin: 0; font-size: 0.95rem; color: #334155;"><strong>Actionable Protocol:</strong> ${escapeHtml(post.aeoDirectAnswer.executiveActionSnippet)}</p>
           </div>`
       : '';
+
+    const newsletterClosingHtml = `
+          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #0b1322; color: #f8f6f0; border-left: 4px solid #d4af37;">
+            <h2 style="font-size: 1.2rem; color: #ebd071; margin-top: 0;">Newsletter Closing Note — Start Small This Week</h2>
+            <p style="margin: 0 0 0.75rem 0;">Pick one recurring decision that keeps bouncing back to you, write down the rule together with your leadership bench, and let them own it cleanly for the next 14 days.</p>
+            <p style="margin: 0; color: #cbd5e1;"><strong>A swift note on implementation:</strong> ${escapeHtml(post.tulcSolutionCallout || 'Whenever you want a seasoned operator beside you to implement, embed, and stress-test this operating system with your leadership team in 90 days, The Unbounded Leadership Co. can help.')}</p>
+          </section>`;
 
     const graphNodes = [
       {
@@ -1179,6 +1189,15 @@ export function getCanonicalRoutes() {
         articleSection: post.category,
         keywords: (post.keywords || []).join(', '),
         inLanguage: 'en',
+        speakable: {
+          '@type': 'SpeakableSpecification',
+          cssSelector: [
+            '.article-direct-answer',
+            '.article-how-to',
+            '.article-takeaways',
+            '.faq-answer-text',
+          ],
+        },
         author: { '@id': `${SITE_URL}/#suchita-sancheti` },
         publisher: { '@id': `${SITE_URL}/#organization` },
         mainEntityOfPage: {
@@ -1273,6 +1292,7 @@ export function getCanonicalRoutes() {
           ${bookExcerptHtml}
           ${takeawaysHtml}
           ${faqHtml}
+          ${newsletterClosingHtml}
           <nav aria-label="Library Navigation" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ded6c5; display: flex; gap: 1.5rem; flex-wrap: wrap;">
             <a href="/library" style="color: #9d7b38; font-weight: bold;">← All 18 Executive Dispatches</a>
             <a href="/assessment" style="color: #17181c; font-weight: bold;">Take Free 60-Second Assessment →</a>

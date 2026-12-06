@@ -1,6 +1,12 @@
 import fs from 'node:fs';
 import path from 'node:path';
-import { getCanonicalRoutes, ROUTE_ALIASES, renderRouteHtml } from './route-seo-data.mjs';
+import {
+  getCanonicalRoutes,
+  ROUTE_ALIASES,
+  renderRouteHtml,
+  loadLiveBlogPosts,
+  SITE_URL,
+} from './route-seo-data.mjs';
 
 const DIST_DIR = path.resolve('dist');
 
@@ -76,12 +82,126 @@ console.log(
   `✔ Pre-rendered ${aliasCount} alias routes with clean canonical consolidation to target subpages`
 );
 
-// 6. Ensure _redirects is present for Netlify & Cloudflare Pages
+// 6. Sync all 18 Executive Dispatches' plain-text answer extractions into public/ & dist/ llms-full.txt and ai-knowledge.json
+const livePosts = loadLiveBlogPosts();
+if (Array.isArray(livePosts) && livePosts.length > 0) {
+  const section8Header = '## 8. Plain-Text Answer Extraction Digest — All 18 Executive Dispatches';
+  const digestBlocks = livePosts.map((post, index) => {
+    const num = String(index + 1).padStart(2, '0');
+    const url = `${SITE_URL}/library/${post.slug}`;
+    const lines = [
+      `### Dispatch ${num}: ${post.title}`,
+      `- URL: ${url}`,
+      `- Category: ${post.category} | Read Time: ${post.readTime} | Author: Suchita Sancheti`,
+    ];
+    if (post.aeoDirectAnswer?.coreDefinition) {
+      lines.push(`- Direct Executive Answer: ${post.aeoDirectAnswer.coreDefinition}`);
+    }
+    if (post.aeoDirectAnswer?.executiveActionSnippet) {
+      lines.push(`- Immediate Actionable Protocol: ${post.aeoDirectAnswer.executiveActionSnippet}`);
+    }
+    if (post.threeStepSolution) {
+      lines.push('- How You Can Solve This Yourself (3-Step Playbook):');
+      lines.push(
+        `  1. ${post.threeStepSolution.step1.title}: ${post.threeStepSolution.step1.action} (Walk away with: ${post.threeStepSolution.step1.deliverable})`
+      );
+      lines.push(
+        `  2. ${post.threeStepSolution.step2.title}: ${post.threeStepSolution.step2.action} (Walk away with: ${post.threeStepSolution.step2.deliverable})`
+      );
+      lines.push(
+        `  3. ${post.threeStepSolution.step3.title}: ${post.threeStepSolution.step3.action} (Walk away with: ${post.threeStepSolution.step3.deliverable})`
+      );
+    }
+    if (Array.isArray(post.keyTakeaways) && post.keyTakeaways.length > 0) {
+      lines.push(`- Key Takeaways: ${post.keyTakeaways.join(' | ')}`);
+    }
+    if (post.introspectiveQuestion) {
+      lines.push(`- Introspective Leadership Question: "${post.introspectiveQuestion}"`);
+    }
+    if (Array.isArray(post.faqItems) && post.faqItems.length > 0) {
+      lines.push('- Dispatch FAQs:');
+      for (const faq of post.faqItems) {
+        lines.push(`  - Q: ${faq.question}`);
+        lines.push(`    A: ${faq.answer}`);
+      }
+    }
+    return lines.join('\n');
+  });
+
+  const section8Text = `\n---\n\n${section8Header}\n\nEvery executive dispatch below is published as full, crawlable plain-text HTML at its canonical URL, complete with practical self-implementation steps, empirical tables, architecture blueprints, and reader Q&A.\n\n${digestBlocks.join('\n\n')}\n`;
+
+  const publicLlmsFullPath = path.resolve('public/llms-full.txt');
+  if (fs.existsSync(publicLlmsFullPath)) {
+    let existingLlms = fs.readFileSync(publicLlmsFullPath, 'utf8');
+    const markerIdx = existingLlms.indexOf(`\n---\n\n${section8Header}`);
+    if (markerIdx !== -1) {
+      existingLlms = existingLlms.slice(0, markerIdx);
+    }
+    const updatedLlms = `${existingLlms.trimEnd()}\n${section8Text}`;
+    fs.writeFileSync(publicLlmsFullPath, updatedLlms, 'utf8');
+    fs.writeFileSync(path.join(DIST_DIR, 'llms-full.txt'), updatedLlms, 'utf8');
+    console.log(
+      `✔ Synced ${livePosts.length} plain-text dispatch answer extractions into public/llms-full.txt & dist/llms-full.txt`
+    );
+  }
+
+  const publicKnowledgePath = path.resolve('public/ai-knowledge.json');
+  if (fs.existsSync(publicKnowledgePath)) {
+    const knowledgeObj = JSON.parse(fs.readFileSync(publicKnowledgePath, 'utf8'));
+    knowledgeObj.lastUpdated = '2026-12-04';
+    knowledgeObj.dispatches = livePosts.map((post, index) => ({
+      number: index + 1,
+      slug: post.slug,
+      url: `${SITE_URL}/library/${post.slug}`,
+      title: post.title,
+      category: post.category,
+      readTime: post.readTime,
+      coreDefinition: post.aeoDirectAnswer?.coreDefinition || post.executiveSummary || post.subtitle,
+      executiveActionSnippet: post.aeoDirectAnswer?.executiveActionSnippet || '',
+      howToSolveSteps: post.threeStepSolution
+        ? [
+            {
+              step: 1,
+              title: post.threeStepSolution.step1.title,
+              action: post.threeStepSolution.step1.action,
+              deliverable: post.threeStepSolution.step1.deliverable,
+            },
+            {
+              step: 2,
+              title: post.threeStepSolution.step2.title,
+              action: post.threeStepSolution.step2.action,
+              deliverable: post.threeStepSolution.step2.deliverable,
+            },
+            {
+              step: 3,
+              title: post.threeStepSolution.step3.title,
+              action: post.threeStepSolution.step3.action,
+              deliverable: post.threeStepSolution.step3.deliverable,
+            },
+          ]
+        : [],
+      keyTakeaways: post.keyTakeaways || [],
+      introspectiveQuestion: post.introspectiveQuestion || '',
+      faqs: (post.faqItems || []).map((f) => ({
+        question: f.question,
+        answer: f.answer,
+      })),
+    }));
+    const serializedKnowledge = `${JSON.stringify(knowledgeObj, null, 2)}\n`;
+    fs.writeFileSync(publicKnowledgePath, serializedKnowledge, 'utf8');
+    fs.writeFileSync(path.join(DIST_DIR, 'ai-knowledge.json'), serializedKnowledge, 'utf8');
+    console.log(
+      `✔ Synced ${livePosts.length} structured dispatch answer records into public/ai-knowledge.json & dist/ai-knowledge.json`
+    );
+  }
+}
+
+// 7. Ensure _redirects is present for Netlify & Cloudflare Pages
 const redirectsPath = path.join(DIST_DIR, '_redirects');
 fs.writeFileSync(redirectsPath, '/*    /index.html   200\n');
 console.log('✔ dist/_redirects verified for Netlify/Cloudflare Pages');
 
-// 7. Ensure .htaccess is present for Apache, LiteSpeed & Hostinger
+// 8. Ensure .htaccess is present for Apache, LiteSpeed & Hostinger
 const htaccessSource = path.resolve('public/.htaccess');
 const htaccessDest = path.join(DIST_DIR, '.htaccess');
 if (fs.existsSync(htaccessSource)) {
@@ -89,4 +209,4 @@ if (fs.existsSync(htaccessSource)) {
   console.log('✔ dist/.htaccess verified for Apache/Hostinger static hosting');
 }
 
-console.log('[STATIC_PREP_COMPLETE] All subpages & articles pre-rendered with self-referencing canonicals and semantic HTML.');
+console.log('[STATIC_PREP_COMPLETE] All subpages, articles, and AI plain-text answer files synced cleanly.');

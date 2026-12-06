@@ -11,7 +11,7 @@ import {
   CheckCircle2,
   Brain,
   Cpu,
-  Zap,
+  Gauge,
   Shield,
   Layers,
   Activity,
@@ -210,6 +210,8 @@ const OPERATIONAL_MODEL_CIRCUITS = [
     num: '01',
     name: 'Executive Focus',
     icon: Brain,
+    activeClasses: 'bg-[#0f1c2e] text-white border-[#d4af37] shadow-md',
+    badgeClass: 'text-[#0f1c2e]',
     breaksToday: 'Routine tactical questions hit your desk all day, wiping out deep strategic work.',
     whatWeInstall: 'Asynchronous escalation filters and protected focus blocks so managers solve frontline issues.',
     outcome: '15+ hrs/wk reclaimed',
@@ -218,6 +220,8 @@ const OPERATIONAL_MODEL_CIRCUITS = [
     num: '02',
     name: 'Delegation Fidelity',
     icon: Cpu,
+    activeClasses: 'bg-[#0e221d] text-white border-[#d4af37] shadow-md',
+    badgeClass: 'text-[#0e5a46]',
     breaksToday: 'Teams hesitate or deliver half-baked work because your decision criteria live only in your head.',
     whatWeInstall: 'Written authority thresholds (₹425000–₹4225000+) and clear quality charters teams follow without guessing.',
     outcome: 'Zero founder rework',
@@ -225,7 +229,9 @@ const OPERATIONAL_MODEL_CIRCUITS = [
   {
     num: '03',
     name: 'Decision Speed',
-    icon: Zap,
+    icon: Gauge,
+    activeClasses: 'bg-[#141416] text-white border-[#d4af37] shadow-md',
+    badgeClass: 'text-[#8c6723]',
     breaksToday: 'Initiatives stall in consensus meetings for 4–6 weeks while competitors move.',
     whatWeInstall: 'Single-owner 14-day execution sprints with clear 72-hour decision SLAs.',
     outcome: '3x faster execution',
@@ -234,6 +240,8 @@ const OPERATIONAL_MODEL_CIRCUITS = [
     num: '04',
     name: 'Peer Accountability',
     icon: Shield,
+    activeClasses: 'bg-[#102036] text-white border-[#d4af37] shadow-md',
+    badgeClass: 'text-[#1e3a5f]',
     breaksToday: 'Substandard work slips through unless you personally catch and fix it.',
     whatWeInstall: 'Peer review standards and department scorecards caught before reaching the executive desk.',
     outcome: 'Self-correcting standards',
@@ -242,6 +250,8 @@ const OPERATIONAL_MODEL_CIRCUITS = [
     num: '05',
     name: 'Business Independence',
     icon: Layers,
+    activeClasses: 'bg-[#23180f] text-white border-[#d4af37] shadow-md',
+    badgeClass: 'text-[#7c4d1a]',
     breaksToday: 'Taking 2–4 weeks unplugged stalls revenue, client deals, and key hires.',
     whatWeInstall: 'Decoupled leadership bench tested under a live 30-day absence protocol.',
     outcome: 'Higher exit valuation',
@@ -437,33 +447,38 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
   return (
     <section
       id="assessment-hub"
-      className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-white text-[#17181c] border-b border-[#dfd7c8]"
+      className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#efe8d8] text-[#17181c] border-b border-[#d4af37]/35"
     >
       <div className="max-w-3xl mx-auto space-y-5">
-        {/* Unified Section Header & Mode Switcher */}
-        <div className="flex flex-col md:flex-row md:items-end justify-between gap-4 border-b border-[#e5ded1] pb-4">
-          <div className="space-y-1.5">
-            <span className="inline-block px-2.5 py-0.5 bg-[#0f1c2e] text-[#ebd071] text-[10px] font-mono uppercase tracking-wider font-bold rounded-xs">
+        {/* Unified Sovereign Midnight Navy → Forest Emerald Header & Mode Switcher */}
+        <div className="p-5 sm:p-6 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#f8f6f0] border border-[#d4af37]/45 shadow-md flex flex-col md:flex-row md:items-end justify-between gap-4 relative overflow-hidden">
+          <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-40" />
+          <div className="space-y-1.5 relative z-10">
+            <span className="inline-block px-2.5 py-0.5 bg-[#0b1322]/85 text-[#ebd071] border border-[#d4af37]/45 text-[10px] font-mono uppercase tracking-wider font-bold rounded-xs">
               Diagnostic &amp; Operational Model · One Unified View
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#0f1c2e] leading-tight">
+            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#f8f6f0] leading-tight">
               Pinpoint the Bottleneck.{' '}
-              <span className="editorial-highlight-light text-[#8c6925]">See the 90-Day Fix.</span>
+              <span className="text-[#ebd071]">See the 90-Day Fix.</span>
             </h2>
           </div>
 
           {/* Interactive Workspace Toggle */}
-          <div className="inline-flex p-1 bg-[#f2ede3] border border-[#d8cebe] rounded-sm shrink-0 self-start md:self-auto">
+          <div className="inline-flex p-1 bg-[#09101d]/85 border border-[#d4af37]/40 rounded-sm shrink-0 self-start md:self-auto relative z-10">
             <button
               type="button"
               onClick={() => setActiveWorkspace('assessment')}
               className={`px-3.5 py-2 text-xs font-mono font-bold uppercase rounded-xs transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 activeWorkspace === 'assessment'
-                  ? 'bg-[#0f1c2e] text-[#f8f6f0] shadow-xs'
-                  : 'text-[#4e5159] hover:text-[#0f1c2e]'
+                  ? 'bg-gradient-to-r from-[#d4af37] via-[#ebd071] to-[#d4af37] text-[#0b1322] shadow-xs font-black'
+                  : 'text-[#cbd5e1] hover:text-white'
               }`}
             >
-              <Activity className="w-3.5 h-3.5 text-[#d4af37]" />
+              <Activity
+                className={`w-3.5 h-3.5 ${
+                  activeWorkspace === 'assessment' ? 'text-[#0b1322]' : 'text-[#ebd071]'
+                }`}
+              />
               <span>60-Sec Assessment</span>
             </button>
             <button
@@ -471,11 +486,15 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
               onClick={() => setActiveWorkspace('model')}
               className={`px-3.5 py-2 text-xs font-mono font-bold uppercase rounded-xs transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
                 activeWorkspace === 'model'
-                  ? 'bg-[#0f1c2e] text-[#f8f6f0] shadow-xs'
-                  : 'text-[#4e5159] hover:text-[#0f1c2e]'
+                  ? 'bg-gradient-to-r from-[#d4af37] via-[#ebd071] to-[#d4af37] text-[#0b1322] shadow-xs font-black'
+                  : 'text-[#cbd5e1] hover:text-white'
               }`}
             >
-              <Layers className="w-3.5 h-3.5 text-[#d4af37]" />
+              <Layers
+                className={`w-3.5 h-3.5 ${
+                  activeWorkspace === 'model' ? 'text-[#0b1322]' : 'text-[#6ee7b7]'
+                }`}
+              />
               <span>Operational Model (5 Domains)</span>
             </button>
           </div>
@@ -486,27 +505,27 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
         {/* ===================================================================== */}
         {activeWorkspace === 'assessment' ? (
           !isCompleted ? (
-            <div className="max-w-2xl mx-auto bg-white rounded-md border border-[#d8cebe] p-4 sm:p-6 shadow-xs space-y-4">
+            <div className="max-w-2xl mx-auto bg-[#fcfbf8] rounded-md border border-[#0f1c2e]/25 border-t-4 border-t-[#0f1c2e] p-4 sm:p-6 shadow-md space-y-4">
               {/* Top Progress Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-[#ebdcc0]">
+              <div className="flex items-center justify-between pb-3 border-b border-[#e2d8c5]">
                 <div className="flex items-center gap-2.5">
-                  <span className="px-2.5 py-0.5 bg-[#17181c] text-[#d4af37] text-[11px] font-mono uppercase font-bold rounded-xs">
+                  <span className="px-2.5 py-0.5 bg-[#0f1c2e] text-[#ebd071] border border-[#d4af37]/40 text-[11px] font-mono uppercase font-bold rounded-xs">
                     60-Sec Audit
                   </span>
-                  <span className="text-xs font-mono font-bold text-[#17181c] uppercase">
+                  <span className="text-xs font-mono font-bold text-[#0f1c2e] uppercase">
                     Domain {currentStep + 1} of 5 ·{' '}
-                    <span className="text-[#9d7b38]">{currentQ.domainName}</span>
+                    <span className="text-[#8c6723]">{currentQ.domainName}</span>
                   </span>
                 </div>
-                <span className="text-xs font-mono font-bold text-[#17181c] tabular-nums">
+                <span className="text-xs font-mono font-bold text-[#0f1c2e] bg-[#eef3f9] border border-[#0f1c2e]/20 px-2 py-0.5 rounded-xs tabular-nums">
                   {Math.round(((currentStep + 1) / FIVE_DOMAINS_QUESTIONS.length) * 100)}%
                 </span>
               </div>
 
               {/* Progress Bar */}
-              <div className="w-full bg-[#ede5d6] h-1.5 rounded-xs overflow-hidden">
+              <div className="w-full bg-[#e4dccb] h-2 rounded-xs overflow-hidden">
                 <div
-                  className="bg-[#9d7b38] h-full transition-all duration-300"
+                  className="bg-gradient-to-r from-[#0f1c2e] via-[#8c6723] to-[#d4af37] h-full transition-all duration-300"
                   style={{
                     width: `${((currentStep + 1) / FIVE_DOMAINS_QUESTIONS.length) * 100}%`,
                   }}
@@ -514,7 +533,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
               </div>
 
               {/* Question */}
-              <h3 className="text-lg sm:text-2xl font-bold font-serif text-[#17181c] leading-snug">
+              <h3 className="text-lg sm:text-2xl font-bold font-serif text-[#0f1c2e] leading-snug">
                 {currentQ.prompt}
               </h3>
 
@@ -528,23 +547,23 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                         key={`${currentQ.id}-${originalOptIdx}`}
                         type="button"
                         onClick={() => handleSelectOption(originalOptIdx)}
-                        className="w-full text-left p-4 rounded-sm bg-[#faf8f4] hover:bg-[#0f1c2e] text-[#17181c] hover:text-white border border-[#dfd7c8] hover:border-[#d4af37] hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer group flex items-start justify-between gap-3"
+                        className="w-full text-left p-4 rounded-sm bg-[#f5f2ea] hover:bg-[#0f1c2e] text-[#17181c] hover:text-white border border-[#d6ccb8] hover:border-[#d4af37] hover:-translate-y-0.5 hover:shadow-md transition-all cursor-pointer group flex items-start justify-between gap-3"
                       >
                         <div className="space-y-1 flex-1">
                           <div className="flex items-center gap-2.5">
-                            <span className="w-5 h-5 rounded-xs bg-[#0f1c2e] text-[#ebd071] group-hover:bg-[#d4af37] group-hover:text-[#0f1c2e] text-[11px] font-mono font-black flex items-center justify-center shrink-0 transition-colors">
+                            <span className="w-5 h-5 rounded-xs bg-[#0f1c2e] text-[#ebd071] group-hover:bg-[#d4af37] group-hover:text-[#0b1322] text-[11px] font-mono font-black flex items-center justify-center shrink-0 transition-colors">
                               {String.fromCharCode(65 + displayIdx)}
                             </span>
-                            <span className="text-sm sm:text-base font-bold group-hover:text-[#f3e5ab] transition-colors">
+                            <span className="text-sm sm:text-base font-bold text-[#0f1c2e] group-hover:text-[#f3e5ab] transition-colors">
                               {opt.label}
                             </span>
                           </div>
-                          <p className="text-xs sm:text-[13px] text-[#4e5159] group-hover:text-zinc-200 pl-7 leading-relaxed">
+                          <p className="text-xs sm:text-[13px] text-[#475569] group-hover:text-[#cbd5e1] pl-7 leading-relaxed">
                             {opt.description}
                           </p>
                         </div>
 
-                        <ArrowRight className="w-4 h-4 text-[#9d7b38] group-hover:text-[#d4af37] group-hover:translate-x-1 transition-transform shrink-0 mt-1" />
+                        <ArrowRight className="w-4 h-4 text-[#8c6723] group-hover:text-[#ebd071] group-hover:translate-x-1 transition-transform shrink-0 mt-1" />
                       </button>
                     );
                   }
@@ -552,7 +571,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
               </div>
 
               {/* Back Button & Quick Model Switch */}
-              <div className="pt-1 flex items-center justify-between text-xs font-mono">
+              <div className="pt-2 border-t border-[#e8dfd0] flex items-center justify-between text-xs font-mono">
                 {currentStep > 0 ? (
                   <button
                     type="button"
@@ -560,19 +579,19 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                       setCurrentStep(currentStep - 1);
                       setAnswers(answers.slice(0, -1));
                     }}
-                    className="inline-flex items-center gap-1 font-bold text-[#17181c] hover:text-[#9d7b38] cursor-pointer"
+                    className="inline-flex items-center gap-1 font-bold text-[#0f1c2e] hover:text-[#8c6723] cursor-pointer"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Previous Question</span>
                   </button>
                 ) : (
-                  <span className="text-[#6b6e76]">5 questions · Immediate score + 90-day PDF roadmap</span>
+                  <span className="text-[#475569]">5 questions · Immediate score + 90-day PDF roadmap</span>
                 )}
 
                 <button
                   type="button"
                   onClick={() => setActiveWorkspace('model')}
-                  className="text-[#9d7b38] hover:text-[#7d5f24] font-bold underline underline-offset-4 cursor-pointer"
+                  className="text-[#0e5a46] hover:text-[#0e221d] font-bold underline underline-offset-4 cursor-pointer"
                 >
                   Inspect 5-Domain Model First
                 </button>
@@ -584,9 +603,9 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
             /* =============================================================== */
             <div className="space-y-5 animate-in fade-in duration-200">
               {/* Top Result Control Bar with Download PDF */}
-              <div className="bg-white rounded-md border border-[#d8cebe] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+              <div className="bg-[#fcfbf8] rounded-md border border-[#0f1c2e]/25 border-t-4 border-t-[#0e221d] p-4 sm:p-5 flex flex-col sm:flex-row sm:items-center justify-between gap-3 shadow-sm">
                 <div className="flex items-center gap-3">
-                  <div className="p-1 bg-[#0c1322] border border-[#d4af37] rounded-sm w-11 h-11 shrink-0 flex items-center justify-center">
+                  <div className="p-1 bg-[#0b1322] border border-[#d4af37] rounded-sm w-11 h-11 shrink-0 flex items-center justify-center">
                     <img
                       src="/assets/tulc-gold-navy-crest.jpg"
                       alt="The Unbounded Leadership Co."
@@ -594,11 +613,11 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                     />
                   </div>
                   <div>
-                    <span className="text-[10px] font-mono uppercase text-[#9d7b38] font-bold tracking-wider block">
+                    <span className="text-[10px] font-mono uppercase text-[#0e5a46] font-bold tracking-wider block">
                       60-Second Executive Audit Complete
                     </span>
-                    <h3 className="text-base sm:text-lg font-black text-[#17181c]">
-                      Operating Autonomy Score: <span className="text-[#9d7b38] tabular-nums">{totalScore} / 100</span>
+                    <h3 className="text-base sm:text-lg font-black text-[#0f1c2e]">
+                      Operating Autonomy Score: <span className="text-[#8c6723] tabular-nums">{totalScore} / 100</span>
                     </h3>
                   </div>
                 </div>
@@ -607,18 +626,18 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                   <button
                     type="button"
                     onClick={handleDownloadPdf}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-bold uppercase text-[#f8f6f0] bg-[#17181c] hover:bg-[#282a30] border border-[#d4af37]/60 rounded-xs cursor-pointer shadow-xs transition-colors whitespace-nowrap"
+                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-bold uppercase text-[#f8f6f0] bg-[#0f1c2e] hover:bg-[#162944] border border-[#d4af37]/60 rounded-xs cursor-pointer shadow-xs transition-colors whitespace-nowrap"
                   >
-                    <FileDown className="w-3.5 h-3.5 text-[#d4af37]" />
+                    <FileDown className="w-3.5 h-3.5 text-[#ebd071]" />
                     <span>{pdfDownloaded ? 'PDF Report Downloaded' : 'Download PDF Report'}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-1 px-3 py-2 text-xs font-mono font-bold text-[#17181c] bg-[#faf8f4] hover:bg-[#ede5d6] border border-[#d8cebe] rounded-xs cursor-pointer"
+                    className="inline-flex items-center gap-1 px-3 py-2 text-xs font-mono font-bold text-[#0f1c2e] bg-[#eef3f9] hover:bg-[#e1eaf5] border border-[#0f1c2e]/25 rounded-xs cursor-pointer"
                   >
-                    <RotateCcw className="w-3 h-3 text-[#9d7b38]" />
+                    <RotateCcw className="w-3 h-3 text-[#8c6723]" />
                     <span>Retake</span>
                   </button>
                 </div>
@@ -626,52 +645,52 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
 
               {/* Executive Diagnosis & Quantified Cost */}
               <div className="grid grid-cols-1 lg:grid-cols-12 gap-4">
-                <div className="lg:col-span-7 p-5 sm:p-6 rounded-md bg-[#141416] text-white border border-[#d4af37] space-y-3">
-                  <span className="text-[11px] font-mono uppercase font-bold tracking-wider text-[#d4af37] block">
+                <div className="lg:col-span-7 p-5 sm:p-6 rounded-md bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0e221d] text-white border border-[#d4af37]/75 space-y-3 shadow-md">
+                  <span className="text-[11px] font-mono uppercase font-bold tracking-wider text-[#ebd071] block">
                     {statusLabel}
                   </span>
-                  <h4 className="text-xl sm:text-2xl font-bold font-serif text-[#f4ecd8] leading-snug">
+                  <h4 className="text-xl sm:text-2xl font-bold font-serif text-[#f8f4ea] leading-snug">
                     {verdictHeadline}
                   </h4>
-                  <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
                     {verdictSummary}
                   </p>
                   {weakestDomains.length > 0 && (
-                    <div className="pt-2 border-t border-[#2b2d33] text-xs text-[#f4ecd8]">
-                      <span className="font-mono uppercase text-[10px] text-[#d4af37] font-bold block mb-1">
+                    <div className="pt-2.5 border-t border-white/15 text-xs text-[#f4ecd8]">
+                      <span className="font-mono uppercase text-[10px] text-[#ebd071] font-bold block mb-1">
                         Urgent Bottleneck Vectors Flagged
                       </span>
                       <span>
                         Your responses show acute drag in{' '}
-                        <strong className="text-[#d4af37]">{weakestDomains.join(', ')}</strong>. Fixing these first yields the fastest recovery in leadership capacity.
+                        <strong className="text-[#ebd071]">{weakestDomains.join(', ')}</strong>. Fixing these first yields the fastest recovery in leadership capacity.
                       </span>
                     </div>
                   )}
                 </div>
 
                 <div className="lg:col-span-5 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-1 gap-3">
-                  <div className="p-4 rounded-md bg-white border border-[#d8cebe] space-y-1">
-                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-rose-700">
+                  <div className="p-4 rounded-md bg-[#fcfbf8] border border-rose-200 border-l-4 border-l-rose-700 space-y-1 shadow-xs">
+                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-rose-800">
                       <Clock className="w-3.5 h-3.5" />
                       <span>Executive Time Trapped</span>
                     </div>
-                    <div className="text-2xl sm:text-3xl font-black text-[#9d7b38] tabular-nums">
+                    <div className="text-2xl sm:text-3xl font-black text-[#0f1c2e] tabular-nums">
                       {totalLostHours.toFixed(1)} Hours / Wk
                     </div>
-                    <p className="text-xs text-[#4e5159]">
+                    <p className="text-xs text-[#475569]">
                       Exact weekly hours lost to routine escalations, sign-offs, and rework ({(totalLostHours * ANNUAL_WORKING_WEEKS).toFixed(1)} hrs across {ANNUAL_WORKING_WEEKS} wks/yr).
                     </p>
                   </div>
 
-                  <div className="p-4 rounded-md bg-white border border-[#d8cebe] space-y-1">
-                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-[#9d7b38]">
+                  <div className="p-4 rounded-md bg-[#fcfbf8] border border-[#0e221d]/25 border-l-4 border-l-[#0e221d] space-y-1 shadow-xs">
+                    <div className="flex items-center gap-1.5 text-xs font-mono font-bold uppercase text-[#0e5a46]">
                       <TrendingDown className="w-3.5 h-3.5" />
                       <span>Exact Annual Execution Cost</span>
                     </div>
-                    <div className="text-sm font-mono font-bold text-[#9d7b38] tabular-nums">
+                    <div className="text-base font-mono font-black text-[#8c6723] tabular-nums">
                       {formatExactAmount(totalDelayCost)} / Yr
                     </div>
-                    <p className="text-[11px] font-mono text-[#4e5159] leading-relaxed tabular-nums">
+                    <p className="text-[11px] font-mono text-[#475569] leading-relaxed tabular-nums">
                       {totalLostHours.toFixed(1)} hrs &times; {ANNUAL_WORKING_WEEKS} wks &times; {formatExactAmount(EXECUTIVE_HOURLY_RATE_INR)}/hr ({formatExactAmount(totalTimeCost)}) + {formatExactAmount(totalDragCost)} operational lag.
                     </p>
                   </div>
@@ -679,12 +698,12 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
               </div>
 
               {/* 5-Domain Scorecard Breakdown */}
-              <div className="bg-white rounded-md border border-[#d8cebe] p-5 space-y-3">
+              <div className="bg-[#fcfbf8] rounded-md border border-[#0f1c2e]/20 p-5 space-y-3 shadow-xs">
                 <div className="flex items-center justify-between">
-                  <span className="text-xs font-mono uppercase text-[#9d7b38] font-bold tracking-wider">
+                  <span className="text-xs font-mono uppercase text-[#0f1c2e] font-bold tracking-wider">
                     5-Domain Scorecard &amp; Cost Breakdown
                   </span>
-                  <span className="text-[11px] font-mono text-[#6b6e76]">20 pts per domain</span>
+                  <span className="text-[11px] font-mono text-[#475569]">20 pts per domain</span>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
@@ -695,10 +714,16 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                     return (
                       <div
                         key={d.domainNumber}
-                        className="p-3 rounded-xs bg-[#faf8f4] border border-[#e2d8c9] space-y-1.5"
+                        className={`p-3 rounded-xs border space-y-1.5 ${
+                          isCritical
+                            ? 'bg-[#fff7f7] border-rose-200'
+                            : isMid
+                            ? 'bg-[#fdfaf2] border-amber-200'
+                            : 'bg-[#f2faf6] border-emerald-200'
+                        }`}
                       >
                         <div className="flex items-center justify-between text-[11px] font-mono font-bold">
-                          <span className="text-[#9d7b38]">{d.domainNumber}</span>
+                          <span className="text-[#0f1c2e]">{d.domainNumber}</span>
                           <span
                             className={`tabular-nums ${
                               isCritical
@@ -711,7 +736,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                             {d.score}/20
                           </span>
                         </div>
-                        <div className="text-xs font-bold text-[#17181c]">{d.domainName}</div>
+                        <div className="text-xs font-bold text-[#0f1c2e]">{d.domainName}</div>
                         <div className="w-full h-1.5 bg-[#e8dfd0] rounded-xs overflow-hidden">
                           <div
                             className={`h-full ${
@@ -724,10 +749,10 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                             style={{ width: `${pct}%` }}
                           />
                         </div>
-                        <div className="text-[11px] text-[#555861] leading-snug">
+                        <div className="text-[11px] text-[#475569] leading-snug">
                           {d.selectedLabel}
                         </div>
-                        <div className="text-[10px] font-mono font-bold text-[#9d7b38] tabular-nums pt-0.5">
+                        <div className="text-[10px] font-mono font-bold text-[#8c6723] tabular-nums pt-0.5">
                           {d.lostHours.toFixed(1)}h · {formatExactAmount(d.delayCost)}
                         </div>
                       </div>
@@ -737,86 +762,86 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
               </div>
 
               {/* Next 90-Day Roadmap */}
-              <div className="bg-white rounded-md border border-[#d8cebe] p-5 sm:p-6 space-y-4">
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#ebdcc0] pb-3">
+              <div className="bg-[#fcfbf8] rounded-md border border-[#0f1c2e]/20 p-5 sm:p-6 space-y-4 shadow-xs">
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-2 border-b border-[#e2d8c5] pb-3">
                   <div>
-                    <span className="text-[11px] font-mono uppercase text-[#9d7b38] font-bold tracking-wider block">
+                    <span className="text-[11px] font-mono uppercase text-[#0e5a46] font-bold tracking-wider block">
                       Your Action Plan
                     </span>
-                    <h4 className="text-lg sm:text-xl font-bold font-serif text-[#17181c]">
-                      Next <span className="text-[#9d7b38]">90-Day Roadmap</span> to Eliminate Founder Dependency
+                    <h4 className="text-lg sm:text-xl font-bold font-serif text-[#0f1c2e]">
+                      Next <span className="text-[#8c6723]">90-Day Roadmap</span> to Eliminate Founder Dependency
                     </h4>
                   </div>
-                  <span className="text-xs font-mono font-bold text-[#d4af37] bg-[#141416] border border-[#d4af37]/60 px-2.5 py-1 rounded-xs self-start sm:self-auto">
+                  <span className="text-xs font-mono font-bold text-[#ebd071] bg-[#0f1c2e] border border-[#d4af37]/60 px-2.5 py-1 rounded-xs self-start sm:self-auto">
                     Definitive 90-Day Runway
                   </span>
                 </div>
 
                 <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                  <div className="p-4 rounded-sm bg-[#faf8f4] border border-[#d8cebe] space-y-2">
-                    <div className="text-xs font-mono font-black uppercase text-[#9d7b38]">
-                      Days 1–30 · Stabilize & Reclaim Time
+                  <div className="p-4 rounded-sm bg-[#eef3f9] border border-[#0f1c2e]/20 border-t-4 border-t-[#0f1c2e] space-y-2">
+                    <div className="text-xs font-mono font-black uppercase text-[#0f1c2e]">
+                      Days 1–30 · Stabilize &amp; Reclaim Time
                     </div>
-                    <h5 className="text-sm font-bold text-[#17181c]">
-                      Stop Routine Escalations & Reclaim 10+ Hrs/Wk
+                    <h5 className="text-sm font-bold text-[#0f1c2e]">
+                      Stop Routine Escalations &amp; Reclaim 10+ Hrs/Wk
                     </h5>
-                    <ul className="space-y-1.5 text-xs text-[#3f424a]">
+                    <ul className="space-y-1.5 text-xs text-[#334155]">
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9d7b38] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0f1c2e] shrink-0 mt-0.5" />
                         <span>Audit every approval hitting your desk and eliminate non-essential sign-offs.</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9d7b38] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0f1c2e] shrink-0 mt-0.5" />
                         <span>Grant managers clear ₹425000+ decision and spend limits immediately.</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9d7b38] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0f1c2e] shrink-0 mt-0.5" />
                         <span>Assign single-threaded owners to resolve {weakestDomains[0] || 'priority drag'}.</span>
                       </li>
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-sm bg-[#faf8f4] border border-[#d8cebe] space-y-2">
-                    <div className="text-xs font-mono font-black uppercase text-[#9d7b38]">
+                  <div className="p-4 rounded-sm bg-[#faf6ee] border border-[#d4af37]/50 border-t-4 border-t-[#8c6723] space-y-2">
+                    <div className="text-xs font-mono font-black uppercase text-[#8c6723]">
                       Days 31–60 · Install Decision Architecture
                     </div>
-                    <h5 className="text-sm font-bold text-[#17181c]">
-                      Kill Status Meetings & Lock 14-Day Sprints
+                    <h5 className="text-sm font-bold text-[#141416]">
+                      Kill Status Meetings &amp; Lock 14-Day Sprints
                     </h5>
                     <ul className="space-y-1.5 text-xs text-[#3f424a]">
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9d7b38] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#8c6723] shrink-0 mt-0.5" />
                         <span>Codify your operating standards into written rules so work ships without rework.</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9d7b38] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#8c6723] shrink-0 mt-0.5" />
                         <span>Replace circular weekly meetings with 14-day delivery commitments.</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9d7b38] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#8c6723] shrink-0 mt-0.5" />
                         <span>Enforce 72-hour decision SLAs across leadership.</span>
                       </li>
                     </ul>
                   </div>
 
-                  <div className="p-4 rounded-sm bg-[#faf8f4] border border-[#d8cebe] space-y-2">
-                    <div className="text-xs font-mono font-black uppercase text-[#9d7b38]">
+                  <div className="p-4 rounded-sm bg-[#edf6f2] border border-[#0e221d]/25 border-t-4 border-t-[#0e221d] space-y-2">
+                    <div className="text-xs font-mono font-black uppercase text-[#0e5a46]">
                       Days 61–90 · Independent Execution
                     </div>
-                    <h5 className="text-sm font-bold text-[#17181c]">
-                      Run the 30-Day Absence Test & Exit
+                    <h5 className="text-sm font-bold text-[#0e221d]">
+                      Run the 30-Day Absence Test &amp; Exit
                     </h5>
-                    <ul className="space-y-1.5 text-xs text-[#3f424a]">
+                    <ul className="space-y-1.5 text-xs text-[#284237]">
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9d7b38] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0e5a46] shrink-0 mt-0.5" />
                         <span>Activate peer accountability reviews so low-grade work never reaches you.</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9d7b38] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0e5a46] shrink-0 mt-0.5" />
                         <span>Stress-test pipeline, hiring, and client delivery without founder intervention.</span>
                       </li>
                       <li className="flex items-start gap-2">
-                        <CheckCircle2 className="w-3.5 h-3.5 text-[#9d7b38] shrink-0 mt-0.5" />
+                        <CheckCircle2 className="w-3.5 h-3.5 text-[#0e5a46] shrink-0 mt-0.5" />
                         <span>Transfer 100% ownership of playbooks and complete our Day-90 exit.</span>
                       </li>
                     </ul>
@@ -825,48 +850,56 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
               </div>
 
               {/* How We Do It */}
-              <div className="bg-white rounded-md border border-[#d8cebe] p-5 sm:p-6 space-y-4">
+              <div className="bg-[#fcfbf8] rounded-md border border-[#0f1c2e]/20 p-5 sm:p-6 space-y-4 shadow-xs">
                 <div className="space-y-1">
-                  <span className="text-[11px] font-mono uppercase text-[#9d7b38] font-bold tracking-wider block">
+                  <span className="text-[11px] font-mono uppercase text-[#0f1c2e] font-bold tracking-wider block">
                     Execution Methodology
                   </span>
-                  <h4 className="text-lg sm:text-xl font-bold font-serif text-[#17181c]">
-                    How We Do It — <span className="text-[#9d7b38]">Without Slide Decks or Endless Retainers</span>
+                  <h4 className="text-lg sm:text-xl font-bold font-serif text-[#0f1c2e]">
+                    How We Do It — <span className="text-[#8c6723]">Without Slide Decks or Endless Retainers</span>
                   </h4>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                  {METHODOLOGY_STEPS.map((item) => (
+                  {METHODOLOGY_STEPS.map((item, idx) => (
                     <div
                       key={item.step}
-                      className="p-4 rounded-sm bg-[#faf8f4] border border-[#e2d8c9] space-y-1.5"
+                      className={`p-4 rounded-sm border space-y-1.5 ${
+                        idx % 2 === 0
+                          ? 'bg-[#eef3f9] border-[#0f1c2e]/20'
+                          : 'bg-[#edf6f2] border-[#0e221d]/20'
+                      }`}
                     >
-                      <span className="text-xs font-mono font-black text-[#9d7b38]">
+                      <span
+                        className={`text-xs font-mono font-black ${
+                          idx % 2 === 0 ? 'text-[#0f1c2e]' : 'text-[#0e5a46]'
+                        }`}
+                      >
                         STEP {item.step}
                       </span>
-                      <div className="text-sm font-bold text-[#17181c] leading-snug">
+                      <div className="text-sm font-bold text-[#0f1c2e] leading-snug">
                         {item.title}
                       </div>
-                      <p className="text-xs text-[#4e5159] leading-relaxed">{item.detail}</p>
+                      <p className="text-xs text-[#475569] leading-relaxed">{item.detail}</p>
                     </div>
                   ))}
                 </div>
               </div>
 
               {/* Persuasive Conversion Footer Card */}
-              <div className="p-5 sm:p-6 rounded-md bg-[#141416] text-white border border-[#d4af37] space-y-4">
+              <div className="p-5 sm:p-6 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-white border border-[#d4af37]/80 space-y-4 shadow-lg">
                 <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
                   <div className="space-y-1 max-w-2xl">
-                    <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#d4af37] font-bold">
+                    <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#ebd071] font-bold">
                       <span>Recommended Next Step · {recommendedTrackName}</span>
                     </div>
-                    <h4 className="text-lg sm:text-xl font-bold font-serif text-[#f4ecd8]">
+                    <h4 className="text-lg sm:text-xl font-bold font-serif text-[#f8f4ea]">
                       Stop Losing{' '}
-                      <span className="text-[#d4af37]">{totalLostHours.toFixed(1)} Hours</span> &amp;{' '}
-                      <span className="text-[#d4af37]">{formatExactAmount(totalDelayCost)}/Yr</span>.
+                      <span className="text-[#ebd071]">{totalLostHours.toFixed(1)} Hours</span> &amp;{' '}
+                      <span className="text-[#ebd071]">{formatExactAmount(totalDelayCost)}/Yr</span>.
                       Let’s Walk Through Your Roadmap.
                     </h4>
-                    <p className="text-xs sm:text-sm text-zinc-300 leading-relaxed">
+                    <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
                       {recommendedTrackSummary} Download your full PDF report now, or book a confidential 20-minute debrief with Suchita Sancheti to review your exact numbers.
                     </p>
                   </div>
@@ -875,7 +908,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                     <button
                       type="button"
                       onClick={() => setShowCalendlyModal(true)}
-                      className="px-5 py-3 bg-[#d4af37] hover:bg-[#e3c04f] text-[#141416] font-black text-xs uppercase tracking-wider rounded-xs transition-colors flex items-center justify-center gap-2 cursor-pointer font-mono whitespace-nowrap"
+                      className="px-5 py-3 bg-gradient-to-r from-[#d4af37] via-[#f0d878] to-[#d4af37] hover:brightness-105 text-[#0b1322] font-black text-xs uppercase tracking-wider rounded-xs transition-all flex items-center justify-center gap-2 cursor-pointer font-mono whitespace-nowrap"
                     >
                       <Calendar className="w-3.5 h-3.5" />
                       <span>Book 20-Min Debrief</span>
@@ -884,16 +917,16 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                     <button
                       type="button"
                       onClick={handleDownloadPdf}
-                      className="px-4 py-3 bg-zinc-900 hover:bg-zinc-800 text-[#f4ecd8] border border-[#d4af37]/60 font-mono font-bold text-xs uppercase tracking-wider rounded-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                      className="px-4 py-3 bg-[#0b1322]/70 hover:bg-[#162842] text-[#f4ecd8] border border-[#d4af37]/60 font-mono font-bold text-xs uppercase tracking-wider rounded-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
                     >
-                      <FileDown className="w-3.5 h-3.5 text-[#d4af37]" />
+                      <FileDown className="w-3.5 h-3.5 text-[#ebd071]" />
                       <span>Download PDF Report</span>
                     </button>
                   </div>
                 </div>
 
                 {/* Secondary Quick Paths */}
-                <div className="pt-3 border-t border-[#2b2d33] grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+                <div className="pt-3 border-t border-white/15 grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                   <button
                     type="button"
                     onClick={() =>
@@ -911,18 +944,18 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                         ],
                       })
                     }
-                    className="w-full py-2.5 px-3 bg-zinc-900 hover:bg-zinc-800 border border-[#d4af37]/40 text-white rounded-xs text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                    className="w-full py-2.5 px-3 bg-[#0b1322]/75 hover:bg-[#162842] border border-[#d4af37]/45 text-white rounded-xs text-xs font-mono font-bold uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
                   >
-                    <CreditCard className="w-3.5 h-3.5 text-[#d4af37]" />
+                    <CreditCard className="w-3.5 h-3.5 text-[#ebd071]" />
                     <span>Start Immediately: Delegation Matrix Toolkit</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleScheduleCall}
-                    className="w-full py-2.5 px-3 bg-white hover:bg-stone-100 text-[#141416] rounded-xs text-xs font-mono font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
+                    className="w-full py-2.5 px-3 bg-[#fcfbf8] hover:bg-[#efe8d8] text-[#0f1c2e] rounded-xs text-xs font-mono font-black uppercase tracking-wider flex items-center justify-center gap-2 cursor-pointer transition-colors"
                   >
-                    <ArrowRight className="w-3.5 h-3.5 text-[#9d7b38]" />
+                    <ArrowRight className="w-3.5 h-3.5 text-[#8c6723]" />
                     <span>Send Results to Advisory Desk</span>
                   </button>
                 </div>
@@ -934,27 +967,27 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
           /* TAB 2: THE 5-DOMAIN OPERATIONAL MODEL (INTEGRATED, NO SEPARATE PAGE)*/
           /* =================================================================== */
           <div className="space-y-5 animate-in fade-in duration-200">
-            <div className="bg-white rounded-md border border-[#d8cebe] p-5 sm:p-6 space-y-5">
-              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#ebdcc0] pb-4">
+            <div className="bg-[#fcfbf8] rounded-md border border-[#0f1c2e]/25 border-t-4 border-t-[#0e221d] p-5 sm:p-6 space-y-5 shadow-md">
+              <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-3 border-b border-[#e2d8c5] pb-4">
                 <div>
-                  <span className="text-[11px] font-mono uppercase text-[#9d7b38] font-bold tracking-wider block">
+                  <span className="text-[11px] font-mono uppercase text-[#0e5a46] font-bold tracking-wider block">
                     The Operating Model
                   </span>
-                  <h3 className="text-lg sm:text-xl font-bold font-serif text-[#17181c]">
+                  <h3 className="text-lg sm:text-xl font-bold font-serif text-[#0f1c2e]">
                     Five Core Operating Circuits That Remove Founder Dependency
                   </h3>
                 </div>
                 <button
                   type="button"
                   onClick={() => setActiveWorkspace('assessment')}
-                  className="px-4 py-2 bg-[#17181c] hover:bg-[#282a30] text-[#f8f6f0] text-xs font-mono font-bold uppercase rounded-xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto whitespace-nowrap"
+                  className="px-4 py-2 bg-[#0f1c2e] hover:bg-[#162944] text-[#f8f6f0] border border-[#d4af37]/50 text-xs font-mono font-bold uppercase rounded-xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto whitespace-nowrap"
                 >
                   <span>Run 60-Sec Audit</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#d4af37]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#ebd071]" />
                 </button>
               </div>
 
-              {/* 5 Domain Selector Pills */}
+              {/* 5 Domain Selector Pills — Distinct Sovereign Accents */}
               <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
                 {OPERATIONAL_MODEL_CIRCUITS.map((c, idx) => {
                   const Icon = c.icon;
@@ -966,15 +999,15 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                       onClick={() => setActiveDomainIdx(idx)}
                       className={`p-3 rounded-sm text-left border transition-all cursor-pointer ${
                         active
-                          ? 'bg-[#17181c] text-white border-[#17181c]'
-                          : 'bg-[#faf8f4] text-[#17181c] border-[#dfd7c8] hover:border-[#9d7b38]'
+                          ? c.activeClasses
+                          : 'bg-[#f4efe4] text-[#0f1c2e] border-[#d6ccb8] hover:border-[#0f1c2e]'
                       }`}
                     >
                       <div className="flex items-center justify-between text-[10px] font-mono font-bold mb-1">
-                        <span className={active ? 'text-[#d4af37]' : 'text-[#9d7b38]'}>
+                        <span className={active ? 'text-[#ebd071]' : c.badgeClass}>
                           DOMAIN {c.num}
                         </span>
-                        <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#d4af37]' : 'text-[#9d7b38]'}`} />
+                        <Icon className={`w-3.5 h-3.5 ${active ? 'text-[#ebd071]' : c.badgeClass}`} />
                       </div>
                       <div className="text-xs font-bold leading-snug">{c.name}</div>
                     </button>
@@ -984,7 +1017,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
 
               {/* Active Domain Comparison Detail */}
               <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-1">
-                <div className="p-4 rounded-sm bg-[#faf6f6] border border-rose-200 space-y-1.5">
+                <div className="p-4 rounded-sm bg-[#fff5f5] border border-rose-200 border-t-4 border-t-rose-700 space-y-1.5">
                   <div className="text-[11px] font-mono font-bold uppercase text-rose-800">
                     What Breaks Today
                   </div>
@@ -993,28 +1026,28 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                   </p>
                 </div>
 
-                <div className="p-4 rounded-sm bg-[#f4f9f5] border border-emerald-200 space-y-1.5">
-                  <div className="text-[11px] font-mono font-bold uppercase text-emerald-800">
+                <div className="p-4 rounded-sm bg-[#edf7f2] border border-emerald-200 border-t-4 border-t-[#0e5a46] space-y-1.5">
+                  <div className="text-[11px] font-mono font-bold uppercase text-[#0e5a46]">
                     What We Install in 90 Days
                   </div>
-                  <p className="text-xs sm:text-sm text-[#2f4537] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#234135] leading-relaxed">
                     {selectedCircuit.whatWeInstall}
                   </p>
                 </div>
 
-                <div className="p-4 rounded-sm bg-[#141416] text-white border border-[#d4af37]/60 flex flex-col justify-between space-y-2">
+                <div className="p-4 rounded-sm bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0e221d] text-white border border-[#d4af37]/70 flex flex-col justify-between space-y-2 shadow-sm">
                   <div>
-                    <div className="text-[10px] font-mono font-bold uppercase text-[#d4af37]">
+                    <div className="text-[10px] font-mono font-bold uppercase text-[#ebd071]">
                       Verified Target Outcome
                     </div>
-                    <div className="text-lg font-black text-[#f4ecd8] mt-1">
+                    <div className="text-lg font-black text-[#f8f4ea] mt-1">
                       {selectedCircuit.outcome}
                     </div>
                   </div>
                   <button
                     type="button"
                     onClick={() => setActiveWorkspace('assessment')}
-                    className="w-full py-2 px-3 bg-[#d4af37] hover:bg-[#e3c04f] text-[#141416] text-xs font-mono font-black uppercase rounded-xs cursor-pointer flex items-center justify-center gap-1.5"
+                    className="w-full py-2 px-3 bg-gradient-to-r from-[#d4af37] via-[#f0d878] to-[#d4af37] hover:brightness-105 text-[#0b1322] text-xs font-mono font-black uppercase rounded-xs cursor-pointer flex items-center justify-center gap-1.5"
                   >
                     <span>Score Your Business Now</span>
                     <ArrowRight className="w-3.5 h-3.5" />
@@ -1023,17 +1056,25 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
               </div>
 
               {/* Integrated 90-Day How We Do It Strip */}
-              <div className="pt-4 border-t border-[#ebdcc0] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
-                {METHODOLOGY_STEPS.map((item) => (
+              <div className="pt-4 border-t border-[#e2d8c5] grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
+                {METHODOLOGY_STEPS.map((item, idx) => (
                   <div
                     key={item.step}
-                    className="p-3.5 rounded-sm bg-[#faf8f4] border border-[#e2d8c9] space-y-1"
+                    className={`p-3.5 rounded-sm border space-y-1 ${
+                      idx % 2 === 0
+                        ? 'bg-[#eef3f9] border-[#0f1c2e]/20'
+                        : 'bg-[#edf6f2] border-[#0e221d]/20'
+                    }`}
                   >
-                    <span className="text-[10px] font-mono font-black text-[#9d7b38]">
+                    <span
+                      className={`text-[10px] font-mono font-black ${
+                        idx % 2 === 0 ? 'text-[#0f1c2e]' : 'text-[#0e5a46]'
+                      }`}
+                    >
                       HOW WE DO IT · {item.step}
                     </span>
-                    <div className="text-xs font-bold text-[#17181c]">{item.title}</div>
-                    <p className="text-[11px] text-[#4e5159] leading-relaxed">{item.detail}</p>
+                    <div className="text-xs font-bold text-[#0f1c2e]">{item.title}</div>
+                    <p className="text-[11px] text-[#475569] leading-relaxed">{item.detail}</p>
                   </div>
                 ))}
               </div>
@@ -1044,9 +1085,9 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                 <button
                   type="button"
                   onClick={onExplorePartnerships}
-                  className="text-xs font-mono font-bold text-[#9d7b38] hover:text-[#7d5f24] flex items-center gap-1.5 cursor-pointer"
+                  className="px-4 py-2 rounded-xs bg-[#0f1c2e] hover:bg-[#162944] text-[#ebd071] border border-[#d4af37]/50 text-xs font-mono font-bold flex items-center gap-1.5 cursor-pointer shadow-xs"
                 >
-                  <span>Explore Service Tracks & Fractional COO Retainers</span>
+                  <span>Explore Service Tracks &amp; Fractional COO Retainers</span>
                   <ArrowRight className="w-3.5 h-3.5" />
                 </button>
               </div>

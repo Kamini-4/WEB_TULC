@@ -382,27 +382,30 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
   return (
     <section
       id="partnerships"
-      className="py-12 sm:py-14 border-b border-[#d4af37]/30 bg-[#f8f7f3] relative"
+      className="py-12 sm:py-14 border-b border-[#d4af37]/40 bg-[#efe8d8] relative"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        {/* Section Header — Black & Gold Authority Framing */}
-        <div className="max-w-3xl mb-8">
-          <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#141416] text-[#d4af37] border border-[#d4af37]/50 rounded-xs text-[10px] font-mono uppercase font-black tracking-wider mb-2.5">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#d4af37]" />
-            <span>Fixed Scope · Direct Principal Execution · Clean Day-90 Exit</span>
+        {/* Section Header — Sovereign Midnight Navy & Champagne Gold Masthead */}
+        <div className="p-6 sm:p-8 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#f8f6f0] border border-[#d4af37]/45 shadow-lg mb-8 relative overflow-hidden">
+          <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-45" />
+          <div className="max-w-3xl relative z-10">
+            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1322]/85 text-[#ebd071] border border-[#d4af37]/50 rounded-xs text-[10px] font-mono uppercase font-black tracking-wider mb-3">
+              <ShieldCheck className="w-3.5 h-3.5 text-[#ebd071]" />
+              <span>Fixed Scope · Direct Principal Execution · Clean Day-90 Exit</span>
+            </div>
+            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#f8f6f0] leading-tight">
+              How Leaders Partner{' '}
+              <span className="text-[#ebd071]">With Us</span>
+            </h2>
+            <p className="mt-2.5 text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
+              Click <strong className="text-[#f8f6f0]">Key Outcomes</strong> or{' '}
+              <strong className="text-[#f8f6f0]">What We Deliver</strong> on any track to reveal the full breakdown. Open{' '}
+              <strong className="text-[#ebd071]">Full Scope, Outcomes &amp; Fee</strong> for group pricing (Track 01), 0% instalment schedules (Tracks 02 &amp; 03), and currency conversion.
+            </p>
           </div>
-          <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#141416] leading-tight">
-            How Leaders Partner{' '}
-            <span className="editorial-highlight-light text-[#8a6723]">With Us</span>
-          </h2>
-          <p className="mt-2 text-xs sm:text-sm text-[#3f424a] leading-relaxed">
-            Click <strong className="text-[#141416]">Key Outcomes</strong> or{' '}
-            <strong className="text-[#141416]">What We Deliver</strong> on any track to reveal the full breakdown. Open{' '}
-            <strong className="text-[#141416]">Full Scope, Outcomes &amp; Fee</strong> for group pricing (Track 01), 0% instalment schedules (Tracks 02 &amp; 03), and currency conversion.
-          </p>
         </div>
 
-        {/* 3 Service Cards — Obsidian Black & Sovereign Gold Hierarchy */}
+        {/* 3 Service Cards — Distinct Sovereign Midnight Navy, Obsidian-Gold & Deep Forest Emerald Identities */}
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch mb-6">
           {PARTNERSHIP_PATHWAYS.map((model) => {
             const isDiagnostic = model.id === 'diagnostic';
@@ -417,26 +420,28 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                 key={model.id}
                 className={`fluid-card-lift rounded-md flex flex-col justify-between transition-all duration-300 relative ${
                   isEmbedding
-                    ? 'bg-[#141416] text-white border-2 border-[#d4af37] shadow-xl ring-1 ring-[#d4af37]/30'
-                    : 'bg-white text-[#141416] border border-[#141416]/25 hover:border-[#d4af37] shadow-sm hover:shadow-lg'
+                    ? 'bg-gradient-to-b from-[#0b1322] via-[#111c30] to-[#141416] text-white border-2 border-[#d4af37] shadow-xl ring-1 ring-[#d4af37]/30'
+                    : isRetainer
+                      ? 'bg-[#fcfbf8] text-[#141416] border border-[#0e221d]/30 hover:border-[#0e221d] shadow-sm hover:shadow-lg'
+                      : 'bg-[#fcfbf8] text-[#141416] border border-[#0f1c2e]/30 hover:border-[#0f1c2e] shadow-sm hover:shadow-lg'
                 }`}
               >
                 {isDiagnostic && (
-                  <div className="bg-[#141416] text-[#d4af37] text-[10px] font-mono uppercase font-black tracking-wider px-4 py-2 rounded-t-sm flex items-center justify-center gap-1.5 border-b border-[#d4af37]/50">
-                    <Users className="w-3 h-3 text-[#d4af37]" />
+                  <div className="bg-gradient-to-r from-[#0b1322] to-[#132540] text-[#ebd071] text-[10px] font-mono uppercase font-black tracking-wider px-4 py-2.5 rounded-t-sm flex items-center justify-center gap-1.5 border-b border-[#d4af37]/50">
+                    <Users className="w-3 h-3 text-[#ebd071]" />
                     <span>FOR 1 FOUNDER OR 3+ LEADERS TOGETHER</span>
                   </div>
                 )}
 
                 {isEmbedding && (
-                  <div className="bg-gradient-to-r from-[#c89f2c] via-[#f0d878] to-[#c89f2c] text-[#141416] text-[10px] font-mono uppercase font-black tracking-wider px-4 py-2 rounded-t-xs flex items-center justify-center gap-1.5">
+                  <div className="bg-gradient-to-r from-[#c89f2c] via-[#f0d878] to-[#c89f2c] text-[#0b1322] text-[10px] font-mono uppercase font-black tracking-wider px-4 py-2.5 rounded-t-xs flex items-center justify-center gap-1.5">
                     <span>FLAGSHIP 90-DAY BUILD · 0% INSTALMENTS</span>
                   </div>
                 )}
 
                 {isRetainer && (
-                  <div className="bg-[#141416] text-[#d4af37] text-[10px] font-mono uppercase font-black tracking-wider px-4 py-2 rounded-t-sm flex items-center justify-center gap-1.5 border-b border-[#d4af37]/50">
-                    <CalendarClock className="w-3 h-3 text-[#d4af37]" />
+                  <div className="bg-gradient-to-r from-[#0e221d] to-[#16362d] text-[#ebd071] text-[10px] font-mono uppercase font-black tracking-wider px-4 py-2.5 rounded-t-sm flex items-center justify-center gap-1.5 border-b border-[#d4af37]/50">
+                    <CalendarClock className="w-3 h-3 text-[#6ee7b7]" />
                     <span>QUARTERLY FRACTIONAL COO · 0% INSTALMENTS</span>
                   </div>
                 )}
@@ -445,12 +450,20 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                   <div className="space-y-3.5">
                     <div
                       className={`flex items-center justify-between pb-2 border-b ${
-                        isEmbedding ? 'border-[#d4af37]/30' : 'border-[#d4af37]/40'
+                        isEmbedding
+                          ? 'border-[#d4af37]/30'
+                          : isRetainer
+                            ? 'border-[#0e221d]/20'
+                            : 'border-[#0f1c2e]/20'
                       }`}
                     >
                       <span
                         className={`text-xs font-mono font-black uppercase tracking-wider ${
-                          isEmbedding ? 'text-[#d4af37]' : 'text-[#9d7b38]'
+                          isEmbedding
+                            ? 'text-[#ebd071]'
+                            : isRetainer
+                              ? 'text-[#0e221d]'
+                              : 'text-[#0f1c2e]'
                         }`}
                       >
                         Track {model.tierNumber}
@@ -458,8 +471,10 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                       <span
                         className={`text-[11px] font-mono font-bold px-2 py-0.5 rounded-xs border ${
                           isEmbedding
-                            ? 'text-[#f5e6b3] bg-[#1f2025] border-[#d4af37]/40'
-                            : 'text-[#141416] bg-[#faf6ee] border-[#d4af37]/40'
+                            ? 'text-[#f5e6b3] bg-[#162338] border-[#d4af37]/40'
+                            : isRetainer
+                              ? 'text-[#0e221d] bg-[#edf6f2] border-[#0e221d]/25'
+                              : 'text-[#0f1c2e] bg-[#eef3f9] border-[#0f1c2e]/25'
                         }`}
                       >
                         {model.cadence}
@@ -469,21 +484,25 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                     <div className="space-y-1.5">
                       <h3
                         className={`text-lg sm:text-xl font-bold font-serif leading-snug ${
-                          isEmbedding ? 'text-[#f8f4ea]' : 'text-[#141416]'
+                          isEmbedding
+                            ? 'text-[#f8f4ea]'
+                            : isRetainer
+                              ? 'text-[#0e221d]'
+                              : 'text-[#0f1c2e]'
                         }`}
                       >
                         {model.name}
                       </h3>
                       <p
                         className={`text-xs italic font-serif leading-relaxed ${
-                          isEmbedding ? 'text-[#c9c2b2]' : 'text-[#555861]'
+                          isEmbedding ? 'text-[#cbd5e1]' : 'text-[#555861]'
                         }`}
                       >
                         &ldquo;{model.tagline}&rdquo;
                       </p>
                       <p
                         className={`text-xs leading-relaxed pt-0.5 ${
-                          isEmbedding ? 'text-zinc-300' : 'text-[#3f424a]'
+                          isEmbedding ? 'text-[#dbe3ee]' : 'text-[#3f424a]'
                         }`}
                       >
                         {model.theOutcome}
@@ -501,17 +520,25 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                           className={`group w-full px-3.5 py-2.5 rounded-xs border flex items-center justify-between gap-2 transition-all duration-300 cursor-pointer active:scale-[0.99] ${
                             panelState.outcomes
                               ? isEmbedding
-                                ? 'bg-gradient-to-r from-[#d4af37] via-[#ebd071] to-[#d4af37] text-[#141416] border-[#f0d878] shadow-md'
-                                : 'bg-[#141416] text-[#f8f4ea] border-[#d4af37] shadow-md'
+                                ? 'bg-gradient-to-r from-[#d4af37] via-[#ebd071] to-[#d4af37] text-[#0b1322] border-[#f0d878] shadow-md'
+                                : isRetainer
+                                  ? 'bg-[#0e221d] text-[#f8f4ea] border-[#d4af37] shadow-md'
+                                  : 'bg-[#0f1c2e] text-[#f8f4ea] border-[#d4af37] shadow-md'
                               : isEmbedding
-                                ? 'btn-motion-sheen bg-[#1d1e22] hover:bg-[#25272d] text-[#f5e6b3] border-[#d4af37]/65 hover:border-[#f0d878]'
-                                : 'btn-motion-sheen bg-[#141416] hover:bg-black text-[#f8f4ea] border-[#d4af37]/70 hover:border-[#d4af37]'
+                                ? 'btn-motion-sheen bg-[#162338] hover:bg-[#1e2f4a] text-[#f5e6b3] border-[#d4af37]/65 hover:border-[#f0d878]'
+                                : isRetainer
+                                  ? 'btn-motion-sheen bg-[#0e221d] hover:bg-[#15332b] text-[#f8f4ea] border-[#d4af37]/65 hover:border-[#d4af37]'
+                                  : 'btn-motion-sheen bg-[#0f1c2e] hover:bg-[#162944] text-[#f8f4ea] border-[#d4af37]/65 hover:border-[#d4af37]'
                           }`}
                         >
                           <span className="flex items-center gap-2 min-w-0">
                             <Target
                               className={`w-3.5 h-3.5 shrink-0 ${
-                                panelState.outcomes && isEmbedding ? 'text-[#141416]' : 'text-[#d4af37]'
+                                panelState.outcomes && isEmbedding
+                                  ? 'text-[#0b1322]'
+                                  : isRetainer
+                                    ? 'text-[#6ee7b7]'
+                                    : 'text-[#ebd071]'
                               }`}
                             />
                             <span className="text-xs font-mono font-black uppercase tracking-wider truncate">
@@ -522,8 +549,8 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                           <ChevronDown
                             className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
                               panelState.outcomes
-                                ? `rotate-180 ${isEmbedding ? 'text-[#141416]' : 'text-[#d4af37]'}`
-                                : 'text-[#d4af37]'
+                                ? `rotate-180 ${isEmbedding ? 'text-[#0b1322]' : 'text-[#ebd071]'}`
+                                : 'text-[#ebd071]'
                             }`}
                           />
                         </button>
@@ -539,8 +566,10 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                             <div
                               className={`p-3 rounded-xs border ${
                                 isEmbedding
-                                  ? 'bg-[#1b1c20] border-[#d4af37]/40'
-                                  : 'bg-[#faf6ee] border-[#d4af37]/50'
+                                  ? 'bg-[#142034] border-[#d4af37]/40'
+                                  : isRetainer
+                                    ? 'bg-[#edf6f2] border-[#0e221d]/25'
+                                    : 'bg-[#eef3f9] border-[#0f1c2e]/25'
                               }`}
                             >
                               <ul
@@ -558,7 +587,11 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                                   >
                                     <ArrowRight
                                       className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                                        isEmbedding ? 'text-[#d4af37]' : 'text-[#9d7b38]'
+                                        isEmbedding
+                                          ? 'text-[#ebd071]'
+                                          : isRetainer
+                                            ? 'text-[#0e5a46]'
+                                            : 'text-[#1d4ed8]'
                                       }`}
                                     />
                                     <span className="leading-snug">{outcome}</span>
@@ -579,23 +612,29 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                           className={`group w-full px-3.5 py-2.5 rounded-xs border flex items-center justify-between gap-2 transition-all duration-300 cursor-pointer active:scale-[0.99] ${
                             panelState.deliverables
                               ? isEmbedding
-                                ? 'bg-gradient-to-r from-[#d4af37] via-[#ebd071] to-[#d4af37] text-[#141416] border-[#f0d878] shadow-md'
-                                : 'bg-[#141416] text-[#f8f4ea] border-[#d4af37] shadow-md'
+                                ? 'bg-gradient-to-r from-[#d4af37] via-[#ebd071] to-[#d4af37] text-[#0b1322] border-[#f0d878] shadow-md'
+                                : isRetainer
+                                  ? 'bg-[#0e221d] text-[#f8f4ea] border-[#d4af37] shadow-md'
+                                  : 'bg-[#0f1c2e] text-[#f8f4ea] border-[#d4af37] shadow-md'
                               : isEmbedding
-                                ? 'btn-motion-sheen btn-motion-sheen-delay bg-[#1d1e22] hover:bg-[#25272d] text-[#f5e6b3] border-[#d4af37]/65 hover:border-[#f0d878]'
-                                : 'btn-motion-sheen btn-motion-sheen-delay bg-[#faf6ee] hover:bg-[#141416] text-[#141416] hover:text-[#f8f4ea] border-[#d4af37] hover:border-[#d4af37]'
+                                ? 'btn-motion-sheen btn-motion-sheen-delay bg-[#162338] hover:bg-[#1e2f4a] text-[#f5e6b3] border-[#d4af37]/65 hover:border-[#f0d878]'
+                                : isRetainer
+                                  ? 'btn-motion-sheen btn-motion-sheen-delay bg-[#edf6f2] hover:bg-[#0e221d] text-[#0e221d] hover:text-[#f8f4ea] border-[#0e221d]/40 hover:border-[#d4af37]'
+                                  : 'btn-motion-sheen btn-motion-sheen-delay bg-[#eef3f9] hover:bg-[#0f1c2e] text-[#0f1c2e] hover:text-[#f8f4ea] border-[#0f1c2e]/40 hover:border-[#d4af37]'
                           }`}
                         >
                           <span className="flex items-center gap-2 min-w-0">
                             <Layers
                               className={`w-3.5 h-3.5 shrink-0 transition-colors ${
                                 panelState.deliverables && isEmbedding
-                                  ? 'text-[#141416]'
+                                  ? 'text-[#0b1322]'
                                   : isEmbedding
-                                    ? 'text-[#d4af37]'
+                                    ? 'text-[#ebd071]'
                                     : panelState.deliverables
-                                      ? 'text-[#d4af37]'
-                                      : 'text-[#9d7b38] group-hover:text-[#d4af37]'
+                                      ? 'text-[#ebd071]'
+                                      : isRetainer
+                                        ? 'text-[#0e5a46] group-hover:text-[#6ee7b7]'
+                                        : 'text-[#0f1c2e] group-hover:text-[#ebd071]'
                               }`}
                             />
                             <span className="text-xs font-mono font-black uppercase tracking-wider truncate">
@@ -606,10 +645,12 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                           <ChevronDown
                             className={`w-4 h-4 shrink-0 transition-transform duration-300 ${
                               panelState.deliverables
-                                ? `rotate-180 ${isEmbedding ? 'text-[#141416]' : 'text-[#d4af37]'}`
+                                ? `rotate-180 ${isEmbedding ? 'text-[#0b1322]' : 'text-[#ebd071]'}`
                                 : isEmbedding
-                                  ? 'text-[#d4af37]'
-                                  : 'text-[#9d7b38] group-hover:text-[#d4af37]'
+                                  ? 'text-[#ebd071]'
+                                  : isRetainer
+                                    ? 'text-[#0e5a46] group-hover:text-[#ebd071]'
+                                    : 'text-[#0f1c2e] group-hover:text-[#ebd071]'
                             }`}
                           />
                         </button>
@@ -625,8 +666,10 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                             <div
                               className={`p-3 rounded-xs border ${
                                 isEmbedding
-                                  ? 'bg-[#1b1c20] border-[#d4af37]/40'
-                                  : 'bg-[#fcfaf5] border-[#d4af37]/50'
+                                  ? 'bg-[#142034] border-[#d4af37]/40'
+                                  : isRetainer
+                                    ? 'bg-[#f4faf7] border-[#0e221d]/25'
+                                    : 'bg-[#f5f8fc] border-[#0f1c2e]/25'
                               }`}
                             >
                               <ul
@@ -644,7 +687,11 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                                   >
                                     <CheckCircle2
                                       className={`w-3.5 h-3.5 shrink-0 mt-0.5 ${
-                                        isEmbedding ? 'text-[#d4af37]' : 'text-[#9d7b38]'
+                                        isEmbedding
+                                          ? 'text-[#ebd071]'
+                                          : isRetainer
+                                            ? 'text-[#0e5a46]'
+                                            : 'text-[#0f1c2e]'
                                       }`}
                                     />
                                     <span className="font-medium leading-snug">{del}</span>
@@ -674,20 +721,22 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                   </div>
                 </div>
 
-                {/* Black & Gold Primary / Secondary Buttons */}
+                {/* Sovereign Primary / Secondary Buttons */}
                 <div className="p-5 pt-0 space-y-2">
                   <button
                     type="button"
                     onClick={() => setShowSpecModal(model)}
                     className={`w-full py-2.5 px-3 font-bold text-xs font-mono uppercase tracking-wider rounded-xs transition-all flex items-center justify-center gap-1.5 cursor-pointer ${
                       isEmbedding
-                        ? 'bg-gradient-to-r from-[#d4af37] via-[#f0d878] to-[#d4af37] hover:brightness-105 text-[#141416] font-black shadow-sm'
-                        : 'bg-[#141416] hover:bg-black text-[#f8f6f0] border border-[#d4af37]/60'
+                        ? 'bg-gradient-to-r from-[#d4af37] via-[#f0d878] to-[#d4af37] hover:brightness-105 text-[#0b1322] font-black shadow-sm'
+                        : isRetainer
+                          ? 'bg-[#0e221d] hover:bg-[#15332b] text-[#f8f6f0] border border-[#d4af37]/60'
+                          : 'bg-[#0f1c2e] hover:bg-[#162944] text-[#f8f6f0] border border-[#d4af37]/60'
                     }`}
                   >
                     <Download
                       className={`w-3.5 h-3.5 shrink-0 ${
-                        isEmbedding ? 'text-[#141416]' : 'text-[#d4af37]'
+                        isEmbedding ? 'text-[#0b1322]' : 'text-[#ebd071]'
                       }`}
                     />
                     <span>Full Scope, Outcomes &amp; Fee</span>
@@ -698,13 +747,21 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                     onClick={() => handleSelect(model)}
                     className={`w-full py-2 px-2 text-[11px] font-mono uppercase font-bold rounded-xs border transition-colors flex items-center justify-center gap-1 cursor-pointer ${
                       isEmbedding
-                        ? 'bg-[#1d1e22] hover:bg-[#272930] text-[#f5e6b3] border-[#d4af37]/40'
-                        : 'bg-white hover:bg-[#faf6ee] text-[#141416] border-[#141416]/25'
+                        ? 'bg-[#162338] hover:bg-[#1e2f4a] text-[#f5e6b3] border-[#d4af37]/40'
+                        : isRetainer
+                          ? 'bg-white hover:bg-[#edf6f2] text-[#0e221d] border-[#0e221d]/25'
+                          : 'bg-white hover:bg-[#eef3f9] text-[#0f1c2e] border-[#0f1c2e]/25'
                     }`}
                   >
                     <span>Inquire First</span>
                     <ArrowRight
-                      className={`w-3 h-3 ${isEmbedding ? 'text-[#d4af37]' : 'text-[#9d7b38]'}`}
+                      className={`w-3 h-3 ${
+                        isEmbedding
+                          ? 'text-[#ebd071]'
+                          : isRetainer
+                            ? 'text-[#0e5a46]'
+                            : 'text-[#0f1c2e]'
+                      }`}
                     />
                   </button>
                 </div>
@@ -716,16 +773,16 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
         {/* Advisory Board Conclave Strip */}
         <div
           id="council-feature"
-          className="p-5 rounded-md bg-[#141416] text-white border-2 border-[#d4af37] shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left"
+          className="p-5 sm:p-6 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-white border-2 border-[#d4af37]/80 shadow-lg flex flex-col md:flex-row items-center justify-between gap-4 text-center md:text-left"
         >
           <div className="space-y-1">
-            <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#d4af37] font-bold">
+            <div className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#ebd071] font-bold">
               <span>Executive Advisory Board Conclave</span>
             </div>
-            <h4 className="text-base sm:text-lg font-bold font-serif text-[#f4ecd8]">
+            <h4 className="text-base sm:text-lg font-bold font-serif text-[#f8f4ea]">
               Closed-Door CEO Sparring Conclaves Across Mumbai, Bengaluru, Dubai &amp; London
             </h4>
-            <p className="text-[11px] text-zinc-400 font-mono">
+            <p className="text-[11px] text-[#cbd5e1] font-mono">
               Chatham House roundtable seat with private pre-briefing &amp; peer dossier · Delegate fee: {formatExactAmount(CONCLAVE_SEAT_PRICE_INR)} ex-GST
             </p>
           </div>
@@ -734,9 +791,9 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
             <button
               type="button"
               onClick={handlePayConclaveSeat}
-              className="px-4 py-2.5 bg-gradient-to-r from-[#d4af37] via-[#f0d878] to-[#d4af37] hover:brightness-105 text-[#141416] font-black text-xs uppercase tracking-wider rounded-xs font-mono cursor-pointer whitespace-nowrap flex items-center gap-1.5"
+              className="px-4 py-2.5 bg-gradient-to-r from-[#d4af37] via-[#f0d878] to-[#d4af37] hover:brightness-105 text-[#0b1322] font-black text-xs uppercase tracking-wider rounded-xs font-mono cursor-pointer whitespace-nowrap flex items-center gap-1.5"
             >
-              <CreditCard className="w-3.5 h-3.5 text-[#141416]" />
+              <CreditCard className="w-3.5 h-3.5 text-[#0b1322]" />
               <span>Reserve Delegate Seat</span>
             </button>
 
@@ -748,7 +805,7 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                   PARTNERSHIP_PATHWAYS[0];
                 onOpenConsultationWithModel(retainer);
               }}
-              className="px-3.5 py-2.5 bg-[#1d1e22] hover:bg-[#272930] text-[#f5e6b3] border border-[#d4af37]/50 text-xs uppercase font-mono tracking-wider rounded-xs cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2.5 bg-[#0b1322]/75 hover:bg-[#162842] text-[#f5e6b3] border border-[#d4af37]/50 text-xs uppercase font-mono tracking-wider rounded-xs cursor-pointer whitespace-nowrap"
             >
               <span>Inquire Protocol</span>
             </button>
@@ -758,11 +815,11 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
 
       {/* FULL SCOPE, OUTCOMES & FEE MODAL (ONLY PLACE FOR FULL LIST, GROUP BREAKDOWN, INSTALMENTS & CURRENCY CONVERSION) */}
       {showSpecModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/70 backdrop-blur-2xs p-4 overflow-y-auto">
-          <div className="bg-white border-2 border-[#d4af37] rounded-md max-w-xl w-full shadow-2xl my-8 animate-in fade-in duration-200 text-[#141416] overflow-hidden">
-            <div className="bg-[#141416] text-white px-5 sm:px-6 py-4 flex items-start justify-between border-b-2 border-[#d4af37]">
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1322]/75 backdrop-blur-2xs p-4 overflow-y-auto">
+          <div className="bg-[#fcfbf8] border-2 border-[#d4af37] rounded-md max-w-xl w-full shadow-2xl my-8 animate-in fade-in duration-200 text-[#141416] overflow-hidden">
+            <div className="bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-white px-5 sm:px-6 py-4 flex items-start justify-between border-b-2 border-[#d4af37]">
               <div>
-                <span className="text-[10px] font-mono uppercase text-[#d4af37] font-black tracking-wider">
+                <span className="text-[10px] font-mono uppercase text-[#ebd071] font-black tracking-wider">
                   Full Scope, Outcomes &amp; Fee · Track {showSpecModal.tierNumber}
                 </span>
                 <h3 className="text-lg font-bold font-serif text-[#f8f4ea] mt-0.5">
@@ -772,7 +829,7 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
               <button
                 type="button"
                 onClick={() => setShowSpecModal(null)}
-                className="text-[#d4af37] hover:text-white p-1.5 cursor-pointer rounded-xs transition-colors"
+                className="text-[#ebd071] hover:text-white p-1.5 cursor-pointer rounded-xs transition-colors"
                 aria-label="Close Fee and Scope"
               >
                 <X className="w-5 h-5" />
@@ -806,7 +863,7 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
               </div>
 
               {/* Compact Small-Font Fee Summary Box */}
-              <div className="p-3 bg-[#141416] text-white border border-[#d4af37] rounded-xs space-y-1 font-mono text-[11px]">
+              <div className="p-3 bg-gradient-to-r from-[#0b1322] to-[#122035] text-white border border-[#d4af37] rounded-xs space-y-1 font-mono text-[11px]">
                 <div className="flex justify-between gap-2">
                   <span className="text-[#d4af37] font-bold">
                     {showSpecModal.id === 'diagnostic'
@@ -1090,9 +1147,9 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                       setShowSpecModal(null);
                       handleCheckoutTrack(m, feeCurrency);
                     }}
-                    className="px-3.5 py-1.5 bg-[#141416] hover:bg-black text-[#d4af37] border border-[#d4af37] text-xs font-black uppercase font-mono rounded-xs cursor-pointer flex items-center gap-1.5"
+                    className="px-3.5 py-1.5 bg-[#0f1c2e] hover:bg-[#162944] text-[#ebd071] border border-[#d4af37] text-xs font-black uppercase font-mono rounded-xs cursor-pointer flex items-center gap-1.5"
                   >
-                    <CreditCard className="w-3.5 h-3.5 text-[#d4af37]" />
+                    <CreditCard className="w-3.5 h-3.5 text-[#ebd071]" />
                     <span>Proceed to Payment</span>
                   </button>
                 </div>

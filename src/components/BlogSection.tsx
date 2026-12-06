@@ -126,10 +126,10 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#ebd071] font-bold">
               <BookOpen className="w-3.5 h-3.5 text-[#ebd071]" />
-              <span>Strategic Intelligence Library · Series A/B Enterprise Architecture</span>
+              <span>Executive Leadership Newsletter &amp; Intelligence Library</span>
             </span>
             <p className="text-xs sm:text-sm text-[#cbd5e1] font-serif">
-              18 sovereign boardroom dispatches by Suchita Sancheti — complete with architecture diagrams and empirical benchmarks.
+              18 candid, practical leadership dispatches by Suchita Sancheti — written for founders, CEOs, and senior operators to apply directly with their teams.
             </p>
           </div>
           <button
@@ -213,7 +213,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                 isArticlePermalink
                   ? {
                       datePublished: '2026-08-01T08:00:00+00:00',
-                      dateModified: '2026-11-18T00:00:00+00:00',
+                      dateModified: '2026-12-04T00:00:00+00:00',
                       authorName: 'Suchita Sancheti',
                       category: selectedPost.category,
                       wordCount: 1600,
@@ -271,10 +271,10 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
               </div>
             )}
 
-            {/* CONVERSATIONAL 1-ON-1 LETTER FROM SUCHITA SANCHETI (BLACK BACKGROUND & GOLDEN TEXT) */}
+            {/* CONVERSATIONAL 1-ON-1 EXECUTIVE NEWSLETTER NOTE */}
             {selectedPost.conversationalLetter && (
-              <div className="p-5 sm:p-7 rounded-none bg-[#0c0d14] border-2 border-[#d4af37] shadow-xl space-y-4 relative overflow-hidden text-[#f4ecd8]">
-                <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#d4af37]/40">
+              <div className="p-5 sm:p-7 rounded-none bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0e221d] border-2 border-[#d4af37]/80 shadow-xl space-y-4 relative overflow-hidden text-[#f4ecd8]">
+                <div className="flex flex-wrap items-center justify-between gap-3 pb-3.5 border-b border-[#d4af37]/35">
                   <div className="flex items-center gap-3">
                     <img 
                       src="/assets/tulc-gold-navy-crest.jpg" 
@@ -285,27 +285,30 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                       <div className="text-sm font-bold text-[#f3e5ab] font-serif">
                         Suchita Sancheti
                       </div>
-                      <div className="text-[10px] font-mono text-[#d4af37] uppercase tracking-wider font-bold">
-                        Founder & Enterprise Architect
+                      <div className="text-[10px] font-mono text-[#ebd071] uppercase tracking-wider font-bold">
+                        Executive Newsletter · Direct Letter to Leaders
                       </div>
                     </div>
                   </div>
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#d4af37] font-bold px-3 py-1 bg-[#13141f] rounded-none border border-[#d4af37]/50 flex items-center gap-1.5 shadow-sm">
-                    <MessageSquare className="w-3.5 h-3.5 text-[#d4af37]" />
-                    <span>A 1-on-1 Note for You</span>
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#ebd071] font-bold px-3 py-1 bg-[#0b1322]/85 rounded-none border border-[#d4af37]/45 flex items-center gap-1.5 shadow-sm">
+                    <MessageSquare className="w-3.5 h-3.5 text-[#ebd071]" />
+                    <span>A Candid 1-on-1 Note</span>
                   </span>
                 </div>
 
                 <div className="space-y-3 font-serif">
                   <p className="text-sm sm:text-base font-bold text-[#f3e5ab] italic">
-                    "{selectedPost.conversationalLetter.salutation}"
+                    &ldquo;{selectedPost.conversationalLetter.salutation}&rdquo;
                   </p>
-                  <p className="text-xs sm:text-sm text-[#ded8cb] leading-relaxed">
+                  <p className="text-xs sm:text-sm text-[#dbe3ee] leading-relaxed">
                     {selectedPost.conversationalLetter.openingScene}
                   </p>
-                  <div className="p-4 rounded-none bg-[#131420] border-l-4 border-[#d4af37] border-y border-r border-[#d4af37]/40 text-xs sm:text-[13.5px] text-[#f3e5ab] leading-relaxed italic shadow-inner">
+                  <div className="p-4 rounded-none bg-[#0b1322]/70 border-l-4 border-[#d4af37] border-y border-r border-[#d4af37]/35 text-xs sm:text-[13.5px] text-[#f3e5ab] leading-relaxed italic shadow-inner">
                     {selectedPost.conversationalLetter.heartfeltValidation}
                   </div>
+                  <p className="text-[11.5px] text-[#cbd5e1] leading-relaxed pt-1">
+                    Whether you lead a fast-growing company, steer a senior function, or advise a board, pause with this dispatch as a working mirror—take what fits your room today, and leave the rest.
+                  </p>
                 </div>
               </div>
             )}
@@ -388,65 +391,94 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
               </p>
             </div>
 
-            {/* SQUARED SOVEREIGN EXECUTION STEPS */}
-            <div className="p-5 sm:p-6 rounded-none bg-[#141416] text-white border border-[#2b2d33] space-y-4 shadow-md">
-              <div className="flex items-center justify-between border-b border-[#2d313b] pb-3">
-                <div className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-[#d4af37] font-bold">
-                  <Target className="w-4 h-4 text-[#d4af37]" />
-                  <span>Sovereign Execution Steps</span>
+            {/* PRACTICAL SELF-IMPLEMENTATION PLAYBOOK: HOW YOU CAN SOLVE THIS YOURSELF */}
+            <section
+              aria-label="How You Can Solve This Yourself This Week"
+              className="article-how-to p-5 sm:p-6 rounded-none bg-[#fcfbf8] text-[#17181c] border-2 border-[#0f1c2e]/25 border-t-4 border-t-[#0e221d] space-y-4 shadow-md"
+            >
+              <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2d8c5] pb-3">
+                <div className="space-y-1">
+                  <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#0e5a46] font-bold">
+                    <Target className="w-4 h-4 text-[#0e5a46]" />
+                    <span>How You Can Solve This Yourself · Starting This Week</span>
+                  </div>
+                  <h2 className="text-lg sm:text-xl font-bold font-serif text-[#0f1c2e]">
+                    A Practical 3-Step Self-Implementation Playbook You Can Run With Your Team
+                  </h2>
                 </div>
-                <span className="text-[10px] font-mono text-[#a6a9b2] uppercase">
-                  Actionable Architecture
+                <span className="text-[10px] font-mono text-[#0f1c2e] bg-[#eef3f9] border border-[#0f1c2e]/20 px-2.5 py-1 uppercase font-bold">
+                  Self-Run Guide
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 md:grid-cols-3 gap-4">
-                {/* Step 1 */}
-                <div className="p-3.5 rounded-none bg-[#1f2127] border border-[#343742] space-y-2">
-                  <div className="flex items-center gap-1.5 text-[#d4af37] font-mono text-xs font-bold">
-                    <span className="w-5 h-5 rounded-none bg-[#d4af37]/20 border border-[#d4af37] flex items-center justify-center text-[10px]">1</span>
-                    <span className="truncate">{selectedPost.threeStepSolution.step1.title}</span>
+              <p className="text-xs sm:text-sm text-[#475569] font-serif leading-relaxed">
+                You do not need a consultant or a massive reorganization to break this pattern. Most leadership teams can reclaim real momentum in the next 14 days simply by sitting down together, naming what is unspoken, and putting these three practical shifts into writing:
+              </p>
+
+              <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 list-none p-0 m-0">
+                {/* Step 1 — Midnight Navy */}
+                <li className="p-4 rounded-none bg-[#eef3f9] border border-[#0f1c2e]/20 border-t-4 border-t-[#0f1c2e] space-y-2 flex flex-col justify-between">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 text-[#0f1c2e] font-mono text-xs font-bold">
+                      <span className="w-5 h-5 rounded-none bg-[#0f1c2e] text-[#ebd071] flex items-center justify-center text-[10px] shrink-0">1</span>
+                      <span className="leading-snug">{selectedPost.threeStepSolution.step1.title}</span>
+                    </div>
+                    <p className="text-xs text-[#334155] leading-relaxed font-serif">
+                      {selectedPost.threeStepSolution.step1.action}
+                    </p>
                   </div>
-                  <p className="text-xs text-stone-300 leading-relaxed font-serif">
-                    {selectedPost.threeStepSolution.step1.action}
-                  </p>
-                  <div className="pt-2 border-t border-[#2e313b] text-[10.5px] font-mono text-[#c5a059]">
-                    <span className="text-stone-400 block font-normal text-[9.5px]">DELIVERABLE:</span>
+                  <div className="pt-2.5 border-t border-[#0f1c2e]/15 text-[11px] font-mono text-[#0f1c2e]">
+                    <span className="text-[#64748b] block font-bold uppercase text-[9.5px] mb-0.5">What You Walk Away With:</span>
                     {selectedPost.threeStepSolution.step1.deliverable}
                   </div>
-                </div>
+                </li>
 
-                {/* Step 2 */}
-                <div className="p-3.5 rounded-none bg-[#1f2127] border border-[#343742] space-y-2">
-                  <div className="flex items-center gap-1.5 text-[#d4af37] font-mono text-xs font-bold">
-                    <span className="w-5 h-5 rounded-none bg-[#d4af37]/20 border border-[#d4af37] flex items-center justify-center text-[10px]">2</span>
-                    <span className="truncate">{selectedPost.threeStepSolution.step2.title}</span>
+                {/* Step 2 — Champagne Gold */}
+                <li className="p-4 rounded-none bg-[#faf6ee] border border-[#d4af37]/50 border-t-4 border-t-[#8c6723] space-y-2 flex flex-col justify-between">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 text-[#8c6723] font-mono text-xs font-bold">
+                      <span className="w-5 h-5 rounded-none bg-[#8c6723] text-white flex items-center justify-center text-[10px] shrink-0">2</span>
+                      <span className="leading-snug text-[#141416]">{selectedPost.threeStepSolution.step2.title}</span>
+                    </div>
+                    <p className="text-xs text-[#3f424a] leading-relaxed font-serif">
+                      {selectedPost.threeStepSolution.step2.action}
+                    </p>
                   </div>
-                  <p className="text-xs text-stone-300 leading-relaxed font-serif">
-                    {selectedPost.threeStepSolution.step2.action}
-                  </p>
-                  <div className="pt-2 border-t border-[#2e313b] text-[10.5px] font-mono text-[#c5a059]">
-                    <span className="text-stone-400 block font-normal text-[9.5px]">DELIVERABLE:</span>
+                  <div className="pt-2.5 border-t border-[#d4af37]/30 text-[11px] font-mono text-[#684d17]">
+                    <span className="text-[#8c6723] block font-bold uppercase text-[9.5px] mb-0.5">What You Walk Away With:</span>
                     {selectedPost.threeStepSolution.step2.deliverable}
                   </div>
-                </div>
+                </li>
 
-                {/* Step 3 */}
-                <div className="p-3.5 rounded-none bg-[#1f2127] border border-[#343742] space-y-2">
-                  <div className="flex items-center gap-1.5 text-[#d4af37] font-mono text-xs font-bold">
-                    <span className="w-5 h-5 rounded-none bg-[#d4af37]/20 border border-[#d4af37] flex items-center justify-center text-[10px]">3</span>
-                    <span className="truncate">{selectedPost.threeStepSolution.step3.title}</span>
+                {/* Step 3 — Forest Emerald */}
+                <li className="p-4 rounded-none bg-[#edf6f2] border border-[#0e221d]/25 border-t-4 border-t-[#0e221d] space-y-2 flex flex-col justify-between">
+                  <div className="space-y-2">
+                    <div className="flex items-center gap-2 text-[#0e5a46] font-mono text-xs font-bold">
+                      <span className="w-5 h-5 rounded-none bg-[#0e221d] text-[#6ee7b7] flex items-center justify-center text-[10px] shrink-0">3</span>
+                      <span className="leading-snug text-[#0e221d]">{selectedPost.threeStepSolution.step3.title}</span>
+                    </div>
+                    <p className="text-xs text-[#234135] leading-relaxed font-serif">
+                      {selectedPost.threeStepSolution.step3.action}
+                    </p>
                   </div>
-                  <p className="text-xs text-stone-300 leading-relaxed font-serif">
-                    {selectedPost.threeStepSolution.step3.action}
-                  </p>
-                  <div className="pt-2 border-t border-[#2e313b] text-[10.5px] font-mono text-[#c5a059]">
-                    <span className="text-stone-400 block font-normal text-[9.5px]">DELIVERABLE:</span>
+                  <div className="pt-2.5 border-t border-[#0e221d]/15 text-[11px] font-mono text-[#0e221d]">
+                    <span className="text-[#0e5a46] block font-bold uppercase text-[9.5px] mb-0.5">What You Walk Away With:</span>
                     {selectedPost.threeStepSolution.step3.deliverable}
                   </div>
+                </li>
+              </ol>
+
+              {(selectedPost.aeoDirectAnswer?.executiveActionSnippet || selectedPost.theBigQuestion?.actionableShift) && (
+                <div className="p-3.5 rounded-none bg-[#0f1c2e] text-[#f8f6f0] border-l-4 border-[#d4af37] text-xs font-serif leading-relaxed space-y-1">
+                  <span className="font-mono uppercase text-[10px] text-[#ebd071] font-bold block">
+                    Your 15-Minute First Move This Monday:
+                  </span>
+                  <p className="text-[#e2e8f0]">
+                    {selectedPost.theBigQuestion?.actionableShift || selectedPost.aeoDirectAnswer?.executiveActionSnippet}
+                  </p>
                 </div>
-              </div>
-            </div>
+              )}
+            </section>
 
             {/* ARCHITECTURE DIAGRAM & METRIC COMPARISON */}
             {selectedPost.diagram && (
@@ -550,77 +582,119 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
               </div>
             )}
             {/* Strategic Executive Takeaways */}
-            <div className="p-5 rounded-none bg-[#faf8f5] border border-[#ded6c5] space-y-3">
-              <h4 className="text-sm font-bold uppercase tracking-wider text-[#17181c] font-mono">
-                Key Strategic Takeaways
+            <div className="article-takeaways p-5 rounded-none bg-[#faf8f5] border border-[#ded6c5] space-y-3">
+              <h4 className="text-sm font-bold uppercase tracking-wider text-[#0f1c2e] font-mono">
+                Key Takeaways to Bring to Your Next Leadership Table
               </h4>
               <ul className="space-y-2 text-xs sm:text-sm text-[#4e5159]">
                 {selectedPost.keyTakeaways.map((item, idx) => (
                   <li key={idx} className="flex items-start gap-2">
-                    <span className="w-1.5 h-1.5 bg-[#9d7b38] shrink-0 mt-2" aria-hidden="true" />
+                    <span className="w-1.5 h-1.5 bg-[#0e5a46] shrink-0 mt-2" aria-hidden="true" />
                     <span>{item}</span>
                   </li>
                 ))}
               </ul>
             </div>
 
-            {/* Introspective Boardroom Prompt */}
-            <div className="p-5 rounded-none bg-[#f0eade] border border-[#ded6c5] space-y-1.5">
-              <div className="flex items-center gap-1.5 text-xs font-mono text-[#9d7b38] uppercase font-bold tracking-wider">
-                <HelpCircle className="w-4 h-4 text-[#9d7b38]" />
-                <span>Boardroom Introspective Prompt</span>
+            {/* Quiet Introspective Pause (Newsletter Reflection) */}
+            <div className="p-5 sm:p-6 rounded-none bg-[#edf6f2] border border-[#0e221d]/25 border-l-4 border-l-[#0e221d] space-y-2">
+              <div className="flex items-center gap-1.5 text-xs font-mono text-[#0e5a46] uppercase font-bold tracking-wider">
+                <HelpCircle className="w-4 h-4 text-[#0e5a46]" />
+                <span>A Quiet Question to Sit With This Week</span>
               </div>
-              <p className="text-base sm:text-lg font-bold text-[#17181c] italic font-serif">
-                "{selectedPost.introspectiveQuestion}"
+              <p className="text-base sm:text-lg font-bold text-[#0e221d] italic font-serif leading-snug">
+                &ldquo;{selectedPost.introspectiveQuestion}&rdquo;
+              </p>
+              <p className="text-xs text-[#284237] font-serif leading-relaxed">
+                Notice your first honest reaction before you rationalize it. Often, the single decision we keep postponing is the exact lever that unlocks space for the entire leadership team.
               </p>
             </div>
 
-            {/* EXECUTIVE INQUIRIES & SEARCH ANSWERS (AEO & GEO FAQ) */}
+            {/* EXECUTIVE INQUIRIES & SEARCH ANSWERS (DROP-BOX ACCORDIONS WITH FULL PLAIN-TEXT DOM & MICRODATA) */}
             {selectedPost.faqItems && selectedPost.faqItems.length > 0 && (
-              <div className="p-5 sm:p-6 rounded-none bg-white border border-[#ded6c5] shadow-xs space-y-4">
-                <div className="flex items-center justify-between pb-2.5 border-b border-[#ebdcc0]">
-                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#9d7b38] font-bold">
-                    <HelpCircle className="w-4 h-4 text-[#9d7b38]" />
-                    <span>Executive Inquiries & Frequently Asked Questions</span>
+              <section
+                aria-label="Frequently Asked Questions for this Dispatch"
+                className="p-5 sm:p-6 rounded-none bg-[#fcfbf8] border border-[#0f1c2e]/20 shadow-xs space-y-4"
+                itemScope
+                itemType="https://schema.org/FAQPage"
+              >
+                <div className="flex items-center justify-between pb-2.5 border-b border-[#e2d8c5]">
+                  <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#0f1c2e] font-bold">
+                    <HelpCircle className="w-4 h-4 text-[#8c6723]" />
+                    <span>Reader Questions &amp; Practical Answers</span>
                   </div>
+                  <span className="text-[10px] font-mono text-[#64748b] uppercase">
+                    Click any question to expand
+                  </span>
                 </div>
-                <div className="space-y-3">
+                <div className="space-y-2.5">
                   {selectedPost.faqItems.map((item, qIdx) => (
-                    <div key={qIdx} className="p-3.5 rounded-none bg-[#faf8f5] border border-[#ebdcc0] space-y-1.5">
-                      <h4 className="text-xs sm:text-sm font-serif font-bold text-[#17181c]">
-                        {item.question}
-                      </h4>
-                      <p className="text-xs text-[#4e5159] font-serif leading-relaxed">
-                        {item.answer}
-                      </p>
-                    </div>
+                    <details
+                      key={qIdx}
+                      open={qIdx === 0}
+                      className="group rounded-none bg-white border border-[#ded6c5] open:border-[#0f1c2e]/40 transition-colors"
+                      itemScope
+                      itemProp="mainEntity"
+                      itemType="https://schema.org/Question"
+                    >
+                      <summary
+                        className="p-3.5 cursor-pointer list-none flex items-center justify-between gap-3 text-xs sm:text-sm font-serif font-bold text-[#0f1c2e] hover:text-[#8c6723] transition-colors"
+                        itemProp="name"
+                      >
+                        <span>{item.question}</span>
+                        <span className="text-xs font-mono text-[#8c6723] shrink-0 group-open:rotate-45 transition-transform">
+                          +
+                        </span>
+                      </summary>
+                      <div
+                        className="px-3.5 pb-3.5 pt-1 border-t border-[#efe8d8]"
+                        itemScope
+                        itemProp="acceptedAnswer"
+                        itemType="https://schema.org/Answer"
+                      >
+                        <p
+                          className="faq-answer-text text-xs sm:text-[13px] text-[#334155] font-serif leading-relaxed"
+                          itemProp="text"
+                        >
+                          {item.answer}
+                        </p>
+                      </div>
+                    </details>
                   ))}
                 </div>
-              </div>
+              </section>
             )}
 
-            {/* THE SOVEREIGN COVENANT & WELCOMING INVITATION */}
-            <div className="p-6 sm:p-8 rounded-none bg-[#141416] text-white border-2 border-[#d4af37] text-center space-y-4 shadow-xl relative overflow-hidden">
-              <div className="inline-block px-3 py-1 bg-[#d4af37]/15 border border-[#d4af37]/40 text-[#d4af37] text-[10px] font-mono uppercase tracking-widest font-bold rounded-none">
-                The Unbounded Leadership Covenant
+            {/* VALUE-FIRST NEWSLETTER CLOSING NOTE & SWIFT IMPLEMENTATION MENTION */}
+            <div className="p-6 sm:p-7 rounded-none bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0e221d] text-white border border-[#d4af37]/75 space-y-4 shadow-lg relative overflow-hidden">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
+                <span className="text-[10px] font-mono uppercase tracking-widest text-[#ebd071] font-bold">
+                  Newsletter Closing Note · From Suchita&apos;s Desk
+                </span>
+                <span className="text-[10px] font-mono text-[#cbd5e1]">
+                  Take the playbook · Share with your leadership bench
+                </span>
               </div>
-              <h4 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight font-serif max-w-xl mx-auto">
-                You Do Not Have to Carry This Alone. We Re-Architect Your Operating System in 90 Days.
-              </h4>
-              <p className="text-xs sm:text-sm text-stone-300 max-w-2xl mx-auto leading-relaxed font-serif">
-                We have profound faith in this work because we witness the transformation firsthand: founders regaining 15+ hours of strategic clarity every week, leadership teams executing with autonomous conviction, and enterprises compounding value without key-person operational drag. Whenever you are ready to explore what sovereign operating architecture looks like for your boardroom, we welcome a private, confidential dialogue.
-              </p>
-              <div className="pt-2 flex flex-col sm:flex-row items-center justify-center gap-3">
-                <button
-                  onClick={() => onOpenConsultation(`Dialogue initiated via Dispatch: "${selectedPost.title}"`)}
-                  className="w-full sm:w-auto px-6 py-3.5 bg-gradient-to-r from-[#d4af37] to-[#b8860b] hover:from-[#e5be48] hover:to-[#c99518] text-[#17181c] font-bold text-xs uppercase tracking-wider rounded-none transition-all shadow-md inline-flex items-center justify-center gap-2 cursor-pointer active:scale-98"
-                >
-                  <span>Initiate In-Camera Executive Dialogue</span>
-                  <ArrowRight className="w-4 h-4 text-[#17181c]" />
-                </button>
+
+              <div className="space-y-3 font-serif text-left">
+                <h4 className="text-lg sm:text-xl font-bold text-[#f8f4ea] leading-snug">
+                  Start Small This Week—One Clear Boundary Changes the Entire Room.
+                </h4>
+                <p className="text-xs sm:text-sm text-[#dbe3ee] leading-relaxed">
+                  You already have everything in the 3-step playbook above to run your first pilot internally. Pick one recurring decision that keeps bouncing back to you, write down the rule together with your leaders, and let them own it cleanly for the next 14 days. Real institutional autonomy is built in quiet, honest iterations—not overnight revolutions.
+                </p>
+                <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed pt-2 border-t border-white/10">
+                  <strong className="text-[#ebd071]">A swift note if you want a partner in the trenches:</strong>{' '}
+                  {selectedPost.tulcSolutionCallout
+                    ? `${selectedPost.tulcSolutionCallout} Whenever you would rather not carry the implementation alone, we can help you implement, embed, and stress-test this operating system with your leadership team.`
+                    : 'Whenever you want a seasoned operator beside you to implement, embed, and stress-test these operating systems across your leadership bench in 90 days, we are here to help.'}
+                </p>
+              </div>
+
+              <div className="pt-2 flex flex-wrap items-center gap-3">
                 <button
                   onClick={() => {
-                    const el = document.getElementById('inaction-calculator') || document.getElementById('simple-test');
+                    const el = document.getElementById('assessment-hub');
                     if (el) {
                       el.scrollIntoView({ behavior: 'smooth' });
                     } else {
@@ -631,9 +705,16 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                       window.scrollTo({ top: 0, behavior: 'smooth' });
                     }
                   }}
-                  className="w-full sm:w-auto px-5 py-3.5 bg-[#22242c] hover:bg-[#2c2f38] text-[#e5decfe0] hover:text-white border border-[#444754] text-xs font-mono uppercase tracking-wider rounded-none transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                  className="px-4 py-2.5 bg-gradient-to-r from-[#d4af37] via-[#ebd071] to-[#d4af37] hover:brightness-105 text-[#0b1322] font-bold text-xs font-mono uppercase tracking-wider rounded-none transition-all inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm"
                 >
-                  <span>Take Free Assessment (Self-Diagnostic)</span>
+                  <span>Run the 60-Sec Self-Diagnostic</span>
+                  <ArrowRight className="w-3.5 h-3.5 text-[#0b1322]" />
+                </button>
+                <button
+                  onClick={() => onOpenConsultation(`Dialogue initiated via Dispatch: "${selectedPost.title}"`)}
+                  className="px-4 py-2.5 bg-[#0b1322]/75 hover:bg-[#162842] text-[#f5e6b3] hover:text-white border border-[#d4af37]/50 text-xs font-mono uppercase tracking-wider rounded-none transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
+                >
+                  <span>Explore Implementation Help</span>
                 </button>
               </div>
             </div>
