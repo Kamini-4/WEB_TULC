@@ -16,8 +16,10 @@ import {
   ShieldCheck,
   Target,
   Award,
-  Sparkles,
+  Download,
+  FileText,
 } from 'lucide-react';
+import { downloadDispatchPdf } from '../utils/generateDispatchPdf';
 
 interface BlogSectionProps {
   onOpenConsultation: (topic?: string) => void;
@@ -42,6 +44,18 @@ function renderFormattedInline(text: string): React.ReactNode[] {
     }
     return <React.Fragment key={idx}>{token}</React.Fragment>;
   });
+}
+
+function getDisplayParaParagraphs(post: BlogPost): string[] {
+  if (post.paraParagraphs && post.paraParagraphs.length > 0) {
+    return post.paraParagraphs;
+  }
+  if (!post.paraStory) return [];
+  return [
+    `${post.paraStory.point} ${post.paraStory.action}`,
+    post.paraStory.result,
+    post.paraStory.ask,
+  ].filter(Boolean);
 }
 
 function resolvePostFromPathname(): { post: BlogPost; isPermalink: boolean } {
@@ -121,11 +135,17 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
 
   const currentIndex = BLOG_POSTS.findIndex((p) => p.id === selectedPost.id);
   const nextPost = BLOG_POSTS[(currentIndex + 1) % BLOG_POSTS.length];
+  const paraParagraphs = getDisplayParaParagraphs(selectedPost);
+
+  const handleDownloadPdf = (post: BlogPost) => {
+    const idx = BLOG_POSTS.findIndex((p) => p.id === post.id);
+    downloadDispatchPdf(post, idx >= 0 ? idx + 1 : 1);
+  };
 
   return (
     <section id="blogs" className="border-b border-[#dfd5c3] bg-[#efe8d8] relative">
       {/* Sovereign Midnight Navy Newsletter Masthead */}
-      <div className="bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0d1526] text-[#f8f6f0] border-b border-[#d4af37]/30 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <div className="print:hidden bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0d1526] text-[#f8f6f0] border-b border-[#d4af37]/30 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-55" />
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3 relative z-10">
           <div className="space-y-1">
@@ -134,7 +154,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
               <span>Executive Leadership Newsletter &amp; Research Dispatches</span>
             </span>
             <p className="text-xs sm:text-sm text-[#cbd5e1] font-serif">
-              Eighteen research-backed leadership dispatches written with clarity and warmth. Read, reflect, and apply directly with your team.
+              Eighteen research-backed leadership dispatches written with clarity and warmth. Read, download as PDF, and apply directly with your team.
             </p>
           </div>
           <button
@@ -152,11 +172,11 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
         {/* COMPLETE NEWSLETTER DISPATCH READER */}
         <article
           id="blog-reader-view"
-          className="max-w-4xl mx-auto bg-[#ffffff] border border-[#d8cebe] border-t-4 border-t-[#0f1c2e] rounded-none p-5 sm:p-8 lg:p-10 shadow-md space-y-8 scroll-mt-20 mb-12 sm:mb-16"
+          className="dispatch-print-sheet max-w-4xl mx-auto bg-[#ffffff] border border-[#d8cebe] border-t-4 border-t-[#0f1c2e] rounded-none p-5 sm:p-8 lg:p-10 shadow-md space-y-8 scroll-mt-20 mb-12 sm:mb-16"
         >
           {/* Article Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#e5dfd2]">
-            <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2.5 flex-wrap">
               <span className="px-2.5 py-1 rounded-none bg-[#0f1c2e] text-[#ebd071] text-xs font-mono font-bold border border-[#d4af37]/30">
                 {selectedPost.category}
               </span>
@@ -164,9 +184,12 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                 <Clock className="w-3.5 h-3.5 text-[#9d7b38]" />
                 {selectedPost.readTime}
               </span>
+              <span className="text-[11px] font-mono text-[#0e5a46] font-semibold">
+                Dispatch {String(currentIndex + 1).padStart(2, '0')} / 18
+              </span>
             </div>
 
-            <div className="flex items-center gap-2">
+            <div className="print:hidden flex flex-wrap items-center gap-2">
               <button
                 onClick={() => {
                   document.getElementById('all-dispatches-grid')?.scrollIntoView({ behavior: 'smooth' });
@@ -177,6 +200,15 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
               </button>
 
               <button
+                onClick={() => handleDownloadPdf(selectedPost)}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#0e5a46] hover:bg-[#0b4636] text-white text-xs font-mono font-bold transition-all cursor-pointer shadow-2xs border border-[#0e221d]/40"
+                title="Download this complete dispatch and 3-step playbook as an executive PDF"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download PDF</span>
+              </button>
+
+              <button
                 onClick={() => handleCopyLinkedIn(selectedPost.id, selectedPost.linkedInPostSummary)}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#0f1c2e] hover:bg-[#172844] text-[#ebd071] text-xs font-mono font-bold transition-all cursor-pointer shadow-2xs border border-[#d4af37]/40"
                 title="Copy formatted takeaway for LinkedIn"
@@ -184,7 +216,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                 {copiedLinkedInId === selectedPost.id ? (
                   <>
                     <Check className="w-3.5 h-3.5 text-emerald-400" />
-                    <span className="text-emerald-400 font-bold">Copied!</span>
+                    <span className="text-emerald-400 font-bold">Copied</span>
                   </>
                 ) : (
                   <>
@@ -280,7 +312,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
             <div className="p-5 sm:p-7 rounded-none bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0e221d] border-2 border-[#d4af37]/75 shadow-lg space-y-4 relative overflow-hidden text-[#f4ecd8]">
               <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#d4af37]/30">
                 <span className="text-[10px] font-mono text-[#ebd071] uppercase tracking-widest font-bold flex items-center gap-1.5">
-                  <Sparkles className="w-3.5 h-3.5 text-[#ebd071]" />
+                  <Compass className="w-3.5 h-3.5 text-[#ebd071]" />
                   <span>Start With Why · Newsletter Dispatch</span>
                 </span>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#cbd5e1]">
@@ -369,161 +401,151 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
             ))}
           </div>
 
-          {/* 7. STORYTELLING: THE PARA FRAMEWORK (POINT · ACTION · RESULT · ASK) */}
-          {selectedPost.paraStory && (
+          {/* 7. FIELD STORY: POINT, ACTION, RESULT & ASK IN PARAGRAPH TEXT FORMAT */}
+          {paraParagraphs.length > 0 && (
             <section
-              aria-label="Field Story using the PARA Framework"
-              className="p-5 sm:p-6 rounded-none bg-[#0f1c2e] text-[#f8f6f0] border-2 border-[#d4af37]/60 shadow-md space-y-4"
+              aria-label="Field Story in Paragraph Format"
+              className="dispatch-avoid-break p-5 sm:p-7 rounded-none bg-[#faf8f4] text-[#17181c] border border-[#d8cebe] border-l-4 border-l-[#0f1c2e] shadow-xs space-y-4"
             >
-              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#e5dfd2]">
                 <div className="space-y-0.5">
-                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#ebd071] font-bold block">
-                    Real-World Story · The PARA Framework
+                  <span className="text-[10px] font-mono uppercase tracking-widest text-[#8c6723] font-bold block">
+                    Field Narrative · Point, Action, Result &amp; Ask
                   </span>
-                  <h2 className="text-lg sm:text-xl font-bold font-serif text-white">
-                    Point, Action, Result, and Your Next Step
+                  <h2 className="text-lg sm:text-xl font-bold font-serif text-[#0f1c2e]">
+                    How This Shift Unfolds in Practice
                   </h2>
                 </div>
-                <span className="text-[10px] font-mono text-[#ebd071] bg-[#0b1322] border border-[#d4af37]/40 px-2.5 py-1 uppercase font-bold">
-                  P · A · R · A
+                <span className="text-[10px] font-mono text-[#0f1c2e] bg-[#eef3f9] border border-[#0f1c2e]/20 px-2.5 py-1 uppercase font-bold">
+                  Real-World Story
                 </span>
               </div>
 
-              <div className="grid grid-cols-1 sm:grid-cols-2 gap-3.5">
-                {/* P — Point */}
-                <div className="p-4 rounded-none bg-[#162640] border-l-4 border-[#d4af37] space-y-1.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#ebd071] font-bold block">
-                    P · The Point
-                  </span>
-                  <p className="text-xs sm:text-sm text-[#e2e8f0] font-serif leading-relaxed">
-                    {selectedPost.paraStory.point}
-                  </p>
-                </div>
-
-                {/* A — Action */}
-                <div className="p-4 rounded-none bg-[#162640] border-l-4 border-[#94a3b8] space-y-1.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#cbd5e1] font-bold block">
-                    A · The Action Taken
-                  </span>
-                  <p className="text-xs sm:text-sm text-[#e2e8f0] font-serif leading-relaxed">
-                    {selectedPost.paraStory.action}
-                  </p>
-                </div>
-
-                {/* R — Result / Outcome */}
-                <div className="p-4 rounded-none bg-[#0e221d] border-l-4 border-emerald-400 space-y-1.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-emerald-300 font-bold block">
-                    R · The Outcome
-                  </span>
-                  <p className="text-xs sm:text-sm text-white font-serif leading-relaxed">
-                    {selectedPost.paraStory.result}
-                  </p>
-                </div>
-
-                {/* A — Ask (What you can do) */}
-                <div className="p-4 rounded-none bg-[#231d12] border-l-4 border-[#ebd071] space-y-1.5">
-                  <span className="text-[10px] font-mono uppercase tracking-wider text-[#ebd071] font-bold block">
-                    A · The Ask for You
-                  </span>
-                  <p className="text-xs sm:text-sm text-[#f3e5ab] font-serif italic font-semibold leading-relaxed">
-                    {selectedPost.paraStory.ask}
-                  </p>
-                </div>
+              <div className="space-y-4 font-serif text-sm sm:text-[15.5px] leading-[1.75] text-[#2d323b]">
+                {paraParagraphs.map((paragraph, pIdx) => {
+                  const isFinalAsk = pIdx === paraParagraphs.length - 1;
+                  return isFinalAsk ? (
+                    <p
+                      key={pIdx}
+                      className="p-4 rounded-none bg-[#f5efe0] border-l-4 border-[#9d7b38] text-[#0f1c2e] italic font-medium leading-[1.7]"
+                    >
+                      {paragraph}
+                    </p>
+                  ) : (
+                    <p key={pIdx}>{paragraph}</p>
+                  );
+                })}
               </div>
             </section>
           )}
 
-          {/* 8. THE POWER OF 3 · FRESHLY REFRAMED SELF-IMPLEMENTATION GUIDE */}
+          {/* 8. THE POWER OF 3 · ELABORATED 3-STEP HOW-TO PLAYBOOK */}
           <section
-            aria-label="How You Can Apply This Yourself This Week"
-            className="article-how-to p-5 sm:p-6 rounded-none bg-[#fcfbf8] text-[#17181c] border-2 border-[#0f1c2e]/25 border-t-4 border-t-[#0e221d] space-y-4 shadow-md"
+            aria-label="Detailed Three-Step How-To Playbook"
+            className="article-how-to p-5 sm:p-7 rounded-none bg-[#fcfbf8] text-[#17181c] border-2 border-[#0f1c2e]/25 border-t-4 border-t-[#0e221d] space-y-5 shadow-md"
           >
-            <div className="flex flex-wrap items-center justify-between gap-2 border-b border-[#e2d8c5] pb-3">
+            <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e2d8c5] pb-3.5">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#0e5a46] font-bold">
                   <Target className="w-4 h-4 text-[#0e5a46]" />
-                  <span>The Power of 3 · Practical Guide</span>
+                  <span>The Power of 3 · Detailed How-To Guide</span>
                 </div>
-                <h2 className="text-lg sm:text-xl font-bold font-serif text-[#0f1c2e]">
-                  {selectedPost.powerOfThreeTitle || 'Three Calm Shifts to Try This Week'}
+                <h2 className="text-lg sm:text-2xl font-bold font-serif text-[#0f1c2e]">
+                  {selectedPost.powerOfThreeTitle || 'Three Practical Steps to Apply This Week'}
                 </h2>
               </div>
-              <span className="text-[10px] font-mono text-[#0f1c2e] bg-[#eef3f9] border border-[#0f1c2e]/20 px-2.5 py-1 uppercase font-bold">
-                Self-Run Guide
-              </span>
+              <button
+                onClick={() => handleDownloadPdf(selectedPost)}
+                className="print:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#0f1c2e] hover:bg-[#172844] text-[#ebd071] text-[11px] font-mono font-bold uppercase cursor-pointer transition-colors border border-[#d4af37]/40"
+              >
+                <FileText className="w-3.5 h-3.5" />
+                <span>Save Playbook PDF</span>
+              </button>
             </div>
 
             <p className="text-xs sm:text-sm text-[#475569] font-serif leading-relaxed">
-              Small, kind adjustments create lasting relief. Try these three practical steps with your team this week.
+              The difference lives in how you introduce the rhythm. Follow these three elaborated steps in sequence, using the suggested wording below to keep the room calm and aligned.
             </p>
 
-            <ol className="grid grid-cols-1 md:grid-cols-3 gap-4 list-none p-0 m-0">
-              {/* Step 1 — Midnight Navy */}
-              <li className="p-4 rounded-none bg-[#eef3f9] border border-[#0f1c2e]/20 border-t-4 border-t-[#0f1c2e] space-y-2 flex flex-col justify-between">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-[#0f1c2e] font-mono text-xs font-bold">
-                    <span className="w-5 h-5 rounded-none bg-[#0f1c2e] text-[#ebd071] flex items-center justify-center text-[10px] shrink-0">
-                      1
+            <ol className="space-y-4 list-none p-0 m-0">
+              {(
+                [
+                  {
+                    num: 'Step 01',
+                    item: selectedPost.threeStepSolution.step1,
+                    cardBg: 'bg-[#eef3f9]',
+                    cardBorder: 'border-[#0f1c2e]/25 border-l-4 border-l-[#0f1c2e]',
+                    badgeBg: 'bg-[#0f1c2e] text-[#ebd071]',
+                    accentText: 'text-[#0f1c2e]',
+                    gainBorder: 'border-[#0f1c2e]/15',
+                  },
+                  {
+                    num: 'Step 02',
+                    item: selectedPost.threeStepSolution.step2,
+                    cardBg: 'bg-[#faf6ee]',
+                    cardBorder: 'border-[#d4af37]/50 border-l-4 border-l-[#8c6723]',
+                    badgeBg: 'bg-[#8c6723] text-white',
+                    accentText: 'text-[#684d17]',
+                    gainBorder: 'border-[#d4af37]/30',
+                  },
+                  {
+                    num: 'Step 03',
+                    item: selectedPost.threeStepSolution.step3,
+                    cardBg: 'bg-[#edf6f2]',
+                    cardBorder: 'border-[#0e221d]/25 border-l-4 border-l-[#0e5a46]',
+                    badgeBg: 'bg-[#0e5a46] text-white',
+                    accentText: 'text-[#0e5a46]',
+                    gainBorder: 'border-[#0e221d]/15',
+                  },
+                ] as const
+              ).map((step) => (
+                <li
+                  key={step.num}
+                  className={`dispatch-avoid-break p-4 sm:p-5 rounded-none border ${step.cardBg} ${step.cardBorder} space-y-3`}
+                >
+                  <div className="flex flex-wrap items-center gap-2.5">
+                    <span
+                      className={`px-2.5 py-0.5 rounded-none ${step.badgeBg} font-mono text-[10px] font-bold uppercase`}
+                    >
+                      {step.num}
                     </span>
-                    <span className="leading-snug">{selectedPost.threeStepSolution.step1.title}</span>
+                    <h3 className="text-base sm:text-lg font-bold font-serif text-[#0f1c2e] leading-snug">
+                      {step.item.title}
+                    </h3>
                   </div>
-                  <p className="text-xs text-[#334155] leading-relaxed font-serif">
-                    {selectedPost.threeStepSolution.step1.action}
-                  </p>
-                </div>
-                <div className="pt-2.5 border-t border-[#0f1c2e]/15 text-[11px] font-mono text-[#0f1c2e]">
-                  <span className="text-[#64748b] block font-bold uppercase text-[9.5px] mb-0.5">
-                    What You Gain:
-                  </span>
-                  {selectedPost.threeStepSolution.step1.deliverable}
-                </div>
-              </li>
 
-              {/* Step 2 — Champagne Gold */}
-              <li className="p-4 rounded-none bg-[#faf6ee] border border-[#d4af37]/50 border-t-4 border-t-[#8c6723] space-y-2 flex flex-col justify-between">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-[#8c6723] font-mono text-xs font-bold">
-                    <span className="w-5 h-5 rounded-none bg-[#8c6723] text-white flex items-center justify-center text-[10px] shrink-0">
-                      2
+                  <div className="space-y-1">
+                    <span className={`font-mono uppercase text-[10px] font-bold block ${step.accentText}`}>
+                      How to Execute This Step:
                     </span>
-                    <span className="leading-snug text-[#141416]">{selectedPost.threeStepSolution.step2.title}</span>
+                    <p className="text-xs sm:text-sm text-[#262b35] leading-[1.7] font-serif">
+                      {step.item.action}
+                    </p>
                   </div>
-                  <p className="text-xs text-[#3f424a] leading-relaxed font-serif">
-                    {selectedPost.threeStepSolution.step2.action}
-                  </p>
-                </div>
-                <div className="pt-2.5 border-t border-[#d4af37]/30 text-[11px] font-mono text-[#684d17]">
-                  <span className="text-[#8c6723] block font-bold uppercase text-[9.5px] mb-0.5">
-                    What You Gain:
-                  </span>
-                  {selectedPost.threeStepSolution.step2.deliverable}
-                </div>
-              </li>
 
-              {/* Step 3 — Forest Emerald */}
-              <li className="p-4 rounded-none bg-[#edf6f2] border border-[#0e221d]/25 border-t-4 border-t-[#0e221d] space-y-2 flex flex-col justify-between">
-                <div className="space-y-2">
-                  <div className="flex items-center gap-2 text-[#0e5a46] font-mono text-xs font-bold">
-                    <span className="w-5 h-5 rounded-none bg-[#0e221d] text-[#6ee7b7] flex items-center justify-center text-[10px] shrink-0">
-                      3
+                  {step.item.workingScript && (
+                    <div className="p-3.5 rounded-none bg-white/90 border border-[#ded6c5] border-l-2 border-l-[#9d7b38] space-y-1">
+                      <span className="font-mono uppercase text-[10px] text-[#8c6723] font-bold block">
+                        What to Write or Say:
+                      </span>
+                      <p className="text-xs sm:text-[13.5px] text-[#17181c] font-serif italic leading-relaxed">
+                        {step.item.workingScript}
+                      </p>
+                    </div>
+                  )}
+
+                  <div className={`pt-2.5 border-t ${step.gainBorder} text-xs font-serif text-[#17181c]`}>
+                    <span className={`font-mono uppercase text-[10px] font-bold mr-2 ${step.accentText}`}>
+                      What You Gain:
                     </span>
-                    <span className="leading-snug text-[#0e221d]">{selectedPost.threeStepSolution.step3.title}</span>
+                    <span className="font-medium">{step.item.deliverable}</span>
                   </div>
-                  <p className="text-xs text-[#234135] leading-relaxed font-serif">
-                    {selectedPost.threeStepSolution.step3.action}
-                  </p>
-                </div>
-                <div className="pt-2.5 border-t border-[#0e221d]/15 text-[11px] font-mono text-[#0e221d]">
-                  <span className="text-[#0e5a46] block font-bold uppercase text-[9.5px] mb-0.5">
-                    What You Gain:
-                  </span>
-                  {selectedPost.threeStepSolution.step3.deliverable}
-                </div>
-              </li>
+                </li>
+              ))}
             </ol>
 
             {(selectedPost.aeoDirectAnswer?.executiveActionSnippet || selectedPost.theBigQuestion?.actionableShift) && (
-              <div className="p-3.5 rounded-none bg-[#0f1c2e] text-[#f8f6f0] border-l-4 border-[#d4af37] text-xs font-serif leading-relaxed space-y-1">
+              <div className="p-3.5 sm:p-4 rounded-none bg-[#0f1c2e] text-[#f8f6f0] border-l-4 border-[#d4af37] text-xs sm:text-sm font-serif leading-relaxed space-y-1">
                 <span className="font-mono uppercase text-[10px] text-[#ebd071] font-bold block">
                   Your First Calm Step This Week:
                 </span>
@@ -664,20 +686,44 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
             </div>
           )}
 
-          {/* 12. KEY TAKEAWAYS */}
-          <div className="article-takeaways p-5 rounded-none bg-[#faf8f5] border border-[#ded6c5] space-y-3">
-            <h4 className="text-sm font-bold uppercase tracking-wider text-[#0f1c2e] font-mono">
-              Three Insights Worth Keeping
-            </h4>
-            <ul className="space-y-2 text-xs sm:text-sm text-[#4e5159] font-serif">
-              {selectedPost.keyTakeaways.map((item, idx) => (
-                <li key={idx} className="flex items-start gap-2">
-                  <span className="w-1.5 h-1.5 bg-[#0e5a46] shrink-0 mt-2" aria-hidden="true" />
-                  <span>{item}</span>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {/* 12. HIGHLIGHTED KEY TAKEAWAYS (POSITIONED AFTER STORY & 3-STEP HOW GUIDE) */}
+          <section
+            aria-label="Highlighted Key Takeaways"
+            className="article-takeaways dispatch-avoid-break rounded-none bg-[#faf6ee] border-2 border-[#d4af37] shadow-md overflow-hidden"
+          >
+            <div className="bg-[#0f1c2e] px-5 py-3.5 border-b-2 border-[#d4af37] flex flex-wrap items-center justify-between gap-2">
+              <div className="flex items-center gap-2 text-xs font-mono uppercase tracking-wider text-[#ebd071] font-bold">
+                <Bookmark className="w-4 h-4 text-[#ebd071]" />
+                <span>Highlighted Key Takeaways · Worth Keeping</span>
+              </div>
+              <span className="text-[10px] font-mono uppercase text-[#cbd5e1]">
+                Essential Synthesis
+              </span>
+            </div>
+            <div className="p-5 sm:p-6 space-y-3.5">
+              <p className="text-xs font-serif italic text-[#57534e]">
+                Keep these core principles visible as you apply the three steps above with your leadership team:
+              </p>
+              <ul className="space-y-3 list-none p-0 m-0">
+                {selectedPost.keyTakeaways.map((item, idx) => (
+                  <li
+                    key={idx}
+                    className="flex items-start gap-3 p-3 rounded-none bg-white border border-[#e6d6b5] border-l-4 border-l-[#0f1c2e]"
+                  >
+                    <span
+                      className="px-2 py-0.5 bg-[#0f1c2e] text-[#ebd071] font-mono text-[10px] font-bold shrink-0 mt-0.5"
+                      aria-hidden="true"
+                    >
+                      {String(idx + 1).padStart(2, '0')}
+                    </span>
+                    <span className="text-sm sm:text-[15px] font-serif font-semibold text-[#0f1c2e] leading-relaxed">
+                      {item}
+                    </span>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          </section>
 
           {/* 13. QUIET INTROSPECTIVE QUESTION */}
           <div className="p-5 sm:p-6 rounded-none bg-[#edf6f2] border border-[#0e221d]/25 border-l-4 border-l-[#0e221d] space-y-2">
@@ -797,7 +843,14 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
               </p>
             </div>
 
-            <div className="pt-2 flex flex-wrap items-center gap-3">
+            <div className="print:hidden pt-2 flex flex-wrap items-center gap-3">
+              <button
+                onClick={() => handleDownloadPdf(selectedPost)}
+                className="px-4 py-2.5 bg-[#0e5a46] hover:bg-[#0b4636] text-white font-bold text-xs font-mono uppercase tracking-wider rounded-none transition-all inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm border border-emerald-400/30"
+              >
+                <Download className="w-3.5 h-3.5" />
+                <span>Download Dispatch PDF</span>
+              </button>
               <button
                 onClick={() => {
                   const el = document.getElementById('assessment-hub');
@@ -826,7 +879,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
           </div>
 
           {/* Navigation Back Buttons */}
-          <div className="pt-4 border-t border-[#f0eade] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono">
+          <div className="print:hidden pt-4 border-t border-[#f0eade] flex flex-col sm:flex-row items-center justify-between gap-3 text-xs font-mono">
             <button
               onClick={() => {
                 try {
@@ -861,7 +914,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
         {/* ALL 18 DISPATCHES GRID */}
         <div
           id="all-dispatches-grid"
-          className="max-w-[1440px] mx-auto pt-10 border-t-2 border-[#cfc4ae] space-y-8 scroll-mt-20"
+          className="print:hidden max-w-[1440px] mx-auto pt-10 border-t-2 border-[#cfc4ae] space-y-8 scroll-mt-20"
         >
           <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
             <div className="space-y-2 max-w-2xl">
@@ -987,11 +1040,12 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                             Research
                           </span>
                         )}
-                        {post.paraStory && (
-                          <span className="text-[9px] font-mono text-[#0f1c2e] bg-[#eef3f9] px-1.5 py-0.5 rounded-none border border-[#0f1c2e]/20 font-semibold">
-                            PARA Story
-                          </span>
-                        )}
+                        <span className="text-[9px] font-mono text-[#0f1c2e] bg-[#eef3f9] px-1.5 py-0.5 rounded-none border border-[#0f1c2e]/20 font-semibold">
+                          3-Step How
+                        </span>
+                        <span className="text-[9px] font-mono text-[#8c6723] bg-[#faf6ee] px-1.5 py-0.5 rounded-none border border-[#d4af37]/40 font-semibold">
+                          PDF Ready
+                        </span>
                       </div>
                       <ArrowRight className="w-4 h-4 text-[#9d7b38] group-hover:translate-x-1.5 transition-transform" />
                     </div>

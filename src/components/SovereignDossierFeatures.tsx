@@ -10,7 +10,6 @@ import {
   Lock, 
   Mic, 
   Scale, 
-  Sparkles, 
   Printer, 
   Compass, 
   ArrowRight,
@@ -548,7 +547,7 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
         <div className="p-6 sm:p-8 rounded-lg bg-[#17181c] border-2 border-[#d4af37] shadow-xl flex flex-col md:flex-row items-center justify-between gap-6">
           <div className="space-y-1.5 text-center md:text-left">
             <div className="text-xs font-mono uppercase tracking-wider text-[#d4af37] font-bold flex items-center justify-center md:justify-start gap-2">
-              <Sparkles className="w-4 h-4 text-[#d4af37]" />
+              <Compass className="w-4 h-4 text-[#d4af37]" />
               <span>Sovereign Advisory Intake</span>
             </div>
             <h4 className="text-xl sm:text-2xl font-bold font-serif text-white">

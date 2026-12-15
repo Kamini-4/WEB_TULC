@@ -130,7 +130,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => handleLink(e, 'case-studies')}
                   className="hover:text-[#d4af37] transition-colors"
                 >
-                  Verified Client Case Studies
+                  Anonymous Case Studies
                 </a>
               </li>
               <li>

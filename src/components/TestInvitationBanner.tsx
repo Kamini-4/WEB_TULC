@@ -1,5 +1,5 @@
 import React from 'react';
-import { Zap, ArrowRight, Sparkles, Clock, ShieldCheck } from 'lucide-react';
+import { Zap, ArrowRight, Clock, ShieldCheck } from 'lucide-react';
 
 interface TestInvitationBannerProps {
   onLaunchTest: () => void;
@@ -14,7 +14,7 @@ export const TestInvitationBanner: React.FC<TestInvitationBannerProps> = ({ onLa
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
               <span className="inline-flex items-center gap-1.5 px-2.5 py-0.5 bg-[#d4af37] text-[#17181c] text-[10px] font-mono uppercase font-black rounded-xs">
-                <Sparkles className="w-3 h-3 text-[#17181c]" />
+                <Zap className="w-3 h-3 text-[#17181c]" />
                 <span>100% Free · 60 Seconds</span>
               </span>
               <span className="text-xs font-mono text-stone-300">
@@ -40,7 +40,7 @@ export const TestInvitationBanner: React.FC<TestInvitationBannerProps> = ({ onLa
                 <span>Immediate outcome report</span>
               </span>
               <span className="flex items-center gap-1">
-                <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
+                <ShieldCheck className="w-3.5 h-3.5 text-[#d4af37]" />
                 <span>Unlocks In-Depth Diagnostic</span>
               </span>
             </div>

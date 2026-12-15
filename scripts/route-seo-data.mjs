@@ -21,6 +21,7 @@ function stripInlineMarkdown(str) {
 
 let cachedBlogPosts = null;
 let cachedFaqItems = null;
+let cachedCaseStudies = null;
 
 /**
  * Loads the live BLOG_POSTS array directly from src/data/blogData.ts + blogInsights.ts
@@ -59,11 +60,19 @@ export function loadLiveBlogPosts() {
     const part2Exports = runMod(transpileFile('src/data/dispatchesPart2.ts'), () => {
       throw new Error('Unexpected import in dispatchesPart2.ts');
     });
+    const guidesPart1Exports = runMod(transpileFile('src/data/dispatchGuidesPart1.ts'), () => {
+      throw new Error('Unexpected import in dispatchGuidesPart1.ts');
+    });
+    const guidesPart2Exports = runMod(transpileFile('src/data/dispatchGuidesPart2.ts'), () => {
+      throw new Error('Unexpected import in dispatchGuidesPart2.ts');
+    });
 
     const blogExports = runMod(transpileFile('src/data/blogData.ts'), (specifier) => {
       if (specifier === './blogInsights') return insightsExports;
       if (specifier === './dispatchesPart1') return part1Exports;
       if (specifier === './dispatchesPart2') return part2Exports;
+      if (specifier === './dispatchGuidesPart1') return guidesPart1Exports;
+      if (specifier === './dispatchGuidesPart2') return guidesPart2Exports;
       throw new Error(`Unexpected import in blogData.ts: ${specifier}`);
     });
 
@@ -103,6 +112,40 @@ export function loadLiveFaqItems() {
     return cachedFaqItems;
   } catch (err) {
     console.warn('[SEO_PRERENDER_WARN] Failed to load live faqData.ts:', err.message);
+    return [];
+  }
+}
+
+/**
+ * Loads all live strictly anonymized case studies directly from src/data/caseStudiesData.ts
+ * so /case-studies static HTML and AI discovery files stay 100% synchronized and redacted.
+ */
+export function loadLiveCaseStudies() {
+  if (cachedCaseStudies) return cachedCaseStudies;
+
+  try {
+    const require = createRequire(import.meta.url);
+    const ts = require('typescript');
+
+    const csPath = path.resolve('src/data/caseStudiesData.ts');
+    const csSrc = fs.readFileSync(csPath, 'utf8');
+
+    const csJs = ts.transpileModule(csSrc, {
+      compilerOptions: {
+        module: ts.ModuleKind.CommonJS,
+        target: ts.ScriptTarget.ES2020,
+      },
+    }).outputText;
+
+    const csMod = { exports: {} };
+    new Function('exports', 'module', csJs)(csMod.exports, csMod);
+
+    cachedCaseStudies = Array.isArray(csMod.exports.ANONYMOUS_CASE_STUDIES)
+      ? csMod.exports.ANONYMOUS_CASE_STUDIES
+      : [];
+    return cachedCaseStudies;
+  } catch (err) {
+    console.warn('[SEO_PRERENDER_WARN] Failed to load live caseStudiesData.ts:', err.message);
     return [];
   }
 }
@@ -246,6 +289,33 @@ function buildBreadcrumbSchema(canonicalPath, pageName, parent) {
 export function getCanonicalRoutes() {
   const posts = loadLiveBlogPosts();
   const faqItems = loadLiveFaqItems();
+  const caseStudies = loadLiveCaseStudies();
+
+  const caseStudyRowsHtml = caseStudies
+    .map(
+      (cs) => `
+              <tr style="border-bottom: 1px solid #d8cebe;">
+                <th scope="row" style="padding: 0.65rem;">${escapeHtml(cs.dossierCode)} · ${escapeHtml(cs.sector)} (${escapeHtml(cs.organizationType)} · ${escapeHtml(cs.geography)})</th>
+                <td style="padding: 0.65rem;">${escapeHtml(cs.modelApplied)}</td>
+                <td style="padding: 0.65rem;"><strong>${escapeHtml(cs.quantifiedImpact.primaryMetric)}</strong> ${escapeHtml(cs.quantifiedImpact.primaryContext)}</td>
+                <td style="padding: 0.65rem;"><strong>${escapeHtml(cs.quantifiedImpact.secondaryMetric)}</strong> ${escapeHtml(cs.quantifiedImpact.secondaryContext)}</td>
+              </tr>`
+    )
+    .join('');
+
+  const caseStudySectionsHtml = caseStudies
+    .map(
+      (cs) => `
+          <section style="margin-bottom: 1.75rem; padding: 1.25rem; border: 1px solid #dfd7c8; border-left: 4px solid #0f1c2e; background: #ffffff;">
+            <p style="font-size: 0.8rem; color: #9d7b38; font-weight: bold; margin: 0 0 0.25rem 0;">${escapeHtml(cs.dossierCode)} · Strictly Anonymous (Identity Protected Under NDA) · ${escapeHtml(cs.geography)} · ${escapeHtml(cs.scale)}</p>
+            <h2 style="margin: 0 0 0.5rem 0;">${escapeHtml(cs.sector)} — ${escapeHtml(cs.organizationType)}</h2>
+            <p><strong>Mandate Track:</strong> ${escapeHtml(cs.modelApplied)} (${escapeHtml(cs.duration)}) | <strong>Leadership Realities:</strong> ${escapeHtml(cs.leadershipRealities.join(', '))}</p>
+            <p><strong>Inflection Point:</strong> ${escapeHtml(cs.challenge)}</p>
+            <p><strong>Architectural Shifts Installed:</strong> ${escapeHtml(cs.interventions.join('; '))}.</p>
+            <blockquote>"${escapeHtml(cs.executiveQuote.quote)}" — ${escapeHtml(cs.executiveQuote.role)}, ${escapeHtml(cs.executiveQuote.organizationProfile)}</blockquote>
+          </section>`
+    )
+    .join('');
 
   const libraryLinksHtml = posts
     .map(
@@ -594,7 +664,7 @@ export function getCanonicalRoutes() {
           ${VISION_MISSION_HTML}
           ${COMPARISON_TABLE_HTML}
           <p style="margin-top: 1.25rem;">
-            Read Suchita's <a href="/library">18 Executive Research Dispatches</a>, view <a href="/case-studies">Verified Client Case Studies</a>, or <a href="/contact">initiate a confidential inquiry</a>.
+            Read Suchita's <a href="/library">18 Executive Research Dispatches</a>, view <a href="/case-studies">Anonymous Client Case Studies</a>, or <a href="/contact">initiate a confidential inquiry</a>.
           </p>
         </article>
       `),
@@ -656,77 +726,41 @@ export function getCanonicalRoutes() {
     },
     {
       path: '/case-studies',
-      name: 'Verified Client Case Studies',
-      title: 'Institutional Case Studies & Execution Outcomes | The Unbounded Leadership Co.',
+      name: 'Anonymous Institutional Case Studies',
+      title: 'Anonymous Case Studies & Redacted Dossiers | The Unbounded Leadership Co.',
       description:
-        'Quantitative outcomes and boardroom performance logs from 90-day leadership operating system transformations: 84d to 11d capital decision velocity, 100% C-suite retention, +38% delivery speed, and 14mo to 21d regulatory clearance.',
+        'Strictly anonymized institutional case studies under Chatham House protocol showing verified 90-day leadership architecture shifts across quiet burnout, AI judgment, regenerative speed, fragile trust, influence without rank, and stalled pipelines.',
       keywords:
-        'leadership architecture case studies, founder decoupling results, Fractional COO outcomes, 90-day transformation metrics, executive delegation case study',
+        'anonymous case studies, redacted leadership dossiers, founder decoupling results, Fractional COO outcomes, 90-day transformation metrics, Chatham House executive case studies',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Empirical Performance Logs · 100% Attribution Verified</p>
-          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Institutional Case Studies &amp; Verified Outcomes</h1>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Strictly Anonymous · Chatham House Protocol · 6 Redacted Dossiers</p>
+          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Anonymous Institutional Case Studies &amp; Redacted Dossiers</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            Strategy without executive conviction is just expensive stationery. Documented boardroom transformations achieved under Chatham House privilege across fintech, pre-IPO robotics, and sovereign infrastructure enterprises.
+            Every mandate at The Unbounded Leadership Co. operates under strict mutual non-disclosure and in-camera boardroom privilege. All client names, personal identities, and private financial figures are permanently redacted—preserving only the verified operating shifts across our 5 domains and today's 6 leadership realities.
           </p>
 
           <table style="width: 100%; border-collapse: collapse; margin: 1rem 0 2rem 0; text-align: left;">
-            <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">Summary of verified client transformation benchmarks across three enterprise mandates.</caption>
+            <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">Summary of anonymized 90-day leadership architecture shifts across six redacted mandates.</caption>
             <thead>
               <tr style="border-bottom: 2px solid #0f1c2e; background: #f0eade;">
-                <th scope="col" style="padding: 0.65rem;">Sector &amp; Scale</th>
+                <th scope="col" style="padding: 0.65rem;">Redacted Dossier &amp; Sector</th>
                 <th scope="col" style="padding: 0.65rem;">Mandate Track</th>
                 <th scope="col" style="padding: 0.65rem;">Primary Outcome</th>
                 <th scope="col" style="padding: 0.65rem;">Secondary Outcome</th>
               </tr>
             </thead>
             <tbody>
-              <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">Global Fintech &amp; Digital Banking (Enterprise Conglomerate)</th>
-                <td style="padding: 0.65rem;">Category 03 · Sovereign Strategic Counsel</td>
-                <td style="padding: 0.65rem;"><strong>84d → 11d</strong> capital allocation decision cycle compression</td>
-                <td style="padding: 0.65rem;"><strong>100% Deployed</strong> strategic capital without board veto</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">Autonomous Supply Chain Systems (Tier-1 Dual-Listing Pre-IPO)</th>
-                <td style="padding: 0.65rem;">Category 02 · Operating Architecture Embedding</td>
-                <td style="padding: 0.65rem;"><strong>100% Retained</strong> C-suite retention across 24-month restructuring</td>
-                <td style="padding: 0.65rem;"><strong>+38% Speed</strong> product milestone delivery velocity improvement</td>
-              </tr>
-              <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">Critical Energy &amp; Telecommunications (Sovereign-Scale Infrastructure)</th>
-                <td style="padding: 0.65rem;">Category 01 · Mandate Forensic Diagnostic</td>
-                <td style="padding: 0.65rem;"><strong>14 mo → 21d</strong> regulatory clearance &amp; capital commitment velocity</td>
-                <td style="padding: 0.65rem;"><strong>100% On-Time</strong> Phase 1 sovereign infrastructure commissioning</td>
-              </tr>
+              ${caseStudyRowsHtml}
             </tbody>
           </table>
 
-          <section style="margin-bottom: 1.5rem;">
-            <h2>Case 01 · Global Fintech &amp; Digital Banking (Global FinCorp Holdings)</h2>
-            <p><strong>Challenge:</strong> A 9-month board stalemate over cloud transformation capital allocation froze executive initiatives, leading to 2 high-profile EVP resignations.</p>
-            <p><strong>Interventions:</strong> Drafted binding Sovereign Mandate Charter establishing explicit unilateral CEO capital deployment authority; neutralized two antagonistic PE sponsor factions by restructuring audit committee remit; enacted an asynchronous capital allocation gateway.</p>
-            <blockquote>"The Unbounded Leadership Co. didn't give us generic executive coaching; they re-architected our board charter and gave management back its conviction. That single intervention saved our year." — Marcus Vance, Lead Independent Director, Global FinCorp Holdings</blockquote>
-          </section>
-
-          <section style="margin-bottom: 1.5rem;">
-            <h2>Case 02 · Autonomous Supply Chain Systems (Kinesis Robotics)</h2>
-            <p><strong>Challenge:</strong> Founder-CEO operated on high-control intuitive decision loops that collapsed under pre-IPO compliance, triggering executive burnout across the top 12 leaders.</p>
-            <p><strong>Interventions:</strong> Transitioned the C-suite from reactive daily standups to disciplined 14-Day Executive Loops; eliminated 24 hours of recurring weekly executive meetings; architected cross-functional decision matrices between hardware engineering and corporate governance.</p>
-            <blockquote>"Before this architecture, I felt like the entire global enterprise was trapped in my inbox. The 14-day loop unlocked our executive team and let us execute the cleanest dual-listing in our sector." — Elena Rostova, Founder &amp; CEO, Kinesis Robotics</blockquote>
-          </section>
-
-          <section style="margin-bottom: 1.5rem;">
-            <h2>Case 03 · Critical Energy &amp; Telecommunications (Northern Infrastructure Authority)</h2>
-            <p><strong>Challenge:</strong> Bureaucratic inter-ministerial committees caused 14-month delays on mega-infrastructure capital deployment, triggering regulatory sanctions.</p>
-            <p><strong>Interventions:</strong> Conducted forensic diagnostic isolating the single committee holding 70% of systemic lag; established 3 Sovereign Mandate Pillars; designed a War Room decision protocol resolving regulatory deadlocks within 72 hours.</p>
-            <blockquote>"They pinpointed where decision velocity was diffusing across parliamentary protocol. In three weeks, we reclaimed two years of lost operational ground." — Sir Julian Sterling, Executive Chairman, Northern Infrastructure Authority</blockquote>
-          </section>
+          ${caseStudySectionsHtml}
 
           <p style="margin-top: 1.25rem;">
-            Evaluate where your organization stands today with the <a href="/assessment">Free 60-Second Assessment</a> or review <a href="/services">Partnership Tracks</a>.
+            Benchmark your organization in 60 seconds with the <a href="/assessment">Free Executive Assessment</a>, review <a href="/services">Partnership Tracks</a>, or <a href="/contact">request a private NDA reference briefing</a>.
           </p>
         </article>
       `),
@@ -735,12 +769,12 @@ export function getCanonicalRoutes() {
         '@graph': [
           {
             '@type': 'CollectionPage',
-            name: 'Institutional Case Studies & Execution Outcomes',
+            name: 'Anonymous Institutional Case Studies & Redacted Dossiers',
             url: `${SITE_URL}/case-studies`,
             description:
-              'Quantitative evidence and performance logs from 90-day leadership operating system transformations.',
+              'Strictly anonymized institutional case studies under Chatham House protocol documenting 90-day leadership architecture shifts.',
           },
-          buildBreadcrumbSchema('/case-studies', 'Case Studies'),
+          buildBreadcrumbSchema('/case-studies', 'Anonymous Case Studies'),
         ],
       },
     },
@@ -1060,35 +1094,53 @@ export function getCanonicalRoutes() {
           </section>`
         : '';
 
-    const paraStoryHtml = post.paraStory
+    const resolvedParaParagraphs =
+      Array.isArray(post.paraParagraphs) && post.paraParagraphs.length > 0
+        ? post.paraParagraphs
+        : post.paraStory
+          ? [
+              `${post.paraStory.point} ${post.paraStory.action}`,
+              post.paraStory.result,
+              post.paraStory.ask,
+            ]
+          : [];
+
+    const paraStoryHtml = resolvedParaParagraphs.length
       ? `
-          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #0f1c2e; color: #f8f6f0; border: 1px solid #d4af37;">
-            <h2 style="font-size: 1.25rem; color: #ebd071; margin-top: 0;">Real-World Story · The PARA Framework</h2>
-            <p style="margin: 0 0 0.5rem 0;"><strong>Point:</strong> ${escapeHtml(post.paraStory.point)}</p>
-            <p style="margin: 0 0 0.5rem 0;"><strong>Action:</strong> ${escapeHtml(post.paraStory.action)}</p>
-            <p style="margin: 0 0 0.5rem 0;"><strong>Result:</strong> ${escapeHtml(post.paraStory.result)}</p>
-            <p style="margin: 0; font-style: italic; color: #f3e5ab;"><strong>Ask:</strong> ${escapeHtml(post.paraStory.ask)}</p>
+          <section style="margin-top: 1.75rem; padding: 1.35rem; background: #faf8f4; color: #17181c; border: 1px solid #d8cebe; border-left: 4px solid #0f1c2e;">
+            <h2 style="font-size: 1.3rem; color: #0f1c2e; margin-top: 0;">Field Narrative · How This Shift Unfolds in Practice</h2>
+            ${resolvedParaParagraphs
+              .map((para, idx) => {
+                const isAsk = idx === resolvedParaParagraphs.length - 1;
+                return isAsk
+                  ? `<p style="margin: 0.9rem 0 0 0; padding: 0.85rem 1rem; background: #f5efe0; border-left: 4px solid #9d7b38; font-style: italic; color: #0f1c2e;">${escapeHtml(para)}</p>`
+                  : `<p style="margin: 0 0 0.85rem 0; line-height: 1.7;">${escapeHtml(para)}</p>`;
+              })
+              .join('')}
           </section>`
       : '';
 
+    const renderStepItemHtml = (stepNum, step) => `
+              <li style="margin-bottom: 1.15rem; list-style: none; padding: 1rem; background: #ffffff; border: 1px solid #d8cebe; border-left: 4px solid #0e5a46;">
+                <p style="margin: 0 0 0.45rem 0; font-weight: bold; color: #0f1c2e;">Step 0${stepNum}: ${escapeHtml(step.title)}</p>
+                <p style="margin: 0 0 0.55rem 0; line-height: 1.65;">${escapeHtml(step.action)}</p>
+                ${
+                  step.workingScript
+                    ? `<p style="margin: 0 0 0.55rem 0; padding: 0.65rem 0.85rem; background: #faf6ee; border-left: 3px solid #9d7b38; font-style: italic;"><strong>What to Write or Say:</strong> ${escapeHtml(step.workingScript)}</p>`
+                    : ''
+                }
+                <p style="margin: 0; font-size: 0.92rem; color: #0e5a46;"><strong>What You Gain:</strong> ${escapeHtml(step.deliverable)}</p>
+              </li>`;
+
     const threeStepHtml = post.threeStepSolution
       ? `
-          <section class="article-how-to" style="margin-top: 1.75rem; padding: 1.25rem; background: #fcfbf8; color: #17181c; border-top: 4px solid #0e221d; border: 1px solid #d8cebe;">
-            <h2 style="font-size: 1.35rem; color: #0f1c2e; margin-top: 0;">${escapeHtml(post.powerOfThreeTitle || 'The Power of 3 · Practical Guide')}</h2>
-            <p style="margin-bottom: 1rem;">Small, kind adjustments create lasting relief. Try these three practical steps with your team this week.</p>
-            <ol style="padding-left: 1.5rem; margin-bottom: 0;">
-              <li style="margin-bottom: 0.75rem;">
-                <strong>${escapeHtml(post.threeStepSolution.step1.title)}:</strong> ${escapeHtml(post.threeStepSolution.step1.action)}
-                <br /><em>What You Gain:</em> ${escapeHtml(post.threeStepSolution.step1.deliverable)}
-              </li>
-              <li style="margin-bottom: 0.75rem;">
-                <strong>${escapeHtml(post.threeStepSolution.step2.title)}:</strong> ${escapeHtml(post.threeStepSolution.step2.action)}
-                <br /><em>What You Gain:</em> ${escapeHtml(post.threeStepSolution.step2.deliverable)}
-              </li>
-              <li style="margin-bottom: 0;">
-                <strong>${escapeHtml(post.threeStepSolution.step3.title)}:</strong> ${escapeHtml(post.threeStepSolution.step3.action)}
-                <br /><em>What You Gain:</em> ${escapeHtml(post.threeStepSolution.step3.deliverable)}
-              </li>
+          <section class="article-how-to" style="margin-top: 1.75rem; padding: 1.35rem; background: #fcfbf8; color: #17181c; border-top: 4px solid #0e221d; border: 1px solid #d8cebe;">
+            <h2 style="font-size: 1.35rem; color: #0f1c2e; margin-top: 0;">${escapeHtml(post.powerOfThreeTitle || 'The Power of 3 · Detailed How-To Guide')}</h2>
+            <p style="margin-bottom: 1rem;">The difference lives in how you introduce the rhythm. Follow these three elaborated steps in sequence with your team.</p>
+            <ol style="padding-left: 0; margin-bottom: 0;">
+              ${renderStepItemHtml(1, post.threeStepSolution.step1)}
+              ${renderStepItemHtml(2, post.threeStepSolution.step2)}
+              ${renderStepItemHtml(3, post.threeStepSolution.step3)}
             </ol>
           </section>`
       : '';
@@ -1149,10 +1201,10 @@ export function getCanonicalRoutes() {
 
     const takeawaysHtml = (post.keyTakeaways || []).length
       ? `
-          <section class="article-takeaways" style="margin-top: 1.75rem; padding: 1.25rem; background: #faf8f5; border: 1px solid #ded6c5;">
-            <h2 style="font-size: 1.25rem; margin-top: 0;">Three Insights Worth Keeping</h2>
+          <section class="article-takeaways" style="margin-top: 1.75rem; padding: 1.35rem; background: #faf6ee; border: 2px solid #d4af37;">
+            <h2 style="font-size: 1.3rem; margin-top: 0; color: #0f1c2e;">Highlighted Key Takeaways · Worth Keeping</h2>
             <ul style="padding-left: 1.25rem; margin-bottom: 0;">
-              ${post.keyTakeaways.map((t) => `<li style="margin-bottom: 0.4rem;">${escapeHtml(t)}</li>`).join('')}
+              ${post.keyTakeaways.map((t) => `<li style="margin-bottom: 0.5rem; font-weight: bold; color: #0f1c2e;">${escapeHtml(t)}</li>`).join('')}
             </ul>
             ${post.introspectiveQuestion ? `<p style="margin-top: 1rem; font-style: italic;"><strong>A Quiet Question to Sit With:</strong> "${escapeHtml(post.introspectiveQuestion)}"</p>` : ''}
           </section>`

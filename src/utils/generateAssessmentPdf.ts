@@ -98,7 +98,7 @@ function sanitizePdfText(raw: string): string {
     .replace(/•/g, '-')
     .replace(/×/g, 'x')
     .replace(/→/g, '->')
-    .replace(/✓|✔/g, '[OK]')
+    .replace(/\u2713|\u2714/g, '[OK]')
     .replace(/\u00A0/g, ' ')
     .replace(/[^\x20-\x7E\n]/g, '')
     .replace(/[ \t]{2,}/g, ' ')

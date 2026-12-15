@@ -1,7 +1,7 @@
 import React, { useState } from 'react';
 import { DiagnosticLevers, DiagnosticResult, PartnershipModelId } from '../types';
 import { generateExecutiveMemorandum } from '../services/gemini';
-import { Loader2, Sparkles, Activity, ShieldCheck, ArrowRight, ArrowLeft, RefreshCw, FileText } from 'lucide-react';
+import { Loader2, Activity, ShieldCheck, ArrowRight, ArrowLeft, RefreshCw, FileText } from 'lucide-react';
 import { SovereignDossierFeatures } from './SovereignDossierFeatures';
 
 interface DiagnosticProps {
@@ -188,7 +188,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                     : 'text-[#9d7b38] hover:text-[#7d5f24] bg-[#faf6ee] border border-[#ebdcc0]'
                 }`}
               >
-                <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
+                <FileText className="w-3.5 h-3.5 text-[#d4af37]" />
                 <span>2. Board Memo</span>
               </button>
               <button
@@ -432,7 +432,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                   {/* Executive Advisory Board Sparring Inclusion */}
                   <div className="p-3 rounded bg-[#17181c] text-[#f8f6f0] border border-[#d4af37]/60 mb-3 space-y-1">
                     <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#d4af37] font-bold">
-                      <Sparkles className="w-3 h-3 text-[#d4af37]" />
+                      <ShieldCheck className="w-3 h-3 text-[#d4af37]" />
                       <span>Executive Board Sparring Included</span>
                     </div>
                     <p className="text-[11px] text-stone-300 leading-relaxed">
@@ -454,7 +454,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                     onClick={handleGenerateMemorandum}
                     className="w-full py-2.5 px-3 text-xs font-bold text-[#9d7b38] hover:text-[#7d5f24] bg-[#faf6ee] hover:bg-[#f5ede0] border border-[#ebdcc0] transition-colors rounded-sm flex items-center justify-center gap-1.5 min-h-[42px] cursor-pointer"
                   >
-                    <Sparkles className="w-3.5 h-3.5 text-[#d4af37]" />
+                    <FileText className="w-3.5 h-3.5 text-[#d4af37]" />
                     <span>Generate Confidential Boardroom Memorandum</span>
                   </button>
 
@@ -533,7 +533,6 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                 <div className="py-14 flex flex-col items-center justify-center space-y-3">
                   <div className="relative">
                     <Loader2 className="w-8 h-8 text-[#c5a059] animate-spin" />
-                    <Sparkles className="w-3.5 h-3.5 text-[#d4af37] absolute top-1/2 left-1/2 -translate-x-1/2 -translate-y-1/2" />
                   </div>
                   <div className="text-xs sm:text-sm font-bold text-[#17181c]">
                     Synthesizing Board Mandate & Capital Friction Vectors...

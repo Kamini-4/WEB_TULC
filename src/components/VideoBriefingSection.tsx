@@ -1,6 +1,6 @@
 import React from 'react';
 import { VideoPlayer } from './VideoPlayer';
-import { ArrowRight, CheckCircle2, HeartHandshake, PlayCircle } from 'lucide-react';
+import { ArrowRight, CheckCircle2, Compass, PlayCircle } from 'lucide-react';
 
 interface VideoBriefingProps {
   onOpenConsultation: () => void;
@@ -35,7 +35,7 @@ export const VideoBriefingSection: React.FC<VideoBriefingProps> = ({ onOpenConsu
             {/* The Core Doctrine: Executive Mastery + Fractional COO Architecture */}
             <div className="p-4 sm:p-5 rounded-md bg-[#111827]/90 border border-[#d4af37]/35 shadow-lg space-y-3.5">
               <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#ebd071] font-bold">
-                <HeartHandshake className="w-4 h-4 text-[#ebd071]" />
+                <Compass className="w-4 h-4 text-[#ebd071]" />
                 <span>Our Governing Formula: Executive Decoupling + Fractional COO Architecture</span>
               </div>
 

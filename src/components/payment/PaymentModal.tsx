@@ -9,7 +9,6 @@ import {
   Copy,
   FileText,
   Building2,
-  Sparkles,
   Loader2,
   AlertCircle,
   Clock
@@ -456,7 +455,7 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
             </div>
 
             <div className="p-3 bg-amber-50/70 border border-amber-200 rounded-md flex items-start gap-2.5 text-xs">
-              <Sparkles className="w-4 h-4 text-[#9d7b38] shrink-0 mt-0.5" />
+              <ShieldCheck className="w-4 h-4 text-[#9d7b38] shrink-0 mt-0.5" />
               <p className="text-zinc-800 leading-snug">
                 <strong>100% Retainer Guarantee:</strong> All verified investments are credited toward future executive mandates or diagnostic audits with Suchita Sancheti.
               </p>

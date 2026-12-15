@@ -7,7 +7,6 @@ import {
   CheckCircle2, 
   Clock, 
   ShieldCheck, 
-  Sparkles, 
   Edit3, 
   Save, 
   Loader2,
@@ -229,7 +228,7 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
         {/* Modal Footer Note */}
         <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-600 font-mono">
           <div className="flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#9d7b38] shrink-0" />
+            <ShieldCheck className="w-3.5 h-3.5 text-[#9d7b38] shrink-0" />
             <span>Automatic Google Meet &amp; Zoom link will be issued upon booking.</span>
           </div>
           <a

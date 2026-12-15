@@ -405,6 +405,15 @@ export const App: React.FC = () => {
     navigateTo('contact');
   };
 
+  const handleReferenceBriefingFromCaseStudy = (dossierLabel?: string) => {
+    setInquiryContext(
+      dossierLabel
+        ? `Private NDA Reference Briefing: Requesting confidential dialogue regarding anonymous dossier "${dossierLabel}".`
+        : 'Private NDA Reference Briefing: Requesting confidential discussion and anonymized mandate references under Chatham House rules.'
+    );
+    navigateTo('contact');
+  };
+
   const renderSubpageBreadcrumb = (title: string, subtitle: string, directPath?: string) => {
     const isCopied = directPath ? copiedPath === directPath : false;
     return (
@@ -523,6 +532,28 @@ export const App: React.FC = () => {
             </Suspense>
 
             <AboutSection onOpenConsultation={() => navigateTo('contact')} />
+
+            <Suspense
+              fallback={
+                <div className="py-12 text-center text-[#9d7b38] font-mono text-xs flex justify-center items-center gap-2">
+                  <Loader2 className="w-4 h-4 animate-spin" /> Loading Anonymous Case Studies...
+                </div>
+              }
+            >
+              <InstitutionalCaseStudies
+                previewMode
+                onViewAllCaseStudies={() => navigateTo('case-studies')}
+                onLaunchAssessment={() => {
+                  const el = document.getElementById('assessment-hub');
+                  if (el) {
+                    el.scrollIntoView({ behavior: 'smooth' });
+                  } else {
+                    navigateTo('test');
+                  }
+                }}
+                onRequestReferenceBriefing={handleReferenceBriefingFromCaseStudy}
+              />
+            </Suspense>
 
             <div id="partnerships" className="scroll-mt-16">
               <PartnershipPathways
@@ -668,27 +699,31 @@ export const App: React.FC = () => {
           </div>
         )}
 
-        {/* 6. CASE STUDIES */}
+        {/* 6. ANONYMOUS CASE STUDIES */}
         {currentView === 'case-studies' && (
           <div>
             <SEOHead
-              title="Institutional Case Studies | TULC"
-              description="Quantitative evidence and performance logs from enterprise decoupling and 90-day operating system transformations."
+              title="Anonymous Case Studies & Redacted Dossiers | The Unbounded Leadership Co."
+              description="Strictly anonymized institutional case studies under Chatham House protocol showing verified 90-day leadership architecture shifts across quiet burnout, AI judgment, regenerative speed, fragile trust, influence without rank, and stalled pipelines."
               canonicalPath="/case-studies"
+              keywords="anonymous case studies, executive leadership case studies, founder decoupling outcomes, Fractional COO results, Chatham House redacted dossiers, 90-day transformation metrics"
             />
             {renderSubpageBreadcrumb(
-              'Institutional Case Proof & Performance Logs',
-              'Quantitative Evidence & Performance Logs',
+              'Anonymous Institutional Case Studies',
+              '6 Redacted Dossiers · Chatham House Protocol',
               '/case-studies'
             )}
             <Suspense
               fallback={
                 <div className="py-20 text-center text-[#9d7b38] font-mono text-xs flex justify-center items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Loading Case Studies...
+                  <Loader2 className="w-4 h-4 animate-spin" /> Loading Anonymous Case Studies...
                 </div>
               }
             >
-              <InstitutionalCaseStudies />
+              <InstitutionalCaseStudies
+                onLaunchAssessment={() => navigateTo('test')}
+                onRequestReferenceBriefing={handleReferenceBriefingFromCaseStudy}
+              />
             </Suspense>
           </div>
         )}

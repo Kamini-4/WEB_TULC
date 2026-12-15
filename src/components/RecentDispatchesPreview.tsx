@@ -1,6 +1,6 @@
 import React from 'react';
 import { BLOG_POSTS, BlogPost } from '../data/blogData';
-import { BookOpen, ArrowRight, Clock, Sparkles } from 'lucide-react';
+import { BookOpen, ArrowRight, Clock } from 'lucide-react';
 
 interface RecentDispatchesPreviewProps {
   onOpenFullLibrary: () => void;

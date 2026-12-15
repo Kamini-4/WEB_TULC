@@ -10,7 +10,6 @@ import {
   FileText, 
   Layers, 
   Award,
-  Sparkles,
   ChevronRight,
   SlidersHorizontal
 } from 'lucide-react';
@@ -192,7 +191,7 @@ export const OutcomeComparisonTable: React.FC<OutcomeComparisonProps> = ({
         {/* Header Zone — Centre-Oriented & Focused on What the Reader Wants to Hear */}
         <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
           <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#ede5d6] border border-[#d8cebe] rounded-xs mb-4 shadow-2xs">
-            <Sparkles className="w-4 h-4 text-[#9d7b38]" />
+            <Award className="w-4 h-4 text-[#9d7b38]" />
             <span className="text-[11px] font-mono tracking-[0.2em] uppercase font-bold text-[#685327]">
               The Transformation Ledger
             </span>

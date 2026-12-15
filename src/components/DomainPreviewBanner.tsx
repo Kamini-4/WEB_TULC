@@ -1,5 +1,5 @@
 import React from 'react';
-import { Brain, Cpu, Zap, Shield, Layers, ArrowRight, Sparkles } from 'lucide-react';
+import { Brain, Cpu, Zap, Shield, Layers, ArrowRight } from 'lucide-react';
 
 interface DomainPreviewBannerProps {
   onOpenDomains: () => void;
@@ -26,7 +26,7 @@ export const DomainPreviewBanner: React.FC<DomainPreviewBannerProps> = ({
         <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-5 gap-3">
           <div>
             <div className="flex items-center gap-2 text-xs font-mono uppercase text-[#9d7b38] font-bold mb-1">
-              <Sparkles className="w-3.5 h-3.5 text-[#9d7b38]" />
+              <Layers className="w-3.5 h-3.5 text-[#9d7b38]" />
               <span>The 5 Architectural Pillars</span>
             </div>
             <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#17181c]">

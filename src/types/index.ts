@@ -43,13 +43,26 @@ export interface CouncilChamberFellowship {
   benefits: string[];
 }
 
+export interface CaseStudyShiftMetric {
+  dimension: string;
+  before: string;
+  day90: string;
+}
+
 export interface CaseStudy {
   id: string;
+  dossierCode: string;
   organizationType: string;
   sector: string;
+  geography: string;
   scale: string;
-  challenge: string;
+  anonymizationNote: string;
+  trackId: PartnershipModelId;
   modelApplied: string;
+  duration: string;
+  domainsActivated: string[];
+  leadershipRealities: string[];
+  challenge: string;
   interventions: string[];
   quantifiedImpact: {
     primaryMetric: string;
@@ -57,10 +70,11 @@ export interface CaseStudy {
     secondaryMetric: string;
     secondaryContext: string;
   };
+  beforeAfterLedger: CaseStudyShiftMetric[];
   executiveQuote: {
     quote: string;
-    author: string;
-    title: string;
+    role: string;
+    organizationProfile: string;
   };
 }
 

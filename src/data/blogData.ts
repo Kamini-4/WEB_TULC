@@ -9,6 +9,8 @@ import {
 } from './blogInsights';
 import { DISPATCHES_PART_1 } from './dispatchesPart1';
 import { DISPATCHES_PART_2 } from './dispatchesPart2';
+import { DISPATCH_GUIDES_PART_1 } from './dispatchGuidesPart1';
+import { DISPATCH_GUIDES_PART_2 } from './dispatchGuidesPart2';
 
 export type {
   ConversationalLetter,
@@ -18,22 +20,17 @@ export type {
   DispatchFaqItem,
 };
 
+export interface ThreeStepItem {
+  title: string;
+  action: string;
+  workingScript?: string;
+  deliverable: string;
+}
+
 export interface ThreeStepSolution {
-  step1: {
-    title: string;
-    action: string;
-    deliverable: string;
-  };
-  step2: {
-    title: string;
-    action: string;
-    deliverable: string;
-  };
-  step3: {
-    title: string;
-    action: string;
-    deliverable: string;
-  };
+  step1: ThreeStepItem;
+  step2: ThreeStepItem;
+  step3: ThreeStepItem;
 }
 
 export interface ResearchCitation {
@@ -77,6 +74,7 @@ export interface BlogPost {
   powerOfThreeTitle: string;
   threeStepSolution: ThreeStepSolution;
   paraStory: ParaStory;
+  paraParagraphs?: string[];
   diagram: ArchitectureDiagram;
   bodySections: {
     heading: string;
@@ -109,12 +107,24 @@ const RAW_BLOG_POSTS: BlogPost[] = [
   ...DISPATCHES_PART_2,
 ];
 
+const ALL_DISPATCH_GUIDES = {
+  ...DISPATCH_GUIDES_PART_1,
+  ...DISPATCH_GUIDES_PART_2,
+};
+
 export const BLOG_POSTS: BlogPost[] = RAW_BLOG_POSTS.map((post) => {
   const insight = BLOG_INSIGHTS[post.id];
+  const guide = ALL_DISPATCH_GUIDES[post.id];
   const imageUrl = DISPATCH_IMAGES[post.id] || post.imageUrl;
   return {
     ...post,
     imageUrl,
     ...(insight || {}),
+    ...(guide
+      ? {
+          paraParagraphs: guide.paraParagraphs,
+          threeStepSolution: guide.threeStepSolution,
+        }
+      : {}),
   };
 });

@@ -104,6 +104,21 @@ export const Header: React.FC<HeaderProps> = ({
           </a>
 
           <a
+            href="/case-studies"
+            onClick={(e) => {
+              e.preventDefault();
+              handleNavClick('case-studies');
+            }}
+            className={`transition-colors whitespace-nowrap shrink-0 py-1 border-b-2 ${
+              currentView === 'case-studies'
+                ? 'text-[#17181c] border-[#9d7b38] font-bold'
+                : 'text-[#484b54] hover:text-[#17181c] border-transparent hover:border-[#9d7b38]'
+            }`}
+          >
+            Case Studies
+          </a>
+
+          <a
             href="/services"
             onClick={(e) => {
               e.preventDefault();
@@ -296,7 +311,7 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="flex items-center gap-2">
                     <FileText className="w-3.5 h-3.5 text-[#9d7b38]" />
-                    <span>Case Studies</span>
+                    <span>Anonymous Case Studies</span>
                   </span>
                   <ArrowRight className="w-3 h-3 text-[#9d7b38]" />
                 </a>
