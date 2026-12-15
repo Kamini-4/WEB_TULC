@@ -43,7 +43,7 @@ Rules:
 - Writing methodology: High-conviction executive advisory - uncompromising clarity, challenging consensus theater and operational latency, focusing on decision rights, responsibility, and sovereign conviction.
 - Tone: Razor-sharp, institutional, confidential, boardroom-authoritative.
 - Format with clear editorial markdown sections:
-  1. CONFIDENTIAL EXECUTIVE AUDIT SUMMARY (2-3 sentences diagnosing the core operating failure)
+  1. CONFIDENTIAL EXECUTIVE AUDIT SUMMARY (2-3 sentences illuminating the primary operating friction vector)
   2. CAPITAL VELOCITY & GOVERNANCE EXPOSURE (Identify where enterprise capital is stalling)
   3. IMMEDIATE 14-DAY MANDATE INTERVENTIONS (3 concrete structural actions)
   4. ALIGNMENT BLUEPRINT UNDER ${recommendedModelTitle.toUpperCase()} (How this partnership eliminates the bottleneck and restores velocity)

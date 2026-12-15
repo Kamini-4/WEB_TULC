@@ -231,8 +231,8 @@ export const FAQ_ITEMS: FAQItem[] = [
     number: 14,
     category: 'accountability',
     categoryLabel: 'Accountability & Team Ownership',
-    question: 'Why am I constantly fixing my team’s work?',
-    answer: 'Repeatedly fixing work can indicate unclear standards, capability gaps, insufficient resources or poorly defined responsibilities. Start by checking whether the expected quality and decision criteria were clear before work began. Make standards explicit, use appropriate early checkpoints and ask the owner to propose corrections before automatically taking the responsibility back.',
+    question: 'Why am I constantly reworking my team’s deliverables?',
+    answer: 'Repeatedly reworking deliverables can indicate unclear standards, capability gaps, insufficient resources or poorly defined responsibilities. Start by checking whether the expected quality and decision criteria were clear before work began. Make standards explicit, use appropriate early checkpoints and ask the owner to propose refinements before automatically taking the responsibility back.',
     relevantLink: {
       label: 'Explore Forensic Diagnostic',
       target: 'diagnostic',
@@ -272,8 +272,8 @@ export const FAQ_ITEMS: FAQItem[] = [
     number: 17,
     category: 'strategic-alignment',
     categoryLabel: 'Strategic Alignment & Global Leadership',
-    question: 'Why does execution break down even when the leadership team agrees on the strategy?',
-    answer: 'Execution can break down when agreement is not translated into clear ownership, resource decisions, priorities and measures. Leaders may interpret the same strategy differently or leave competing commitments unresolved. The next step is to clarify who owns each outcome, what must change operationally and how progress and exceptions will be reviewed.',
+    question: 'Why does execution lose momentum even when the leadership team agrees on the strategy?',
+    answer: 'Execution can lose momentum when agreement is not translated into clear ownership, resource decisions, priorities and measures. Leaders may interpret the same strategy differently or leave competing commitments unresolved. The next step is to clarify who owns each outcome, what must change operationally and how progress and exceptions will be reviewed.',
     relevantLink: {
       label: 'Read Intelligence Dispatches',
       target: 'library',
@@ -340,7 +340,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     category: 'approach',
     categoryLabel: 'Our Approach & Engagements',
     question: 'What are the five aligned domains of leadership?',
-    answer: 'The Unbounded Leadership Co.’s five aligned domains are Cognitive Clarity (Executive Focus), Systemic Integrity (Delegation Fidelity), Strategic Velocity (Decision Speed), Moral Gravity (Peer Accountability), and Cultural Fidelity (Business Independence). Without bloating diagnostic depth, these five circuits also diagnose today’s six contemporary leadership realities: quiet burnout, AI judgment guardrails, regenerative speed, influence without rank, fragile trust repair, and stalled pipelines.',
+    answer: 'The Unbounded Leadership Co.’s five aligned domains are Cognitive Clarity (Executive Focus), Systemic Integrity (Delegation Fidelity), Strategic Velocity (Decision Speed), Moral Gravity (Peer Accountability), and Cultural Fidelity (Business Independence). Without bloating diagnostic depth, these five circuits also diagnose today’s six contemporary leadership realities: quiet burnout, AI judgment guardrails, regenerative speed, influence without rank, strengthening fragile trust, and stalled pipelines.',
     relevantLink: {
       label: 'Explore Architecture Guide & Domains',
       target: 'domains',

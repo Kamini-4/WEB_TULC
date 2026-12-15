@@ -22,6 +22,8 @@
 
   html {
     scroll-behavior: smooth;
+    -webkit-text-size-adjust: 100%;
+    text-size-adjust: 100%;
   }
 
   html, body {
@@ -29,9 +31,15 @@
     color: var(--text-primary);
     font-family: var(--font-serif) !important;
     letter-spacing: 0px !important;
-    overflow-x: hidden;
+    overflow-x: clip;
+    width: 100%;
+    max-width: 100%;
     -webkit-font-smoothing: antialiased;
     -moz-osx-font-smoothing: grayscale;
+  }
+
+  img, svg, video, canvas, iframe {
+    max-width: 100%;
   }
 
   h1, h2, h3, h4, h5, h6, p, span, a, div, button, input, select, textarea, label {
@@ -39,9 +47,51 @@
     letter-spacing: 0px !important;
   }
 
+  button, a, input, select, textarea {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: rgba(212, 175, 55, 0.16);
+  }
+
   button, a {
     transition-timing-function: cubic-bezier(0.16, 1, 0.3, 1);
   }
+
+  /* Prevent iOS Safari auto-zoom on focused form inputs on narrow touch devices */
+  @media (max-width: 639px) {
+    input[type="text"],
+    input[type="email"],
+    input[type="tel"],
+    input[type="url"],
+    input[type="number"],
+    input[type="search"],
+    input[type="password"],
+    select,
+    textarea {
+      font-size: 16px !important;
+    }
+  }
+}
+
+/* Fluid Typography & Responsive Layout Helpers (320px → 1920px+) */
+.fluid-h1 {
+  font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.55rem);
+  line-height: 1.2;
+}
+
+.fluid-h2 {
+  font-size: clamp(1.3rem, 1.02rem + 1.35vw, 2.15rem);
+  line-height: 1.24;
+}
+
+.fluid-lead {
+  font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.125rem);
+  line-height: 1.65;
+}
+
+.touch-scroll-x {
+  overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior-x: contain;
 }
 
 .font-display, .font-mono, .font-sans, .font-serif {
@@ -73,13 +123,15 @@
   box-shadow: 0 4px 20px -2px rgba(197, 160, 89, 0.15);
 }
 
-/* Fluid Hover & Lift */
+/* Fluid Hover & Lift (Pointer-hover devices only so touch taps never stick) */
 .fluid-card-lift {
   transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.35s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.35s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.fluid-card-lift:hover {
-  transform: translateY(-4px);
+@media (hover: hover) and (pointer: fine) {
+  .fluid-card-lift:hover {
+    transform: translateY(-4px);
+  }
 }
 
 /* Keyframe Animations for Elite Fluid Motion Graphics */
@@ -369,13 +421,15 @@
   transition: transform 0.55s cubic-bezier(0.16, 1, 0.3, 1);
 }
 
-.metric-hover-card:hover {
-  transform: translateY(-4px);
-  box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
-}
+@media (hover: hover) and (pointer: fine) {
+  .metric-hover-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.45);
+  }
 
-.metric-hover-card:hover::before {
-  transform: translateX(0%);
+  .metric-hover-card:hover::before {
+    transform: translateX(0%);
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {

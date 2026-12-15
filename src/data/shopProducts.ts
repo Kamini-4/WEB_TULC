@@ -141,12 +141,12 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
           subtitle: 'Audit Team Autonomy in 3 Days',
           description: 'A structured 72-hour trial run where founders step back from Slack and email to expose operational fragility safely.',
           deliverables: ['Severance simulation checklist', 'Post-test vulnerability diagnostic'],
-          keyInsight: 'You cannot fix what breaks in your absence until you deliberately step back to let it surface.'
+          keyInsight: 'You cannot refine what stalls in your absence until you deliberately step back to let it surface.'
         }
       ]
     },
     why: {
-      unspokenPain: 'Micro-approvals secretly bleed the mental stamina required for high-stakes enterprise strategy.',
+      unspokenPain: 'Micro-approvals quietly drain the mental stamina required for high-stakes enterprise strategy.',
       coreBelief: 'Great leaders construct self-governing guardrails rather than personal tollbooths.',
       philosophicalShift: 'From approving daily details to designing the parameters within which high-performers thrive.'
     },
@@ -348,7 +348,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     installTime: '60 minutes',
     timeToResult: '14 days to first test',
     targetAudience: 'Visionary founders who hesitate to step away because operations still rely heavily on their personal real-time oversight.',
-    coreProblemSolved: 'Eradicates single-point founder failure, codifies strategic principles into operational rules, and establishes true institutional independence.',
+    coreProblemSolved: 'Resolves single-point founder dependency, codifies strategic principles into operational rules, and establishes true institutional independence.',
 
     harshTruth: {
       brutalReality: 'If a company cannot function smoothly during a 30-day founder absence, it lacks institutional continuity. True enterprise ownership means building a firm that thrives without your daily tactical presence.',
@@ -378,7 +378,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
       modules: [
         {
           number: '01',
-          title: 'The Single-Point-of-Failure Audit',
+          title: 'The Key-Person Continuity Audit',
           subtitle: 'Map Every Wire That Runs Exclusively Into Your Head',
           description: 'Uncovers the 12 invisible operational dependencies where approvals, logins, vendor ties, and client relationships stall if you vanish.',
           deliverables: ['Vulnerability heat map', 'Key-person exposure index', 'Immediate de-risking roadmap'],
@@ -561,7 +561,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     },
 
     why: {
-      unspokenPain: 'Unstructured consensus loops bleed strategic momentum while more agile competitors capture market opportunities.',
+      unspokenPain: 'Unstructured consensus loops drain strategic momentum while more agile competitors capture market opportunities.',
       coreBelief: 'Speed is the ultimate competitive moat. When you remove consensus theater, execution explodes.',
       philosophicalShift: 'From protracted consensus loops to clear, single-owner decisive execution.'
     },
@@ -662,9 +662,9 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
           number: '01',
           title: 'The Context Playbook (Institutional DNA)',
           subtitle: 'Transferring 5 Years of Founder Brain in 48 Hours',
-          description: 'A structured blueprint that documents your company’s unwritten history, past failed experiments, sacred customer relationships, and landmines.',
+          description: 'A structured blueprint that documents your company’s unwritten history, past experiment learnings, sacred customer relationships, and strategic guardrails.',
           deliverables: ['Institutional history questionnaire', 'Past post-mortems repository', 'Stakeholder landmine map'],
-          keyInsight: 'New hires fail not from lack of intelligence, but from lack of historical context.'
+          keyInsight: 'New hires stall not from lack of intelligence, but from lack of shared context.'
         },
         {
           number: '02',
@@ -796,7 +796,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
         'Executive Team Diagnostic Suite (5 Leadership Accounts Included)',
         'Automated Visual Radar Chart & Systemic Health Scorecard',
         'Board-Level Diagnostic Synthesis Report Generator',
-        'Priority Friction Remediation Action Matrix',
+        'Priority Friction Evolution Action Matrix',
         'Direct Calibration Voucher for TULC Advisory'
       ],
       modules: [
@@ -834,11 +834,11 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
         },
         {
           number: '05',
-          title: 'The 90-Day Remediation Playbook',
-          subtitle: 'Immediate Surgical Fixes for Low Scores',
+          title: 'The 90-Day Architecture Playbook',
+          subtitle: 'Immediate Precision Refinements for Low Scores',
           description: 'Prescriptive action items corresponding to your lowest diagnostic domain to quickly restore operational sovereignty.',
           deliverables: ['Domain-specific action items', '90-day progress tracker', 'Diagnostic re-test protocol'],
-          keyInsight: 'Diagnosis without remediation is just expensive worrying. Fix the architecture.'
+          keyInsight: 'Insight without action stays theoretical. Evolve the architecture.'
         }
       ]
     },
@@ -866,7 +866,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
         'Board-Level Radar Chart Generator',
         'Executive Sovereign Diagnostic Audit Report',
         'The Inaction Tax Balance Sheet Model',
-        '90-Day Surgical Remediation Guide'
+        '90-Day Precision Evolution Guide'
       ],
       modules: []
     },

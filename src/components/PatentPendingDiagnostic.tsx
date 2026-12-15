@@ -73,7 +73,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
           : recommendedModel === 'embedding'
           ? 'Track 02 · Operating Architecture Embedding: In-situ 90-day overhaul replacing consensus meetings with autonomous 14-day execution loops.'
           : 'Track 01 · Forensic Audit Diagnostic: 14-day forensic teardown of governance lag and uncodified authority lines.',
-      boardMemorandumPreview: `Institutional Friction Index: ${score}/100. Capital Velocity Drag: -${velocityDrag}%. Primary Failure Mode: ${primaryVulnerability}. Recommended Pathway: ${
+      boardMemorandumPreview: `Institutional Friction Index: ${score}/100. Capital Velocity Drag: -${velocityDrag}%. Primary Friction Vector: ${primaryVulnerability}. Recommended Pathway: ${
         recommendedModel === 'retainer'
           ? 'Sovereign Strategic Counsel'
           : recommendedModel === 'embedding'
@@ -406,7 +406,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                   {/* Primary Vulnerability Box */}
                   <div className="p-4 rounded-lg bg-black text-white border-2 border-[#d4af37] mb-3.5 space-y-1">
                     <div className="text-xs uppercase text-[#d4af37] font-bold">
-                      Primary Institutional Failure Mode
+                      Primary Institutional Friction Vector
                     </div>
                     <div className="text-sm sm:text-base font-black text-white leading-snug">
                       {currentResult.primaryVulnerability}

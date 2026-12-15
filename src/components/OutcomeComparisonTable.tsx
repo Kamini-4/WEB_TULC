@@ -79,7 +79,7 @@ const COMPARISON_DATA: ComparisonDimension[] = [
     dimension: 'Enterprise Valuation & Key-Person Multiple',
     theOtherWay: {
       title: 'Zero Impact on Key-Person Valuation Discount',
-      description: 'Advisory decks do not change buyer perception. Private equity and acquirers still identify the founder as the sole single point of failure and heavily discount valuation.',
+      description: 'Advisory decks do not change buyer perception. Private equity and acquirers still see the founder as the central key-person dependency and discount valuation accordingly.',
       result: 'Your enterprise value remains tied to your personal presence.'
     },
     theTulcWay: {

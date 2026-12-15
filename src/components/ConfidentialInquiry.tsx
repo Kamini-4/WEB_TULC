@@ -227,27 +227,27 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
 
                 <div>
                   <span className="text-[10px] font-mono uppercase text-[#ebd071] font-bold block">Executive Advisory</span>
-                  <a href="mailto:suchita@theunboundedleadership.com" className="flex items-center gap-1.5 text-[#faf6ec] hover:text-[#ebd071] font-semibold transition-colors mt-0.5">
-                    <Mail className="w-3.5 h-3.5 text-[#ebd071]" />
+                  <a href="mailto:suchita@theunboundedleadership.com" className="flex items-center gap-1.5 text-[#faf6ec] hover:text-[#ebd071] font-semibold transition-colors mt-0.5 break-all">
+                    <Mail className="w-3.5 h-3.5 text-[#ebd071] shrink-0" />
                     <span>suchita@theunboundedleadership.com</span>
                   </a>
                 </div>
 
                 <div>
                   <span className="text-[10px] font-mono uppercase text-[#ebd071] font-bold block">Direct Founder Desk</span>
-                  <a href="mailto:suchita@theunboundedleadership.com" className="flex items-center gap-1.5 text-[#faf6ec] hover:text-[#ebd071] font-semibold transition-colors mt-0.5">
-                    <Mail className="w-3.5 h-3.5 text-[#ebd071]" />
+                  <a href="mailto:suchita@theunboundedleadership.com" className="flex items-center gap-1.5 text-[#faf6ec] hover:text-[#ebd071] font-semibold transition-colors mt-0.5 break-all">
+                    <Mail className="w-3.5 h-3.5 text-[#ebd071] shrink-0" />
                     <span>suchita@theunboundedleadership.com</span>
                   </a>
                 </div>
 
-                <div className="pt-2 border-t border-[#263654] flex items-center gap-4 text-xs font-semibold">
+                <div className="pt-2 border-t border-[#263654] flex flex-wrap items-center gap-x-4 gap-y-2 text-xs font-semibold">
                   <a href="https://www.linkedin.com/in/suchita-sancheti" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#8bc5ff] hover:underline">
-                    <LinkedinIcon className="w-3.5 h-3.5" />
+                    <LinkedinIcon className="w-3.5 h-3.5 shrink-0" />
                     <span>Suchita Sancheti</span>
                   </a>
                   <a href="https://www.instagram.com/transformingleadership" target="_blank" rel="noopener noreferrer" className="inline-flex items-center gap-1 text-[#ff9bb0] hover:underline">
-                    <InstagramIcon className="w-3.5 h-3.5" />
+                    <InstagramIcon className="w-3.5 h-3.5 shrink-0" />
                     <span>@transformingleadership</span>
                   </a>
                 </div>

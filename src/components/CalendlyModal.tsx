@@ -77,17 +77,18 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
     : `${calendlyUrl}?hide_gdpr_banner=1&background_color=f8f6f0&text_color=17181c&primary_color=9d7b38`;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-xs overflow-y-auto">
-      <div 
-        className="bg-white border-2 border-black rounded-lg max-w-3xl w-full p-4 sm:p-6 shadow-2xl relative my-auto text-black animate-in fade-in zoom-in-95 duration-200"
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2 sm:p-4 bg-black/80 backdrop-blur-xs overflow-y-auto">
+      <div
+        className="bg-white border-2 border-black rounded-lg max-w-3xl w-full max-h-[94dvh] overflow-y-auto overscroll-contain p-3.5 sm:p-6 shadow-2xl relative my-auto text-black animate-in fade-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
         aria-labelledby="calendly-modal-title"
       >
         {/* Close Button */}
         <button
+          type="button"
           onClick={onClose}
-          className="absolute top-3.5 right-3.5 p-1.5 text-zinc-600 hover:text-black rounded-full hover:bg-stone-100 transition-colors cursor-pointer"
+          className="absolute top-3 right-3 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-zinc-600 hover:text-black rounded-full hover:bg-stone-100 transition-colors cursor-pointer"
           aria-label="Close Booking Modal"
         >
           <X className="w-5 h-5" />
@@ -174,18 +175,18 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
             <label className="block text-[11px] font-mono uppercase font-bold text-black">
               Enter Your Personal Calendly Event Link:
             </label>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2">
               <input
                 type="url"
                 required
                 value={urlInput}
                 onChange={(e) => setUrlInput(e.target.value)}
                 placeholder="https://calendly.com/your-username/meeting"
-                className="flex-1 bg-white border border-stone-300 rounded px-2.5 py-1.5 text-xs text-black font-mono focus:outline-none focus:border-black"
+                className="flex-1 min-w-0 bg-white border border-stone-300 rounded px-2.5 py-2 text-xs text-black font-mono focus:outline-none focus:border-black"
               />
               <button
                 type="submit"
-                className="px-3 py-1.5 bg-black text-white rounded-xs font-mono font-bold text-xs flex items-center gap-1 cursor-pointer"
+                className="px-3.5 py-2 min-h-[40px] bg-black text-white rounded-xs font-mono font-bold text-xs flex items-center justify-center gap-1 cursor-pointer shrink-0"
               >
                 <Save className="w-3 h-3 text-[#d4af37]" />
                 <span>Save</span>
@@ -201,11 +202,11 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
         )}
 
         {/* Interactive Calendly Embed / Fallback Container */}
-        <div className="relative w-full h-[480px] sm:h-[550px] bg-[#faf8f4] border border-stone-300 rounded-md overflow-hidden my-2">
+        <div className="relative w-full h-[min(60dvh,480px)] sm:h-[min(68dvh,560px)] bg-[#faf8f4] border border-stone-300 rounded-md overflow-hidden my-2">
           {iframeLoading && (
-            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#faf8f4] text-zinc-700 space-y-2 z-10">
+            <div className="absolute inset-0 flex flex-col items-center justify-center bg-[#faf8f4] text-zinc-700 space-y-2 z-10 px-4">
               <Loader2 className="w-6 h-6 animate-spin text-[#9d7b38]" />
-              <span className="text-xs font-mono font-bold uppercase tracking-wider text-black">
+              <span className="text-xs font-mono font-bold uppercase tracking-wider text-black text-center">
                 Connecting to Secure Calendar...
               </span>
               <p className="text-[11px] text-zinc-500 max-w-xs text-center">
@@ -226,16 +227,16 @@ export const CalendlyModal: React.FC<CalendlyModalProps> = ({
         </div>
 
         {/* Modal Footer Note */}
-        <div className="pt-2 flex flex-wrap items-center justify-between text-[11px] text-zinc-600 font-mono">
+        <div className="pt-2 flex flex-wrap items-center justify-between gap-2 text-[11px] text-zinc-600 font-mono">
           <div className="flex items-center gap-1.5">
-            <Sparkles className="w-3.5 h-3.5 text-[#9d7b38]" />
-            <span>Automatic Google Meet & Zoom link will be issued upon booking.</span>
+            <Sparkles className="w-3.5 h-3.5 text-[#9d7b38] shrink-0" />
+            <span>Automatic Google Meet &amp; Zoom link will be issued upon booking.</span>
           </div>
           <a
             href={calendlyUrl}
             target="_blank"
             rel="noopener noreferrer"
-            className="text-black font-bold hover:underline"
+            className="text-black font-bold hover:underline break-all"
           >
             Direct URL: {calendlyUrl}
           </a>

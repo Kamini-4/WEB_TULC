@@ -48,7 +48,7 @@ export const DIAGNOSTIC_COHORT_OPTIONS: DiagnosticCohortOption[] = [
     title: 'Solo Founder / CEO Diagnostic',
     fullFeeINR: 38450,
     sneakPeek: 'Audit ₹28500 + Debrief ₹6450 + Platform ₹3500',
-    scopeNote: '1:1 founder diagnostic, 90-day fix plan & Council Chamber access. Full single payment.',
+    scopeNote: '1:1 founder diagnostic, 90-day architecture plan & Council Chamber access. Full single payment.',
   },
   {
     id: 'group',
@@ -184,14 +184,14 @@ export const PARTNERSHIP_PATHWAYS: PartnershipPathway[] = [
     thePain:
       'Decisions bounce between meetings and land back on the founder desk while real bottlenecks stay unspoken.',
     theDesire:
-      'Plain, objective proof of what is broken and what to fix first — with zero politics.',
+      'Plain, objective clarity on where friction gathers and what to elevate first — with zero politics.',
     theOutcome:
       'Available for 1 founder or 3+ senior leaders together. Pinpoint exact time leaks, separate systems issues from talent gaps, align leadership, and gain access to the private Council Chamber.',
     outcomes: [
-      'Know with certainty whether your drag is a systems issue, role design flaw, or talent gap',
+      'Know with certainty whether your drag stems from systems design, role boundaries, or talent capacity',
       'Unlock direct access to the private Council Chamber for peer-level founder sparring',
       'Quantify exact weekly founder hours and annual margin leaking through approval queues',
-      'Align 1 founder or 3+ senior leaders around one objective fix priority with zero politics',
+      'Align 1 founder or 3+ senior leaders around one shared elevation priority with zero politics',
     ],
     deliverables: [
       'Built for 1 solo founder or a group of 3+ senior leaders (CEO & CXOs) together',
@@ -199,7 +199,7 @@ export const PARTNERSHIP_PATHWAYS: PartnershipPathway[] = [
       'Full 5-Domain Forensic Audit of calendars, approval queues & decision bottlenecks',
       'Founder Dependency & Margin-Leak Map detailing weekly hours & stalled execution',
       'Role Ownership & Talent vs. Systems Verdict across your senior leadership bench',
-      'Written 90-Day Fix Blueprint ranked by fastest cash, time & execution impact',
+      'Written 90-Day Architecture Blueprint ranked by fastest cash, time & execution impact',
       'Private closed-door executive debrief directly with Suchita Sancheti',
     ],
     idealClient:
@@ -405,8 +405,8 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
           </div>
         </div>
 
-        {/* 3 Service Cards — Distinct Sovereign Midnight Navy, Obsidian-Gold & Deep Forest Emerald Identities */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch mb-6">
+        {/* 3 Service Cards — Fluid 1-Col Phone, 2+1 Tablet, 3-Col Desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch mb-6">
           {PARTNERSHIP_PATHWAYS.map((model) => {
             const isDiagnostic = model.id === 'diagnostic';
             const isEmbedding = model.id === 'embedding';
@@ -419,6 +419,8 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
               <div
                 key={model.id}
                 className={`fluid-card-lift rounded-md flex flex-col justify-between transition-all duration-300 relative ${
+                  isRetainer ? 'md:col-span-2 lg:col-span-1' : ''
+                } ${
                   isEmbedding
                     ? 'bg-gradient-to-b from-[#0b1322] via-[#111c30] to-[#141416] text-white border-2 border-[#d4af37] shadow-xl ring-1 ring-[#d4af37]/30'
                     : isRetainer
@@ -787,13 +789,13 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
             </p>
           </div>
 
-          <div className="flex flex-wrap items-center justify-center md:justify-end gap-2 shrink-0">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center justify-center md:justify-end gap-2 shrink-0 w-full md:w-auto">
             <button
               type="button"
               onClick={handlePayConclaveSeat}
-              className="px-4 py-2.5 bg-gradient-to-r from-[#d4af37] via-[#f0d878] to-[#d4af37] hover:brightness-105 text-[#0b1322] font-black text-xs uppercase tracking-wider rounded-xs font-mono cursor-pointer whitespace-nowrap flex items-center gap-1.5"
+              className="px-4 py-2.5 min-h-[44px] bg-gradient-to-r from-[#d4af37] via-[#f0d878] to-[#d4af37] hover:brightness-105 text-[#0b1322] font-black text-xs uppercase tracking-wider rounded-xs font-mono cursor-pointer sm:whitespace-nowrap flex items-center justify-center gap-1.5"
             >
-              <CreditCard className="w-3.5 h-3.5 text-[#0b1322]" />
+              <CreditCard className="w-3.5 h-3.5 text-[#0b1322] shrink-0" />
               <span>Reserve Delegate Seat</span>
             </button>
 
@@ -805,7 +807,7 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
                   PARTNERSHIP_PATHWAYS[0];
                 onOpenConsultationWithModel(retainer);
               }}
-              className="px-3.5 py-2.5 bg-[#0b1322]/75 hover:bg-[#162842] text-[#f5e6b3] border border-[#d4af37]/50 text-xs uppercase font-mono tracking-wider rounded-xs cursor-pointer whitespace-nowrap"
+              className="px-3.5 py-2.5 min-h-[44px] bg-[#0b1322]/75 hover:bg-[#162842] text-[#f5e6b3] border border-[#d4af37]/50 text-xs uppercase font-mono tracking-wider rounded-xs cursor-pointer sm:whitespace-nowrap flex items-center justify-center"
             >
               <span>Inquire Protocol</span>
             </button>
@@ -815,42 +817,42 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
 
       {/* FULL SCOPE, OUTCOMES & FEE MODAL (ONLY PLACE FOR FULL LIST, GROUP BREAKDOWN, INSTALMENTS & CURRENCY CONVERSION) */}
       {showSpecModal && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0b1322]/75 backdrop-blur-2xs p-4 overflow-y-auto">
-          <div className="bg-[#fcfbf8] border-2 border-[#d4af37] rounded-md max-w-xl w-full shadow-2xl my-8 animate-in fade-in duration-200 text-[#141416] overflow-hidden">
-            <div className="bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-white px-5 sm:px-6 py-4 flex items-start justify-between border-b-2 border-[#d4af37]">
-              <div>
-                <span className="text-[10px] font-mono uppercase text-[#ebd071] font-black tracking-wider">
+        <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center bg-[#0b1322]/75 backdrop-blur-2xs p-2 sm:p-4 overflow-y-auto">
+          <div className="bg-[#fcfbf8] border-2 border-[#d4af37] rounded-md max-w-xl w-full shadow-2xl my-auto max-h-[92dvh] flex flex-col animate-in fade-in duration-200 text-[#141416] overflow-hidden">
+            <div className="bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-white px-4 sm:px-6 py-3.5 sm:py-4 flex items-start justify-between gap-2 border-b-2 border-[#d4af37] shrink-0">
+              <div className="min-w-0">
+                <span className="text-[10px] font-mono uppercase text-[#ebd071] font-black tracking-wider block">
                   Full Scope, Outcomes &amp; Fee · Track {showSpecModal.tierNumber}
                 </span>
-                <h3 className="text-lg font-bold font-serif text-[#f8f4ea] mt-0.5">
+                <h3 className="text-base sm:text-lg font-bold font-serif text-[#f8f4ea] mt-0.5 leading-snug">
                   {showSpecModal.name}
                 </h3>
               </div>
               <button
                 type="button"
                 onClick={() => setShowSpecModal(null)}
-                className="text-[#ebd071] hover:text-white p-1.5 cursor-pointer rounded-xs transition-colors"
+                className="text-[#ebd071] hover:text-white p-2 cursor-pointer rounded-xs transition-colors min-w-[40px] min-h-[40px] flex items-center justify-center shrink-0"
                 aria-label="Close Fee and Scope"
               >
                 <X className="w-5 h-5" />
               </button>
             </div>
 
-            <div className="p-5 sm:p-6 space-y-4">
-              <div className="space-y-3 text-xs leading-relaxed text-[#141416] max-h-[60vh] overflow-y-auto pr-1">
+            <div className="p-4 sm:p-6 space-y-4 flex-1 min-h-0 flex flex-col overflow-hidden">
+              <div className="space-y-3 text-xs leading-relaxed text-[#141416] flex-1 min-h-0 overflow-y-auto overscroll-contain pr-1">
               {/* Currency Converter — Exclusively Inside Fee & Scope */}
               <div className="flex flex-wrap items-center justify-between gap-2 p-2.5 bg-[#faf8f4] border border-[#d8cebe] rounded-xs">
                 <span className="text-[10px] font-mono uppercase text-[#4e5159] font-bold flex items-center gap-1.5">
                   <Globe className="w-3.5 h-3.5 text-[#9d7b38]" />
                   <span>Convert Fee Currency</span>
                 </span>
-                <div className="flex items-center gap-1">
+                <div className="flex flex-wrap items-center gap-1">
                   {CURRENCIES.map((curr) => (
                     <button
                       key={curr}
                       type="button"
                       onClick={() => setFeeCurrency(curr)}
-                      className={`px-2 py-0.5 rounded-2xs text-[10px] font-mono font-bold transition-colors cursor-pointer ${
+                      className={`px-2.5 py-1 min-h-[30px] rounded-2xs text-[10px] font-mono font-bold transition-colors cursor-pointer ${
                         feeCurrency === curr
                           ? 'bg-[#141416] text-[#d4af37]'
                           : 'bg-white border border-[#d8cebe] text-[#4e5159] hover:text-[#17181c]'

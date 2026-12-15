@@ -18,14 +18,14 @@ export const HeroSection: React.FC<HeroProps> = ({
       {/* Subtle Architectural Atmosphere (GPU-Only Smooth Drift, Zero Pulsing) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
         <div
-          className="hero-ambient-beam absolute -top-28 -left-24 w-[460px] h-[460px] rounded-full opacity-25 blur-3xl"
+          className="hero-ambient-beam absolute -top-24 -left-20 w-[68vw] max-w-[460px] aspect-square rounded-full opacity-25 blur-3xl"
           style={{
             background:
               'radial-gradient(circle, rgba(212,175,55,0.42) 0%, rgba(212,175,55,0.06) 55%, transparent 75%)',
           }}
         />
         <div
-          className="hero-ambient-beam-reverse absolute -bottom-32 -right-24 w-[520px] h-[520px] rounded-full opacity-25 blur-3xl"
+          className="hero-ambient-beam-reverse absolute -bottom-28 -right-20 w-[72vw] max-w-[520px] aspect-square rounded-full opacity-25 blur-3xl"
           style={{
             background:
               'radial-gradient(circle, rgba(38,92,168,0.45) 0%, rgba(16,66,54,0.22) 50%, transparent 75%)',
@@ -48,13 +48,13 @@ export const HeroSection: React.FC<HeroProps> = ({
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Immediate Point — Authoritative Frontpage Manifesto */}
         <div className="max-w-4xl mx-auto text-center space-y-5">
-          <h1 className="hero-reveal-1 text-2xl sm:text-3xl md:text-[2.15rem] italic font-bold text-[#faf6ec] leading-[1.24] tracking-tight font-serif [text-wrap:balance]">
+          <h1 className="hero-reveal-1 fluid-h1 italic font-bold text-[#faf6ec] tracking-tight font-serif [text-wrap:balance]">
             Management is about compliance.{' '}
             <span className="text-[#ebd071] block sm:inline">Leadership is about courage.</span>
           </h1>
 
           <div className="hero-reveal-2 space-y-3.5 max-w-3xl mx-auto">
-            <p className="text-base sm:text-lg text-[#e7e2d6] font-normal leading-relaxed">
+            <p className="fluid-lead text-[#e7e2d6] font-normal">
               When organizations stall, it is rarely a strategy problem. It is almost always an{' '}
               <strong className="editorial-highlight-dark font-bold text-[#f6df8c]">
                 architecture problem.
@@ -100,28 +100,28 @@ export const HeroSection: React.FC<HeroProps> = ({
           </div>
 
           {/* Primary & Secondary Action */}
-          <div className="hero-reveal-3 pt-2 flex flex-col sm:flex-row items-center justify-center gap-3.5">
+          <div className="hero-reveal-3 pt-2 flex flex-col sm:flex-row items-center justify-center gap-3 sm:gap-3.5">
             <button
               type="button"
               onClick={onLaunchDiagnostic}
-              className="btn-motion-sheen px-6 sm:px-8 py-3.5 text-xs font-black uppercase tracking-wider text-[#0c0f17] bg-gradient-to-r from-[#c99e2d] via-[#f0d878] to-[#c99e2d] hover:brightness-105 border border-[#f5e39e] transition-all rounded-sm flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] min-h-[48px] w-full sm:w-auto cursor-pointer whitespace-nowrap"
+              className="btn-motion-sheen px-5 sm:px-8 py-3.5 text-xs font-black uppercase tracking-wider text-[#0c0f17] bg-gradient-to-r from-[#c99e2d] via-[#f0d878] to-[#c99e2d] hover:brightness-105 border border-[#f5e39e] transition-all rounded-sm flex items-center justify-center gap-2 shadow-lg active:scale-[0.98] min-h-[48px] w-full sm:w-auto cursor-pointer text-center sm:whitespace-nowrap"
             >
               <span>Take the 60-Sec Assessment</span>
-              <ArrowRight className="w-4 h-4 text-[#0c0f17]" />
+              <ArrowRight className="w-4 h-4 text-[#0c0f17] shrink-0" />
             </button>
 
             <button
               type="button"
               onClick={onExplorePartnerships}
-              className="px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#f8f5ec] bg-[#162033]/90 hover:bg-[#1e2c45] border border-[#d4af37]/60 hover:border-[#ebd071] transition-all rounded-sm text-center min-h-[48px] flex items-center justify-center cursor-pointer w-full sm:w-auto whitespace-nowrap shadow-sm"
+              className="px-5 sm:px-6 py-3.5 text-xs font-bold uppercase tracking-wider text-[#f8f5ec] bg-[#162033]/90 hover:bg-[#1e2c45] border border-[#d4af37]/60 hover:border-[#ebd071] transition-all rounded-sm text-center min-h-[48px] flex items-center justify-center cursor-pointer w-full sm:w-auto sm:whitespace-nowrap shadow-sm"
             >
               <span>See Services &amp; Fractional COO</span>
             </button>
           </div>
 
-          <div className="hero-reveal-3 pt-1 flex items-center justify-center gap-2 text-xs text-[#b7bccb]">
+          <div className="hero-reveal-3 pt-1 flex items-center justify-center gap-2 text-xs text-[#b7bccb] px-2">
             <ShieldCheck className="w-3.5 h-3.5 text-[#ebd071] shrink-0" />
-            <span>
+            <span className="leading-snug">
               Fractional COO &amp; Operating Architecture by{' '}
               <strong className="text-[#f3df90] font-bold">Suchita Sancheti</strong> · Confidential
               &amp; Non-Advisory
@@ -129,8 +129,8 @@ export const HeroSection: React.FC<HeroProps> = ({
           </div>
         </div>
 
-        {/* 3 Color-Varied Concrete Proof Cards — Immediate Executive Stakes */}
-        <div className="hero-reveal-4 mt-9 pt-7 border-t border-[#d4af37]/25 grid grid-cols-1 md:grid-cols-3 gap-4 max-w-5xl mx-auto">
+        {/* 3 Color-Varied Concrete Proof Cards — Fluid 1-Col Mobile, 2+1 Tablet, 3-Col Desktop */}
+        <div className="hero-reveal-4 mt-8 sm:mt-9 pt-6 sm:pt-7 border-t border-[#d4af37]/25 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
           <div className="metric-hover-card p-5 rounded-md bg-gradient-to-br from-[#171821] to-[#111218] border border-[#d4af37]/45 hover:border-[#ebd071] text-white space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase font-bold text-[#ebd071] px-2 py-0.5 bg-[#d4af37]/12 border border-[#d4af37]/30 rounded-xs">
@@ -169,7 +169,7 @@ export const HeroSection: React.FC<HeroProps> = ({
             </p>
           </div>
 
-          <div className="metric-hover-card p-5 rounded-md bg-gradient-to-br from-[#0f241f] to-[#0b1916] border border-[#4ca882]/45 hover:border-[#ebd071] text-white space-y-2">
+          <div className="metric-hover-card sm:col-span-2 lg:col-span-1 p-5 rounded-md bg-gradient-to-br from-[#0f241f] to-[#0b1916] border border-[#4ca882]/45 hover:border-[#ebd071] text-white space-y-2">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase font-bold text-[#7ad9b0] px-2 py-0.5 bg-[#4ca882]/15 border border-[#4ca882]/35 rounded-xs">
                 Definitive Exit

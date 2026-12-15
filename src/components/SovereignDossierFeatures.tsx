@@ -236,13 +236,13 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
                   3. Systemic Traps & Anomaly Loops
                 </h4>
                 <p className="text-xs sm:text-sm text-[#6b6e76] italic">
-                  Exposes insidious organizational failure patterns before they manifest as crises:
+                  Surfaces subtle organizational friction patterns before they compound into bottlenecks:
                 </p>
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
                   <div className="p-3.5 bg-[#fffdfa] rounded-md border border-[#ebdcc0] space-y-1">
                     <span className="font-bold text-[#966b1e] font-mono text-xs block">The Authority Loop</span>
                     <p className="text-[#555861] text-xs">
-                      High founder clarity compensating for broken, drag-heavy operational systems.
+                      High founder clarity compensating for outgrown, drag-heavy operational systems.
                     </p>
                   </div>
                   <div className="p-3.5 bg-[#fffdfa] rounded-md border border-[#ebdcc0] space-y-1">

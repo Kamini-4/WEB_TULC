@@ -556,7 +556,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
 
               <pre
                 aria-label="Operating Shift Diagram"
-                className="p-3 sm:p-4 rounded-none bg-[#070b14] border border-[#1e2f4a] overflow-x-auto text-[11px] font-mono text-[#ebd071] leading-relaxed whitespace-pre selection:bg-[#d4af37] selection:text-black"
+                className="p-3 sm:p-4 rounded-none bg-[#070b14] border border-[#1e2f4a] touch-scroll-x max-w-full text-[10px] sm:text-[11px] font-mono text-[#ebd071] leading-relaxed whitespace-pre selection:bg-[#d4af37] selection:text-black"
               >
                 {selectedPost.diagram.asciiFlow.trim()}
               </pre>
@@ -565,8 +565,36 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                 <div className="text-[10px] font-mono uppercase tracking-wider text-[#cbd5e1] mb-2 font-bold">
                   Observed Research Shifts:
                 </div>
-                <div className="overflow-x-auto">
-                  <table className="w-full text-left text-xs font-serif border-collapse">
+
+                {/* Mobile Native Stacked Shift Cards */}
+                <div className="sm:hidden space-y-2.5">
+                  {selectedPost.diagram.metricComparison.map((row, rIdx) => (
+                    <div
+                      key={rIdx}
+                      className="p-3 bg-[#09101d]/90 border border-white/15 space-y-1.5 text-xs"
+                    >
+                      <div className="font-mono font-bold text-white text-[11px]">
+                        {row.label}
+                      </div>
+                      <div className="text-[#cbd5e1] italic">
+                        <span className="font-mono uppercase text-[9.5px] text-amber-200 not-italic font-bold mr-1.5">
+                          Current:
+                        </span>
+                        {row.brokenState}
+                      </div>
+                      <div className="text-[#ebd071] font-semibold">
+                        <span className="font-mono uppercase text-[9.5px] text-emerald-300 font-bold mr-1.5">
+                          Evolved:
+                        </span>
+                        {row.sovereignState}
+                      </div>
+                    </div>
+                  ))}
+                </div>
+
+                {/* Tablet & Desktop Research Table */}
+                <div className="hidden sm:block touch-scroll-x">
+                  <table className="w-full text-left text-xs font-serif border-collapse min-w-[480px]">
                     <caption className="sr-only">
                       Research benchmarks comparing current pattern versus evolved design for {selectedPost.title}
                     </caption>

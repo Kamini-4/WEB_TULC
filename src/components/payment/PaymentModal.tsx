@@ -346,16 +346,17 @@ export const PaymentModal: React.FC<PaymentModalProps> = ({
   };
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-3 sm:p-4 bg-black/75 backdrop-blur-xs overflow-y-auto">
+    <div className="fixed inset-0 z-50 flex items-end sm:items-center justify-center p-2 sm:p-4 bg-black/75 backdrop-blur-xs overflow-y-auto">
       <div
-        className="bg-white border-2 border-black rounded-lg max-w-xl w-full p-4 sm:p-6 shadow-2xl relative my-auto text-black animate-in fade-in zoom-in-95 duration-200"
+        className="bg-white border-2 border-black rounded-lg max-w-xl w-full max-h-[94dvh] overflow-y-auto overscroll-contain p-4 sm:p-6 shadow-2xl relative my-auto text-black animate-in fade-in zoom-in-95 duration-200"
         role="dialog"
         aria-modal="true"
         aria-labelledby="payment-dialog-title"
       >
         <button
+          type="button"
           onClick={handleCloseModal}
-          className="absolute top-3.5 right-3.5 p-1.5 text-zinc-600 hover:text-black rounded-full hover:bg-stone-100 transition-colors cursor-pointer"
+          className="absolute top-3 right-3 p-2 min-w-[40px] min-h-[40px] flex items-center justify-center text-zinc-600 hover:text-black rounded-full hover:bg-stone-100 transition-colors cursor-pointer"
           aria-label="Close Payment Modal"
         >
           <X className="w-5 h-5" />

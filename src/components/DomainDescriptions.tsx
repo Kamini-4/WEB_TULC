@@ -79,8 +79,8 @@ export const FIVE_DOMAINS_DATA = [
     number: '04',
     name: 'Team Standards & Accountability',
     subLens: 'Influence Without Rank & Fragile Trust',
-    subtitle: 'Repairing fragile trust and enabling cross-functional influence without rank',
-    oneSentence: 'Repairs fragile trust across the leadership bench so peers exercise influence without rank and hold clear standards before work ever reaches the CEO.',
+    subtitle: 'Strengthening fragile trust and enabling cross-functional influence without rank',
+    oneSentence: 'Strengthens fragile trust across the leadership bench so peers exercise influence without rank and hold clear standards before work ever reaches the CEO.',
     icon: Shield,
     accentBorder: 'border-l-[#1e3a5f]',
     badgeBg: 'bg-[#102036] text-[#93c5fd]',
@@ -133,7 +133,7 @@ export const DomainDescriptions: React.FC<DomainDescriptionsProps> = ({
             <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#faf6ec] leading-tight tracking-tight [text-wrap:balance]">
               The 5 Sovereign Domains:{' '}
               <span className="editorial-highlight-dark text-[#f5df8c]">
-                What Each Circuit Fixes &amp; Delivers
+                What Each Circuit Strengthens &amp; Delivers
               </span>
             </h1>
             <p className="text-sm sm:text-base text-[#cbd5e1] leading-relaxed italic">

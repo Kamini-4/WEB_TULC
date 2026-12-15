@@ -19,15 +19,15 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
   ];
 
   return (
-    <nav 
+    <nav
       aria-label="Mobile Navigation Dock"
-      className="fixed bottom-0 left-0 right-0 z-40 bg-[#f8f6f0]/95 backdrop-blur-md border-t border-[#e5decfe0] md:hidden shadow-[0_-4px_16px_rgba(0,0,0,0.06)]"
+      className="fixed bottom-0 left-0 right-0 z-40 bg-[#f8f6f0]/96 backdrop-blur-md border-t border-[#d8cebe] md:hidden shadow-[0_-4px_18px_rgba(0,0,0,0.08)]"
       style={{ paddingBottom: 'env(safe-area-inset-bottom, 0px)' }}
     >
-      <div className="grid grid-cols-5 items-center h-14 max-w-md mx-auto px-1">
+      <div className="grid grid-cols-5 items-center h-[58px] max-w-lg mx-auto px-1">
         {navItems.map((item) => {
           const Icon = item.icon;
-          const isActive = 
+          const isActive =
             (item.id === 'top' && (currentView === 'home' || currentView === 'top')) ||
             (item.id === 'test' && currentView === 'test') ||
             (item.id === 'partnerships' && currentView === 'partnerships') ||
@@ -37,13 +37,21 @@ export const MobileBottomNav: React.FC<MobileBottomNavProps> = ({
           return (
             <button
               key={item.id}
+              type="button"
               onClick={() => onNavigate(item.id)}
-              className={`flex flex-col items-center justify-center h-full min-h-[44px] transition-colors relative active:scale-95 cursor-pointer ${
-                isActive ? 'text-[#9d7b38]' : 'text-[#6b6e76] hover:text-[#17181c]'
+              aria-current={isActive ? 'page' : undefined}
+              className={`flex flex-col items-center justify-center h-full min-h-[48px] transition-colors relative active:scale-95 cursor-pointer px-0.5 ${
+                isActive ? 'text-[#9d7b38]' : 'text-[#5b5e66] hover:text-[#17181c]'
               }`}
             >
-              <Icon className={`w-4 h-4 ${isActive ? 'stroke-[2.5px]' : 'stroke-[1.75px]'}`} />
-              <span className={`text-[10px] mt-1 font-medium tracking-normal ${isActive ? 'font-bold text-[#17181c]' : ''}`}>
+              {isActive && (
+                <span
+                  aria-hidden="true"
+                  className="absolute top-0 left-1/2 -translate-x-1/2 w-8 h-[2.5px] bg-[#9d7b38] rounded-b-xs"
+                />
+              )}
+              <Icon className={`w-[18px] h-[18px] ${isActive ? 'stroke-[2.4px]' : 'stroke-[1.75px]'}`} />
+              <span className={`text-[10.5px] mt-1 font-medium leading-none truncate max-w-full ${isActive ? 'font-bold text-[#17181c]' : ''}`}>
                 {item.label}
               </span>
             </button>

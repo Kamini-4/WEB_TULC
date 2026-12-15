@@ -206,15 +206,17 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
 
       {/* Main Content Surface */}
       <div className="max-w-6xl mx-auto py-8 sm:py-10 px-4 sm:px-6 space-y-7">
-        {/* 3 Color-Varied Toolkit Cards */}
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-5 items-stretch">
+        {/* 3 Color-Varied Toolkit Cards — 1-Col Phone, 2+1 Tablet, 3-Col Desktop */}
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
           {TOOLKITS.map((item, index) => {
             const theme = TOOLKIT_THEMES[index] || TOOLKIT_THEMES[0];
 
             return (
               <div
                 key={item.id}
-                className={`bg-white rounded-md flex flex-col justify-between transition-all duration-200 relative shadow-sm fluid-card-lift overflow-hidden ${theme.cardBorder}`}
+                className={`bg-white rounded-md flex flex-col justify-between transition-all duration-200 relative shadow-sm fluid-card-lift overflow-hidden ${
+                  index === 2 ? 'md:col-span-2 lg:col-span-1' : ''
+                } ${theme.cardBorder}`}
               >
                 <div className={`${theme.ribbonBg} text-[10px] font-mono uppercase font-black tracking-wider px-4 py-1.5 flex items-center justify-center gap-1.5`}>
                   <Layers className="w-3 h-3 shrink-0" />
@@ -318,9 +320,9 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
           <button
             type="button"
             onClick={handleBuyAllBundle}
-            className="px-5 py-3 bg-[#d4af37] hover:bg-[#ebd071] text-[#0d1526] font-black text-xs uppercase font-mono tracking-wider rounded-xs transition-all shrink-0 cursor-pointer flex items-center gap-2 whitespace-nowrap shadow-md"
+            className="w-full md:w-auto px-5 py-3 min-h-[44px] bg-[#d4af37] hover:bg-[#ebd071] text-[#0d1526] font-black text-xs uppercase font-mono tracking-wider rounded-xs transition-all shrink-0 cursor-pointer flex items-center justify-center gap-2 sm:whitespace-nowrap shadow-md"
           >
-            <CreditCard className="w-4 h-4 text-[#0d1526]" />
+            <CreditCard className="w-4 h-4 text-[#0d1526] shrink-0" />
             <span>Acquire Suite · {formatExactAmount(BUNDLE_FINAL_PRICE)}</span>
           </button>
         </div>

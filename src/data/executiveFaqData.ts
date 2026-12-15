@@ -9,20 +9,20 @@ export const EXECUTIVE_FAQS: FAQItemData[] = [
   {
     category: 'Decision Latency & Delegation',
     executiveContext: 'Scaling CEO Dilemma: "I hired seasoned C-level executives with impressive pedigrees, but I still spend half my week answering routine approval pings and validation questions."',
-    question: "Why do high-salary executives with impressive resumes still ping me for routine decisions and validation?",
+    question: "Why do senior executives with impressive track records still ping me for routine decisions and validation?",
     answer: "Because standard delegation delegates tasks, not risk criteria. If an executive does not know your exact trade-off calculus—such as speed versus margin, or brand equity versus quarterly revenue—the safest career move is to escalate to you. When ambiguity defaults to hesitation and escalation, leadership calendars fill with rubber-stamp requests. Through Sovereign Decision Mapping, we extract your intuitive mental models and codify them into explicit organizational guardrails with unambiguous signing thresholds. Your executives no longer ask for permission because the boundary criteria are transparent and non-negotiable."
   },
   {
     category: 'Decision Latency & Delegation',
     executiveContext: 'Founder Bottleneck Inquiry: "How do I stop being the ultimate operational bottleneck without watching quality drop or deals stall?"',
-    question: "How do I stop being the central decision bottleneck without operations crumbling?",
-    answer: "A decision bottleneck is an architectural design failure, not a personal leadership shortcoming. When an enterprise grows beyond 15–20 people, founder intuition must be codified into explicit decision boundaries (signing ceilings, risk matrices, and exception filters). By establishing tiered authority envelopes—where frontline teams have 100% autonomous signing rights within clear parameters—over 80% of daily approval escalations disappear immediately, while catastrophic downside remains architecturally prevented."
+    question: "How do I step back from being the central decision hub without losing operational rhythm?",
+    answer: "A decision bottleneck is an architectural scaling gap, not a personal leadership shortcoming. When an enterprise grows beyond 15–20 people, founder intuition must be codified into explicit decision boundaries (signing ceilings, risk matrices, and exception filters). By establishing tiered authority envelopes—where frontline teams have 100% autonomous signing rights within clear parameters—over 80% of daily approval escalations disappear immediately, while catastrophic downside remains architecturally prevented."
   },
   {
     category: 'Decision Latency & Delegation',
-    executiveContext: 'Quality Assurance Dilemma: "If I don\'t personally review and proofread our proposals, deliverables, and messaging, work goes out that is sloppy or off-brand."',
+    executiveContext: 'Quality Assurance Dilemma: "If I don\'t personally review and proofread our proposals, deliverables, and messaging, work goes out that feels uneven or off-standard."',
     question: "How do I preserve uncompromising quality and brand standards across the organization without micromanaging?",
-    answer: "In sovereign organizational design, culture is the shared operating norms that frontline teams enforce when the founder is not in the room. When you act as chief proofreader, you inadvertently train your team to produce mediocre first drafts because they rely on you as their safety net. We replace personal micromanagement with explicit Rubrics of Invariance, peer-review acceptance gates, and non-negotiable definition-of-done standards, empowering teams to self-regulate and reject subpar work before leadership ever sees it."
+    answer: "In sovereign organizational design, culture is the shared operating norms that frontline teams enforce when the founder is not in the room. When you act as chief proofreader, teams naturally leave first drafts unrefined because they expect a final founder pass. We replace personal micromanagement with explicit Rubrics of Invariance, peer-review acceptance gates, and clear definition-of-done standards, empowering teams to self-regulate and elevate work to your bar before leadership ever sees it."
   },
   {
     category: 'Coaching vs Architecture',

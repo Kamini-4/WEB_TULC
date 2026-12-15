@@ -336,7 +336,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       answer:
         'Bain HBR research shows drag costs over 20% of capacity. Pausing to ask for two options builds skill while keeping quality safe.',
       actionableShift:
-        'Ask "What two options do you see?" before fixing.',
+        'Ask "What two options do you see?" before stepping in.',
     },
     bookExcerpt: {
       chapter: 'Field Perspective · Stepping Beside',
@@ -350,7 +350,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Repeated executive rescues quietly limit team resilience. Bain HBR shows organizational drag consumes over 20% of productive capacity.',
       executiveActionSnippet:
-        'Use Pause, Ask, Anchor. Pause before fixing, ask for options, and add two guide lines.',
+        'Use Pause, Ask, Anchor. Pause before stepping in, ask options, and add two guide lines.',
     },
     faqItems: [
       {
@@ -769,7 +769,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       openingScene:
         'A brilliant outside review sparks genuine excitement on presentation day. Every chart feels sharp and true. Six months later, old rhythms quietly return.',
       heartfeltValidation:
-        'That pattern is completely human, never a flaw. People keep habits they help design and practice live. Co-creation turns advice into lasting strength.',
+        'That pattern is completely human, never a personal gap. People keep habits they help design and practice live. Co-creation turns advice into lasting strength.',
     },
     theBigQuestion: {
       question: 'What makes new operating habits actually stick?',

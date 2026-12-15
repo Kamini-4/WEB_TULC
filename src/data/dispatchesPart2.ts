@@ -11,7 +11,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     subtitle: 'Bridging the quiet gap between boardroom intent and daily action.',
     hook: 'Inspiration starts in rooms. Execution lives in plain language.',
     problemDirectCallout:
-      'Leadership offsites often end with genuine alignment and warmth. Everyone leaves inspired about the year ahead. Yet MIT Sloan Management Review uncovered a humbling statistic. Across 8,000 managers, only 55% could name one top priority. Strategy rarely fails from lack of care; it fades in translation.',
+      'Leadership offsites often end with genuine alignment and warmth. Everyone leaves inspired about the year ahead. Yet MIT Sloan Management Review uncovered a humbling statistic. Across 8,000 managers, only 55% could name one top priority. Strategy rarely stalls from lack of care. It simply fades in translation.',
     mythBusted:
       'Many assume sharing a great slide deck ensures shared action. Research reveals something simpler. People remember short, plain commitments far better than decks.',
     controversialOpening:
@@ -125,7 +125,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
       description: 'Write your top three priorities in three plain lines today.',
     },
     linkedInPostSummary:
-      'MIT Sloan found only 55% of managers could name one top priority. Strategy rarely fails from apathy; it fades in translation. Try the Power of 3: Distill, Connect, Echo.',
+      'MIT Sloan found only 55% of managers could name one top priority. Strategy rarely stalls from apathy. It simply fades in translation. Try the Power of 3: Distill, Connect, Echo.',
   },
 
   // -------------------------------------------------------------
@@ -140,7 +140,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     problemDirectCallout:
       'Hiring accomplished senior leaders feels like an exciting milestone. Everyone expects immediate relief and smooth momentum. Yet Stanford management research reveals a thoughtful truth. Nicholas Bloom’s studies show structured practices drive over 20% of productivity gaps. Even extraordinary people struggle inside blurry authority.',
     mythBusted:
-      'Our industry often assumes great hires fix ambiguity automatically. Evidence suggests a kinder truth. Clear systems unlock the brilliance you already hired.',
+      'Our industry often assumes great hires resolve ambiguity automatically. Evidence suggests a kinder truth. Clear systems unlock the brilliance you already hired.',
     controversialOpening:
       'Why can an exceptional leader feel strangely quiet in a new role? Rarely is it a question of capability. Often, the unspoken map of authority remains hidden. What happens when we hand them the map early?',
     readTime: '5 min read',
@@ -568,7 +568,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
       action:
         'Leaders began opening reviews by sharing one honest lesson learned. They thanked colleagues who raised early risks calmly.',
       result:
-        'Candor blossomed gently without harshness. Issues surfaced weeks earlier when fixes were effortless.',
+        'Candor blossomed gently without harshness. Issues surfaced weeks earlier when adjustments were effortless.',
       ask: 'Which core value could you demonstrate visibly in one decision this week?',
     },
     diagram: {
@@ -1096,7 +1096,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
         {
           label: 'Conversation Tone',
           brokenState: 'Tense urgent calls during crunch moments',
-          sovereignState: 'Warm, curious support while fixes stay easy',
+          sovereignState: 'Warm, curious support while adjustments stay easy',
         },
         {
           label: 'Partner Bandwidth',

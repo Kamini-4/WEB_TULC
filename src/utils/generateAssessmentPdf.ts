@@ -570,7 +570,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
     {
       label: '90 DAYS (1 QUARTER)',
       amount: fmtInr(exactQuarterlyCost),
-      note: 'Same window as full fix',
+      note: 'Same window as full evolution',
       accent: BURGUNDY,
     },
     {
@@ -617,7 +617,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
   const paybackText =
     `At your measured run rate of ${fmtInr(
       exactDailyCost
-    )} per working day, leaving this architecture unfixed for a single quarter (${fmtInr(
+    )} per working day, leaving this architecture unaddressed for a single quarter (${fmtInr(
       exactQuarterlyCost
     )}) costs more than solving the root bottleneck permanently. A 14-day Solo Forensic Diagnostic (${fmtInr(
       38450
@@ -844,7 +844,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
     },
     {
       num: '03',
-      title: 'Every Quarter of Delay Costs More Than the Fix',
+      title: 'Every Quarter of Delay Costs More Than the Build',
       body: `At your audited telemetry, postponing action by one quarter quietly absorbs ${fmtInr(
         exactQuarterlyCost
       )} in executive drag while entrenching informal escalations and quiet burnout across your leadership bench.`,
@@ -983,7 +983,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
       milestones:
         'Week 1: Live 14-day audit of founder calendar, upward messages, and approval queues plus confidential 1-on-1 interviews with senior leaders. Week 2: Deliver Margin-Leak Map, objective Talent vs. Systems verdict, and execute emergency offload of top Tier-1 routine approvals.',
       deliverables:
-        '5-Domain Forensic Dossier, Priority 90-Day Fix Sequence, Tier-1 Calendar Protection Protocol, Private Council Chamber Access.',
+        '5-Domain Forensic Dossier, Priority 90-Day Evolution Sequence, Tier-1 Calendar Protection Protocol, Private Council Chamber Access.',
       targetShift:
         '4-6 hrs/wk reclaimed immediately; complete boardroom clarity on root structural causes with zero blame.',
       accent: NAVY,
@@ -1014,7 +1014,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
     },
     {
       phase: 'PHASE 3  |  WEEKS 8-10 (DAYS 51-72)',
-      title: 'Influence Without Rank, Fragile Trust Repair & Peer Scorecards',
+      title: 'Influence Without Rank, Strengthening Fragile Trust & Peer Scorecards',
       subLenses: 'Influence Without Rank  |  Fragile Trust  |  Peer Accountability',
       milestones:
         'Week 8: Deploy transparent weekly C-suite peer scorecards tracking outcomes rather than activity. Week 9: Install cross-functional handoff covenants and horizontal conflict-resolution rules so leaders exercise influence without escalating to CEO rank. Week 10: Calibrate peer reviews to replace fragile trust with predictable fairness.',
@@ -1187,7 +1187,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
       name: 'Mandate Forensic Diagnostic (Solo Founder or Group 3+ CXOs)',
       fee: 'Solo CEO: INR 38450 (ex-GST)   |   Group 3+ CXOs: INR 89450 (ex-GST)',
       detail:
-        'Full 5-Domain + 6 Sub-Lens Forensic Audit, Margin-Leak Map, Talent vs. Systems Verdict, Written 90-Day Fix Blueprint, Private Executive Debrief with Suchita Sancheti, and direct access to the private Council Chamber.',
+        'Full 5-Domain + 6 Sub-Lens Forensic Audit, Margin-Leak Map, Talent vs. Systems Verdict, Written 90-Day Architecture Blueprint, Private Executive Debrief with Suchita Sancheti, and direct access to the private Council Chamber.',
       highlight: data.totalScore >= 55 && data.totalScore < 80,
     },
     {

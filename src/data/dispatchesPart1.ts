@@ -92,7 +92,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     bodySections: [
       {
         heading: '1. Why Early Strength Becomes Later Weight',
-        subheading: 'A natural season of growth, not a personal flaw.',
+        subheading: 'A natural season of growth, never a personal gap.',
         content: [
           'Every remarkable company begins with deep personal energy. Showing up everywhere builds trust early on. Teams learn fast by watching the founder decide.',
           'Then something subtle shifts as headcount grows. The room gets larger. The unspoken rules stay invisible. People still care deeply about getting things right.',
@@ -798,7 +798,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     powerOfThreeTitle: 'The Three Resilience Moves: Pause, Ask, Anchor',
     threeStepSolution: {
       step1: {
-        title: 'Pause: Hold Space Before Fixing',
+        title: 'Pause: Hold Space Before Stepping In',
         action:
           'Take one calm breath before offering an immediate answer. Notice if the issue truly needs your hands.',
         deliverable: 'Room for colleagues to think out loud safely.',
@@ -820,7 +820,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       point:
         'A generous leader stepped in whenever client timelines wobbled. She solved issues smoothly, yet her weeks stayed reactive.',
       action:
-        'Next time a delay surfaced, she paused and asked for options. Together, they turned the fix into a simple checklist.',
+        'Next time a delay surfaced, she paused and asked for options. Together, they turned the lesson into a simple checklist.',
       result:
         'Similar client hiccups dropped sharply over two months. Her team felt genuinely trusted under pressure.',
       ask: 'When the next issue arrives, which single question comes first?',
@@ -828,7 +828,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     diagram: {
       caption: 'Shifting From Instant Rescue to Shared Resilience',
       asciiFlow: `
-[Instant Rescue]   ──> Fast Fix Today ──> Habit Repeats ──> Ongoing Drag
+[Instant Rescue]   ──> Quick Relief   ──> Habit Repeats ──> Ongoing Drag
                               │
                               ▼ [Pause · Ask · Anchor]
 [Guided Ownership] ──> Calm Coaching  ──> Shared Guide  ──> Lasting Strength
@@ -856,7 +856,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         heading: '1. Why Stepping In Feels Like Love',
         subheading: 'Protecting clients and teams is deeply admirable.',
         content: [
-          'When something goes sideways, stepping in feels natural. You know the history and spot fixes fast. Saving someone stress feels like good stewardship.',
+          'When something goes sideways, stepping in feels natural. You know the history and spot solutions fast. Saving someone stress feels like good stewardship.',
           'Yet a subtle trade occurs in that moment. Today’s problem ends five minutes sooner. Tomorrow’s capability waits another month to grow.',
           'How do we protect quality while growing our people?',
         ],

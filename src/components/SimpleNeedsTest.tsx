@@ -252,7 +252,7 @@ const OPERATIONAL_MODEL_CIRCUITS = [
     activeClasses: 'bg-[#102036] text-white border-[#d4af37] shadow-md',
     badgeClass: 'text-[#1e3a5f]',
     breaksToday: 'When expectations are unspoken, trust feels fragile and cross-functional leaders escalate horizontal tension upward to your desk.',
-    whatWeInstall: 'Transparent weekly peer scorecards and Influence Without Rank handoff covenants that repair trust and self-correct standards.',
+    whatWeInstall: 'Transparent weekly peer scorecards and Influence Without Rank handoff covenants that strengthen trust and self-correct standards.',
     outcome: 'Self-correcting standards',
   },
   {
@@ -403,7 +403,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
     : 'Your leadership team runs with rare discipline — now protect that autonomy permanently.';
 
   const verdictSummary = isSevereBottleneck
-    ? `This is never a personal flaw — your business simply outgrew informal decision habits. At ${totalScore}/100, exactly ${totalLostHours.toFixed(1)} hrs/wk and ${formatExactAmount(totalDelayCost)}/yr are absorbed waiting for personal sign-off. Replacing unspoken expectations with written authority, AI judgment guardrails, and 14-day autonomous loops lifts this weight cleanly in 90 days.`
+    ? `This is never a personal shortcoming — your business simply outgrew informal decision habits. At ${totalScore}/100, exactly ${totalLostHours.toFixed(1)} hrs/wk and ${formatExactAmount(totalDelayCost)}/yr are absorbed waiting for personal sign-off. Replacing unspoken expectations with written authority, AI judgment guardrails, and 14-day autonomous loops lifts this weight cleanly in 90 days.`
     : isModerateFriction
     ? `At ${totalScore}/100, capable managers are working hard, yet implicit boundaries still absorb ${totalLostHours.toFixed(1)} executive hours weekly and ${formatExactAmount(totalDelayCost)}/yr in stalled momentum. Codifying spending thresholds, regenerative 14-day loops, and peer scorecards resolves this drag permanently in 90 days.`
     : `At ${totalScore}/100, your organization already operates with strong autonomy. The priority over the next 90 days is formalizing written succession protocols, AI judgment standards, and board-ready governance cadences so growth stays protected.`;
@@ -417,7 +417,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
   const recommendedTrackSummary = isSevereBottleneck
     ? 'Embed directly for 90 days to install written delegation limits, replace status meetings with 14-day sprints, and validate independence with a live 30-day absence test.'
     : isModerateFriction
-    ? 'Isolate your exact decision bottlenecks in 14 days — solo or with 3+ senior leaders together — and walk away with a clear 90-day fix plan.'
+    ? 'Isolate your exact decision bottlenecks in 14 days — solo or with 3+ senior leaders together — and walk away with a clear 90-day evolution blueprint.'
     : 'Maintain high operating velocity and succession governance with ongoing Fractional COO oversight.';
 
   const handleScheduleCall = () => {
@@ -459,33 +459,33 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
       id="assessment-hub"
       className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#efe8d8] text-[#17181c] border-b border-[#d4af37]/35"
     >
-      <div className="max-w-3xl mx-auto space-y-5">
+      <div className="max-w-4xl mx-auto space-y-5">
         {/* Unified Sovereign Midnight Navy → Forest Emerald Header & Mode Switcher */}
-        <div className="p-5 sm:p-6 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#f8f6f0] border border-[#d4af37]/45 shadow-md flex flex-col md:flex-row md:items-end justify-between gap-4 relative overflow-hidden">
+        <div className="p-4 sm:p-6 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#f8f6f0] border border-[#d4af37]/45 shadow-md flex flex-col lg:flex-row lg:items-end justify-between gap-4 relative overflow-hidden">
           <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-40" />
-          <div className="space-y-1.5 relative z-10">
+          <div className="space-y-1.5 relative z-10 min-w-0">
             <span className="inline-block px-2.5 py-0.5 bg-[#0b1322]/85 text-[#ebd071] border border-[#d4af37]/45 text-[10px] font-mono uppercase tracking-wider font-bold rounded-xs">
               Diagnostic &amp; Operational Model · One Unified View
             </span>
-            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#f8f6f0] leading-tight">
+            <h2 className="fluid-h2 font-bold font-serif text-[#f8f6f0]">
               Pinpoint the Bottleneck.{' '}
-              <span className="text-[#ebd071]">See the 90-Day Fix.</span>
+              <span className="text-[#ebd071]">See the 90-Day Blueprint.</span>
             </h2>
           </div>
 
-          {/* Interactive Workspace Toggle */}
-          <div className="inline-flex p-1 bg-[#09101d]/85 border border-[#d4af37]/40 rounded-sm shrink-0 self-start md:self-auto relative z-10">
+          {/* Interactive Workspace Toggle — Fluid 2-Col Grid on Mobile, Inline Pill on sm+ */}
+          <div className="grid grid-cols-2 sm:inline-flex w-full sm:w-auto p-1 bg-[#09101d]/85 border border-[#d4af37]/40 rounded-sm shrink-0 relative z-10 gap-1 sm:gap-0">
             <button
               type="button"
               onClick={() => setActiveWorkspace('assessment')}
-              className={`px-3.5 py-2 text-xs font-mono font-bold uppercase rounded-xs transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`px-2.5 sm:px-3.5 py-2 min-h-[42px] text-[11px] sm:text-xs font-mono font-bold uppercase rounded-xs transition-all cursor-pointer sm:whitespace-nowrap flex items-center justify-center gap-1.5 text-center leading-tight ${
                 activeWorkspace === 'assessment'
                   ? 'bg-gradient-to-r from-[#d4af37] via-[#ebd071] to-[#d4af37] text-[#0b1322] shadow-xs font-black'
                   : 'text-[#cbd5e1] hover:text-white'
               }`}
             >
               <Activity
-                className={`w-3.5 h-3.5 ${
+                className={`w-3.5 h-3.5 shrink-0 ${
                   activeWorkspace === 'assessment' ? 'text-[#0b1322]' : 'text-[#ebd071]'
                 }`}
               />
@@ -494,18 +494,18 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
             <button
               type="button"
               onClick={() => setActiveWorkspace('model')}
-              className={`px-3.5 py-2 text-xs font-mono font-bold uppercase rounded-xs transition-all cursor-pointer whitespace-nowrap flex items-center gap-1.5 ${
+              className={`px-2.5 sm:px-3.5 py-2 min-h-[42px] text-[11px] sm:text-xs font-mono font-bold uppercase rounded-xs transition-all cursor-pointer sm:whitespace-nowrap flex items-center justify-center gap-1.5 text-center leading-tight ${
                 activeWorkspace === 'model'
                   ? 'bg-gradient-to-r from-[#d4af37] via-[#ebd071] to-[#d4af37] text-[#0b1322] shadow-xs font-black'
                   : 'text-[#cbd5e1] hover:text-white'
               }`}
             >
               <Layers
-                className={`w-3.5 h-3.5 ${
+                className={`w-3.5 h-3.5 shrink-0 ${
                   activeWorkspace === 'model' ? 'text-[#0b1322]' : 'text-[#6ee7b7]'
                 }`}
               />
-              <span>Operational Model (5 Domains)</span>
+              <span>5-Domain Model</span>
             </button>
           </div>
         </div>
@@ -517,9 +517,9 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
           !isCompleted ? (
             <div className="max-w-2xl mx-auto bg-[#fcfbf8] rounded-md border border-[#0f1c2e]/25 border-t-4 border-t-[#0f1c2e] p-4 sm:p-6 shadow-md space-y-4">
               {/* Top Progress Header */}
-              <div className="flex items-center justify-between pb-3 border-b border-[#e2d8c5]">
-                <div className="flex items-center gap-2.5">
-                  <span className="px-2.5 py-0.5 bg-[#0f1c2e] text-[#ebd071] border border-[#d4af37]/40 text-[11px] font-mono uppercase font-bold rounded-xs">
+              <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-[#e2d8c5]">
+                <div className="flex flex-wrap items-center gap-2 min-w-0">
+                  <span className="px-2.5 py-0.5 bg-[#0f1c2e] text-[#ebd071] border border-[#d4af37]/40 text-[11px] font-mono uppercase font-bold rounded-xs shrink-0">
                     60-Sec Audit
                   </span>
                   <span className="text-xs font-mono font-bold text-[#0f1c2e] uppercase">
@@ -527,7 +527,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                     <span className="text-[#8c6723]">{currentQ.domainName}</span>
                   </span>
                 </div>
-                <span className="text-xs font-mono font-bold text-[#0f1c2e] bg-[#eef3f9] border border-[#0f1c2e]/20 px-2 py-0.5 rounded-xs tabular-nums">
+                <span className="text-xs font-mono font-bold text-[#0f1c2e] bg-[#eef3f9] border border-[#0f1c2e]/20 px-2 py-0.5 rounded-xs tabular-nums shrink-0">
                   {Math.round(((currentStep + 1) / FIVE_DOMAINS_QUESTIONS.length) * 100)}%
                 </span>
               </div>
@@ -586,7 +586,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
               </div>
 
               {/* Back Button & Quick Model Switch */}
-              <div className="pt-2 border-t border-[#e8dfd0] flex items-center justify-between text-xs font-mono">
+              <div className="pt-2 border-t border-[#e8dfd0] flex flex-wrap items-center justify-between gap-2 text-xs font-mono">
                 {currentStep > 0 ? (
                   <button
                     type="button"
@@ -594,7 +594,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                       setCurrentStep(currentStep - 1);
                       setAnswers(answers.slice(0, -1));
                     }}
-                    className="inline-flex items-center gap-1 font-bold text-[#0f1c2e] hover:text-[#8c6723] cursor-pointer"
+                    className="inline-flex items-center gap-1 font-bold text-[#0f1c2e] hover:text-[#8c6723] cursor-pointer py-1 min-h-[36px]"
                   >
                     <ArrowLeft className="w-3.5 h-3.5" />
                     <span>Previous Question</span>
@@ -606,7 +606,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveWorkspace('model')}
-                  className="text-[#0e5a46] hover:text-[#0e221d] font-bold underline underline-offset-4 cursor-pointer"
+                  className="text-[#0e5a46] hover:text-[#0e221d] font-bold underline underline-offset-4 cursor-pointer py-1 min-h-[36px]"
                 >
                   Inspect 5-Domain Model First
                 </button>
@@ -637,20 +637,20 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                   </div>
                 </div>
 
-                <div className="flex flex-wrap items-center gap-2">
+                <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full sm:w-auto">
                   <button
                     type="button"
                     onClick={handleDownloadPdf}
-                    className="inline-flex items-center gap-1.5 px-4 py-2 text-xs font-mono font-bold uppercase text-[#f8f6f0] bg-[#0f1c2e] hover:bg-[#162944] border border-[#d4af37]/60 rounded-xs cursor-pointer shadow-xs transition-colors whitespace-nowrap"
+                    className="inline-flex items-center justify-center gap-1.5 px-4 py-2.5 min-h-[42px] text-xs font-mono font-bold uppercase text-[#f8f6f0] bg-[#0f1c2e] hover:bg-[#162944] border border-[#d4af37]/60 rounded-xs cursor-pointer shadow-xs transition-colors sm:whitespace-nowrap"
                   >
-                    <FileDown className="w-3.5 h-3.5 text-[#ebd071]" />
+                    <FileDown className="w-3.5 h-3.5 text-[#ebd071] shrink-0" />
                     <span>{pdfDownloaded ? 'PDF Report Downloaded' : 'Download PDF Report'}</span>
                   </button>
 
                   <button
                     type="button"
                     onClick={handleReset}
-                    className="inline-flex items-center gap-1 px-3 py-2 text-xs font-mono font-bold text-[#0f1c2e] bg-[#eef3f9] hover:bg-[#e1eaf5] border border-[#0f1c2e]/25 rounded-xs cursor-pointer"
+                    className="inline-flex items-center justify-center gap-1 px-3 py-2.5 min-h-[42px] text-xs font-mono font-bold text-[#0f1c2e] bg-[#eef3f9] hover:bg-[#e1eaf5] border border-[#0f1c2e]/25 rounded-xs cursor-pointer"
                   >
                     <RotateCcw className="w-3 h-3 text-[#8c6723]" />
                     <span>Retake</span>
@@ -677,7 +677,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                       </span>
                       <span>
                         Your responses show acute drag in{' '}
-                        <strong className="text-[#ebd071]">{weakestDomains.join(', ')}</strong>. Fixing these first yields the fastest recovery in leadership capacity.
+                        <strong className="text-[#ebd071]">{weakestDomains.join(', ')}</strong>. Elevating these first yields the fastest recovery in leadership capacity.
                       </span>
                     </div>
                   )}
@@ -721,7 +721,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                   <span className="text-[11px] font-mono text-[#475569]">20 pts per domain</span>
                 </div>
 
-                <div className="grid grid-cols-1 sm:grid-cols-5 gap-2.5">
+                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2.5">
                   {domainResults.map((d) => {
                     const pct = Math.round((d.score / d.maxScore) * 100);
                     const isCritical = d.score <= 8;
@@ -878,7 +878,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                       Phase 3 · Weeks 8–10 (Days 51–72)
                     </div>
                     <h5 className="text-sm font-bold text-[#0f1c2e]">
-                      Influence Without Rank &amp; Fragile Trust Repair
+                      Influence Without Rank &amp; Strengthening Fragile Trust
                     </h5>
                     <p className="text-[11px] text-[#334155] leading-relaxed">
                       Install weekly peer scorecards and cross-functional handoff covenants so leaders resolve friction horizontally with restored trust.
@@ -954,22 +954,22 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                     </p>
                   </div>
 
-                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0">
+                  <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2.5 shrink-0 w-full lg:w-auto">
                     <button
                       type="button"
                       onClick={() => setShowCalendlyModal(true)}
-                      className="px-5 py-3 bg-gradient-to-r from-[#d4af37] via-[#f0d878] to-[#d4af37] hover:brightness-105 text-[#0b1322] font-black text-xs uppercase tracking-wider rounded-xs transition-all flex items-center justify-center gap-2 cursor-pointer font-mono whitespace-nowrap"
+                      className="px-5 py-3 min-h-[44px] bg-gradient-to-r from-[#d4af37] via-[#f0d878] to-[#d4af37] hover:brightness-105 text-[#0b1322] font-black text-xs uppercase tracking-wider rounded-xs transition-all flex items-center justify-center gap-2 cursor-pointer font-mono sm:whitespace-nowrap text-center"
                     >
-                      <Calendar className="w-3.5 h-3.5" />
+                      <Calendar className="w-3.5 h-3.5 shrink-0" />
                       <span>Book 20-Min Debrief</span>
                     </button>
 
                     <button
                       type="button"
                       onClick={handleDownloadPdf}
-                      className="px-4 py-3 bg-[#0b1322]/70 hover:bg-[#162842] text-[#f4ecd8] border border-[#d4af37]/60 font-mono font-bold text-xs uppercase tracking-wider rounded-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer whitespace-nowrap"
+                      className="px-4 py-3 min-h-[44px] bg-[#0b1322]/70 hover:bg-[#162842] text-[#f4ecd8] border border-[#d4af37]/60 font-mono font-bold text-xs uppercase tracking-wider rounded-xs transition-colors flex items-center justify-center gap-1.5 cursor-pointer sm:whitespace-nowrap text-center"
                     >
-                      <FileDown className="w-3.5 h-3.5 text-[#ebd071]" />
+                      <FileDown className="w-3.5 h-3.5 text-[#ebd071] shrink-0" />
                       <span>Download PDF Report</span>
                     </button>
                   </div>
@@ -1033,15 +1033,15 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                 <button
                   type="button"
                   onClick={() => setActiveWorkspace('assessment')}
-                  className="px-4 py-2 bg-[#0f1c2e] hover:bg-[#162944] text-[#f8f6f0] border border-[#d4af37]/50 text-xs font-mono font-bold uppercase rounded-xs flex items-center gap-1.5 cursor-pointer self-start sm:self-auto whitespace-nowrap"
+                  className="px-4 py-2.5 min-h-[42px] bg-[#0f1c2e] hover:bg-[#162944] text-[#f8f6f0] border border-[#d4af37]/50 text-xs font-mono font-bold uppercase rounded-xs flex items-center justify-center gap-1.5 cursor-pointer w-full sm:w-auto sm:whitespace-nowrap shrink-0"
                 >
                   <span>Run 60-Sec Audit</span>
-                  <ArrowRight className="w-3.5 h-3.5 text-[#ebd071]" />
+                  <ArrowRight className="w-3.5 h-3.5 text-[#ebd071] shrink-0" />
                 </button>
               </div>
 
-              {/* 5 Domain Selector Pills — Distinct Sovereign Accents */}
-              <div className="grid grid-cols-1 sm:grid-cols-5 gap-2">
+              {/* 5 Domain Selector Pills — Fluid 1/2/3/5 Columns Across All Breakpoints */}
+              <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-2">
                 {OPERATIONAL_MODEL_CIRCUITS.map((c, idx) => {
                   const Icon = c.icon;
                   const active = idx === activeDomainIdx;

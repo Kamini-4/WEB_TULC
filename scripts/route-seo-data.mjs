@@ -162,7 +162,7 @@ const VISION_MISSION_HTML = `
             <p><strong>Permanent Founder Decoupling Within 90 Days.</strong> "To systematically liberate visionary builders from daily operational drag by codifying executive decision boundaries into an autonomous operating architecture that endures."</p>
             <h3>The Governance Philosophy: Systems Engineering Meets Stewardship</h3>
             <ol style="padding-left: 1.5rem;">
-              <li><strong>Architectural Rigor (Suchita Sancheti):</strong> Treating the leadership operating system as an engineering substrate. If an enterprise requires the founder's daily intervention to function, its architecture is flawed. We replace tacit instincts with invariant protocols.</li>
+              <li><strong>Architectural Rigor (Suchita Sancheti):</strong> Treating the leadership operating system as an engineering substrate. If an enterprise requires the founder's daily intervention to function, its architecture has simply been outgrown. We replace tacit instincts with invariant protocols.</li>
               <li><strong>Executive Stewardship &amp; Governance Psychology:</strong> Aligning founder psychology with board governance. Decoupling requires intentional transition — shifting from tactical identity into high-altitude stewardship and compounding enterprise valuation.</li>
             </ol>
             <h3>Verified Institutional Metrics</h3>
@@ -344,12 +344,12 @@ export function getCanonicalRoutes() {
             </tbody>
           </table>
 
-          <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">Expanded 5-Phase 90-Day Architectural Fix Roadmap (Included in PDF)</h2>
+          <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">Expanded 5-Phase 90-Day Architectural Roadmap (Included in PDF)</h2>
           <ol style="padding-left: 1.5rem; margin-bottom: 1.5rem;">
             <li><strong>Phase 0 (Weeks 1–2 · Days 1–14):</strong> Forensic Operating Audit &amp; Immediate Calendar Relief — trace live approval queues, ease quiet burnout, and offload Tier-1 routine sign-offs to reclaim 4–6 hrs/wk inside 14 days.</li>
             <li><strong>Phase 1 (Weeks 3–4 · Days 15–30):</strong> Written Authority Matrix &amp; AI Judgment Guardrails — deploy ₹425000–₹4225000+ decision limits and written AI-era review standards to eliminate rework.</li>
             <li><strong>Phase 2 (Weeks 5–7 · Days 31–50):</strong> Regenerative Speed, Meeting Purge &amp; 14-Day Autonomous Loops — retire up to 70% of status meetings and lock 72-hour decision SLAs without exhaustion.</li>
-            <li><strong>Phase 3 (Weeks 8–10 · Days 51–72):</strong> Influence Without Rank, Fragile Trust Repair &amp; Peer Scorecards — establish weekly C-suite peer scorecards and horizontal handoff agreements.</li>
+            <li><strong>Phase 3 (Weeks 8–10 · Days 51–72):</strong> Influence Without Rank, Strengthening Fragile Trust &amp; Peer Scorecards — establish weekly C-suite peer scorecards and horizontal handoff agreements.</li>
             <li><strong>Phase 4 (Weeks 11–12 · Days 73–90):</strong> Stalled Pipeline Independence, Live Absence Stress-Test &amp; 100% IP Handover — validate revenue, hiring, and delivery continuity live and exit cleanly on Day 90.</li>
           </ol>
           <p>
@@ -396,7 +396,7 @@ export function getCanonicalRoutes() {
             <li style="margin-bottom: 1rem;"><h2>1. Executive Focus — Sub-Lens: Quiet Burnout &amp; Cognitive Clarity</h2><p>Eliminates daily firefighting, constant interruptions, and quiet burnout so founders reclaim 15–20+ strategic hours every week.</p></li>
             <li style="margin-bottom: 1rem;"><h2>2. Delegation Fidelity — Sub-Lens: AI Judgment &amp; Written Authority</h2><p>Replaces verbal delegation with written ₹425000–₹4225000+ authority limits and explicit AI judgment guardrails for zero founder rework.</p></li>
             <li style="margin-bottom: 1rem;"><h2>3. Decision Speed — Sub-Lens: Regenerative Speed &amp; 72-Hour Velocity</h2><p>Installs single-threaded ownership, 72-hour decision SLAs, and sustainable 14-day autonomous loops that replace frantic meeting overload with regenerative speed.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>4. Peer Accountability — Sub-Lens: Influence Without Rank &amp; Fragile Trust Repair</h2><p>Establishes weekly leadership scorecards and cross-functional handoff covenants so peers exercise influence without rank and repair fragile trust without CEO mediation.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>4. Peer Accountability — Sub-Lens: Influence Without Rank &amp; Strengthening Fragile Trust</h2><p>Establishes weekly leadership scorecards and cross-functional handoff covenants so peers exercise influence without rank and strengthen fragile trust without CEO mediation.</p></li>
             <li style="margin-bottom: 1rem;"><h2>5. Business Independence — Sub-Lens: Stalled Pipelines &amp; Sovereign Continuity</h2><p>Eliminates stalled pipelines during executive travel and validates sales, hiring, and client delivery through a live 30-day founder absence stress-test.</p></li>
           </ol>
           <p style="margin-top: 1.5rem;">
@@ -441,10 +441,10 @@ export function getCanonicalRoutes() {
             <p><strong>Solo CEO / Founder Diagnostic:</strong> ₹38450 (ex-GST) | <strong>Group CXO Cohort Diagnostic (3+ Leaders):</strong> ₹89450 (ex-GST) — single full payment (no instalments). Includes direct access to the private Council Chamber.</p>
             <h3>Key Outcomes</h3>
             <ul>
-              <li>Know with certainty whether drag is a systems issue, role design flaw, or talent gap.</li>
+              <li>Know with certainty whether drag stems from systems design, role boundaries, or talent capacity.</li>
               <li>Unlock direct access to the private Council Chamber for peer-level founder sparring.</li>
               <li>Quantify exact weekly founder hours and annual margin leaking through approval queues.</li>
-              <li>Align 1 founder or 3+ senior leaders around one objective fix priority with zero politics.</li>
+              <li>Align 1 founder or 3+ senior leaders around one shared elevation priority with zero politics.</li>
             </ul>
             <h3>What We Deliver</h3>
             <ul>
@@ -453,7 +453,7 @@ export function getCanonicalRoutes() {
               <li>Full 5-Domain Forensic Audit of calendars, approval queues &amp; decision bottlenecks</li>
               <li>Founder Dependency &amp; Margin-Leak Map detailing weekly hours &amp; stalled execution</li>
               <li>Role Ownership &amp; Talent vs. Systems Verdict across senior leadership</li>
-              <li>Written 90-Day Fix Blueprint ranked by fastest cash, time &amp; execution impact</li>
+              <li>Written 90-Day Architecture Blueprint ranked by fastest cash, time &amp; execution impact</li>
               <li>Private closed-door executive debrief directly with Suchita Sancheti</li>
             </ul>
           </section>
@@ -787,7 +787,7 @@ export function getCanonicalRoutes() {
       description:
         'Read 18 institutional research dispatches and monographs by Suchita Sancheti on eliminating founder dependency, delegation architecture, decision speed, EBITDA leakage, and autonomous leadership systems.',
       keywords:
-        'executive leadership articles, founder dependency monographs, delegation architecture essays, CEO burnout systems failure, Suchita Sancheti library',
+        'executive leadership articles, founder dependency monographs, delegation architecture essays, CEO burnout systems architecture, Suchita Sancheti library',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`

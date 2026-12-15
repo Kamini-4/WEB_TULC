@@ -46,32 +46,32 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-50 bg-[#f8f6f0]/95 backdrop-blur-md border-b border-[#e5decfe0] transition-colors">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 h-16 sm:h-18 flex items-center justify-between gap-4">
-        {/* Brand Zone — Single Clean Wordmark + Crest */}
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-4">
+        {/* Brand Zone — Fluid Wordmark + Crest (Zero Overflow on 320px+) */}
         <a
           href="/"
           onClick={(e) => {
             e.preventDefault();
             handleNavClick('top');
           }}
-          className="flex items-center gap-2.5 sm:gap-3 text-base sm:text-lg font-bold text-[#17181c] hover:text-[#9d7b38] transition-colors tracking-tight shrink-0 group py-1"
+          className="flex items-center gap-2 sm:gap-3 text-base sm:text-lg font-bold text-[#17181c] hover:text-[#9d7b38] transition-colors tracking-tight min-w-0 shrink group py-1"
         >
           <img
             src="/assets/tulc-gold-navy-crest.jpg"
             alt="The Unbounded Leadership Co."
-            className="h-9 sm:h-10 w-auto rounded-sm object-contain border border-[#9d7b38]/70 bg-[#0a1122] p-0.5 shrink-0"
+            className="h-8 sm:h-10 w-auto rounded-sm object-contain border border-[#9d7b38]/70 bg-[#0a1122] p-0.5 shrink-0"
             width="120"
             height="80"
           />
-          <span className="font-serif font-bold tracking-tight text-sm sm:text-base md:text-lg text-[#17181c] group-hover:text-[#9d7b38] transition-colors whitespace-nowrap">
+          <span className="font-serif font-bold tracking-tight text-[13px] min-[390px]:text-sm sm:text-base xl:text-lg text-[#17181c] group-hover:text-[#9d7b38] transition-colors truncate">
             The Unbounded Leadership Co.
           </span>
         </a>
 
-        {/* Essential Top Navigation Links (Desktop) */}
+        {/* Essential Top Navigation Links (Desktop lg+ so Tablets Never Crowd) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden md:flex items-center gap-6 lg:gap-8 text-[14px] font-semibold text-[#484b54]"
+          className="hidden lg:flex items-center gap-5 xl:gap-8 text-[14px] font-semibold text-[#484b54]"
         >
           <a
             href="/"
@@ -135,21 +135,22 @@ export const Header: React.FC<HeaderProps> = ({
         </nav>
 
         {/* Action Zone: Portal Button + Primary CTA + Unified Menu Button */}
-        <div className="flex items-center gap-2 shrink-0">
+        <div className="flex items-center gap-1.5 sm:gap-2 shrink-0">
           <a
             href="/portal"
             onClick={(e) => {
               e.preventDefault();
               handleNavClick('portal');
             }}
-            className={`inline-flex px-3 py-2 text-xs font-mono font-bold uppercase rounded-sm transition-colors whitespace-nowrap shrink-0 min-h-[38px] items-center gap-1.5 border ${
+            aria-label="Client Clearance Portal"
+            className={`inline-flex px-2.5 sm:px-3 py-2 text-xs font-mono font-bold uppercase rounded-sm transition-colors whitespace-nowrap shrink-0 min-h-[40px] min-w-[40px] justify-center items-center gap-1.5 border ${
               currentView === 'portal'
                 ? 'bg-[#141416] text-[#d4af37] border-[#d4af37]'
                 : 'bg-[#faf6ee] hover:bg-[#141416] text-[#17181c] hover:text-[#d4af37] border-[#9d7b38]/60'
             }`}
           >
             <Lock className="w-3.5 h-3.5 text-[#9d7b38] shrink-0" />
-            <span>Portal</span>
+            <span className="hidden min-[440px]:inline">Portal</span>
           </a>
 
           <button
@@ -158,7 +159,7 @@ export const Header: React.FC<HeaderProps> = ({
               setMenuOpen(false);
               onLaunchDiagnostic();
             }}
-            className="hidden sm:inline-flex px-4 py-2 text-xs font-bold uppercase text-[#f8f6f0] bg-[#17181c] hover:bg-[#282a30] transition-all rounded-sm shadow-xs whitespace-nowrap shrink-0 active:scale-[0.98] min-h-[38px] items-center gap-1.5 cursor-pointer border border-[#9d7b38]/40"
+            className="hidden md:inline-flex px-3.5 xl:px-4 py-2 text-xs font-bold uppercase text-[#f8f6f0] bg-[#17181c] hover:bg-[#282a30] transition-all rounded-sm shadow-xs whitespace-nowrap shrink-0 active:scale-[0.98] min-h-[40px] items-center gap-1.5 cursor-pointer border border-[#9d7b38]/40"
           >
             <span>60-Sec Assessment</span>
           </button>
@@ -168,18 +169,18 @@ export const Header: React.FC<HeaderProps> = ({
             onClick={() => setMenuOpen((prev) => !prev)}
             aria-label="Toggle Navigation Menu"
             aria-expanded={menuOpen}
-            className="inline-flex items-center gap-2 px-3 py-2 rounded-sm border border-[#d8cebe] bg-white hover:bg-[#ede5d6] text-xs font-mono font-bold uppercase text-[#17181c] transition-colors min-h-[38px] cursor-pointer whitespace-nowrap shrink-0"
+            className="inline-flex items-center justify-center gap-1.5 sm:gap-2 px-2.5 sm:px-3 py-2 rounded-sm border border-[#d8cebe] bg-white hover:bg-[#ede5d6] text-xs font-mono font-bold uppercase text-[#17181c] transition-colors min-h-[40px] min-w-[40px] cursor-pointer whitespace-nowrap shrink-0"
           >
             {menuOpen ? <X className="w-4 h-4 text-[#9d7b38]" /> : <Menu className="w-4 h-4 text-[#17181c]" />}
-            <span>{menuOpen ? 'Close' : 'Menu'}</span>
+            <span className="hidden min-[350px]:inline">{menuOpen ? 'Close' : 'Menu'}</span>
           </button>
         </div>
       </div>
 
-      {/* Unified Menu Drawer (All Screen Sizes — Secondary Destinations & Quick Actions) */}
+      {/* Unified Menu Drawer (All Screen Sizes — Scrollable on Short & Landscape Viewports) */}
       {menuOpen && (
-        <div className="bg-[#f8f6f0] border-b border-[#d8cebe] shadow-xl animate-in slide-in-from-top-2 duration-200">
-          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-5 space-y-5">
+        <div className="bg-[#f8f6f0] border-b border-[#d8cebe] shadow-xl animate-in slide-in-from-top-2 duration-200 max-h-[calc(100dvh-4.25rem)] overflow-y-auto overscroll-contain">
+          <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 pt-4 pb-[calc(1.5rem+env(safe-area-inset-bottom,0px))] space-y-5">
             {/* Primary Links (Mobile visibility + Quick jump) */}
             <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-2.5 text-sm font-semibold text-[#17181c]">
               <a

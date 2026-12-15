@@ -147,17 +147,17 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                   </div>
                 </div>
 
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between gap-1 text-[11px]">
+                <div className="flex flex-col sm:flex-row sm:flex-wrap sm:items-center justify-between gap-1.5 text-[11px] min-w-0">
                   <a
                     href="tel:+919325346704"
-                    className="flex items-center gap-1.5 text-[#f3e5ab] hover:text-[#d4af37] font-bold"
+                    className="flex items-center gap-1.5 text-[#f3e5ab] hover:text-[#d4af37] font-bold shrink-0"
                   >
                     <Phone className="w-3 h-3 text-[#d4af37] shrink-0" />
                     <span>+91 9325346704</span>
                   </a>
                   <a
                     href="mailto:suchita@theunboundedleadership.com"
-                    className="flex items-center gap-1.5 text-[#ded8cb] hover:text-[#f3e5ab] font-medium truncate"
+                    className="flex items-center gap-1.5 text-[#ded8cb] hover:text-[#f3e5ab] font-medium min-w-0 break-all sm:break-normal"
                   >
                     <Mail className="w-3 h-3 text-[#d4af37] shrink-0" />
                     <span className="truncate">suchita@theunboundedleadership.com</span>
@@ -326,7 +326,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 </strong>
                 Treating the leadership operating system as an engineering substrate. If an
                 enterprise requires the founder&apos;s daily intervention to function, its
-                architecture is flawed. We replace tacit instincts with invariant protocols.
+                architecture has simply been outgrown. We replace tacit instincts with invariant protocols.
               </div>
               <div className="p-3 rounded-xs bg-[#faf7f0] border border-[#e5dcc9]">
                 <strong className="text-[#0f1c2e] block mb-1">
@@ -365,8 +365,73 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
             </span>
           </div>
 
-          {/* Compact Desktop Side-by-Side Table */}
-          <div className="overflow-x-auto">
+          {/* Mobile Native Stacked Comparison Cards (Zero Horizontal Scroll on Phones) */}
+          <div className="md:hidden divide-y divide-[#ebdcc0]">
+            {[
+              {
+                dim: 'Primary Deliverable & Outcome',
+                otherTitle: '200-Slide Deck & Theory',
+                otherBody: 'Unimplemented advice; you stay trapped in the daily firefighting machinery.',
+                tulcTitle: 'Codified Decoupled OS in 90 Days',
+                tulcBody: 'Autonomous infrastructure installed directly into your team with strict exit date.',
+              },
+              {
+                dim: 'Your Weekly Operational Drag',
+                otherTitle: '+6–10 hrs/wk Added Overhead',
+                otherBody: 'More status check-ins and homework that add work just managing the consultants.',
+                tulcTitle: 'Reclaims 20+ Hours Every Week',
+                tulcBody: 'Dismantles 70% of consensus meetings with 14-day asynchronous execution loops.',
+              },
+              {
+                dim: 'Enterprise Valuation Impact',
+                otherTitle: 'Zero Multiple Impact',
+                otherBody: 'Acquirers and PE still penalize valuation due to heavy key-person dependency.',
+                tulcTitle: '30%–100%+ Multiple Expansion',
+                tulcBody: 'Eliminates founder dependency, unlocking institutional-grade capital and top-quartile exit valuation.',
+              },
+              {
+                dim: 'Engagement Runway & Dependency',
+                otherTitle: 'Indefinite & Open-Ended',
+                otherBody: 'Incentivized to stay forever by billing hourly or monthly without finishing.',
+                tulcTitle: 'Strict 90 Days With Exit Date',
+                tulcBody: 'We build your self-running system, train your leads, and exit completely.',
+              },
+              {
+                dim: 'Who Sits In Your Boardroom',
+                otherTitle: 'Junior Analysts & Associates',
+                otherBody: 'Sold by senior partners, but handed off to inexperienced recent graduates.',
+                tulcTitle: 'Founder Suchita Sancheti Directly',
+                tulcBody: 'Zero juniors. Direct 1-on-1 strategic immersion with proven enterprise architect.',
+              },
+            ].map((row) => (
+              <div key={row.dim} className="p-3.5 space-y-2.5 bg-white">
+                <div className="font-serif text-xs font-black uppercase text-[#0f1c2e]">
+                  {row.dim}
+                </div>
+                <div className="grid grid-cols-1 gap-2 text-xs">
+                  <div className="p-2.5 rounded-xs bg-[#fff8f8] border border-rose-200/80 space-y-0.5">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-rose-800 font-bold">
+                      <X className="w-3 h-3 text-rose-700 shrink-0" />
+                      <span>Other Advisory Firms</span>
+                    </div>
+                    <div className="font-semibold text-rose-800">{row.otherTitle}</div>
+                    <p className="text-zinc-800 leading-snug">{row.otherBody}</p>
+                  </div>
+                  <div className="p-2.5 rounded-xs bg-[#faf6ee] border border-[#d4af37]/70 border-l-4 border-l-[#9d7b38] space-y-0.5">
+                    <div className="flex items-center gap-1.5 text-[10px] font-mono uppercase text-[#0f1c2e] font-black">
+                      <Check className="w-3 h-3 text-emerald-700 shrink-0" />
+                      <span>The Unbounded Leadership Co.</span>
+                    </div>
+                    <div className="font-bold text-[#8a6723]">{row.tulcTitle}</div>
+                    <p className="text-[#17181c] leading-snug">{row.tulcBody}</p>
+                  </div>
+                </div>
+              </div>
+            ))}
+          </div>
+
+          {/* Tablet & Desktop Side-by-Side Table */}
+          <div className="hidden md:block overflow-x-auto touch-scroll-x">
             <table className="w-full text-left border-collapse min-w-[620px]">
               <thead>
                 <tr className="border-b border-[#d8cebe] bg-[#f0eade]">
@@ -485,11 +550,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
           </div>
 
           {/* Action Row Inside the Comparison Table */}
-          <div className="py-3 px-4 bg-[#faf8f4] border-t border-[#ebdcc0] flex flex-col sm:flex-row items-center justify-between gap-2.5">
+          <div className="py-3.5 px-4 bg-[#faf8f4] border-t border-[#ebdcc0] flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-2.5 text-center sm:text-left">
             <span className="text-xs text-black font-medium">
               Want to see exactly where your company lands on this matrix?
             </span>
-            <div className="flex items-center gap-2">
+            <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 shrink-0">
               <a
                 href="/assessment"
                 onClick={(e) => {
@@ -500,14 +565,14 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                   } catch {}
                   window.scrollTo({ top: 0, behavior: 'smooth' });
                 }}
-                className="px-3.5 py-1.5 bg-[#0f1c2e] text-[#ebd071] hover:bg-[#192c47] text-xs font-mono uppercase font-bold rounded-xs transition-colors cursor-pointer"
+                className="px-4 py-2.5 bg-[#0f1c2e] text-[#ebd071] hover:bg-[#192c47] text-xs font-mono uppercase font-bold rounded-xs transition-colors cursor-pointer text-center min-h-[40px] flex items-center justify-center"
               >
                 Take Assessment (Free)
               </a>
               <button
                 type="button"
                 onClick={onOpenConsultation}
-                className="px-3.5 py-1.5 bg-[#9d7b38] hover:bg-[#88692c] text-white text-xs font-mono uppercase font-bold rounded-xs transition-colors cursor-pointer"
+                className="px-4 py-2.5 bg-[#9d7b38] hover:bg-[#88692c] text-white text-xs font-mono uppercase font-bold rounded-xs transition-colors cursor-pointer text-center min-h-[40px] flex items-center justify-center"
               >
                 Book 20-Min Review
               </button>

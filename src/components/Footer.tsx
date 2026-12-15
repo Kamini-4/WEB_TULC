@@ -15,8 +15,8 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
   return (
     <footer className="bg-[#0f1014] text-[#c8c2b6] border-t-2 border-[#d4af37]">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
-        {/* Main 4-Column Institutional Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-12 gap-8 pb-8 border-b border-[#262830]">
+        {/* Main Fluid 4-Column Institutional Grid */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-8 pb-8 border-b border-[#262830]">
           {/* Col 1: Brand Authority & Thesis */}
           <div className="lg:col-span-4 space-y-4">
             <a
@@ -201,7 +201,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                 <a
                   href="/booking"
                   onClick={(e) => handleLink(e, 'booking')}
-                  className="w-full py-2.5 px-3 bg-[#d4af37] hover:bg-[#e5c14d] text-[#0f1014] text-xs font-mono font-black uppercase tracking-wider rounded-xs flex items-center justify-center gap-1.5 transition-colors whitespace-nowrap"
+                  className="w-full py-2.5 px-3 bg-[#d4af37] hover:bg-[#e5c14d] text-[#0f1014] text-xs font-mono font-black uppercase tracking-wider rounded-xs flex items-center justify-center gap-1.5 transition-colors min-h-[44px] text-center sm:whitespace-nowrap"
                 >
                   <Calendar className="w-3.5 h-3.5 shrink-0" />
                   <span>Book 20-Min Briefing</span>
