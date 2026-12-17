@@ -39,7 +39,7 @@ export const InternalLinksMatrix: React.FC<InternalLinksMatrixProps> = ({ curren
     {
       title: 'Intelligence & Research',
       links: [
-        { name: 'Executive Library', path: '/library', desc: '19 institutional dispatches & whitepapers' },
+        { name: 'Executive Blog', path: '/library', desc: '18 research-backed leadership blog articles' },
         { name: 'Founder Governance FAQs', path: '/faq', desc: 'Direct answers to top scale dilemmas' }
       ]
     },

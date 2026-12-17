@@ -57,7 +57,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
             {/* Official Heraldic Seal & Founder Emblem Frame */}
             <div className="relative w-full aspect-[4/3] max-w-[310px] mx-auto rounded-xs overflow-hidden border-2 border-[#d4af37] shadow-2xl bg-[#050608] flex items-center justify-center p-3">
               <img
-                src="/assets/tulc-gold-navy-crest.jpg"
+                src="/assets/tulc-gold-navy-crest.webp"
                 alt="Official Executive Crest — The Unbounded Leadership Co. | Suchita Sancheti"
                 className="w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(212,175,55,0.25)]"
                 width="360"

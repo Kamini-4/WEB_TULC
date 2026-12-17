@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import { PartnershipPathway, PartnershipModelId } from '../types';
 import {
   ArrowRight,
@@ -15,7 +15,11 @@ import {
   Layers,
   X,
 } from 'lucide-react';
-import { PaymentModal, PaymentItem } from './payment/PaymentModal';
+import type { PaymentItem } from './payment/PaymentModal';
+
+const PaymentModal = lazy(() =>
+  import('./payment/PaymentModal').then((m) => ({ default: m.PaymentModal }))
+);
 import {
   SettlementCurrency,
   computeExactClientPreview,
@@ -1161,13 +1165,17 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
         </div>
       )}
 
-      <PaymentModal
-        isOpen={!!activePaymentItem}
-        onClose={() => setActivePaymentItem(null)}
-        item={activePaymentItem}
-        initialCurrency={checkoutCurrency}
-        allowCurrencySwitch={false}
-      />
+      {activePaymentItem && (
+        <Suspense fallback={null}>
+          <PaymentModal
+            isOpen={!!activePaymentItem}
+            onClose={() => setActivePaymentItem(null)}
+            item={activePaymentItem}
+            initialCurrency={checkoutCurrency}
+            allowCurrencySwitch={false}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

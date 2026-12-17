@@ -57,7 +57,7 @@ export const Header: React.FC<HeaderProps> = ({
           className="flex items-center gap-2 sm:gap-3 text-base sm:text-lg font-bold text-[#17181c] hover:text-[#9d7b38] transition-colors tracking-tight min-w-0 shrink group py-1"
         >
           <img
-            src="/assets/tulc-gold-navy-crest.jpg"
+            src="/assets/tulc-gold-navy-crest.webp"
             alt="The Unbounded Leadership Co."
             className="h-8 sm:h-10 w-auto rounded-sm object-contain border border-[#9d7b38]/70 bg-[#0a1122] p-0.5 shrink-0"
             width="120"
@@ -296,7 +296,7 @@ export const Header: React.FC<HeaderProps> = ({
                 >
                   <span className="flex items-center gap-2">
                     <BookOpen className="w-3.5 h-3.5 text-[#9d7b38]" />
-                    <span>Research Dispatches</span>
+                    <span>Blog</span>
                   </span>
                   <ArrowRight className="w-3 h-3 text-[#9d7b38]" />
                 </a>

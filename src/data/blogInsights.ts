@@ -37,24 +37,24 @@ export interface ArticleRichInsight {
 }
 
 export const DISPATCH_IMAGES: Record<string, string> = {
-  'blog-1': '/assets/dispatches/dispatch-01.jpg',
-  'blog-2': '/assets/dispatches/dispatch-02.jpg',
-  'blog-3': '/assets/dispatches/dispatch-03.jpg',
-  'blog-4': '/assets/dispatches/dispatch-04.jpg',
-  'blog-5': '/assets/dispatches/dispatch-05.jpg',
-  'blog-6': '/assets/dispatches/dispatch-06.jpg',
-  'blog-7': '/assets/dispatches/dispatch-07.jpg',
-  'blog-8': '/assets/dispatches/dispatch-08.jpg',
-  'blog-9': '/assets/dispatches/dispatch-09.jpg',
-  'blog-10': '/assets/dispatches/dispatch-10.jpg',
-  'blog-11': '/assets/dispatches/dispatch-11.jpg',
-  'blog-12': '/assets/dispatches/dispatch-12.jpg',
-  'blog-13': '/assets/dispatches/dispatch-13.jpg',
-  'blog-14': '/assets/dispatches/dispatch-14.jpg',
-  'blog-15': '/assets/dispatches/dispatch-15.jpg',
-  'blog-16': '/assets/dispatches/dispatch-16.jpg',
-  'blog-17': '/assets/dispatches/dispatch-17.jpg',
-  'blog-18': '/assets/dispatches/dispatch-18.jpg',
+  'blog-1': '/assets/dispatches/dispatch-01.webp',
+  'blog-2': '/assets/dispatches/dispatch-02.webp',
+  'blog-3': '/assets/dispatches/dispatch-03.webp',
+  'blog-4': '/assets/dispatches/dispatch-04.webp',
+  'blog-5': '/assets/dispatches/dispatch-05.webp',
+  'blog-6': '/assets/dispatches/dispatch-06.webp',
+  'blog-7': '/assets/dispatches/dispatch-07.webp',
+  'blog-8': '/assets/dispatches/dispatch-08.webp',
+  'blog-9': '/assets/dispatches/dispatch-09.webp',
+  'blog-10': '/assets/dispatches/dispatch-10.webp',
+  'blog-11': '/assets/dispatches/dispatch-11.webp',
+  'blog-12': '/assets/dispatches/dispatch-12.webp',
+  'blog-13': '/assets/dispatches/dispatch-13.webp',
+  'blog-14': '/assets/dispatches/dispatch-14.webp',
+  'blog-15': '/assets/dispatches/dispatch-15.webp',
+  'blog-16': '/assets/dispatches/dispatch-16.webp',
+  'blog-17': '/assets/dispatches/dispatch-17.webp',
+  'blog-18': '/assets/dispatches/dispatch-18.webp',
 };
 
 export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
@@ -86,7 +86,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Founder presence builds early trust. Written decision rules sustain scale. HBR tracked 60,000 CEO hours; only 21% went to strategy.',
       executiveActionSnippet:
-        'Use Clarity, Cadence, Continuity. Name routine limits, share criteria, and test one quiet week.',
+        'Clarity, Cadence, and Continuity ease inbox weight: name routine limits, share criteria, and enjoy one calmer week.',
     },
     faqItems: [
       {
@@ -130,7 +130,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Constant reachability fragments deep focus. UC Irvine found refocusing takes 23 minutes. Microsoft found 68% lack uninterrupted focus time.',
       executiveActionSnippet:
-        'Use Buffer, Batch, Breathe. Guard two morning hours, batch replies, and schedule late drafts.',
+        'Buffer, Batch, and Breathe protect your focus: reserve two morning hours, batch replies, and let evening drafts wait until morning.',
     },
     faqItems: [
       {
@@ -174,7 +174,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Blurred ownership slows polite teams. McKinsey found leaders spend 37% of time deciding. Bain HBR links decision clarity 95% with results.',
       executiveActionSnippet:
-        'Use Voice, Owner, Horizon. Gather input early, name one steward, and set one calm deadline.',
+        'Voice, Owner, and Horizon clear meeting fatigue: welcome input early, name one supported steward, and agree on one calm horizon.',
     },
     faqItems: [
       {
@@ -218,7 +218,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'AI brings real relief only after workflows simplify. McKinsey found 65% use AI. Fewer than 25% redesigned core workflows.',
       executiveActionSnippet:
-        'Use Map, Guard, Empower. Simplify one workflow, set three checks, and let teams pilot safely.',
+        'Map, Guard, and Empower turn AI excitement into relief: simplify one workflow, share three safe checks, and let small pilots grow naturally.',
     },
     faqItems: [
       {
@@ -262,7 +262,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Leadership continuity grows through calm rehearsal, not org charts. Stanford research shows over 50% of boards lack tested continuity plans.',
       executiveActionSnippet:
-        'Use Shadow, Share, Step. Co-hold key relationships, keep light notes, and rehearse short handovers.',
+        'Shadow, Share, and Step build peace of mind: share partner relationships, keep notes light, and rehearse short handovers calmly.',
     },
     faqItems: [
       {
@@ -306,7 +306,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Effective delegation pairs clear outcomes with safe autonomy. Gallup shows half know expectations clearly. HBR notes 41% of work is delegatable.',
       executiveActionSnippet:
-        'Use Outcome, Boundary, Check-In. Define done in three lines, set safe limits, align at 20%.',
+        'Outcome, Boundary, and Check-In lift late-night edits: sketch done in three lines, share safe freedom, and align warmly at 20%.',
     },
     faqItems: [
       {
@@ -350,7 +350,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Repeated executive rescues quietly limit team resilience. Bain HBR shows organizational drag consumes over 20% of productive capacity.',
       executiveActionSnippet:
-        'Use Pause, Ask, Anchor. Pause before stepping in, ask options, and add two guide lines.',
+        'Pause, Ask, and Anchor stop repeat crises gently: hold brief space, ask for options, and jot two quick prevention notes.',
     },
     faqItems: [
       {
@@ -394,7 +394,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Status-heavy calendars crowd out deep work. HBR found 71% call meetings unproductive. 65% say meetings block core work.',
       executiveActionSnippet:
-        'Use Read, Trim, Decide. Shift updates to writing, keep rooms small, close with named owners.',
+        'Read, Trim, and Decide return hours to your calendar: shift status to writing, keep rooms small, and close with clear owners.',
     },
     faqItems: [
       {
@@ -438,7 +438,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Executive fatigue often signals high micro-decision load, not low stamina. HBR and UC Irvine studies confirm switching drains judgment.',
       executiveActionSnippet:
-        'Use Filter, Simplify, Space. Delegate reversible calls, set plain defaults, leave ten-minute buffers.',
+        'Filter, Simplify, and Space restore mental energy: release reversible calls, set kind defaults, and enjoy ten-minute buffers.',
     },
     faqItems: [
       {
@@ -482,7 +482,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Strategy fades when complexity replaces plain memory. MIT Sloan found only 55% of managers name one top priority.',
       executiveActionSnippet:
-        'Use Distill, Connect, Echo. Write three lines, link one weekly metric, revisit every fortnight.',
+        'Distill, Connect, and Echo keep alignment light: share three plain lines, link one weekly signal, and revisit warmly every fortnight.',
     },
     faqItems: [
       {
@@ -526,7 +526,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Executive performance depends heavily on clear authority terrain. Stanford links structured practices to 20%+ productivity gaps alongside HBR safety.',
       executiveActionSnippet:
-        'Use Charter, Context, Candor. Clarify five decisions, share history openly, review overlaps monthly.',
+        'Charter, Context, and Candor unlock senior confidence: clarify five owned calls, share history openly, and smooth overlaps monthly.',
     },
     faqItems: [
       {
@@ -570,7 +570,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Short step-aways gently measure operational independence. HBR’s Michael Watkins confirms moving to architect needs explicit, practiced handoffs.',
       executiveActionSnippet:
-        'Use Prep, Unplug, Reflect. Name interim leads, honor three quiet days, celebrate wins afterward.',
+        'Prep, Unplug, and Reflect make resting peaceful: name interim leads, enjoy three offline days, and celebrate wins on return.',
     },
     faqItems: [
       {
@@ -614,7 +614,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Lightweight playbooks preserve quality as teams scale. Deloitte reports under 25% feel current models support collaboration cleanly.',
       executiveActionSnippet:
-        'Use Capture, Keep-Light, Refresh. Jot five steps after wins, keep one page, update monthly.',
+        'Capture, Keep-Light, and Refresh keep craft accessible: jot five steps after wins, stay on one page, and refresh comfortably monthly.',
     },
     faqItems: [
       {
@@ -658,7 +658,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Culture lives in daily leadership decisions and trade-offs. Gallup shows managers explain 70% of team engagement variance.',
       executiveActionSnippet:
-        'Use Model, Reward, Protect. Narrate trade-offs, praise quiet stewardship, address drift kindly early.',
+        'Model, Reward, and Protect bring values to life gently: voice real trade-offs, thank quiet care, and smooth small slips kindly early.',
     },
     faqItems: [
       {
@@ -702,7 +702,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Stewardship replaces inbox checking with clear signals and triggers. McKinsey links clear decision rights to 2x stronger returns.',
       executiveActionSnippet:
-        'Use Signal, Boundary, Horizon. Track five weekly metrics, define triggers, guard strategy space.',
+        'Signal, Boundary, and Horizon bring calm oversight: watch five weekly numbers, clarify triggers, and protect strategy mornings.',
     },
     faqItems: [
       {
@@ -746,7 +746,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Speed improves fastest by trimming approval wait time, not adding hours. Bain HBR links streamlined decision flow to stronger performance.',
       executiveActionSnippet:
-        'Use Shorten, Sequence, Ship. Trim chains to two checks, run 14-day loops, learn early.',
+        'Shorten, Sequence, and Ship take rush out of speed: ease chains to two checks, keep calm 14-day loops, and learn smoothly.',
     },
     faqItems: [
       {
@@ -790,7 +790,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Change endures when teams co-create and rehearse routines live. HBR corporate renewal research confirms practice beats static decks.',
       executiveActionSnippet:
-        'Use Co-Create, Practice, Hand-Over. Design workflows together, pilot live, keep 100% internal ownership.',
+        'Co-Create, Practice, and Hand-Over help good ideas stick effortlessly: design together, try gently live, and keep 100% internal ownership.',
     },
     faqItems: [
       {
@@ -834,7 +834,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Multi-team leaders replace reactive calls with light leading indicators. Stanford and McKinsey confirm structured rhythms drive consistency.',
       executiveActionSnippet:
-        'Use Sense, Support, Steady. Track three pulse signals, respond with curiosity, keep reviews predictable.',
+        'Sense, Support, and Steady keep foresight peaceful: agree on three signals, meet early candor warmly, and keep predictable check-ins.',
     },
     faqItems: [
       {

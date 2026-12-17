@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import {
   CheckCircle2,
   ArrowLeft,
@@ -6,7 +6,11 @@ import {
   Percent,
   Layers,
 } from 'lucide-react';
-import { PaymentModal, PaymentItem } from './payment/PaymentModal';
+import type { PaymentItem } from './payment/PaymentModal';
+
+const PaymentModal = lazy(() =>
+  import('./payment/PaymentModal').then((m) => ({ default: m.PaymentModal }))
+);
 import { formatExactAmount } from '../utils/pricing';
 
 export interface ShopDocument {
@@ -328,11 +332,15 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
         </div>
       </div>
 
-      <PaymentModal
-        isOpen={!!activePaymentItem}
-        onClose={() => setActivePaymentItem(null)}
-        item={activePaymentItem}
-      />
+      {activePaymentItem && (
+        <Suspense fallback={null}>
+          <PaymentModal
+            isOpen={!!activePaymentItem}
+            onClose={() => setActivePaymentItem(null)}
+            item={activePaymentItem}
+          />
+        </Suspense>
+      )}
     </div>
   );
 };

@@ -25,7 +25,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               className="inline-flex items-center gap-3 group"
             >
               <img
-                src="/assets/tulc-gold-navy-crest.jpg"
+                src="/assets/tulc-gold-navy-crest.webp"
                 alt="The Unbounded Leadership Co. Crest"
                 className="h-12 w-auto rounded-sm object-contain border border-[#d4af37]/70 bg-[#0a0c14] p-0.5 shrink-0"
                 width="120"
@@ -139,7 +139,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
                   onClick={(e) => handleLink(e, 'library')}
                   className="hover:text-[#d4af37] transition-colors"
                 >
-                  Research Dispatches
+                  Blog
                 </a>
               </li>
               <li>

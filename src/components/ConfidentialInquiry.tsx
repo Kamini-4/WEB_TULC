@@ -1,8 +1,11 @@
-import React, { useState, useRef, useEffect } from 'react';
+import React, { useState, useRef, useEffect, Suspense, lazy } from 'react';
 import { ConsultationInquiry, PartnershipModelId } from '../types';
 import { Lock, ShieldCheck, CheckCircle2, Send, Clock, FileText, Loader2, Phone, Mail, ArrowLeft, ArrowRight, Calendar } from 'lucide-react';
 import { LinkedinIcon, InstagramIcon } from './SocialIcons';
-import { CalendlyModal } from './CalendlyModal';
+
+const CalendlyModal = lazy(() =>
+  import('./CalendlyModal').then((m) => ({ default: m.CalendlyModal }))
+);
 
 interface InquiryProps {
   initialPartnership?: PartnershipModelId | 'council-chambers';
@@ -755,12 +758,16 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
 
 
       {/* UNIVERSAL CALENDLY MODAL */}
-      <CalendlyModal
-        isOpen={showCalendlyModal}
-        onClose={() => setShowCalendlyModal(false)}
-        customTitle="Schedule 20-Min Executive Briefing via Calendly"
-        contextNote="You are booking a confidential, direct 20-minute video session with Suchita Sancheti under Chatham House non-disclosure rules."
-      />
+      {showCalendlyModal && (
+        <Suspense fallback={null}>
+          <CalendlyModal
+            isOpen={showCalendlyModal}
+            onClose={() => setShowCalendlyModal(false)}
+            customTitle="Schedule 20-Min Executive Briefing via Calendly"
+            contextNote="You are booking a confidential, direct 20-minute video session with Suchita Sancheti under Chatham House non-disclosure rules."
+          />
+        </Suspense>
+      )}
 
     </section>
   );

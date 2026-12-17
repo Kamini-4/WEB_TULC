@@ -19,10 +19,91 @@ const BODY_TEXT: RgbColor = [62, 68, 81]; // #3e4451
 const MUTED: RgbColor = [100, 110, 126]; // #646e7e
 const WHITE: RgbColor = [255, 255, 255];
 
+const PLAYFAIR_FONT_FAMILY = 'PlayfairDisplay';
+
+interface PlayfairFontPack {
+  normal: string;
+  bold: string;
+  italic: string;
+  bolditalic: string;
+}
+
+let cachedPlayfairPack: PlayfairFontPack | null = null;
+let playfairLoadPromise: Promise<PlayfairFontPack | null> | null = null;
+
+function arrayBufferToBase64(buffer: ArrayBuffer): string {
+  const bytes = new Uint8Array(buffer);
+  const chunkSize = 0x8000;
+  let binary = '';
+  for (let i = 0; i < bytes.length; i += chunkSize) {
+    const chunk = bytes.subarray(i, Math.min(i + chunkSize, bytes.length));
+    binary += String.fromCharCode(...chunk);
+  }
+  return btoa(binary);
+}
+
+async function fetchFontBase64(url: string): Promise<string> {
+  const response = await fetch(url);
+  if (!response.ok) {
+    throw new Error(`Unable to fetch font: ${url} (${response.status})`);
+  }
+  const buffer = await response.arrayBuffer();
+  return arrayBufferToBase64(buffer);
+}
+
+async function loadPlayfairFontPack(): Promise<PlayfairFontPack | null> {
+  if (cachedPlayfairPack) return cachedPlayfairPack;
+  if (playfairLoadPromise) return playfairLoadPromise;
+
+  playfairLoadPromise = (async () => {
+    try {
+      const [normal, bold, italic, bolditalic] = await Promise.all([
+        fetchFontBase64('/fonts/PlayfairDisplay-Regular.ttf'),
+        fetchFontBase64('/fonts/PlayfairDisplay-Bold.ttf'),
+        fetchFontBase64('/fonts/PlayfairDisplay-Italic.ttf'),
+        fetchFontBase64('/fonts/PlayfairDisplay-BoldItalic.ttf'),
+      ]);
+      cachedPlayfairPack = { normal, bold, italic, bolditalic };
+      return cachedPlayfairPack;
+    } catch {
+      return null;
+    } finally {
+      playfairLoadPromise = null;
+    }
+  })();
+
+  return playfairLoadPromise;
+}
+
+async function registerPlayfairDisplayFont(doc: jsPDF): Promise<string> {
+  const pack = await loadPlayfairFontPack();
+  if (!pack) {
+    return 'times';
+  }
+
+  try {
+    doc.addFileToVFS('PlayfairDisplay-Regular.ttf', pack.normal);
+    doc.addFont('PlayfairDisplay-Regular.ttf', PLAYFAIR_FONT_FAMILY, 'normal');
+
+    doc.addFileToVFS('PlayfairDisplay-Bold.ttf', pack.bold);
+    doc.addFont('PlayfairDisplay-Bold.ttf', PLAYFAIR_FONT_FAMILY, 'bold');
+
+    doc.addFileToVFS('PlayfairDisplay-Italic.ttf', pack.italic);
+    doc.addFont('PlayfairDisplay-Italic.ttf', PLAYFAIR_FONT_FAMILY, 'italic');
+
+    doc.addFileToVFS('PlayfairDisplay-BoldItalic.ttf', pack.bolditalic);
+    doc.addFont('PlayfairDisplay-BoldItalic.ttf', PLAYFAIR_FONT_FAMILY, 'bolditalic');
+
+    doc.setFont(PLAYFAIR_FONT_FAMILY, 'normal');
+    return PLAYFAIR_FONT_FAMILY;
+  } catch {
+    return 'times';
+  }
+}
+
 /**
- * Sanitizes strings for jsPDF standard Type1 fonts (Helvetica/Times WinAnsi)
- * and strips markdown emphasis and any non-ASCII glyphs so every exported
- * PDF renders crisply across all PDF viewers without garbled characters.
+ * Sanitizes text for crisp PDF rendering (normalizes INR symbol, punctuation,
+ * strips markdown emphasis and any unsupported emojis).
  */
 function sanitizePdfText(raw: string): string {
   return String(raw || '')
@@ -57,13 +138,15 @@ function getParaParagraphs(post: BlogPost): string[] {
   ].filter(Boolean);
 }
 
-export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): void {
+export async function downloadDispatchPdf(post: BlogPost, blogNumber: number): Promise<void> {
   const doc = new jsPDF({
     orientation: 'portrait',
     unit: 'pt',
     format: 'a4',
     compress: true,
   });
+
+  const pdfFont = await registerPlayfairDisplayFont(doc);
 
   const pageW = doc.internal.pageSize.getWidth();
   const pageH = doc.internal.pageSize.getHeight();
@@ -72,7 +155,7 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
   const topStart = 58;
   const bottomLimit = pageH - 54;
 
-  const numStr = String(dispatchNumber).padStart(2, '0');
+  const numStr = String(blogNumber).padStart(2, '0');
   let y = 0;
 
   const setFill = (c: RgbColor) => doc.setFillColor(c[0], c[1], c[2]);
@@ -93,13 +176,13 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
   ) => {
     ensureSpace(48);
     y += 6;
-    doc.setFont('helvetica', 'bold');
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(8);
     setText(accent);
     doc.text(sanitizePdfText(eyebrow).toUpperCase(), marginX, y);
     y += 14;
 
-    doc.setFont('times', 'bold');
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(14);
     setText(NAVY);
     const titleLines = doc.splitTextToSize(sanitizePdfText(title), contentW);
@@ -121,8 +204,7 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       fontSize?: number;
       lineHeight?: number;
       color?: RgbColor;
-      font?: 'times' | 'helvetica';
-      style?: 'normal' | 'bold' | 'italic';
+      style?: 'normal' | 'bold' | 'italic' | 'bolditalic';
       x?: number;
       width?: number;
       gapAfter?: number;
@@ -131,15 +213,14 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     const clean = sanitizePdfText(text);
     if (!clean) return;
     const fontSize = options?.fontSize ?? 10.5;
-    const lineHeight = options?.lineHeight ?? 15;
+    const lineHeight = options?.lineHeight ?? 15.2;
     const color = options?.color ?? BODY_TEXT;
-    const font = options?.font ?? 'times';
     const style = options?.style ?? 'normal';
     const x = options?.x ?? marginX;
     const width = options?.width ?? contentW;
     const gapAfter = options?.gapAfter ?? 8;
 
-    doc.setFont(font, style);
+    doc.setFont(pdfFont, style);
     doc.setFontSize(fontSize);
     setText(color);
 
@@ -148,7 +229,7 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       if (y + lineHeight > bottomLimit) {
         doc.addPage();
         y = topStart;
-        doc.setFont(font, style);
+        doc.setFont(pdfFont, style);
         doc.setFontSize(fontSize);
         setText(color);
       }
@@ -170,32 +251,29 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     const padY = 12;
     const innerW = contentW - padX * 2 - 4;
 
-    // Measure total height
     let measuredH = padY * 2 + 13;
     const prepared: {
       lines: string[];
-      bold: boolean;
-      italic: boolean;
+      style: 'normal' | 'bold' | 'italic' | 'bolditalic';
       color: RgbColor;
     }[] = [];
 
     for (const p of paragraphs) {
       const clean = sanitizePdfText(p.text);
       if (!clean) continue;
-      const style = p.bold ? 'bold' : p.italic ? 'italic' : 'normal';
-      doc.setFont('times', style);
+      const style: 'normal' | 'bold' | 'italic' | 'bolditalic' =
+        p.bold && p.italic ? 'bolditalic' : p.bold ? 'bold' : p.italic ? 'italic' : 'normal';
+      doc.setFont(pdfFont, style);
       doc.setFontSize(10);
       const lines: string[] = doc.splitTextToSize(clean, innerW);
       prepared.push({
         lines,
-        bold: Boolean(p.bold),
-        italic: Boolean(p.italic),
+        style,
         color: p.color ?? INK,
       });
-      measuredH += lines.length * 14.2 + 6;
+      measuredH += lines.length * 14.5 + 6;
     }
 
-    // If card fits on a single page, keep it cleanly together
     if (measuredH < bottomLimit - topStart) {
       ensureSpace(measuredH + 10);
       setFill(bgColor);
@@ -207,36 +285,36 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       doc.rect(marginX, y, 3.5, measuredH, 'F');
 
       let cursorY = y + padY + 8;
-      doc.setFont('helvetica', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(8);
       setText(eyebrowColor);
       doc.text(sanitizePdfText(eyebrow).toUpperCase(), marginX + padX + 2, cursorY);
       cursorY += 14;
 
       for (const item of prepared) {
-        const style = item.bold ? 'bold' : item.italic ? 'italic' : 'normal';
-        doc.setFont('times', style);
+        doc.setFont(pdfFont, item.style);
         doc.setFontSize(10);
         setText(item.color);
         doc.text(item.lines, marginX + padX + 2, cursorY);
-        cursorY += item.lines.length * 14.2 + 6;
+        cursorY += item.lines.length * 14.5 + 6;
       }
 
       y += measuredH + 12;
     } else {
-      // Graceful multi-page fallback for unusually long callouts
       ensureSpace(40);
-      doc.setFont('helvetica', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(8.5);
       setText(eyebrowColor);
       doc.text(sanitizePdfText(eyebrow).toUpperCase(), marginX, y);
       y += 14;
       for (const p of paragraphs) {
+        const style: 'normal' | 'bold' | 'italic' | 'bolditalic' =
+          p.bold && p.italic ? 'bolditalic' : p.bold ? 'bold' : p.italic ? 'italic' : 'normal';
         drawFlowingParagraph(p.text, {
           fontSize: 10,
           lineHeight: 14.5,
           color: p.color ?? INK,
-          style: p.bold ? 'bold' : p.italic ? 'italic' : 'normal',
+          style,
           x: marginX + 10,
           width: contentW - 10,
         });
@@ -246,16 +324,16 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
   };
 
   // =========================================================================
-  // 1. EXECUTIVE MASTHEAD BANNER (PAGE 1)
+  // 1. EXECUTIVE BLOG MASTHEAD BANNER (PAGE 1)
   // =========================================================================
   const titleText = sanitizePdfText(post.title);
   const subtitleText = sanitizePdfText(post.subtitle);
 
-  doc.setFont('times', 'bold');
+  doc.setFont(pdfFont, 'bold');
   doc.setFontSize(20);
   const titleLines: string[] = doc.splitTextToSize(titleText, contentW - 10);
 
-  doc.setFont('times', 'italic');
+  doc.setFont(pdfFont, 'italic');
   doc.setFontSize(11);
   const subtitleLines: string[] = doc.splitTextToSize(subtitleText, contentW - 10);
 
@@ -269,16 +347,16 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
   doc.rect(0, bannerH - 3.5, pageW, 3.5, 'F');
 
   // Eyebrow bar
-  doc.setFont('helvetica', 'bold');
+  doc.setFont(pdfFont, 'bold');
   doc.setFontSize(8);
   setText(GOLD_CREAM);
   doc.text(
-    `THE UNBOUNDED LEADERSHIP CO.  |  EXECUTIVE DISPATCH ${numStr} OF 18`,
+    `THE UNBOUNDED LEADERSHIP CO.  |  EXECUTIVE BLOG ${numStr} OF 18`,
     marginX,
     30
   );
 
-  doc.setFont('helvetica', 'normal');
+  doc.setFont(pdfFont, 'normal');
   doc.setFontSize(8);
   setText([203, 213, 225]);
   const metaRight = sanitizePdfText(`${post.category}  |  ${post.readTime}`);
@@ -290,14 +368,14 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
 
   // Title
   let headerY = 62;
-  doc.setFont('times', 'bold');
+  doc.setFont(pdfFont, 'bold');
   doc.setFontSize(20);
   setText(WHITE);
   doc.text(titleLines, marginX, headerY);
   headerY += titleLines.length * 24 + 4;
 
   // Subtitle
-  doc.setFont('times', 'italic');
+  doc.setFont(pdfFont, 'italic');
   doc.setFontSize(11);
   setText([226, 232, 240]);
   doc.text(subtitleLines, marginX, headerY);
@@ -342,11 +420,11 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
   }
 
   // =========================================================================
-  // 4. START WITH WHY · WARM NEWSLETTER OPENING
+  // 4. START WITH WHY · WARM BLOG OPENING
   // =========================================================================
   if (post.conversationalLetter) {
     drawCalloutCard(
-      'Start With Why | Newsletter Opening',
+      'Start With Why | Personal Reflection',
       [
         { text: post.conversationalLetter.salutation, bold: true, italic: true, color: NAVY },
         { text: post.conversationalLetter.openingScene, color: BODY_TEXT },
@@ -401,7 +479,6 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     drawSectionHeading('Research Perspective', section.heading, NAVY);
     if (section.subheading) {
       drawFlowingParagraph(section.subheading, {
-        font: 'helvetica',
         style: 'bold',
         fontSize: 9.5,
         lineHeight: 13.5,
@@ -412,7 +489,7 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     for (const para of section.content) {
       drawFlowingParagraph(para, {
         fontSize: 10.5,
-        lineHeight: 15.2,
+        lineHeight: 15.4,
         color: BODY_TEXT,
         gapAfter: 8,
       });
@@ -436,10 +513,10 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     for (let i = 0; i < paraParagraphs.length; i++) {
       const isAskParagraph = i === paraParagraphs.length - 1;
       const paraText = paraParagraphs[i];
-      doc.setFont('times', isAskParagraph ? 'italic' : 'normal');
+      doc.setFont(pdfFont, isAskParagraph ? 'italic' : 'normal');
       doc.setFontSize(10.5);
       const lines: string[] = doc.splitTextToSize(paraText, storyInnerW);
-      const blockH = lines.length * 15.2 + 8;
+      const blockH = lines.length * 15.4 + 8;
 
       ensureSpace(blockH + 6);
       setFill(isAskParagraph ? AMBER_SOFT : IVORY);
@@ -447,7 +524,7 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       setFill(isAskParagraph ? GOLD : NAVY);
       doc.rect(marginX, y - 10, 3, blockH + 4, 'F');
 
-      doc.setFont('times', isAskParagraph ? 'italic' : 'normal');
+      doc.setFont(pdfFont, isAskParagraph ? 'italic' : 'normal');
       doc.setFontSize(10.5);
       setText(isAskParagraph ? NAVY : INK);
       doc.text(lines, marginX + storyPadX, y + 2);
@@ -457,11 +534,11 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
   }
 
   // =========================================================================
-  // 8. THE POWER OF 3 — ELABORATED 3-STEP HOW-TO PLAYBOOK
+  // 8. THE POWER OF 3 — THREE SUPPORTIVE SHIFTS
   // =========================================================================
   drawSectionHeading(
-    'The Power of 3 | Detailed How-To Playbook',
-    post.powerOfThreeTitle || 'Three Practical Steps to Apply This Week',
+    'The Power of 3 | Three Supportive Shifts',
+    post.powerOfThreeTitle || 'Three Practical Shifts to Ease Your Week',
     EMERALD
   );
 
@@ -480,21 +557,21 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     const scriptClean = step.item.workingScript ? sanitizePdfText(step.item.workingScript) : '';
     const deliverableClean = sanitizePdfText(step.item.deliverable);
 
-    doc.setFont('times', 'bold');
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(12);
     const stepTitleLines: string[] = doc.splitTextToSize(titleClean, innerW - 60);
 
-    doc.setFont('times', 'normal');
+    doc.setFont(pdfFont, 'normal');
     doc.setFontSize(10);
     const actionLines: string[] = doc.splitTextToSize(actionClean, innerW);
 
-    doc.setFont('times', 'italic');
+    doc.setFont(pdfFont, 'italic');
     doc.setFontSize(9.5);
     const scriptLines: string[] = scriptClean
       ? doc.splitTextToSize(scriptClean, innerW - 18)
       : [];
 
-    doc.setFont('helvetica', 'normal');
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(9);
     const deliverableLines: string[] = doc.splitTextToSize(
       `What You Gain: ${deliverableClean}`,
@@ -506,10 +583,10 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       22 +
       stepTitleLines.length * 15 +
       14 +
-      actionLines.length * 14.2 +
+      actionLines.length * 14.5 +
       (scriptBoxH > 0 ? scriptBoxH + 10 : 0) +
       10 +
-      deliverableLines.length * 12.5 +
+      deliverableLines.length * 12.8 +
       14;
 
     ensureSpace(cardH + 10);
@@ -527,29 +604,29 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     // Step Badge + Title
     setFill(step.accent);
     doc.rect(marginX + padX, cy - 10, 48, 15, 'F');
-    doc.setFont('helvetica', 'bold');
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(7.5);
     setText(WHITE);
     doc.text(step.num, marginX + padX + 24, cy, { align: 'center' });
 
-    doc.setFont('times', 'bold');
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(12);
     setText(NAVY);
     doc.text(stepTitleLines, marginX + padX + 56, cy);
     cy += Math.max(16, stepTitleLines.length * 15) + 6;
 
-    // How-to Action
-    doc.setFont('helvetica', 'bold');
+    // Supportive Action
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(7.5);
     setText(step.accent);
-    doc.text('HOW TO EXECUTE THIS STEP:', marginX + padX, cy);
+    doc.text('A GENTLE WAY TO PRACTICE THIS:', marginX + padX, cy);
     cy += 12;
 
-    doc.setFont('times', 'normal');
+    doc.setFont(pdfFont, 'normal');
     doc.setFontSize(10);
     setText(INK);
     doc.text(actionLines, marginX + padX, cy);
-    cy += actionLines.length * 14.2 + 8;
+    cy += actionLines.length * 14.5 + 8;
 
     // Working Script Callout
     if (scriptLines.length > 0) {
@@ -560,12 +637,12 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       setFill(GOLD);
       doc.rect(marginX + padX, cy - 6, 2.5, scriptBoxH, 'F');
 
-      doc.setFont('helvetica', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(7.5);
       setText(GOLD);
       doc.text('WHAT TO WRITE OR SAY:', marginX + padX + 10, cy + 6);
 
-      doc.setFont('times', 'italic');
+      doc.setFont(pdfFont, 'italic');
       doc.setFontSize(9.5);
       setText(BODY_TEXT);
       doc.text(scriptLines, marginX + padX + 10, cy + 19);
@@ -577,7 +654,7 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     setDraw(BORDER);
     doc.setLineWidth(0.4);
     doc.line(marginX + padX, cy - 4, marginX + padX + innerW, cy - 4);
-    doc.setFont('helvetica', 'bold');
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(8.5);
     setText(step.accent);
     doc.text(deliverableLines, marginX + padX, cy + 8);
@@ -589,7 +666,7 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     post.theBigQuestion?.actionableShift || post.aeoDirectAnswer?.executiveActionSnippet;
   if (firstStepText) {
     drawCalloutCard(
-      'Your First Calm Step This Week',
+      'One Calm Shift Whenever You Feel Ready',
       [{ text: firstStepText, bold: true, color: NAVY }],
       IVORY,
       GOLD_LIGHT,
@@ -625,7 +702,7 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     ensureSpace(34);
     setFill(NAVY);
     doc.rect(marginX, y, contentW, 22, 'F');
-    doc.setFont('helvetica', 'bold');
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(8);
     setText(GOLD_CREAM);
     doc.text('PERFORMANCE DIMENSION', marginX + 8, y + 14);
@@ -634,20 +711,20 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     y += 22;
 
     post.diagram.metricComparison.forEach((row, idx) => {
-      doc.setFont('helvetica', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(8.5);
       const c1: string[] = doc.splitTextToSize(sanitizePdfText(row.label), col1W - 14);
 
-      doc.setFont('times', 'italic');
+      doc.setFont(pdfFont, 'italic');
       doc.setFontSize(9.2);
       const c2: string[] = doc.splitTextToSize(sanitizePdfText(row.brokenState), col2W - 14);
 
-      doc.setFont('times', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(9.2);
       const c3: string[] = doc.splitTextToSize(sanitizePdfText(row.sovereignState), col3W - 14);
 
       const maxLines = Math.max(c1.length, c2.length, c3.length);
-      const rowH = Math.max(24, maxLines * 13 + 10);
+      const rowH = Math.max(24, maxLines * 13.2 + 10);
 
       ensureSpace(rowH + 4);
       setFill(idx % 2 === 0 ? WHITE : IVORY);
@@ -655,17 +732,17 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       doc.setLineWidth(0.4);
       doc.rect(marginX, y, contentW, rowH, 'FD');
 
-      doc.setFont('helvetica', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(8.5);
       setText(NAVY);
       doc.text(c1, marginX + 8, y + 14);
 
-      doc.setFont('times', 'italic');
+      doc.setFont(pdfFont, 'italic');
       doc.setFontSize(9.2);
       setText(BODY_TEXT);
       doc.text(c2, marginX + col1W + 8, y + 14);
 
-      doc.setFont('times', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(9.2);
       setText(EMERALD);
       doc.text(c3, marginX + col1W + col2W + 8, y + 14);
@@ -677,48 +754,46 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
   }
 
   // =========================================================================
-  // 10. HIGHLIGHTED KEY TAKEAWAYS (POSITIONED LATER — SOVEREIGN HIGHLIGHT BOX)
+  // 10. HIGHLIGHTED KEY TAKEAWAYS (POSITIONED LATER — GOLD HIGHLIGHT BOX)
   // =========================================================================
   if (post.keyTakeaways && post.keyTakeaways.length > 0) {
     const padX = 16;
     const innerW = contentW - padX * 2 - 24;
     const itemsPrepared = post.keyTakeaways.map((item) => {
-      doc.setFont('times', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(10.5);
       return doc.splitTextToSize(sanitizePdfText(item), innerW) as string[];
     });
 
     const boxHeaderH = 34;
     const itemsH = itemsPrepared.reduce(
-      (sum, lines) => sum + Math.max(20, lines.length * 14.5) + 10,
+      (sum, lines) => sum + Math.max(20, lines.length * 14.8) + 10,
       0
     );
     const totalBoxH = boxHeaderH + itemsH + 14;
 
     ensureSpace(totalBoxH + 12);
 
-    // Outer highlight box with gold frame
     setFill(AMBER_SOFT);
     setDraw(GOLD_LIGHT);
     doc.setLineWidth(1.4);
     doc.rect(marginX, y, contentW, totalBoxH, 'FD');
 
-    // Midnight Navy top title band
     setFill(NAVY);
     doc.rect(marginX, y, contentW, boxHeaderH, 'F');
     setFill(GOLD_LIGHT);
     doc.rect(marginX, y + boxHeaderH - 2, contentW, 2, 'F');
 
-    doc.setFont('helvetica', 'bold');
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(8.5);
     setText(GOLD_CREAM);
     doc.text('HIGHLIGHTED KEY TAKEAWAYS  |  WORTH KEEPING', marginX + padX, y + 14);
 
-    doc.setFont('times', 'italic');
+    doc.setFont(pdfFont, 'italic');
     doc.setFontSize(9.5);
     setText([226, 232, 240]);
     doc.text(
-      'Essential principles distilled from the field story and three-step playbook above.',
+      'Essential principles distilled from the field story and supportive steps above.',
       marginX + padX,
       y + 27
     );
@@ -728,17 +803,17 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       const badgeNum = String(idx + 1).padStart(2, '0');
       setFill(NAVY);
       doc.rect(marginX + padX, ky - 10, 18, 15, 'F');
-      doc.setFont('helvetica', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(8);
       setText(GOLD_CREAM);
       doc.text(badgeNum, marginX + padX + 9, ky, { align: 'center' });
 
-      doc.setFont('times', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(10.5);
       setText(NAVY);
       doc.text(lines, marginX + padX + 26, ky);
 
-      ky += Math.max(20, lines.length * 14.5) + 10;
+      ky += Math.max(20, lines.length * 14.8) + 10;
     });
 
     y += totalBoxH + 14;
@@ -753,7 +828,7 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       [
         { text: `"${post.introspectiveQuestion}"`, bold: true, italic: true, color: EMERALD },
         {
-          text: 'Notice your first calm instinct. One clear step often brings welcome relief to everyone.',
+          text: 'Notice your first calm instinct. One gentle shift often brings welcome relief to everyone.',
           color: BODY_TEXT,
         },
       ],
@@ -773,18 +848,16 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     for (const faq of post.faqItems) {
       ensureSpace(46);
       drawFlowingParagraph(`Q: ${faq.question}`, {
-        font: 'times',
         style: 'bold',
         fontSize: 10.5,
-        lineHeight: 14.5,
+        lineHeight: 14.8,
         color: NAVY,
         gapAfter: 3,
       });
       drawFlowingParagraph(faq.answer, {
-        font: 'times',
         style: 'normal',
         fontSize: 10,
-        lineHeight: 14.2,
+        lineHeight: 14.5,
         color: BODY_TEXT,
         x: marginX + 10,
         width: contentW - 10,
@@ -800,10 +873,10 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     post.tulcSolutionCallout ||
       'Want a calm partner to help embed these operating rhythms with your team? Reach out whenever the timing feels right.'
   );
-  doc.setFont('times', 'normal');
+  doc.setFont(pdfFont, 'normal');
   doc.setFontSize(9.8);
   const closingLines: string[] = doc.splitTextToSize(closingText, contentW - 28);
-  const closingH = 56 + closingLines.length * 14;
+  const closingH = 56 + closingLines.length * 14.2;
 
   ensureSpace(closingH + 10);
   setFill(NAVY);
@@ -811,17 +884,17 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
   setFill(GOLD_LIGHT);
   doc.rect(marginX, y, contentW, 2.5, 'F');
 
-  doc.setFont('helvetica', 'bold');
+  doc.setFont(pdfFont, 'bold');
   doc.setFontSize(8.5);
   setText(GOLD_CREAM);
   doc.text('THE UNBOUNDED LEADERSHIP CO.  |  IMPLEMENTATION SUPPORT', marginX + 14, y + 18);
 
-  doc.setFont('times', 'normal');
+  doc.setFont(pdfFont, 'normal');
   doc.setFontSize(9.8);
   setText([226, 232, 240]);
   doc.text(closingLines, marginX + 14, y + 34);
 
-  doc.setFont('helvetica', 'bold');
+  doc.setFont(pdfFont, 'bold');
   doc.setFontSize(8);
   setText(GOLD_CREAM);
   doc.text(
@@ -840,14 +913,13 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
   for (let p = 1; p <= totalPages; p++) {
     doc.setPage(p);
 
-    // Running header on pages 2+
     if (p > 1) {
-      doc.setFont('helvetica', 'bold');
+      doc.setFont(pdfFont, 'bold');
       doc.setFontSize(7.5);
       setText(NAVY_MID);
-      doc.text(`THE UNBOUNDED LEADERSHIP CO.  |  DISPATCH ${numStr}/18`, marginX, 28);
+      doc.text(`THE UNBOUNDED LEADERSHIP CO.  |  BLOG ${numStr}/18`, marginX, 28);
 
-      doc.setFont('times', 'italic');
+      doc.setFont(pdfFont, 'italic');
       doc.setFontSize(8);
       setText(MUTED);
       doc.text(shortTitle, pageW - marginX, 28, { align: 'right' });
@@ -857,12 +929,11 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       doc.line(marginX, 35, pageW - marginX, 35);
     }
 
-    // Running footer on every page
     setDraw(BORDER);
     doc.setLineWidth(0.5);
     doc.line(marginX, pageH - 36, pageW - marginX, pageH - 36);
 
-    doc.setFont('helvetica', 'normal');
+    doc.setFont(pdfFont, 'normal');
     doc.setFontSize(7.5);
     setText(MUTED);
     doc.text(
@@ -871,7 +942,7 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
       pageH - 22
     );
 
-    doc.setFont('helvetica', 'bold');
+    doc.setFont(pdfFont, 'bold');
     doc.setFontSize(7.5);
     setText(NAVY);
     doc.text(`Page ${p} of ${totalPages}`, pageW - marginX, pageH - 22, {
@@ -879,5 +950,5 @@ export function downloadDispatchPdf(post: BlogPost, dispatchNumber: number): voi
     });
   }
 
-  doc.save(`TULC-Dispatch-${numStr}-${post.slug}.pdf`);
+  doc.save(`TULC-Blog-${numStr}-${post.slug}.pdf`);
 }

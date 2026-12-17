@@ -145,7 +145,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
           <div className="shrink-0 hidden sm:block">
             <div className="p-1 bg-[#0c1322] border-2 border-[#d4af37] rounded-md shadow-xs max-w-[120px]">
               <img 
-                src="/assets/tulc-gold-navy-crest.jpg" 
+                src="/assets/tulc-gold-navy-crest.webp" 
                 alt="The Sovereign Dossier™ Insignia" 
                 className="w-full h-auto rounded-xs object-contain"
               />

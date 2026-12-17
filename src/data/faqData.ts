@@ -87,7 +87,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     question: 'Is The Unbounded Leadership Co. a global leadership consultancy?',
     answer: 'Yes. The Unbounded Leadership Co. is positioned to serve leaders and organisations globally. Our focus is on leadership challenges that cross markets and industries, including founder dependency, unclear accountability, slow decisions and inconsistent execution. The scope of an engagement should reflect the organisation’s structure, operating context and leadership priorities.',
     relevantLink: {
-      label: 'Review Global Strategic Dispatches',
+      label: 'Explore the Executive Blog',
       target: 'library',
       path: '/library'
     }
@@ -167,7 +167,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     question: 'Why does my team still need my approval after I delegate?',
     answer: 'Your team may have responsibility for completing the work without authority to make the decisions it requires. Effective delegation clarifies the expected outcome, available resources, independent decisions and escalation conditions. At The Unbounded Leadership Co., we distinguish between handing over tasks and defining the boundaries within which another person can genuinely own a result.',
     relevantLink: {
-      label: 'Read Dispatch on Boundary Covenants',
+      label: 'Read Blog Article on Boundary Covenants',
       target: 'library',
       path: '/library'
     }
@@ -275,7 +275,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     question: 'Why does execution lose momentum even when the leadership team agrees on the strategy?',
     answer: 'Execution can lose momentum when agreement is not translated into clear ownership, resource decisions, priorities and measures. Leaders may interpret the same strategy differently or leave competing commitments unresolved. The next step is to clarify who owns each outcome, what must change operationally and how progress and exceptions will be reviewed.',
     relevantLink: {
-      label: 'Read Intelligence Dispatches',
+      label: 'Explore the Executive Blog',
       target: 'library',
       path: '/library'
     }

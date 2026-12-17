@@ -10,22 +10,16 @@ import { MobileBottomNav } from './components/MobileBottomNav';
 import { SEOHead } from './components/SEOHead';
 import { PartnershipModelId, PartnershipPathway } from './types';
 import { ArrowLeft, Loader2, Copy, CheckCircle2 } from 'lucide-react';
+import { SimpleNeedsTest } from './components/SimpleNeedsTest';
+import { InstitutionalCaseStudies } from './components/InstitutionalCaseStudies';
 import { ShopDocument } from './components/ExecutiveShop';
 
-// Dynamic Code Splitting for Performance & Mobile Optimization
-const SimpleNeedsTest = lazy(() =>
-  import('./components/SimpleNeedsTest').then((m) => ({ default: m.SimpleNeedsTest }))
-);
+// Dynamic Code Splitting for Secondary Routes Only
 const ExecutiveShop = lazy(() =>
   import('./components/ExecutiveShop').then((m) => ({ default: m.ExecutiveShop }))
 );
 const BlogSection = lazy(() =>
   import('./components/BlogSection').then((m) => ({ default: m.BlogSection }))
-);
-const InstitutionalCaseStudies = lazy(() =>
-  import('./components/InstitutionalCaseStudies').then((m) => ({
-    default: m.InstitutionalCaseStudies,
-  }))
 );
 const PrivacyPolicy = lazy(() =>
   import('./components/PrivacyPolicy').then((m) => ({ default: m.PrivacyPolicy }))
@@ -110,6 +104,7 @@ export const App: React.FC = () => {
     ) {
       return { view: 'shop', tab: 'assessment' };
     } else if (
+      route === 'blog' ||
       route === 'blogs' ||
       route === 'library' ||
       route === 'dispatches' ||
@@ -285,6 +280,7 @@ export const App: React.FC = () => {
       targetPath = '/domains';
       targetTab = 'model';
     } else if (
+      target === 'blog' ||
       target === 'blogs' ||
       target === 'library' ||
       target === 'dispatches' ||
@@ -392,8 +388,8 @@ export const App: React.FC = () => {
   const handleConsultationRequestFromBlog = (articleTitle?: string) => {
     setInquiryContext(
       articleTitle
-        ? `Strategic Intelligence Inquiry: Follow-up regarding executive dispatch "${articleTitle}".`
-        : 'Strategic Intelligence Inquiry: General research dispatch inquiry.'
+        ? `Executive Blog Inquiry: Follow-up regarding blog article "${articleTitle}".`
+        : 'Executive Blog Inquiry: General blog inquiry.'
     );
     navigateTo('contact');
   };
@@ -516,44 +512,28 @@ export const App: React.FC = () => {
             />
 
             {/* Unified 60-Sec Diagnostic & 5-Domain Operational Model */}
-            <Suspense
-              fallback={
-                <div className="py-12 text-center text-[#9d7b38] font-mono text-xs flex justify-center items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Loading Assessment...
-                </div>
-              }
-            >
-              <SimpleNeedsTest
-                key={`home-${assessmentTab}`}
-                initialViewTab={assessmentTab}
-                onConsultationRequest={handleConsultationRequestFromDiagnostic}
-                onExplorePartnerships={() => navigateTo('partnerships')}
-              />
-            </Suspense>
+            <SimpleNeedsTest
+              key={`home-${assessmentTab}`}
+              initialViewTab={assessmentTab}
+              onConsultationRequest={handleConsultationRequestFromDiagnostic}
+              onExplorePartnerships={() => navigateTo('partnerships')}
+            />
 
             <AboutSection onOpenConsultation={() => navigateTo('contact')} />
 
-            <Suspense
-              fallback={
-                <div className="py-12 text-center text-[#9d7b38] font-mono text-xs flex justify-center items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Loading Anonymous Case Studies...
-                </div>
-              }
-            >
-              <InstitutionalCaseStudies
-                previewMode
-                onViewAllCaseStudies={() => navigateTo('case-studies')}
-                onLaunchAssessment={() => {
-                  const el = document.getElementById('assessment-hub');
-                  if (el) {
-                    el.scrollIntoView({ behavior: 'smooth' });
-                  } else {
-                    navigateTo('test');
-                  }
-                }}
-                onRequestReferenceBriefing={handleReferenceBriefingFromCaseStudy}
-              />
-            </Suspense>
+            <InstitutionalCaseStudies
+              previewMode
+              onViewAllCaseStudies={() => navigateTo('case-studies')}
+              onLaunchAssessment={() => {
+                const el = document.getElementById('assessment-hub');
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  navigateTo('test');
+                }
+              }}
+              onRequestReferenceBriefing={handleReferenceBriefingFromCaseStudy}
+            />
 
             <div id="partnerships" className="scroll-mt-16">
               <PartnershipPathways
@@ -596,29 +576,21 @@ export const App: React.FC = () => {
                 : 'Instant Score · Cost of Inaction · 5-Phase 90-Day PDF Report',
               assessmentTab === 'model' ? '/domains' : '/assessment'
             )}
-            <Suspense
-              fallback={
-                <div className="py-20 text-center text-[#9d7b38] font-mono text-xs flex justify-center items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Loading Assessment...
-                </div>
-              }
-            >
-              <SimpleNeedsTest
-                key={`view-${assessmentTab}`}
-                initialViewTab={assessmentTab}
-                onConsultationRequest={handleConsultationRequestFromDiagnostic}
-                onExplorePartnerships={() => navigateTo('partnerships')}
-              />
-            </Suspense>
+            <SimpleNeedsTest
+              key={`view-${assessmentTab}`}
+              initialViewTab={assessmentTab}
+              onConsultationRequest={handleConsultationRequestFromDiagnostic}
+              onExplorePartnerships={() => navigateTo('partnerships')}
+            />
           </div>
         )}
 
-        {/* 3. RESEARCH DISPATCHES & LIBRARY */}
+        {/* 3. EXECUTIVE BLOG */}
         {currentView === 'library' && (
           <div>
             {renderSubpageBreadcrumb(
-              'Intelligence Library',
-              '18 Strategic Dispatches by Suchita Sancheti',
+              'Executive Blog',
+              '18 Executive Blog Articles by Suchita Sancheti',
               window.location.pathname.startsWith('/library/')
                 ? window.location.pathname
                 : '/library'
@@ -626,7 +598,7 @@ export const App: React.FC = () => {
             <Suspense
               fallback={
                 <div className="py-20 text-center text-[#9d7b38] font-mono text-xs flex justify-center items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Loading Intelligence Library...
+                  <Loader2 className="w-4 h-4 animate-spin" /> Loading Executive Blog...
                 </div>
               }
             >
@@ -713,18 +685,10 @@ export const App: React.FC = () => {
               '6 Redacted Dossiers · Chatham House Protocol',
               '/case-studies'
             )}
-            <Suspense
-              fallback={
-                <div className="py-20 text-center text-[#9d7b38] font-mono text-xs flex justify-center items-center gap-2">
-                  <Loader2 className="w-4 h-4 animate-spin" /> Loading Anonymous Case Studies...
-                </div>
-              }
-            >
-              <InstitutionalCaseStudies
-                onLaunchAssessment={() => navigateTo('test')}
-                onRequestReferenceBriefing={handleReferenceBriefingFromCaseStudy}
-              />
-            </Suspense>
+            <InstitutionalCaseStudies
+              onLaunchAssessment={() => navigateTo('test')}
+              onRequestReferenceBriefing={handleReferenceBriefingFromCaseStudy}
+            />
           </div>
         )}
 

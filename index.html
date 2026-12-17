@@ -25,15 +25,15 @@
 
     <!-- Google Analytics 4 (GA4) -->
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-TULCLEAD01"></script>
-    <script src="/ga-init.js"></script>
+    <script src="/ga-init.js" defer></script>
 
     <!-- LCP Performance Preload -->
     <link
       rel="preload"
       as="image"
-      href="/assets/tulc-gold-navy-crest.jpg"
+      href="/assets/tulc-gold-navy-crest.webp"
       fetchpriority="high"
-      type="image/jpeg"
+      type="image/webp"
     />
 
     <!-- Geographic & Global Distribution Signals -->
@@ -92,7 +92,7 @@
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
     <link
-      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,500;0,600;0,700;0,800;0,900;1,400;1,600;1,700&display=swap"
+      href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400;1,700&display=swap"
       rel="stylesheet"
     />
 
@@ -221,7 +221,7 @@
             "@id": "https://theunboundedleadership.com/#website",
             "url": "https://theunboundedleadership.com",
             "name": "The Unbounded Leadership Co.",
-            "description": "Leadership Operating Systems, 60-Second Executive Assessment, 27-Question Governance FAQ, 18 Original Executive Research Dispatches, and Fractional COO Advisory founded by Suchita Sancheti.",
+            "description": "Leadership Operating Systems, 60-Second Executive Assessment, 27-Question Governance FAQ, 18 Original Executive Blog Articles, and Fractional COO Advisory founded by Suchita Sancheti.",
             "publisher": {
               "@id": "https://theunboundedleadership.com/#organization"
             },
@@ -550,48 +550,86 @@
       }
     </script>
   </head>
-  <body class="bg-[#f5f1e8] text-[#141416] antialiased selection:bg-[#141416] selection:text-[#f5f1e8]">
-    <!-- Semantic Pre-Rendered Fallback for Crawlers & Zero-JS Indexing -->
+  <body class="bg-[#f8f6f0] text-[#17181c] antialiased selection:bg-[#17181c] selection:text-[#f8f6f0]">
+    <!-- Semantic Pre-Rendered Shell Matching Hydrated Layout (Zero Flash + Full Crawler Access) -->
     <div id="root">
-      <header style="padding: 1.5rem; background: #0d1526; color: #f8f6f0; border-bottom: 2px solid #d4af37;">
-        <nav aria-label="Main Navigation" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 1rem; font-weight: bold;">
-          <a href="/" style="color: #f8f6f0; text-decoration: none;">Home</a>
-          <a href="/assessment" style="color: #f8f6f0; text-decoration: none;">60-Sec Assessment</a>
-          <a href="/domains" style="color: #f8f6f0; text-decoration: none;">5-Domain Model</a>
-          <a href="/services" style="color: #f8f6f0; text-decoration: none;">Services &amp; Pricing</a>
-          <a href="/shop" style="color: #f8f6f0; text-decoration: none;">Executive Toolkits</a>
-          <a href="/case-studies" style="color: #f8f6f0; text-decoration: none;">Case Studies</a>
-          <a href="/comparison" style="color: #f8f6f0; text-decoration: none;">Comparison Ledger</a>
-          <a href="/briefing" style="color: #f8f6f0; text-decoration: none;">Executive Briefing</a>
-          <a href="/library" style="color: #f8f6f0; text-decoration: none;">Insights Library</a>
-          <a href="/about" style="color: #f8f6f0; text-decoration: none;">About</a>
-          <a href="/faq" style="color: #f8f6f0; text-decoration: none;">FAQ</a>
-          <a href="/booking" style="color: #f8f6f0; text-decoration: none;">Book Briefing</a>
-          <a href="/contact" style="color: #ebd071; text-decoration: none;">Contact</a>
-        </nav>
-        <div style="font-size: 0.875rem; color: #cbd5e1; display: flex; gap: 1.25rem; flex-wrap: wrap;">
-          <span>Phone: <a href="tel:+919325346704" style="color: #ebd071; font-weight: bold;">+91 9325346704</a></span>
-          <span>Email: <a href="mailto:suchita@theunboundedleadership.com" style="color: #ebd071; font-weight: bold;">suchita@theunboundedleadership.com</a></span>
-          <span>LinkedIn: <a href="https://www.linkedin.com/in/suchita-sancheti" target="_blank" rel="noopener noreferrer" style="color: #ebd071; font-weight: bold;">Suchita Sancheti</a></span>
-          <span>Instagram: <a href="https://www.instagram.com/transformingleadership" target="_blank" rel="noopener noreferrer" style="color: #ebd071; font-weight: bold;">@transformingleadership</a></span>
+      <header style="position: sticky; top: 0; z-index: 50; background: #f8f6f0; border-bottom: 1px solid rgba(229,222,207,0.88); color: #17181c;">
+        <div style="max-width: 1440px; margin: 0 auto; padding: 0 1.25rem; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+          <a href="/" style="display: flex; align-items: center; gap: 0.75rem; color: #17181c; text-decoration: none; font-weight: 700; font-family: 'Playfair Display', Georgia, serif; font-size: 1rem;">
+            <img
+              src="/assets/tulc-gold-navy-crest.webp"
+              alt="The Unbounded Leadership Co."
+              width="48"
+              height="36"
+              style="height: 36px; width: auto; border-radius: 3px; border: 1px solid rgba(157,123,56,0.7); background: #0a1122; padding: 2px; object-fit: contain;"
+            />
+            <span>The Unbounded Leadership Co.</span>
+          </a>
+          <nav aria-label="Main Navigation" style="display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; font-size: 0.875rem; font-weight: 600;">
+            <a href="/" style="color: #17181c; text-decoration: none; border-bottom: 2px solid #9d7b38; padding-bottom: 2px;">Overview</a>
+            <a href="/assessment" style="color: #484b54; text-decoration: none;">Assessment &amp; Model</a>
+            <a href="/case-studies" style="color: #484b54; text-decoration: none;">Case Studies</a>
+            <a href="/services" style="color: #484b54; text-decoration: none;">Services</a>
+            <a href="/contact" style="color: #484b54; text-decoration: none;">Contact</a>
+            <a href="/portal" style="color: #17181c; background: #faf6ee; border: 1px solid rgba(157,123,56,0.6); padding: 0.45rem 0.75rem; border-radius: 3px; text-decoration: none; font-family: monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Portal</a>
+            <a href="/assessment" style="color: #f8f6f0; background: #17181c; border: 1px solid rgba(157,123,56,0.4); padding: 0.5rem 0.9rem; border-radius: 3px; text-decoration: none; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">60-Sec Assessment</a>
+          </nav>
         </div>
       </header>
 
-      <main style="padding: 2.5rem 1.5rem; max-width: 1200px; margin: 0 auto; line-height: 1.7; color: #17181c;">
-        <article>
-          <h1 style="font-size: 2.5rem; font-weight: bold; margin-bottom: 0.75rem; line-height: 1.2;">
-            Management is about compliance. Leadership is about courage.
-          </h1>
-          <p style="font-size: 1.15rem; margin-bottom: 1.25rem;">
-            When organizations stall, it is rarely a strategy problem. It is almost always an architecture problem. Consensus diffuses authority across endless decks. Decisive mandate demands sovereign clarity.
-          </p>
-          <div style="background: #faf6ee; border-left: 4px solid #9d7b38; padding: 1.25rem; margin-bottom: 2rem;">
-            <p style="font-size: 1.1rem; font-weight: bold; margin: 0;">
-              We re-architect the operating system in 90 days so leadership operates with total velocity — without endless consensus committees, bureaucratic approval bottlenecks, and key-person operational drag.
+      <main style="width: 100%; margin: 0; padding: 0; line-height: 1.7; color: #17181c;">
+        <section style="background: linear-gradient(to bottom, #0b101b, #111726, #0d121d); color: #f8f5ec; border-bottom: 2px solid rgba(212,175,55,0.6); padding: 2.75rem 1.25rem 3.25rem; text-align: center;">
+          <div style="max-width: 1080px; margin: 0 auto;">
+            <h1 style="font-family: 'Playfair Display', Georgia, serif; font-style: italic; font-weight: 700; font-size: clamp(2rem, 4.5vw, 3.25rem); line-height: 1.15; margin: 0 0 1.25rem 0; color: #faf6ec;">
+              Management is about compliance. <span style="color: #ebd071;">Leadership is about courage.</span>
+            </h1>
+            <p style="font-size: 1.1rem; color: #e7e2d6; max-width: 48rem; margin: 0 auto 0.9rem;">
+              When organizations stall, it is rarely a strategy problem. It is almost always an <strong style="color: #f6df8c;">architecture problem.</strong> Consensus diffuses authority across endless decks. Decisive mandate demands <strong style="color: #f6df8c;">sovereign clarity.</strong>
             </p>
+            <p style="font-size: 0.975rem; color: #c4c8d4; max-width: 42rem; margin: 0 auto 1.25rem;">
+              We re-architect the operating system in <strong style="color: #f6df8c;">90 days</strong> so leadership operates with <strong style="color: #f6df8c;">total velocity</strong> — without endless consensus committees, bureaucratic approval bottlenecks, and key-person operational drag.
+            </p>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; margin: 0 auto 1.5rem; max-width: 48rem;">
+              <span style="font-size: 0.68rem; font-family: monospace; text-transform: uppercase; letter-spacing: 0.06em; color: #ebd071; font-weight: 700; align-self: center;">Built for Today&apos;s Realities:</span>
+              <span style="padding: 0.2rem 0.6rem; font-size: 0.72rem; font-family: monospace; font-weight: 600; color: #e6dfc8; background: rgba(20,32,51,0.85); border: 1px solid rgba(212,175,55,0.3); border-radius: 3px;">AI Judgment</span>
+              <span style="padding: 0.2rem 0.6rem; font-size: 0.72rem; font-family: monospace; font-weight: 600; color: #e6dfc8; background: rgba(20,32,51,0.85); border: 1px solid rgba(212,175,55,0.3); border-radius: 3px;">Influence Without Rank</span>
+              <span style="padding: 0.2rem 0.6rem; font-size: 0.72rem; font-family: monospace; font-weight: 600; color: #e6dfc8; background: rgba(20,32,51,0.85); border: 1px solid rgba(212,175,55,0.3); border-radius: 3px;">Quiet Burnout</span>
+              <span style="padding: 0.2rem 0.6rem; font-size: 0.72rem; font-family: monospace; font-weight: 600; color: #e6dfc8; background: rgba(20,32,51,0.85); border: 1px solid rgba(212,175,55,0.3); border-radius: 3px;">Fragile Trust</span>
+              <span style="padding: 0.2rem 0.6rem; font-size: 0.72rem; font-family: monospace; font-weight: 600; color: #e6dfc8; background: rgba(20,32,51,0.85); border: 1px solid rgba(212,175,55,0.3); border-radius: 3px;">Stalled Pipelines</span>
+              <span style="padding: 0.2rem 0.6rem; font-size: 0.72rem; font-family: monospace; font-weight: 600; color: #e6dfc8; background: rgba(20,32,51,0.85); border: 1px solid rgba(212,175,55,0.3); border-radius: 3px;">Regenerative Speed</span>
+            </div>
+            <div style="display: flex; flex-wrap: wrap; justify-content: center; gap: 0.85rem; margin-bottom: 1rem;">
+              <a href="/assessment" style="display: inline-flex; align-items: center; justify-content: center; padding: 0.85rem 1.75rem; background: linear-gradient(to right, #c99e2d, #f0d878, #c99e2d); color: #0c0f17; border: 1px solid #f5e39e; border-radius: 4px; font-size: 0.75rem; font-weight: 900; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none;">Take the 60-Sec Assessment &rarr;</a>
+              <a href="/services" style="display: inline-flex; align-items: center; justify-content: center; padding: 0.85rem 1.5rem; background: rgba(22,32,51,0.9); color: #f8f5ec; border: 1px solid rgba(212,175,55,0.6); border-radius: 4px; font-size: 0.75rem; font-weight: 700; text-transform: uppercase; letter-spacing: 0.08em; text-decoration: none;">See Services &amp; Fractional COO</a>
+            </div>
+            <p style="font-size: 0.78rem; color: #b7bccb; margin: 0 0 2rem;">
+              Fractional COO &amp; Operating Architecture by <strong style="color: #f3df90;">Suchita Sancheti</strong> · Confidential &amp; Non-Advisory
+            </p>
+            <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 1rem; border-top: 1px solid rgba(212,175,55,0.25); padding-top: 1.75rem; text-align: left;">
+              <div style="padding: 1.25rem; border-radius: 6px; background: linear-gradient(to bottom right, #171821, #111218); border: 1px solid rgba(212,175,55,0.45);">
+                <div style="font-size: 0.65rem; font-family: monospace; text-transform: uppercase; color: #ebd071; font-weight: 700; margin-bottom: 0.5rem;">Executive Capacity</div>
+                <div style="font-size: 1.75rem; font-weight: 900; color: #ebd071; line-height: 1.2;">15–20 hrs/wk</div>
+                <div style="font-size: 0.875rem; font-weight: 700; color: #faf4e4; margin: 0.35rem 0;">Reclaimed From Daily Firefighting</div>
+                <p style="font-size: 0.75rem; color: #b8becd; margin: 0;">Stop answering routine team questions and start giving managers clear decision &amp; spending boundaries.</p>
+              </div>
+              <div style="padding: 1.25rem; border-radius: 6px; background: linear-gradient(to bottom right, #112038, #0d1729); border: 1px solid rgba(95,150,219,0.45);">
+                <div style="font-size: 0.65rem; font-family: monospace; text-transform: uppercase; color: #9ac6ff; font-weight: 700; margin-bottom: 0.5rem;">Decision Speed</div>
+                <div style="font-size: 1.75rem; font-weight: 900; color: #ebd071; line-height: 1.2;">72 Hours</div>
+                <div style="font-size: 0.875rem; font-weight: 700; color: #faf4e4; margin: 0.35rem 0;">Decision Velocity vs. 6-Week Committees</div>
+                <p style="font-size: 0.75rem; color: #b8c6db; margin: 0;">Replace circular status meetings with single-owner 14-day execution sprints and clear accountability.</p>
+              </div>
+              <div style="padding: 1.25rem; border-radius: 6px; background: linear-gradient(to bottom right, #0f241f, #0b1916); border: 1px solid rgba(76,168,130,0.45);">
+                <div style="font-size: 0.65rem; font-family: monospace; text-transform: uppercase; color: #7ad9b0; font-weight: 700; margin-bottom: 0.5rem;">Definitive Exit</div>
+                <div style="font-size: 1.75rem; font-weight: 900; color: #ebd071; line-height: 1.2;">90 Days</div>
+                <div style="font-size: 0.875rem; font-weight: 700; color: #faf4e4; margin: 0.35rem 0;">Complete System Install With Exit Date</div>
+                <p style="font-size: 0.75rem; color: #b2cbc1; margin: 0;">We build the operating playbook directly with your leadership bench and exit cleanly—no permanent dependency.</p>
+              </div>
+            </div>
           </div>
+        </section>
 
-          <h2 style="font-size: 1.75rem; font-weight: bold; margin-top: 2rem; margin-bottom: 1rem;">
+        <article style="background: #efe8d8; padding: 2.5rem 1.5rem; max-width: 1200px; margin: 0 auto;">
+          <h2 style="font-size: 1.75rem; font-weight: bold; margin-top: 0.5rem; margin-bottom: 1rem;">
             The 5 Domains of Autonomous Enterprise Operating Architecture (Covering Today&apos;s 6 Leadership Realities)
           </h2>
           <p style="margin-bottom: 1rem;">
@@ -683,7 +721,7 @@
         </article>
       </main>
 
-      <footer style="padding: 2rem 1.5rem; background: #141416; color: #f4ecd8; font-size: 0.85rem;">
+      <footer style="padding: 2.5rem 1.5rem; background: #0f1014; color: #c8c2b6; border-top: 2px solid #d4af37; font-size: 0.85rem;">
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1rem;">
           <a href="/" style="color: #d4af37;">Home</a>
           <a href="/assessment" style="color: #d4af37;">60-Sec Assessment</a>

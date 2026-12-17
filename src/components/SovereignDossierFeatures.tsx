@@ -93,7 +93,7 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
           <div className="flex justify-center mb-3">
             <div className="p-2 rounded-lg border-2 border-[#d4af37] shadow-xl bg-[#0c1322] max-w-[220px] sm:max-w-[260px]">
               <img 
-                src="/assets/tulc-gold-navy-crest.jpg" 
+                src="/assets/tulc-gold-navy-crest.webp" 
                 alt="The Sovereign Dossier Official Crest" 
                 className="w-full h-auto rounded-xs object-contain"
               />

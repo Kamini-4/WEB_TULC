@@ -151,32 +151,41 @@ export function loadLiveCaseStudies() {
 }
 
 const SHARED_NAV_HTML = `
-      <header style="padding: 1.5rem; background: #0d1526; color: #f8f6f0; border-bottom: 2px solid #d4af37;">
-        <nav aria-label="Main Navigation" style="display: flex; gap: 1rem; flex-wrap: wrap; margin-bottom: 0.75rem; font-weight: bold;">
-          <a href="/" style="color: #f8f6f0; text-decoration: none;">Home</a>
-          <a href="/assessment" style="color: #f8f6f0; text-decoration: none;">60-Sec Assessment</a>
-          <a href="/domains" style="color: #f8f6f0; text-decoration: none;">5-Domain Model</a>
-          <a href="/services" style="color: #f8f6f0; text-decoration: none;">Services &amp; Pricing</a>
-          <a href="/shop" style="color: #f8f6f0; text-decoration: none;">Executive Toolkits</a>
-          <a href="/case-studies" style="color: #f8f6f0; text-decoration: none;">Case Studies</a>
-          <a href="/comparison" style="color: #f8f6f0; text-decoration: none;">Comparison Ledger</a>
-          <a href="/briefing" style="color: #f8f6f0; text-decoration: none;">Executive Briefing</a>
-          <a href="/library" style="color: #f8f6f0; text-decoration: none;">Insights Library</a>
-          <a href="/about" style="color: #f8f6f0; text-decoration: none;">About</a>
-          <a href="/faq" style="color: #f8f6f0; text-decoration: none;">FAQ</a>
-          <a href="/booking" style="color: #f8f6f0; text-decoration: none;">Book Briefing</a>
-          <a href="/contact" style="color: #ebd071; text-decoration: none;">Contact</a>
-        </nav>
-        <div style="font-size: 0.875rem; color: #cbd5e1; display: flex; gap: 1.25rem; flex-wrap: wrap;">
-          <span>Phone: <a href="tel:+919325346704" style="color: #ebd071; font-weight: bold;">+91 9325346704</a></span>
-          <span>Email: <a href="mailto:suchita@theunboundedleadership.com" style="color: #ebd071; font-weight: bold;">suchita@theunboundedleadership.com</a></span>
-          <span>LinkedIn: <a href="https://www.linkedin.com/in/suchita-sancheti" target="_blank" rel="noopener noreferrer" style="color: #ebd071; font-weight: bold;">Suchita Sancheti</a></span>
-          <span>Instagram: <a href="https://www.instagram.com/transformingleadership" target="_blank" rel="noopener noreferrer" style="color: #ebd071; font-weight: bold;">@transformingleadership</a></span>
+      <header style="position: sticky; top: 0; z-index: 50; background: #f8f6f0; border-bottom: 1px solid rgba(229,222,207,0.88); color: #17181c;">
+        <div style="max-width: 1440px; margin: 0 auto; padding: 0 1.25rem; height: 68px; display: flex; align-items: center; justify-content: space-between; gap: 1rem;">
+          <a href="/" style="display: flex; align-items: center; gap: 0.75rem; color: #17181c; text-decoration: none; font-weight: 700; font-family: 'Playfair Display', Georgia, serif; font-size: 1rem;">
+            <img
+              src="/assets/tulc-gold-navy-crest.webp"
+              alt="The Unbounded Leadership Co."
+              width="48"
+              height="36"
+              style="height: 36px; width: auto; border-radius: 3px; border: 1px solid rgba(157,123,56,0.7); background: #0a1122; padding: 2px; object-fit: contain;"
+            />
+            <span>The Unbounded Leadership Co.</span>
+          </a>
+          <nav aria-label="Main Navigation" style="display: flex; gap: 1.25rem; flex-wrap: wrap; align-items: center; font-size: 0.875rem; font-weight: 600;">
+            <a href="/" style="color: #484b54; text-decoration: none;">Overview</a>
+            <a href="/assessment" style="color: #484b54; text-decoration: none;">Assessment &amp; Model</a>
+            <a href="/case-studies" style="color: #484b54; text-decoration: none;">Case Studies</a>
+            <a href="/services" style="color: #484b54; text-decoration: none;">Services</a>
+            <a href="/contact" style="color: #484b54; text-decoration: none;">Contact</a>
+            <a href="/portal" style="color: #17181c; background: #faf6ee; border: 1px solid rgba(157,123,56,0.6); padding: 0.45rem 0.75rem; border-radius: 3px; text-decoration: none; font-family: monospace; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">Portal</a>
+            <a href="/assessment" style="color: #f8f6f0; background: #17181c; border: 1px solid rgba(157,123,56,0.4); padding: 0.5rem 0.9rem; border-radius: 3px; text-decoration: none; font-size: 0.75rem; font-weight: 700; text-transform: uppercase;">60-Sec Assessment</a>
+          </nav>
+        </div>
+        <div style="background: linear-gradient(to right, #0d1526, #101e33, #0d1526); border-bottom: 1px solid rgba(212,175,55,0.3); padding: 0.65rem 1.25rem; color: #f8f6f0; font-size: 0.8rem;">
+          <div style="max-width: 1440px; margin: 0 auto; display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;">
+            <a href="/" style="color: #ebd071; text-decoration: none; font-weight: 700;">&larr; Back to Overview</a>
+            <div style="display: flex; gap: 1rem; flex-wrap: wrap; font-family: monospace; font-size: 0.75rem; color: #cbd5e1;">
+              <span>Phone: <a href="tel:+919325346704" style="color: #ebd071; font-weight: bold;">+91 9325346704</a></span>
+              <span>Email: <a href="mailto:suchita@theunboundedleadership.com" style="color: #ebd071; font-weight: bold;">suchita@theunboundedleadership.com</a></span>
+            </div>
+          </div>
         </div>
       </header>`;
 
 const SHARED_FOOTER_HTML = `
-      <footer style="padding: 2rem 1.5rem; background: #141416; color: #f4ecd8; font-size: 0.85rem;">
+      <footer style="padding: 2.5rem 1.5rem; background: #0f1014; color: #c8c2b6; border-top: 2px solid #d4af37; font-size: 0.85rem;">
         <div style="display: flex; gap: 1.25rem; flex-wrap: wrap; margin-bottom: 1rem;">
           <a href="/" style="color: #d4af37;">Home</a>
           <a href="/assessment" style="color: #d4af37;">60-Sec Assessment</a>
@@ -664,7 +673,7 @@ export function getCanonicalRoutes() {
           ${VISION_MISSION_HTML}
           ${COMPARISON_TABLE_HTML}
           <p style="margin-top: 1.25rem;">
-            Read Suchita's <a href="/library">18 Executive Research Dispatches</a>, view <a href="/case-studies">Anonymous Client Case Studies</a>, or <a href="/contact">initiate a confidential inquiry</a>.
+            Read Suchita's <a href="/library">18 Executive Blog Articles</a>, view <a href="/case-studies">Anonymous Client Case Studies</a>, or <a href="/contact">initiate a confidential inquiry</a>.
           </p>
         </article>
       `),
@@ -816,20 +825,20 @@ export function getCanonicalRoutes() {
     },
     {
       path: '/library',
-      name: 'Strategic Intelligence Library',
-      title: 'Strategic Intelligence Library | 18 Executive Dispatches | The Unbounded Leadership Co.',
+      name: 'Executive Blog',
+      title: 'Executive Blog | 18 Leadership Articles | The Unbounded Leadership Co.',
       description:
-        'Read 18 institutional research dispatches and monographs by Suchita Sancheti on eliminating founder dependency, delegation architecture, decision speed, EBITDA leakage, and autonomous leadership systems.',
+        'Read 18 research-backed executive blog articles by Suchita Sancheti on easing founder dependency, delegation architecture, decision clarity, and sustainable leadership.',
       keywords:
-        'executive leadership articles, founder dependency monographs, delegation architecture essays, CEO burnout systems architecture, Suchita Sancheti library',
+        'executive leadership blog, founder dependency articles, delegation architecture essays, CEO burnout relief, Suchita Sancheti blog',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">18 Institutional Research Dispatches by Suchita Sancheti</p>
-          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Strategic Intelligence Library &amp; Executive Monographs</h1>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">18 Research-Backed Blog Articles by Suchita Sancheti</p>
+          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Executive Blog &amp; Leadership Reflections</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            Direct boardroom diagnoses, architecture blueprints, system flow diagrams, empirical transformation tables, and battle-tested governance remedies for Series A/B fintech, enterprise tech, and semiconductor founders scaling $10M–$100M+ companies.
+            Warm, research-backed blog articles, PARA stories, and gentle 3-step frameworks for Series A/B fintech, enterprise tech, and semiconductor founders scaling $10M–$100M+ companies.
           </p>
           <ol style="padding-left: 1.5rem;">
             ${libraryLinksHtml}
@@ -841,17 +850,17 @@ export function getCanonicalRoutes() {
         '@graph': [
           {
             '@type': 'CollectionPage',
-            name: 'Strategic Intelligence Library — 18 Executive Dispatches',
+            name: 'Executive Blog — 18 Leadership Articles',
             url: `${SITE_URL}/library`,
             description:
-              '18 executive research dispatches by Suchita Sancheti on leadership architecture, delegation governance, and founder decoupling.',
+              '18 executive blog articles by Suchita Sancheti on leadership architecture, delegation governance, and calm founder autonomy.',
             hasPart: posts.map((p) => ({
               '@type': 'Article',
               headline: p.title,
               url: `${SITE_URL}/library/${p.slug}`,
             })),
           },
-          buildBreadcrumbSchema('/library', 'Intelligence Library'),
+          buildBreadcrumbSchema('/library', 'Executive Blog'),
         ],
       },
     },
@@ -1135,8 +1144,8 @@ export function getCanonicalRoutes() {
     const threeStepHtml = post.threeStepSolution
       ? `
           <section class="article-how-to" style="margin-top: 1.75rem; padding: 1.35rem; background: #fcfbf8; color: #17181c; border-top: 4px solid #0e221d; border: 1px solid #d8cebe;">
-            <h2 style="font-size: 1.35rem; color: #0f1c2e; margin-top: 0;">${escapeHtml(post.powerOfThreeTitle || 'The Power of 3 · Detailed How-To Guide')}</h2>
-            <p style="margin-bottom: 1rem;">The difference lives in how you introduce the rhythm. Follow these three elaborated steps in sequence with your team.</p>
+            <h2 style="font-size: 1.35rem; color: #0f1c2e; margin-top: 0;">${escapeHtml(post.powerOfThreeTitle || 'The Power of 3 · Three Supportive Shifts')}</h2>
+            <p style="margin-bottom: 1rem;">Move at a pace that fits your week—each step below offers gentle phrasing and a simple rhythm you can adapt naturally with your team.</p>
             <ol style="padding-left: 0; margin-bottom: 0;">
               ${renderStepItemHtml(1, post.threeStepSolution.step1)}
               ${renderStepItemHtml(2, post.threeStepSolution.step2)}
@@ -1238,8 +1247,8 @@ export function getCanonicalRoutes() {
 
     const newsletterClosingHtml = `
           <section style="margin-top: 1.75rem; padding: 1.25rem; background: #0b1322; color: #f8f6f0; border-left: 4px solid #d4af37;">
-            <h2 style="font-size: 1.2rem; color: #ebd071; margin-top: 0;">Newsletter Closing &amp; Next Thread</h2>
-            <p style="margin: 0 0 0.75rem 0;">Pick one small habit from the Power of 3 above. Test it kindly with your team for two calm weeks.</p>
+            <h2 style="font-size: 1.2rem; color: #ebd071; margin-top: 0;">Blog Closing &amp; Next Thread</h2>
+            <p style="margin: 0 0 0.75rem 0;">You do not have to untangle everything at once. Choosing just one small idea from above and trying it kindly with your team brings noticeable relief within days.</p>
             ${post.curiosityNextLoop ? `<p style="margin: 0 0 0.75rem 0; font-style: italic; color: #f3e5ab;"><strong>Coming Up Next:</strong> ${escapeHtml(post.curiosityNextLoop)}</p>` : ''}
             <p style="margin: 0; color: #cbd5e1;"><strong>Need help implementing and embedding this?</strong> ${escapeHtml(post.tulcSolutionCallout || 'Want calm support embedding these rhythms with your team? We are ready whenever you wish.')}</p>
           </section>`;
@@ -1273,7 +1282,7 @@ export function getCanonicalRoutes() {
         },
       },
       buildBreadcrumbSchema(canonicalPath, post.title, {
-        name: 'Intelligence Library',
+        name: 'Executive Blog',
         path: '/library',
       }),
     ];
@@ -1343,7 +1352,7 @@ export function getCanonicalRoutes() {
       bodyHtml: wrapPageBody(`
         <article>
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">
-            ${escapeHtml(post.category)} · ${escapeHtml(post.readTime)} · Executive Leadership Newsletter
+            ${escapeHtml(post.category)} · ${escapeHtml(post.readTime)} · Executive Blog
           </p>
           <h1 style="font-size: 2.2rem; font-weight: bold; margin: 0.5rem 0 0.75rem; line-height: 1.2;">${escapeHtml(post.title)}</h1>
           <p style="font-size: 1.1rem; font-style: italic; color: #57534e; margin-bottom: 1.25rem;">${escapeHtml(post.subtitle)}</p>
@@ -1362,8 +1371,8 @@ export function getCanonicalRoutes() {
           ${takeawaysHtml}
           ${faqHtml}
           ${newsletterClosingHtml}
-          <nav aria-label="Library Navigation" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ded6c5; display: flex; gap: 1.5rem; flex-wrap: wrap;">
-            <a href="/library" style="color: #9d7b38; font-weight: bold;">← All 18 Executive Dispatches</a>
+          <nav aria-label="Blog Navigation" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ded6c5; display: flex; gap: 1.5rem; flex-wrap: wrap;">
+            <a href="/library" style="color: #9d7b38; font-weight: bold;">← All 18 Blog Articles</a>
             <a href="/assessment" style="color: #17181c; font-weight: bold;">Take Free 60-Second Assessment →</a>
             <a href="/services" style="color: #17181c; font-weight: bold;">Explore Advisory Services →</a>
           </nav>

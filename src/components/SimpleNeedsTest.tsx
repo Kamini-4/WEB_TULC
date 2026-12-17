@@ -1,4 +1,4 @@
-import React, { useState } from 'react';
+import React, { useState, Suspense, lazy } from 'react';
 import {
   ArrowRight,
   ArrowLeft,
@@ -15,12 +15,15 @@ import {
   Layers,
   Activity,
 } from 'lucide-react';
-import { PaymentModal, PaymentItem } from './payment/PaymentModal';
-import { CalendlyModal } from './CalendlyModal';
-import {
-  downloadAssessmentPdfReport,
-  DomainResultEntry,
-} from '../utils/generateAssessmentPdf';
+import type { PaymentItem } from './payment/PaymentModal';
+import type { DomainResultEntry } from '../utils/generateAssessmentPdf';
+
+const PaymentModal = lazy(() =>
+  import('./payment/PaymentModal').then((m) => ({ default: m.PaymentModal }))
+);
+const CalendlyModal = lazy(() =>
+  import('./CalendlyModal').then((m) => ({ default: m.CalendlyModal }))
+);
 
 import { formatExactAmount } from '../utils/pricing';
 
@@ -430,7 +433,8 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
     });
   };
 
-  const handleDownloadPdf = () => {
+  const handleDownloadPdf = async () => {
+    const { downloadAssessmentPdfReport } = await import('../utils/generateAssessmentPdf');
     downloadAssessmentPdfReport({
       totalScore,
       totalLostHours,
@@ -622,7 +626,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                 <div className="flex items-center gap-3">
                   <div className="p-1 bg-[#0b1322] border border-[#d4af37] rounded-sm w-11 h-11 shrink-0 flex items-center justify-center">
                     <img
-                      src="/assets/tulc-gold-navy-crest.jpg"
+                      src="/assets/tulc-gold-navy-crest.webp"
                       alt="The Unbounded Leadership Co."
                       className="max-h-full max-w-full object-contain"
                     />
@@ -1162,18 +1166,26 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
         )}
       </div>
 
-      <PaymentModal
-        isOpen={!!activePaymentItem}
-        onClose={() => setActivePaymentItem(null)}
-        item={activePaymentItem}
-      />
+      {activePaymentItem && (
+        <Suspense fallback={null}>
+          <PaymentModal
+            isOpen={!!activePaymentItem}
+            onClose={() => setActivePaymentItem(null)}
+            item={activePaymentItem}
+          />
+        </Suspense>
+      )}
 
-      <CalendlyModal
-        isOpen={showCalendlyModal}
-        onClose={() => setShowCalendlyModal(false)}
-        customTitle="Book 20-Min Operating Audit Debrief via Calendly"
-        contextNote={`Audit Score: ${totalScore}/100 · Time Reclaimable: ${totalLostHours.toFixed(1)} hrs/wk · Exact Execution Cost: ${formatExactAmount(totalDelayCost)}/yr.`}
-      />
+      {showCalendlyModal && (
+        <Suspense fallback={null}>
+          <CalendlyModal
+            isOpen={showCalendlyModal}
+            onClose={() => setShowCalendlyModal(false)}
+            customTitle="Book 20-Min Operating Audit Debrief via Calendly"
+            contextNote={`Audit Score: ${totalScore}/100 · Time Reclaimable: ${totalLostHours.toFixed(1)} hrs/wk · Exact Execution Cost: ${formatExactAmount(totalDelayCost)}/yr.`}
+          />
+        </Suspense>
+      )}
     </section>
   );
 };

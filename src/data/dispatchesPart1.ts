@@ -117,7 +117,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     introspectiveQuestion:
       'What unspoken rule in your mind could set someone free today?',
     curiosityNextLoop:
-      'Next dispatch: why late-night replies feel caring, yet quietly cost clarity.',
+      'Next in the blog: why late-night replies feel caring, yet quietly cost clarity.',
     tulcSolutionCallout:
       'Want calm help embedding these guardrails with your team? We are ready whenever you wish.',
     callToAction: {
@@ -125,7 +125,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       description: 'Begin quietly with one shared boundary this week.',
     },
     linkedInPostSummary:
-      'HBR tracked CEOs across 60,000 hours. Only 21% went to strategy. Early presence sparks growth. Shared clarity sustains it. Remember the Power of 3: Clarity, Cadence, Continuity.',
+      'HBR tracked CEOs across 60,000 hours. Only 21% went to strategy. Early presence sparks growth; shared clarity makes your week feel lighter through Clarity, Cadence, and Continuity.',
   },
 
   // -------------------------------------------------------------
@@ -232,7 +232,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         content: [
           'Professor Gloria Mark measured workplace attention across years. After one interruption, full focus takes 23 minutes. Even tiny check-ins fragment complex judgment.',
           'Microsoft’s Work Trend Index echoed this reality globally. Sixty-eight percent of professionals lack uninterrupted focus time. Protecting attention is not selfish; it is stewardship.',
-          'Remember the three anchors: Buffer, Batch, and Breathe. Small calendar shifts restore remarkable clarity.',
+          'Three quiet anchors—Buffer, Batch, and Breathe—restore remarkable breathing room without leaving anyone behind.',
         ],
       },
     ],
@@ -244,15 +244,15 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     introspectiveQuestion:
       'What might become clear if two hours tomorrow stayed completely quiet?',
     curiosityNextLoop:
-      'Next dispatch: why polite agreement in rooms can quietly slow execution.',
+      'Next in the blog: why polite agreement in rooms can quietly slow execution.',
     tulcSolutionCallout:
       'Want help embedding calmer operating rhythms with your team? We can guide that transition smoothly.',
     callToAction: {
       primaryText: 'Explore Rhythm Design',
-      description: 'Try protecting two quiet hours tomorrow morning.',
+      description: 'Even protecting two quiet hours tomorrow morning can lift your whole week.',
     },
     linkedInPostSummary:
-      'UC Irvine research shows refocusing takes 23 minutes after an interruption. Answering late feels generous, yet steals depth. Try the Power of 3: Buffer, Batch, Breathe.',
+      'UC Irvine research shows refocusing takes 23 minutes after an interruption. Answering late feels generous, yet steals depth. Buffer, Batch, and Breathe gently protect your energy.',
   },
 
   // -------------------------------------------------------------
@@ -359,7 +359,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         content: [
           'Bain studied 760 companies in Harvard Business Review. Decision effectiveness correlated 95% with strong financial outcomes. Clarity beat sheer speed every single time.',
           'McKinsey found executives spend 37% of time deciding. Yet more than half felt that time drifted. Naming one steward transforms both morale and pace.',
-          'Hold onto the three signals: Voice, Owner, and Horizon. Inclusion stays warm while execution stays crisp.',
+          'With Voice, Owner, and Horizon in place, inclusion stays warm while decisions settle with ease.',
         ],
       },
     ],
@@ -371,15 +371,15 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     introspectiveQuestion:
       'Where has polite consensus quietly delayed a choice everyone is ready for?',
     curiosityNextLoop:
-      'Next dispatch: why new AI tools wait for one human habit.',
+      'Next in the blog: why new AI tools wait for one human habit.',
     tulcSolutionCallout:
       'Want help embedding clear decision frameworks across your team? We can support you smoothly.',
     callToAction: {
       primaryText: 'Explore Decision Frameworks',
-      description: 'Try naming one steward before your next key meeting.',
+      description: 'Naming one supported steward before your next key meeting relieves silent ambiguity.',
     },
     linkedInPostSummary:
-      'McKinsey found leaders spend 37% of time deciding—often ineffectively. Bain HBR shows decision clarity drives results. Use the Power of 3: Voice, Owner, Horizon.',
+      'McKinsey found leaders spend 37% of time deciding—often ineffectively. Bain HBR shows decision clarity brings real relief and stronger outcomes through Voice, Owner, and Horizon.',
   },
 
   // -------------------------------------------------------------
@@ -486,7 +486,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         content: [
           'McKinsey found 65% of organizations already use generative AI. Yet fewer than a quarter redesigned how decisions flow. Value showed up where workflows changed first.',
           'Even spending a few hundred dollars on tools works better with clarity. Humans still supply judgment, ethics, and taste. Software simply clears the desk around them.',
-          'Keep the three pillars close: Map, Guard, and Empower. Simplicity unlocks what technology alone cannot.',
+          'Together, Map, Guard, and Empower create simple human clarity that unlocks what technology alone cannot.',
         ],
       },
     ],
@@ -498,15 +498,15 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     introspectiveQuestion:
       'Which everyday process needs clearer human rules before more automation?',
     curiosityNextLoop:
-      'Next dispatch: what a quiet two-week break gently reveals about continuity.',
+      'Next in the blog: what a quiet two-week break gently reveals about continuity.',
     tulcSolutionCallout:
       'Want help aligning workflows and decision rights around modern tools? We can assist smoothly.',
     callToAction: {
       primaryText: 'Explore Workflow Clarity',
-      description: 'Simplify one recurring workflow on paper this week.',
+      description: 'Simplifying just one recurring workflow on paper brings immediate relief.',
     },
     linkedInPostSummary:
-      'McKinsey found 65% of firms use AI, yet under 25% redesign workflows. Tools move fast, but human clarity leads. Try the Power of 3: Map, Guard, Empower.',
+      'McKinsey found 65% of firms use AI, yet under 25% redesign workflows. Tools move fast, yet Map, Guard, and Empower let human clarity bring real relief.',
   },
 
   // -------------------------------------------------------------
@@ -613,7 +613,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         content: [
           'Stanford researchers found over half of boards lack tested plans. Even seasoned leadership teams hesitate without practice. Confidence grows through rehearsal, not titles alone.',
           'Small, respectful handovers build muscle without drama. Co-chairing one meeting changes how a room feels. People rise naturally when invited with clarity.',
-          'Remember the three habits: Shadow, Share, and Step. Quiet practice builds enduring strength.',
+          'Three gentle habits—Shadow, Share, and Step—turn continuity into quiet daily confidence.',
         ],
       },
     ],
@@ -625,15 +625,15 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     introspectiveQuestion:
       'Who on your team is quietly ready to chair one key room?',
     curiosityNextLoop:
-      'Next dispatch: why delegating tasks feels harder than delegating clear outcomes.',
+      'Next in the blog: why delegating tasks feels harder than delegating clear outcomes.',
     tulcSolutionCallout:
       'Want steady support designing and testing continuity with your team? We are always here.',
     callToAction: {
       primaryText: 'Explore Continuity Support',
-      description: 'Invite a senior colleague to co-chair one review.',
+      description: 'Inviting a senior colleague to co-chair one review builds ease naturally.',
     },
     linkedInPostSummary:
-      'Stanford research shows over half of boards lack tested continuity plans. Continuity is not about leaving; it is about calm peace. Try the Power of 3: Shadow, Share, Step.',
+      'Stanford research shows over half of boards lack tested continuity plans. Continuity is not about leaving; Shadow, Share, and Step bring lasting peace of mind.',
   },
 
   // -------------------------------------------------------------
@@ -673,7 +673,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       step1: {
         title: 'Outcome: Paint What Done Looks Like',
         action:
-          'Describe the finished result in three clear sentences. Avoid dictating every step along the way.',
+          'Describe the finished result in three clear sentences so colleagues keep creative room over the path.',
         deliverable: 'Shared understanding before work even begins.',
       },
       step2: {
@@ -740,7 +740,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         content: [
           'Gallup found only about half of workers clearly know expectations. Harvard Business Review showed 41% of work could be delegated. The gap is rarely willingness; it is shared language.',
           'When leaders state the outcome and boundaries upfront, guesswork fades. An early 20% check-in catches direction gently. People take pride in work they truly own.',
-          'Hold the three edges: Outcome, Boundary, and Check-In. Standards rise while your calendar breathes.',
+          'When Outcome, Boundary, and Check-In meet, standards rise effortlessly while your calendar breathes.',
         ],
       },
     ],
@@ -752,15 +752,15 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     introspectiveQuestion:
       'Where could a five-minute outline check save hours of late polishing?',
     curiosityNextLoop:
-      'Next dispatch: why instant rescues feel kind yet limit team resilience.',
+      'Next in the blog: why instant rescues feel kind yet limit team resilience.',
     tulcSolutionCallout:
       'Want support embedding clear delegation charters with your leadership team? We can help calmly.',
     callToAction: {
       primaryText: 'Explore Delegation Support',
-      description: 'Write three clear quality markers before your next handoff.',
+      description: 'Three clear quality markers before your next handoff can save your evening.',
     },
     linkedInPostSummary:
-      'Gallup found only half of workers strongly know what is expected. True delegation lights the path before letting go. Use the Power of 3: Outcome, Boundary, Check-In.',
+      'Gallup found only half of workers strongly know what is expected. Outcome, Boundary, and Check-In light the path before letting go so standards stay effortlessly high.',
   },
 
   // -------------------------------------------------------------
@@ -867,7 +867,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         content: [
           'Bain researchers studied productive capacity across major companies. Organizational drag quietly absorbs more than 20% of output. Repeated escalations form a huge slice of that weight.',
           'Asking one gentle question shifts the entire dynamic. "What do you recommend?" communicates deep respect. People rarely disappoint when given calm backing.',
-          'Practice the three moves: Pause, Ask, and Anchor. Resilience compounds quietly week after week.',
+          'With Pause, Ask, and Anchor working softly in the background, resilience compounds week after week.',
         ],
       },
     ],
@@ -879,15 +879,15 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     introspectiveQuestion:
       'Which recurring urgency could become a calm learning moment this week?',
     curiosityNextLoop:
-      'Next dispatch: why status meetings multiply—and the joy of lighter weeks.',
+      'Next in the blog: why status meetings multiply—and the joy of lighter weeks.',
     tulcSolutionCallout:
       'Want a partner to embed resilient escalation habits with your team? We can help calmly.',
     callToAction: {
       primaryText: 'Explore Resilience Design',
-      description: 'Try pausing to ask one guiding question this week.',
+      description: 'One gentle pause and guiding question can solve today while freeing next quarter.',
     },
     linkedInPostSummary:
-      'Bain HBR research shows organizational drag costs over 20% of capacity. Stepping in solves today; stepping beside builds tomorrow. Remember the Power of 3: Pause, Ask, Anchor.',
+      'Bain HBR research shows organizational drag costs over 20% of capacity. Pause, Ask, and Anchor turn instant rescues into steady shared strength.',
   },
 
   // -------------------------------------------------------------
@@ -994,7 +994,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         content: [
           'HBR researchers found 71% of leaders viewed meetings as unproductive. When teams introduced quiet meeting-free blocks, productivity rose noticeably. Stress fell at the exact same time.',
           'Written updates respect everyone’s focus and time zones. Live conversations become warmer and more creative again. Even modest meeting trims save hundreds of dollars in energy weekly.',
-          'Remember the three refinements: Read, Trim, and Decide. Connection deepens when calendars breathe.',
+          'Read, Trim, and Decide offer a light way for connection to deepen even as calendars breathe.',
         ],
       },
     ],
@@ -1006,15 +1006,15 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     introspectiveQuestion:
       'Which recurring meeting this week could quietly become a written note?',
     curiosityNextLoop:
-      'Next dispatch: why executive fatigue is rarely a personal stamina issue.',
+      'Next in the blog: why executive fatigue is rarely a personal stamina issue.',
     tulcSolutionCallout:
       'Want help redesigning your leadership meeting cadence calmly? We can support that shift smoothly.',
     callToAction: {
       primaryText: 'Explore Cadence Redesign',
-      description: 'Try replacing one status call with a five-line note.',
+      description: 'Replacing just one status call with a five-line note gives afternoons back immediately.',
     },
     linkedInPostSummary:
-      'HBR found 71% of leaders view meetings as unproductive. Connection matters; calendar weight does not. Try the Power of 3: Read, Trim, Decide.',
+      'HBR found 71% of leaders view meetings as unproductive. Read, Trim, and Decide protect connection while lifting calendar weight.',
   },
 
   // -------------------------------------------------------------
@@ -1121,7 +1121,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         content: [
           'Harvard Business School observed how fragmented executive days become. UC Irvine research confirms constant switching elevates mental strain rapidly. Even small approvals carry invisible cognitive weight.',
           'Separating reversible choices from permanent ones changes everything. Teams appreciate clear defaults they can trust. Leaders regain quiet space for big vision.',
-          'Keep the three protectors nearby: Filter, Simplify, and Space. Sustainable clarity is built by design.',
+          'Filter, Simplify, and Space restore sustainable clarity gently by design.',
         ],
       },
     ],
@@ -1133,14 +1133,14 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     introspectiveQuestion:
       'What repeated weekly choice could gently become a written default?',
     curiosityNextLoop:
-      'Next dispatch: why clear boardroom strategy sometimes softens by Tuesday morning.',
+      'Next in the blog: why clear boardroom strategy sometimes softens by Tuesday morning.',
     tulcSolutionCallout:
       'Want calm help streamlining decision load across your executive team? We are here to help.',
     callToAction: {
       primaryText: 'Explore Clarity Architecture',
-      description: 'Write one simple default rule to retire a repeated question.',
+      description: 'Even one simple default rule quietly retires dozens of small interruptions.',
     },
     linkedInPostSummary:
-      'Executive fatigue is rarely a stamina deficit; it is decision-load feedback. Separate reversible choices from big ones. Try the Power of 3: Filter, Simplify, Space.',
+      'Executive fatigue is rarely a stamina deficit; it is decision-load feedback. Filter, Simplify, and Space gently clear mental noise so big judgment stays fresh.',
   },
 ];

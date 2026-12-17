@@ -38,7 +38,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
       step1: {
         title: 'Distill: Shrink Strategy to Three Plain Lines',
         action:
-          'Summarize quarterly direction in three everyday sentences. Avoid jargon so every team repeats it easily.',
+          'Summarize quarterly direction in three everyday sentences free of jargon so every team recalls them naturally.',
         deliverable: 'A shared compass anyone can quote from memory.',
       },
       step2: {
@@ -105,7 +105,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
         content: [
           'MIT Sloan surveyed roughly 8,000 managers across 250 companies. Nearly half could not name even one top priority. Kaplan and Norton found similar gaps in HBR.',
           'That finding should actually comfort every leader. Drift is a universal translation gap, never team indifference. Simple language repeated kindly closes it fast.',
-          'Remember the three bridges: Distill, Connect, and Echo. Clear words travel effortlessly across every floor.',
+          'Through Distill, Connect, and Echo, clear words travel effortlessly across every floor.',
         ],
       },
     ],
@@ -117,15 +117,15 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     introspectiveQuestion:
       'How would your current strategy sound in three simple sentences?',
     curiosityNextLoop:
-      'Next dispatch: why talented hires still need clear air to truly flourish.',
+      'Next in the blog: why talented hires still need clear air to truly flourish.',
     tulcSolutionCallout:
       'Want help translating strategy into simple operating cadences? We can partner closely with you.',
     callToAction: {
       primaryText: 'Explore Alignment Support',
-      description: 'Write your top three priorities in three plain lines today.',
+      description: 'Distilling direction into three plain sentences removes quiet guessing across teams.',
     },
     linkedInPostSummary:
-      'MIT Sloan found only 55% of managers could name one top priority. Strategy rarely stalls from apathy. It simply fades in translation. Try the Power of 3: Distill, Connect, Echo.',
+      'MIT Sloan found only 55% of managers could name one top priority. Strategy softens in translation; Distill, Connect, and Echo keep daily effort joyfully aligned.',
   },
 
   // -------------------------------------------------------------
@@ -232,7 +232,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
         content: [
           'Stanford’s global management research spans thousands of organizations. Clear operating practices account for over 20% of productivity differences. Great talent shines brightest inside clear structures.',
           'Harvard Business School’s Amy Edmondson proved psychological safety unlocks initiative. When expectations and boundaries stay transparent, leaders step forward boldly.',
-          'Offer the three gifts: Charter, Context, and Candor. Watch talented people come fully alive.',
+          'Charter, Context, and Candor act as quiet gifts that help talented colleagues come fully alive.',
         ],
       },
     ],
@@ -244,15 +244,15 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     introspectiveQuestion:
       'Where might a capable colleague simply be waiting for clearer edges?',
     curiosityNextLoop:
-      'Next dispatch: what happens to a company when rest becomes truly uninterrupted.',
+      'Next in the blog: what happens to a company when rest becomes truly uninterrupted.',
     tulcSolutionCallout:
       'Want help building clear executive charters across your leadership team? We can guide you smoothly.',
     callToAction: {
       primaryText: 'Explore Role Charters',
-      description: 'Ask one senior colleague where authority still feels foggy.',
+      description: 'Asking one senior colleague where edges feel foggy often sparks immediate confidence.',
     },
     linkedInPostSummary:
-      'Stanford research shows structured clarity drives over 20% of productivity gaps. Great people shine brightest when authority is clear. Try the Power of 3: Charter, Context, Candor.',
+      'Stanford research shows structured clarity drives over 20% of productivity gaps. Charter, Context, and Candor give great people the clear air they need to shine.',
   },
 
   // -------------------------------------------------------------
@@ -359,7 +359,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
         content: [
           'Michael Watkins studied how leaders shift from builders to architects. That leap rarely happens by willpower alone. It grows through clear, practiced handoffs.',
           'Start small—perhaps three quiet days instead of a month. Celebrate everything the team handles effortlessly. Refine just one gentle gap upon return.',
-          'Walk through the three steps: Prep, Unplug, and Reflect. Each cycle deepens trust across the entire organization.',
+          'Prep, Unplug, and Reflect gently turn ordinary rest into deepening trust across the entire organization.',
         ],
       },
     ],
@@ -371,15 +371,15 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     introspectiveQuestion:
       'What single preparation would make three offline days feel genuinely peaceful?',
     curiosityNextLoop:
-      'Next dispatch: why unwritten wisdom quietly weighs down growing teams.',
+      'Next in the blog: why unwritten wisdom quietly weighs down growing teams.',
     tulcSolutionCallout:
       'Want calm guidance building sustained operational independence with your team? We can help.',
     callToAction: {
       primaryText: 'Explore Independence Planning',
-      description: 'Schedule a gentle three-day offline rehearsal on your calendar.',
+      description: 'Even a quiet three-day offline rehearsal brings remarkable clarity and pride.',
     },
     linkedInPostSummary:
-      'HBR research shows shifting from builder to architect takes practiced handoffs. Uninterrupted rest is not luxury; it is healthy design. Try the Power of 3: Prep, Unplug, Reflect.',
+      'HBR research shows shifting from builder to architect takes practiced handoffs. Prep, Unplug, and Reflect help rest become a joyful signal of shared readiness.',
   },
 
   // -------------------------------------------------------------
@@ -486,7 +486,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
         content: [
           'Deloitte found over 80% of leaders prize cross-team collaboration. Still, fewer than one in four have supporting operating systems. Unwritten expectations create invisible friction between good people.',
           'Stanford’s management research shows simple documented routines raise consistency markedly. Start with just one recurring client or team workflow. Keep it short enough to fit one page.',
-          'Embrace the three rhythms: Capture, Keep-Light, and Refresh. Shared wisdom compounds quietly into lasting value.',
+          'With Capture, Keep-Light, and Refresh in motion, shared wisdom compounds gently into lasting craft.',
         ],
       },
     ],
@@ -498,15 +498,15 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     introspectiveQuestion:
       'What unspoken piece of craft would delight your team if written down?',
     curiosityNextLoop:
-      'Next dispatch: why everyday decisions shape culture far more than posters.',
+      'Next in the blog: why everyday decisions shape culture far more than posters.',
     tulcSolutionCallout:
       'Want gentle help turning team wisdom into light, living playbooks? We can assist smoothly.',
     callToAction: {
       primaryText: 'Explore Playbook Design',
-      description: 'Draft one clean one-page guide for a recurring win.',
+      description: 'A single clean one-page guide relieves shoulder-taps without dampening warmth.',
     },
     linkedInPostSummary:
-      'Deloitte found fewer than 25% of leaders feel their systems support collaboration. Light one-page playbooks protect warmth as you grow. Try the Power of 3: Capture, Keep-Light, Refresh.',
+      'Deloitte found fewer than 25% of leaders feel their systems support collaboration. Capture, Keep-Light, and Refresh let warm one-page playbooks protect your craft.',
   },
 
   // -------------------------------------------------------------
@@ -613,7 +613,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
         content: [
           'Gallup’s global research spans millions of workplaces. Leadership habits explain 70% of engagement variance across teams. Everyday consistency outweighs any single annual event.',
           'Amy Edmondson’s research in HBR shows psychological safety builds excellence. High standards and deep kindness strengthen each other. People thrive when honesty feels completely safe.',
-          'Look through the three mirrors: Model, Reward, and Protect. Authentic culture grows quietly and steadily.',
+          'Model, Reward, and Protect offer three gentle mirrors that let authentic culture grow steadily.',
         ],
       },
     ],
@@ -625,15 +625,15 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     introspectiveQuestion:
       'What quiet behavior did your team see rewarded most this month?',
     curiosityNextLoop:
-      'Next dispatch: how founders step up to strategic stewardship without losing touch.',
+      'Next in the blog: how founders step up to strategic stewardship without losing touch.',
     tulcSolutionCallout:
       'Want support weaving clear cultural standards into everyday leadership cadences? We are here.',
     callToAction: {
       primaryText: 'Explore Cultural Alignment',
-      description: 'Narrate one values-driven trade-off openly with your team.',
+      description: 'Voicing just one values-led trade-off openly turns principles into calm daily trust.',
     },
     linkedInPostSummary:
-      'Gallup found leadership habits explain 70% of team engagement variance. Words inspire; daily trade-offs shape culture. Remember the Power of 3: Model, Reward, Protect.',
+      'Gallup found leadership habits explain 70% of team engagement variance. Model, Reward, and Protect let warmth and standards thrive in daily choices.',
   },
 
   // -------------------------------------------------------------
@@ -740,7 +740,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
         content: [
           'McKinsey studied how modern organizations maintain agility at scale. Teams with clear decision rights were twice as likely to outperform. Clarity protects oversight far better than constant sign-offs.',
           'When escalation triggers stay written and calm, surprises shrink. Routine spending of hundreds of dollars moves smoothly below. Your attention stays fresh for legacy choices.',
-          'Hold the three lenses: Signal, Boundary, and Horizon. Stepping higher actually brings deeper clarity.',
+          'Through Signal, Boundary, and Horizon, stepping higher actually brings calmer clarity.',
         ],
       },
     ],
@@ -752,15 +752,15 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     introspectiveQuestion:
       'What five numbers would let you sleep peacefully without checking chat?',
     curiosityNextLoop:
-      'Next dispatch: why gentle rhythm often beats frantic speed in competitive markets.',
+      'Next in the blog: why gentle rhythm often beats frantic speed in competitive markets.',
     tulcSolutionCallout:
       'Want help installing calm executive dashboards and governance rhythms? We can assist smoothly.',
     callToAction: {
       primaryText: 'Explore Stewardship Design',
-      description: 'Draft your five vital weekly signals on one sheet today.',
+      description: 'Five calm weekly numbers offer far deeper peace than scanning every inbox thread.',
     },
     linkedInPostSummary:
-      'McKinsey links clear decision rights to 2x stronger results. Oversight is not distance; it is calm sight. Use the Power of 3: Signal, Boundary, Horizon.',
+      'McKinsey links clear decision rights to 2x stronger results. Signal, Boundary, and Horizon give leaders calm oversight without crowding their day.',
   },
 
   // -------------------------------------------------------------
@@ -867,7 +867,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
         content: [
           'Bain’s Harvard Business Review research studied hundreds of firms. Fast, effective organizations did not push people harder. They simply stripped away redundant approval layers.',
           'Two-week learning loops keep energy fresh and focused. Teams see visible progress before fatigue sets in. Smooth tempo quietly outpaces frantic urgency every time.',
-          'Practice the three shifts: Shorten, Sequence, and Ship. Watch calm velocity transform your quarter.',
+          'Shorten, Sequence, and Ship replace frantic urgency with calm velocity that protects everyone.',
         ],
       },
     ],
@@ -879,15 +879,15 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     introspectiveQuestion:
       'Where is a good idea waiting politely in a queue today?',
     curiosityNextLoop:
-      'Next dispatch: why great advice sits still until teams practice live.',
+      'Next in the blog: why great advice sits still until teams practice live.',
     tulcSolutionCallout:
       'Want help installing calm 14-day execution loops with your leadership team? We are here.',
     callToAction: {
       primaryText: 'Explore Velocity Systems',
-      description: 'Map one routine approval chain and trim two stops.',
+      description: 'Trimming even two waiting stops lifts team shoulders immediately.',
     },
     linkedInPostSummary:
-      'Bain HBR shows top firms cut approval friction instead of rushing. Hurry drains; smooth tempo wins. Try the Power of 3: Shorten, Sequence, Ship.',
+      'Bain HBR shows top firms cut approval friction instead of rushing. Shorten, Sequence, and Ship replace breathless sprints with smooth, steady tempo.',
   },
 
   // -------------------------------------------------------------
@@ -994,7 +994,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
         content: [
           'Harvard Business Review studied corporate renewal across dozens of firms. Top-down binders rarely transformed everyday behavior. Real shifts grew when teams solved live work together.',
           'True advisory support builds internal independence, never lasting reliance. Start with two practical habits practiced over thirty days. Keep every playbook light and internally owned.',
-          'Anchor the three roots: Co-Create, Practice, and Hand-Over. Insight becomes enduring architecture.',
+          'Co-Create, Practice, and Hand-Over gently turn outside insight into lasting internal confidence.',
         ],
       },
     ],
@@ -1006,15 +1006,15 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     introspectiveQuestion:
       'What wise insight from last year is still waiting for live practice?',
     curiosityNextLoop:
-      'Next dispatch: how senior partners stay calm and predictive across multiple teams.',
+      'Next in the blog: how senior partners stay calm and predictive across multiple teams.',
     tulcSolutionCallout:
       'Want a partner to co-create, embed, and hand over clean habits? We are here.',
     callToAction: {
       primaryText: 'Explore Embedded Support',
-      description: 'Choose one insight and practice it live for two weeks.',
+      description: 'Choosing one practical habit to practice gently for two weeks restores trust fast.',
     },
     linkedInPostSummary:
-      'HBR change research shows binders rarely shift habits—live practice does. Insight sparks hope; co-created habits endure. Remember the Power of 3: Co-Create, Practice, Hand-Over.',
+      'HBR change research shows binders rarely shift habits—live practice does. Co-Create, Practice, and Hand-Over turn insight into enduring team ownership.',
   },
 
   // -------------------------------------------------------------
@@ -1121,7 +1121,7 @@ export const DISPATCHES_PART_2: BlogPost[] = [
         content: [
           'Stanford’s global research across multi-site firms highlights structured tracking. Teams with light, consistent metrics outperform ad-hoc oversight cleanly. McKinsey links clear rhythms to stronger returns.',
           'The secret lies in how leaders react to early news. Warm curiosity invites truth every single time. Over months, surprises soften into steady foresight.',
-          'Carry the three habits forward: Sense, Support, and Steady. Calm sight multiplies your leadership impact.',
+          'Sense, Support, and Steady help calm sight multiply leadership ease across every unit.',
         ],
       },
     ],
@@ -1133,14 +1133,14 @@ export const DISPATCHES_PART_2: BlogPost[] = [
     introspectiveQuestion:
       'What early signal would let you support a colleague two weeks sooner?',
     curiosityNextLoop:
-      'Revisit Dispatch 01 anytime to see how presence becomes shared clarity.',
+      'Revisit Blog Article 01 anytime to see how presence becomes shared clarity.',
     tulcSolutionCallout:
       'Want a trusted partner to embed calm rhythms across your teams? We are here.',
     callToAction: {
       primaryText: 'Explore Operating Telemetry',
-      description: 'Choose three gentle early signals with one team this week.',
+      description: 'Three gentle forward signals replace late surprises with calm early backing.',
     },
     linkedInPostSummary:
-      'Stanford and McKinsey research confirm light leading indicators beat reactive check-ins. Early signals bring peace. Try the Power of 3: Sense, Support, Steady.',
+      'Stanford and McKinsey research confirm light leading indicators beat reactive check-ins. Sense, Support, and Steady bring calm foresight across teams.',
   },
 ];

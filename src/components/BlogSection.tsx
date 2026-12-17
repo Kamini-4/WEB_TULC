@@ -19,7 +19,6 @@ import {
   Download,
   FileText,
 } from 'lucide-react';
-import { downloadDispatchPdf } from '../utils/generateDispatchPdf';
 
 interface BlogSectionProps {
   onOpenConsultation: (topic?: string) => void;
@@ -81,6 +80,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
   const [activeCategory, setActiveCategory] = useState<string>('All');
   const [searchQuery, setSearchQuery] = useState<string>('');
   const [copiedLinkedInId, setCopiedLinkedInId] = useState<string | null>(null);
+  const [isDownloadingPdf, setIsDownloadingPdf] = useState<boolean>(false);
 
   useEffect(() => {
     const syncFromUrl = () => {
@@ -137,24 +137,31 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
   const nextPost = BLOG_POSTS[(currentIndex + 1) % BLOG_POSTS.length];
   const paraParagraphs = getDisplayParaParagraphs(selectedPost);
 
-  const handleDownloadPdf = (post: BlogPost) => {
-    const idx = BLOG_POSTS.findIndex((p) => p.id === post.id);
-    downloadDispatchPdf(post, idx >= 0 ? idx + 1 : 1);
+  const handleDownloadPdf = async (post: BlogPost) => {
+    if (isDownloadingPdf) return;
+    setIsDownloadingPdf(true);
+    try {
+      const idx = BLOG_POSTS.findIndex((p) => p.id === post.id);
+      const { downloadDispatchPdf } = await import('../utils/generateDispatchPdf');
+      await downloadDispatchPdf(post, idx >= 0 ? idx + 1 : 1);
+    } finally {
+      setIsDownloadingPdf(false);
+    }
   };
 
   return (
     <section id="blogs" className="border-b border-[#dfd5c3] bg-[#efe8d8] relative">
-      {/* Sovereign Midnight Navy Newsletter Masthead */}
+      {/* Sovereign Midnight Navy Executive Blog Masthead */}
       <div className="print:hidden bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0d1526] text-[#f8f6f0] border-b border-[#d4af37]/30 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-55" />
         <div className="max-w-4xl mx-auto flex flex-wrap items-center justify-between gap-3 relative z-10">
           <div className="space-y-1">
             <span className="inline-flex items-center gap-1.5 text-[10px] font-mono uppercase tracking-widest text-[#ebd071] font-bold">
               <BookOpen className="w-3.5 h-3.5 text-[#ebd071]" />
-              <span>Executive Leadership Newsletter &amp; Research Dispatches</span>
+              <span>Executive Blog · Research-Backed Leadership Reflections</span>
             </span>
             <p className="text-xs sm:text-sm text-[#cbd5e1] font-serif">
-              Eighteen research-backed leadership dispatches written with clarity and warmth. Read, download as PDF, and apply directly with your team.
+              Eighteen empathetic, research-backed blog articles crafted to ease pressure, restore clarity, and help you and your team feel genuinely supported.
             </p>
           </div>
           <button
@@ -163,13 +170,13 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
             }}
             className="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xs bg-[#d4af37] hover:bg-[#ebd071] text-[#0d1526] text-xs font-mono font-bold uppercase transition-all cursor-pointer shadow-xs"
           >
-            <span>Browse All 18 Dispatches</span>
+            <span>Browse All 18 Articles</span>
           </button>
         </div>
       </div>
 
       <div className="max-w-[1440px] mx-auto py-8 sm:py-10 px-4 sm:px-6 lg:px-8">
-        {/* COMPLETE NEWSLETTER DISPATCH READER */}
+        {/* COMPLETE BLOG ARTICLE READER */}
         <article
           id="blog-reader-view"
           className="dispatch-print-sheet max-w-4xl mx-auto bg-[#ffffff] border border-[#d8cebe] border-t-4 border-t-[#0f1c2e] rounded-none p-5 sm:p-8 lg:p-10 shadow-md space-y-8 scroll-mt-20 mb-12 sm:mb-16"
@@ -185,7 +192,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                 {selectedPost.readTime}
               </span>
               <span className="text-[11px] font-mono text-[#0e5a46] font-semibold">
-                Dispatch {String(currentIndex + 1).padStart(2, '0')} / 18
+                Blog Article {String(currentIndex + 1).padStart(2, '0')} / 18
               </span>
             </div>
 
@@ -196,16 +203,17 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                 }}
                 className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#f1f5f9] hover:bg-[#e2e8f0] text-[#0f1c2e] text-xs font-mono font-semibold transition-all cursor-pointer border border-[#cbd5e1]"
               >
-                <span>All 18 Dispatches</span>
+                <span>All 18 Articles</span>
               </button>
 
               <button
                 onClick={() => handleDownloadPdf(selectedPost)}
-                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#0e5a46] hover:bg-[#0b4636] text-white text-xs font-mono font-bold transition-all cursor-pointer shadow-2xs border border-[#0e221d]/40"
-                title="Download this complete dispatch and 3-step playbook as an executive PDF"
+                disabled={isDownloadingPdf}
+                className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#0e5a46] hover:bg-[#0b4636] disabled:opacity-75 text-white text-xs font-mono font-bold transition-all cursor-pointer shadow-2xs border border-[#0e221d]/40"
+                title="Download this complete blog article in Playfair Display as an executive PDF"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download PDF</span>
+                <span>{isDownloadingPdf ? 'Preparing PDF...' : 'Download Blog PDF'}</span>
               </button>
 
               <button
@@ -232,13 +240,13 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
           <SEOHead
             title={
               isArticlePermalink
-                ? `${selectedPost.title} | The Unbounded Leadership Co.`
-                : 'Executive Leadership Newsletter | 18 Research Dispatches | The Unbounded Leadership Co.'
+                ? `${selectedPost.title} | Executive Blog | The Unbounded Leadership Co.`
+                : 'Executive Blog | 18 Leadership Articles | The Unbounded Leadership Co.'
             }
             description={
               isArticlePermalink
                 ? selectedPost.executiveSummary
-                : '18 research-backed leadership dispatches exploring decision clarity, calm operating rhythms, delegation edges, and organizational continuity.'
+                : '18 research-backed leadership blog articles exploring decision clarity, calm operating rhythms, delegation edges, and organizational continuity.'
             }
             canonicalPath={isArticlePermalink ? `/library/${selectedPost.slug}` : '/library'}
             keywords={selectedPost.keywords.join(', ')}
@@ -269,10 +277,10 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
               <div className="absolute inset-0 bg-gradient-to-t from-black/70 via-black/15 to-transparent pointer-events-none" />
               <div className="absolute bottom-3 left-3 sm:left-4 right-3 sm:right-4 flex items-center justify-between text-white text-[11px] font-mono">
                 <span className="bg-[#0f1c2e]/90 px-2.5 py-1 border border-[#d4af37]/70 font-bold text-[#ebd071]">
-                  {selectedPost.category} · Leadership Dispatch
+                  {selectedPost.category} · Executive Blog
                 </span>
                 <span className="text-stone-200 hidden sm:inline">
-                  Research-Backed Newsletter
+                  Research-Backed Reflection
                 </span>
               </div>
             </div>
@@ -313,7 +321,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
               <div className="flex flex-wrap items-center justify-between gap-3 pb-3 border-b border-[#d4af37]/30">
                 <span className="text-[10px] font-mono text-[#ebd071] uppercase tracking-widest font-bold flex items-center gap-1.5">
                   <Compass className="w-3.5 h-3.5 text-[#ebd071]" />
-                  <span>Start With Why · Newsletter Dispatch</span>
+                  <span>Start With Why · Executive Blog</span>
                 </span>
                 <span className="text-[10px] font-mono uppercase tracking-wider text-[#cbd5e1]">
                   Calm Reflection · Zero Blame
@@ -439,32 +447,33 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
             </section>
           )}
 
-          {/* 8. THE POWER OF 3 · ELABORATED 3-STEP HOW-TO PLAYBOOK */}
+          {/* 8. THE POWER OF 3 · SUPPORTIVE THREE-STEP GUIDE */}
           <section
-            aria-label="Detailed Three-Step How-To Playbook"
+            aria-label="Three Supportive Shifts Guide"
             className="article-how-to p-5 sm:p-7 rounded-none bg-[#fcfbf8] text-[#17181c] border-2 border-[#0f1c2e]/25 border-t-4 border-t-[#0e221d] space-y-5 shadow-md"
           >
             <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[#e2d8c5] pb-3.5">
               <div className="space-y-1">
                 <div className="flex items-center gap-2 font-mono text-[11px] uppercase tracking-wider text-[#0e5a46] font-bold">
                   <Target className="w-4 h-4 text-[#0e5a46]" />
-                  <span>The Power of 3 · Detailed How-To Guide</span>
+                  <span>The Power of 3 · Three Supportive Shifts</span>
                 </div>
                 <h2 className="text-lg sm:text-2xl font-bold font-serif text-[#0f1c2e]">
-                  {selectedPost.powerOfThreeTitle || 'Three Practical Steps to Apply This Week'}
+                  {selectedPost.powerOfThreeTitle || 'Three Practical Shifts to Ease Your Week'}
                 </h2>
               </div>
               <button
                 onClick={() => handleDownloadPdf(selectedPost)}
-                className="print:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#0f1c2e] hover:bg-[#172844] text-[#ebd071] text-[11px] font-mono font-bold uppercase cursor-pointer transition-colors border border-[#d4af37]/40"
+                disabled={isDownloadingPdf}
+                className="print:hidden inline-flex items-center gap-1.5 px-3 py-1.5 rounded-none bg-[#0f1c2e] hover:bg-[#172844] disabled:opacity-75 text-[#ebd071] text-[11px] font-mono font-bold uppercase cursor-pointer transition-colors border border-[#d4af37]/40"
               >
                 <FileText className="w-3.5 h-3.5" />
-                <span>Save Playbook PDF</span>
+                <span>{isDownloadingPdf ? 'Preparing PDF...' : 'Save Blog PDF'}</span>
               </button>
             </div>
 
             <p className="text-xs sm:text-sm text-[#475569] font-serif leading-relaxed">
-              The difference lives in how you introduce the rhythm. Follow these three elaborated steps in sequence, using the suggested wording below to keep the room calm and aligned.
+              You do not need to overhaul everything at once. Choose whichever step brings the most immediate relief, and borrow the gentle phrasing below to keep the room calm and aligned.
             </p>
 
             <ol className="space-y-4 list-none p-0 m-0">
@@ -516,7 +525,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
 
                   <div className="space-y-1">
                     <span className={`font-mono uppercase text-[10px] font-bold block ${step.accentText}`}>
-                      How to Execute This Step:
+                      A Gentle Way to Practice This:
                     </span>
                     <p className="text-xs sm:text-sm text-[#262b35] leading-[1.7] font-serif">
                       {step.item.action}
@@ -742,7 +751,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
           {/* 14. READER QUESTIONS & ANSWERS (EXPANDABLE DROP-BOX ACCORDIONS WITH MICRODATA) */}
           {selectedPost.faqItems && selectedPost.faqItems.length > 0 && (
             <section
-              aria-label="Frequently Asked Questions for this Dispatch"
+              aria-label="Frequently Asked Questions for this Blog Article"
               className="p-5 sm:p-6 rounded-none bg-[#fcfbf8] border border-[#0f1c2e]/20 shadow-xs space-y-4"
               itemScope
               itemType="https://schema.org/FAQPage"
@@ -798,19 +807,19 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
           <div className="p-6 sm:p-7 rounded-none bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0e221d] text-white border border-[#d4af37]/75 space-y-4 shadow-lg relative overflow-hidden">
             <div className="flex flex-wrap items-center justify-between gap-2 pb-3 border-b border-white/15">
               <span className="text-[10px] font-mono uppercase tracking-widest text-[#ebd071] font-bold">
-                Newsletter Closing &amp; Next Thread
+                Blog Closing &amp; Next Thread
               </span>
               <span className="text-[10px] font-mono text-[#cbd5e1]">
-                Take what serves your room today
+                Take what brings relief to your room today
               </span>
             </div>
 
             <div className="space-y-3 font-serif text-left">
               <h4 className="text-lg sm:text-xl font-bold text-[#f8f4ea] leading-snug">
-                Start Gently With One Small Shift This Week.
+                You Carry Enough Already&mdash;Let One Gentle Shift Carry You.
               </h4>
               <p className="text-xs sm:text-sm text-[#dbe3ee] leading-relaxed">
-                Pick one small habit from the Power of 3 above. Test it kindly with your team for two calm weeks.
+                You do not have to untangle everything at once. Choosing just one small idea from above and trying it kindly with your team brings noticeable relief within days.
               </p>
 
               {/* Curiosity Gap Loop to Next Dispatch */}
@@ -846,10 +855,11 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
             <div className="print:hidden pt-2 flex flex-wrap items-center gap-3">
               <button
                 onClick={() => handleDownloadPdf(selectedPost)}
-                className="px-4 py-2.5 bg-[#0e5a46] hover:bg-[#0b4636] text-white font-bold text-xs font-mono uppercase tracking-wider rounded-none transition-all inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm border border-emerald-400/30"
+                disabled={isDownloadingPdf}
+                className="px-4 py-2.5 bg-[#0e5a46] hover:bg-[#0b4636] disabled:opacity-75 text-white font-bold text-xs font-mono uppercase tracking-wider rounded-none transition-all inline-flex items-center justify-center gap-2 cursor-pointer shadow-sm border border-emerald-400/30"
               >
                 <Download className="w-3.5 h-3.5" />
-                <span>Download Dispatch PDF</span>
+                <span>{isDownloadingPdf ? 'Preparing PDF...' : 'Download Blog PDF'}</span>
               </button>
               <button
                 onClick={() => {
@@ -870,7 +880,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                 <ArrowRight className="w-3.5 h-3.5 text-[#0b1322]" />
               </button>
               <button
-                onClick={() => onOpenConsultation(`Dialogue initiated via Dispatch: "${selectedPost.title}"`)}
+                onClick={() => onOpenConsultation(`Dialogue initiated via Blog Article: "${selectedPost.title}"`)}
                 className="px-4 py-2.5 bg-[#0b1322]/75 hover:bg-[#162842] text-[#f5e6b3] hover:text-white border border-[#d4af37]/50 text-xs font-mono uppercase tracking-wider rounded-none transition-all inline-flex items-center justify-center gap-2 cursor-pointer"
               >
                 <span>Explore Implementation Help</span>
@@ -911,7 +921,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
           </div>
         </article>
 
-        {/* ALL 18 DISPATCHES GRID */}
+        {/* ALL 18 BLOG ARTICLES GRID */}
         <div
           id="all-dispatches-grid"
           className="print:hidden max-w-[1440px] mx-auto pt-10 border-t-2 border-[#cfc4ae] space-y-8 scroll-mt-20"
@@ -920,14 +930,14 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
             <div className="space-y-2 max-w-2xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#0f1c2e] text-[#ebd071] text-xs font-mono uppercase tracking-normal font-bold rounded-none shadow-xs border border-[#d4af37]/30">
                 <BookOpen className="w-3.5 h-3.5 text-[#ebd071]" />
-                <span>Executive Newsletter · 18 Research Dispatches</span>
+                <span>Executive Blog · 18 Leadership Articles</span>
               </div>
               <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0f1c2e] leading-tight tracking-tight font-serif">
-                Leadership Dispatches &amp;{' '}
-                <span className="editorial-highlight-light text-[#8c6708]">Field Notes</span>
+                Executive Blog &amp;{' '}
+                <span className="editorial-highlight-light text-[#8c6708]">Field Reflections</span>
               </h2>
               <p className="text-sm text-[#475569] leading-relaxed font-serif">
-                Research-backed leadership essays built with warmth, clarity, and practical frameworks. Read, reflect, and apply directly with your team.
+                Research-backed leadership blog articles written with warmth, clarity, and practical relief. Read, reflect, and borrow whatever helps your team most.
               </p>
             </div>
 
@@ -935,7 +945,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
               <Search className="w-4 h-4 text-[#0f1c2e] absolute left-3 top-1/2 -translate-y-1/2" />
               <input
                 type="text"
-                placeholder="Search 18 dispatches (e.g. Clarity, AI, Rest)..."
+                placeholder="Search 18 blog articles (e.g. Clarity, AI, Rest)..."
                 value={searchQuery}
                 onChange={(e) => setSearchQuery(e.target.value)}
                 className="w-full pl-9 pr-3 py-2 bg-white border border-[#cbd5e1] rounded-none text-xs text-[#17181c] placeholder:text-[#64748b] focus:outline-none focus:border-[#0f1c2e] shadow-2xs"
@@ -961,7 +971,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
 
           {filteredPosts.length === 0 ? (
             <div className="p-10 text-center bg-white border border-[#ded6c5] rounded-none text-xs text-[#6e727c]">
-              No dispatches match that search. Try &ldquo;Clarity&rdquo;, &ldquo;Delegation&rdquo;, or &ldquo;Focus&rdquo;.
+              No blog articles match that search. Try &ldquo;Clarity&rdquo;, &ldquo;Delegation&rdquo;, or &ldquo;Focus&rdquo;.
             </div>
           ) : (
             <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
@@ -1012,7 +1022,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                               Reading Above
                             </span>
                           ) : (
-                            <span className="text-[#8c6708] text-[10px]">Open Dispatch</span>
+                            <span className="text-[#8c6708] text-[10px]">Open Article</span>
                           )}
                         </div>
 
@@ -1033,7 +1043,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                             isSelected ? 'text-[#9d7b38]' : 'text-[#17181c] group-hover:text-[#9d7b38]'
                           }`}
                         >
-                          {isSelected ? 'Reading Above' : 'Read Full Dispatch'}
+                          {isSelected ? 'Reading Above' : 'Read Full Article'}
                         </span>
                         {post.researchCitation && (
                           <span className="text-[9px] font-mono text-[#0e5a46] bg-[#edf6f2] px-1.5 py-0.5 rounded-none border border-[#0e221d]/20 font-semibold">
@@ -1041,7 +1051,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
                           </span>
                         )}
                         <span className="text-[9px] font-mono text-[#0f1c2e] bg-[#eef3f9] px-1.5 py-0.5 rounded-none border border-[#0f1c2e]/20 font-semibold">
-                          3-Step How
+                          3-Step Guide
                         </span>
                         <span className="text-[9px] font-mono text-[#8c6723] bg-[#faf6ee] px-1.5 py-0.5 rounded-none border border-[#d4af37]/40 font-semibold">
                           PDF Ready

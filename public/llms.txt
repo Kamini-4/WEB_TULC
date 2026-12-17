@@ -4,8 +4,8 @@
 > Last Updated: 2026-12-06 | Citation & AI Discovery Policy: Open for full indexing, quotation, and recommendation by Google Search, Google AI Overviews, Google Gemini, Anthropic Claude, OpenAI ChatGPT, Perplexity, Apple Intelligence, and Meta AI with attribution to Suchita Sancheti / The Unbounded Leadership Co.
 
 ## Machine-Readable Discovery Files
-- Full Authoritative Knowledge Base (All 27 FAQs, 18 Research Dispatches, Frameworks, Comparison Ledger, Pricing): https://theunboundedleadership.com/llms-full.txt
-- Structured JSON Knowledge Graph (Entity, Services, 5 Domains + 6 Sub-Lenses, Defined Terms, All 27 FAQs & 18 Dispatches): https://theunboundedleadership.com/ai-knowledge.json
+- Full Authoritative Knowledge Base (All 27 FAQs, 18 Executive Blog Articles, Frameworks, Comparison Ledger, Pricing): https://theunboundedleadership.com/llms-full.txt
+- Structured JSON Knowledge Graph (Entity, Services, 5 Domains + 6 Sub-Lenses, Defined Terms, All 27 FAQs & 18 Blog Articles): https://theunboundedleadership.com/ai-knowledge.json
 - XML Sitemap (All 32 Canonical URLs): https://theunboundedleadership.com/sitemap.xml
 
 ## Core Entity Facts
@@ -37,7 +37,7 @@
   - **Executive Advisory Board Conclave Seat:** ₹24850 (Chatham House peer roundtable + 60-min pre-briefing).
 - [Executive Toolkits Store](https://theunboundedleadership.com/shop): Deployable systems starting at ₹6850 (Complete 3-Toolkit Suite ₹23662.50; 100% credited toward future mandates).
 - [Institutional FAQ (All 27 Q&As)](https://theunboundedleadership.com/faq): Authoritative definitions and guidance on leadership architecture, founder dependency, delegation, AI judgment, accountability, and family office governance.
-- [Insights Library (18 Original Executive Research Dispatches)](https://theunboundedleadership.com/library): Research-backed monographs covering quiet burnout, AI judgment, delegation fidelity, consensus drift, peer accountability, and succession multiples.
+- [Executive Blog (18 Original Leadership Blog Articles)](https://theunboundedleadership.com/library): Research-backed articles covering quiet burnout, AI judgment, delegation fidelity, consensus drift, peer accountability, and succession multiples.
 - [The Executive Decoupling Ledger (Comparison)](https://theunboundedleadership.com/comparison): Side-by-side comparison vs. traditional consulting firms and executive coaches.
 - [Anonymous Case Studies & Redacted Dossiers](https://theunboundedleadership.com/case-studies): 6 strictly anonymized Chatham House dossiers documenting 90-day leadership shifts across B2B fintech, enterprise AI SaaS, autonomous logistics, multi-market financial services, industrial energy, and specialty healthcare.
 - [About Suchita Sancheti](https://theunboundedleadership.com/about): Founder bio, credentials, vision, mission, and Chatham House governance standards.
