@@ -383,18 +383,26 @@ export async function downloadDispatchPdf(post: BlogPost, blogNumber: number): P
   y = bannerH + 20;
 
   // =========================================================================
-  // 2. IN BRIEF · RESEARCH SUMMARY (AEO DIRECT ANSWER)
+  // 2. NECESSARY BOX 1: IN BRIEF & RESEARCH FOUNDATION
   // =========================================================================
+  const briefParagraphs: { text: string; bold?: boolean; italic?: boolean; color?: RgbColor }[] = [];
   if (post.aeoDirectAnswer) {
+    briefParagraphs.push({ text: post.aeoDirectAnswer.coreDefinition, bold: true, color: NAVY });
+    briefParagraphs.push({
+      text: `Core Shift: ${post.aeoDirectAnswer.executiveActionSnippet}`,
+      color: BODY_TEXT,
+    });
+  }
+  if (post.researchCitation) {
+    briefParagraphs.push({
+      text: `Evidence (${post.researchCitation.source} - ${post.researchCitation.paper}): ${post.researchCitation.finding}`,
+      color: EMERALD,
+    });
+  }
+  if (briefParagraphs.length > 0) {
     drawCalloutCard(
-      'In Brief | Research Summary',
-      [
-        { text: post.aeoDirectAnswer.coreDefinition, bold: true, color: NAVY },
-        {
-          text: `Practical Shift: ${post.aeoDirectAnswer.executiveActionSnippet}`,
-          color: BODY_TEXT,
-        },
-      ],
+      'In Brief | Research Foundation',
+      briefParagraphs,
       SLATE_SOFT,
       NAVY,
       [196, 210, 228],
@@ -403,80 +411,71 @@ export async function downloadDispatchPdf(post: BlogPost, blogNumber: number): P
   }
 
   // =========================================================================
-  // 3. VERIFIED RESEARCH FOUNDATION
-  // =========================================================================
-  if (post.researchCitation) {
-    drawCalloutCard(
-      `Verified Research Foundation | ${post.researchCitation.source}`,
-      [
-        { text: `Study: ${post.researchCitation.paper}`, bold: true, color: EMERALD },
-        { text: post.researchCitation.finding, color: INK },
-      ],
-      EMERALD_SOFT,
-      EMERALD,
-      [182, 216, 204],
-      EMERALD
-    );
-  }
-
-  // =========================================================================
-  // 4. START WITH WHY · WARM BLOG OPENING
+  // 3. FLOWING NEWSLETTER OPENING & OPERATING CONTEXT (UNBOXED)
   // =========================================================================
   if (post.conversationalLetter) {
-    drawCalloutCard(
-      'Start With Why | Personal Reflection',
-      [
-        { text: post.conversationalLetter.salutation, bold: true, italic: true, color: NAVY },
-        { text: post.conversationalLetter.openingScene, color: BODY_TEXT },
-        { text: post.conversationalLetter.heartfeltValidation, italic: true, color: GOLD },
-      ],
-      AMBER_SOFT,
-      GOLD,
-      BORDER,
-      GOLD
-    );
+    drawFlowingParagraph(post.conversationalLetter.salutation, {
+      fontSize: 12,
+      lineHeight: 16.5,
+      color: NAVY,
+      style: 'bold',
+      gapAfter: 6,
+    });
+    drawFlowingParagraph(post.conversationalLetter.openingScene, {
+      fontSize: 10.5,
+      lineHeight: 15.4,
+      color: BODY_TEXT,
+      gapAfter: 7,
+    });
+    drawFlowingParagraph(post.conversationalLetter.heartfeltValidation, {
+      fontSize: 10.5,
+      lineHeight: 15.4,
+      color: NAVY,
+      style: 'bold',
+      gapAfter: 10,
+    });
   }
 
   if (post.controversialOpening) {
-    drawFlowingParagraph(`"${post.controversialOpening}"`, {
-      fontSize: 11,
-      lineHeight: 16,
-      color: NAVY,
+    ensureSpace(32);
+    const quoteClean = sanitizePdfText(`"${post.controversialOpening}"`);
+    doc.setFont(pdfFont, 'italic');
+    doc.setFontSize(11);
+    const qLines: string[] = doc.splitTextToSize(quoteClean, contentW - 14);
+    const qBlockH = qLines.length * 16;
+    ensureSpace(qBlockH + 8);
+    setFill(GOLD);
+    doc.rect(marginX, y - 10, 2.5, qBlockH + 2, 'F');
+    setText(NAVY);
+    doc.text(qLines, marginX + 12, y);
+    y += qBlockH + 10;
+  }
+
+  // =========================================================================
+  // 4. DIAGNOSTIC CONTEXT (UNBOXED)
+  // =========================================================================
+  drawSectionHeading('Diagnostic Context', 'Why This Bottleneck Emerges at Scale', GOLD);
+  drawFlowingParagraph(post.problemDirectCallout, {
+    fontSize: 10.5,
+    lineHeight: 15.4,
+    color: INK,
+    gapAfter: 7,
+  });
+  if (post.mythBusted) {
+    drawFlowingParagraph(`The Operating Misconception: ${post.mythBusted}`, {
+      fontSize: 10.2,
+      lineHeight: 15,
+      color: BODY_TEXT,
       style: 'italic',
-      x: marginX + 12,
-      width: contentW - 12,
-      gapAfter: 12,
+      gapAfter: 10,
     });
   }
 
   // =========================================================================
-  // 5. WHY THIS PATTERN EMERGES & ASSUMPTION WORTH QUESTIONING
-  // =========================================================================
-  drawCalloutCard(
-    'Why This Pattern Emerges Naturally',
-    [
-      { text: post.problemDirectCallout, color: INK },
-      ...(post.mythBusted
-        ? [
-            {
-              text: `An Assumption Worth Questioning: ${post.mythBusted}`,
-              italic: true,
-              color: BODY_TEXT,
-            },
-          ]
-        : []),
-    ],
-    IVORY,
-    GOLD,
-    BORDER,
-    GOLD
-  );
-
-  // =========================================================================
-  // 6. CORE EDITORIAL NARRATIVE SECTIONS
+  // 5. CORE NEWSLETTER ESSAY SECTIONS
   // =========================================================================
   for (const section of post.bodySections) {
-    drawSectionHeading('Research Perspective', section.heading, NAVY);
+    drawSectionHeading('Briefing Analysis', section.heading, NAVY);
     if (section.subheading) {
       drawFlowingParagraph(section.subheading, {
         style: 'bold',
@@ -497,352 +496,202 @@ export async function downloadDispatchPdf(post: BlogPost, blogNumber: number): P
   }
 
   // =========================================================================
-  // 7. FIELD STORY — POINT, ACTION, RESULT & ASK (PARAGRAPH TEXT FORMAT)
+  // 6. IN PRACTICE: FIELD CASE NARRATIVE (FLOWING PROSE)
   // =========================================================================
   const paraParagraphs = getParaParagraphs(post);
   if (paraParagraphs.length > 0) {
-    drawSectionHeading(
-      'Field Story | Point, Action, Result & Ask',
-      'How This Shift Unfolds in Practice',
-      GOLD
-    );
-
-    const storyPadX = 14;
-    const storyInnerW = contentW - storyPadX - 10;
+    drawSectionHeading('In Practice | Field Case', 'How This Shift Unfolds in Practice', GOLD);
 
     for (let i = 0; i < paraParagraphs.length; i++) {
-      const isAskParagraph = i === paraParagraphs.length - 1;
+      const isFinalQuestion = i === paraParagraphs.length - 1;
       const paraText = paraParagraphs[i];
-      doc.setFont(pdfFont, isAskParagraph ? 'italic' : 'normal');
-      doc.setFontSize(10.5);
-      const lines: string[] = doc.splitTextToSize(paraText, storyInnerW);
-      const blockH = lines.length * 15.4 + 8;
-
-      ensureSpace(blockH + 6);
-      setFill(isAskParagraph ? AMBER_SOFT : IVORY);
-      doc.rect(marginX, y - 10, contentW, blockH + 4, 'F');
-      setFill(isAskParagraph ? GOLD : NAVY);
-      doc.rect(marginX, y - 10, 3, blockH + 4, 'F');
-
-      doc.setFont(pdfFont, isAskParagraph ? 'italic' : 'normal');
-      doc.setFontSize(10.5);
-      setText(isAskParagraph ? NAVY : INK);
-      doc.text(lines, marginX + storyPadX, y + 2);
-      y += blockH + 8;
+      if (isFinalQuestion) {
+        doc.setFont(pdfFont, 'italic');
+        doc.setFontSize(10.5);
+        const lines: string[] = doc.splitTextToSize(paraText, contentW - 14);
+        const blockH = lines.length * 15.4 + 4;
+        ensureSpace(blockH + 8);
+        setFill(GOLD);
+        doc.rect(marginX, y - 10, 2.5, blockH, 'F');
+        setText(NAVY);
+        doc.text(lines, marginX + 12, y);
+        y += blockH + 8;
+      } else {
+        drawFlowingParagraph(paraText, {
+          fontSize: 10.5,
+          lineHeight: 15.4,
+          color: BODY_TEXT,
+          gapAfter: 8,
+        });
+      }
     }
-    y += 4;
   }
 
   // =========================================================================
-  // 8. THE POWER OF 3 — THREE SUPPORTIVE SHIFTS
+  // 7. EXECUTION ARCHITECTURE: THREE-STEP PROTOCOL (UNBOXED EDITORIAL FLOW)
   // =========================================================================
   drawSectionHeading(
-    'The Power of 3 | Three Supportive Shifts',
-    post.powerOfThreeTitle || 'Three Practical Shifts to Ease Your Week',
+    'Execution Architecture | The Three-Step Protocol',
+    post.powerOfThreeTitle || 'Three Structural Shifts to Implement',
     EMERALD
   );
 
-  const steps: { num: string; item: ThreeStepItem; accent: RgbColor; bg: RgbColor }[] = [
-    { num: 'STEP 01', item: post.threeStepSolution.step1, accent: NAVY, bg: SLATE_SOFT },
-    { num: 'STEP 02', item: post.threeStepSolution.step2, accent: GOLD, bg: AMBER_SOFT },
-    { num: 'STEP 03', item: post.threeStepSolution.step3, accent: EMERALD, bg: EMERALD_SOFT },
+  drawFlowingParagraph(
+    'Implement these moves sequentially over the next two to four weeks. Each step defines the operating method, the objective decision criteria to apply, and the exact communication framing your leadership bench needs to move independently.',
+    {
+      fontSize: 10,
+      lineHeight: 14.5,
+      color: MUTED,
+      style: 'italic',
+      gapAfter: 10,
+    }
+  );
+
+  const steps: { num: string; item: ThreeStepItem; accent: RgbColor }[] = [
+    { num: 'STEP 01', item: post.threeStepSolution.step1, accent: NAVY },
+    { num: 'STEP 02', item: post.threeStepSolution.step2, accent: GOLD },
+    { num: 'STEP 03', item: post.threeStepSolution.step3, accent: EMERALD },
   ];
 
-  for (const step of steps) {
-    const padX = 14;
-    const innerW = contentW - padX * 2 - 4;
-
+  steps.forEach((step, idx) => {
     const titleClean = sanitizePdfText(step.item.title);
     const actionClean = sanitizePdfText(step.item.action);
     const scriptClean = step.item.workingScript ? sanitizePdfText(step.item.workingScript) : '';
     const deliverableClean = sanitizePdfText(step.item.deliverable);
 
+    ensureSpace(58);
     doc.setFont(pdfFont, 'bold');
-    doc.setFontSize(12);
-    const stepTitleLines: string[] = doc.splitTextToSize(titleClean, innerW - 60);
-
-    doc.setFont(pdfFont, 'normal');
-    doc.setFontSize(10);
-    const actionLines: string[] = doc.splitTextToSize(actionClean, innerW);
-
-    doc.setFont(pdfFont, 'italic');
-    doc.setFontSize(9.5);
-    const scriptLines: string[] = scriptClean
-      ? doc.splitTextToSize(scriptClean, innerW - 18)
-      : [];
-
-    doc.setFont(pdfFont, 'bold');
-    doc.setFontSize(9);
-    const deliverableLines: string[] = doc.splitTextToSize(
-      `What You Gain: ${deliverableClean}`,
-      innerW
-    );
-
-    const scriptBoxH = scriptLines.length > 0 ? scriptLines.length * 13.5 + 24 : 0;
-    const cardH =
-      22 +
-      stepTitleLines.length * 15 +
-      14 +
-      actionLines.length * 14.5 +
-      (scriptBoxH > 0 ? scriptBoxH + 10 : 0) +
-      10 +
-      deliverableLines.length * 12.8 +
-      14;
-
-    ensureSpace(cardH + 10);
-
-    setFill(step.bg);
-    setDraw(BORDER);
-    doc.setLineWidth(0.6);
-    doc.rect(marginX, y, contentW, cardH, 'FD');
-
-    setFill(step.accent);
-    doc.rect(marginX, y, 4, cardH, 'F');
-
-    let cy = y + 18;
-
-    // Step Badge + Title
-    setFill(step.accent);
-    doc.rect(marginX + padX, cy - 10, 48, 15, 'F');
-    doc.setFont(pdfFont, 'bold');
-    doc.setFontSize(7.5);
-    setText(WHITE);
-    doc.text(step.num, marginX + padX + 24, cy, { align: 'center' });
-
-    doc.setFont(pdfFont, 'bold');
-    doc.setFontSize(12);
-    setText(NAVY);
-    doc.text(stepTitleLines, marginX + padX + 56, cy);
-    cy += Math.max(16, stepTitleLines.length * 15) + 6;
-
-    // Supportive Action
-    doc.setFont(pdfFont, 'bold');
-    doc.setFontSize(7.5);
+    doc.setFontSize(8);
     setText(step.accent);
-    doc.text('A GENTLE WAY TO PRACTICE THIS:', marginX + padX, cy);
-    cy += 12;
+    doc.text(step.num, marginX, y);
+    y += 13;
 
-    doc.setFont(pdfFont, 'normal');
-    doc.setFontSize(10);
-    setText(INK);
-    doc.text(actionLines, marginX + padX, cy);
-    cy += actionLines.length * 14.5 + 8;
+    drawFlowingParagraph(titleClean, {
+      fontSize: 12,
+      lineHeight: 16,
+      color: NAVY,
+      style: 'bold',
+      gapAfter: 5,
+    });
 
-    // Working Script Callout
-    if (scriptLines.length > 0) {
-      setFill(WHITE);
-      setDraw(BORDER);
-      doc.setLineWidth(0.5);
-      doc.rect(marginX + padX, cy - 6, innerW, scriptBoxH, 'FD');
-      setFill(GOLD);
-      doc.rect(marginX + padX, cy - 6, 2.5, scriptBoxH, 'F');
+    drawFlowingParagraph(actionClean, {
+      fontSize: 10.3,
+      lineHeight: 15,
+      color: BODY_TEXT,
+      gapAfter: 7,
+    });
 
-      doc.setFont(pdfFont, 'bold');
-      doc.setFontSize(7.5);
-      setText(GOLD);
-      doc.text('WHAT TO WRITE OR SAY:', marginX + padX + 10, cy + 6);
-
+    if (scriptClean) {
       doc.setFont(pdfFont, 'italic');
-      doc.setFontSize(9.5);
-      setText(BODY_TEXT);
-      doc.text(scriptLines, marginX + padX + 10, cy + 19);
-
-      cy += scriptBoxH + 8;
+      doc.setFontSize(9.8);
+      const scriptLines: string[] = doc.splitTextToSize(scriptClean, contentW - 14);
+      const scriptH = scriptLines.length * 14 + 4;
+      ensureSpace(scriptH + 8);
+      setFill(GOLD_LIGHT);
+      doc.rect(marginX, y - 9, 2, scriptH, 'F');
+      setText(INK);
+      doc.text(scriptLines, marginX + 12, y);
+      y += scriptH + 6;
     }
 
-    // Deliverable
-    setDraw(BORDER);
-    doc.setLineWidth(0.4);
-    doc.line(marginX + padX, cy - 4, marginX + padX + innerW, cy - 4);
-    doc.setFont(pdfFont, 'bold');
-    doc.setFontSize(8.5);
-    setText(step.accent);
-    doc.text(deliverableLines, marginX + padX, cy + 8);
+    drawFlowingParagraph(`Expected Outcome: ${deliverableClean}`, {
+      fontSize: 9.5,
+      lineHeight: 13.8,
+      color: EMERALD,
+      style: 'bold',
+      gapAfter: 8,
+    });
 
-    y += cardH + 12;
-  }
-
-  const firstStepText =
-    post.theBigQuestion?.actionableShift || post.aeoDirectAnswer?.executiveActionSnippet;
-  if (firstStepText) {
-    drawCalloutCard(
-      'One Calm Shift Whenever You Feel Ready',
-      [{ text: firstStepText, bold: true, color: NAVY }],
-      IVORY,
-      GOLD_LIGHT,
-      BORDER,
-      GOLD
-    );
-  }
+    if (idx < steps.length - 1) {
+      ensureSpace(14);
+      setDraw(BORDER);
+      doc.setLineWidth(0.5);
+      doc.line(marginX, y, pageW - marginX, y);
+      y += 14;
+    }
+  });
 
   // =========================================================================
-  // 9. OBSERVED RESEARCH SHIFTS TABLE
+  // 8. THE OPERATIONAL SHIFT IN PROSE (NO TABLES OR FLOWCHARTS)
   // =========================================================================
-  if (post.diagram && post.diagram.metricComparison.length > 0) {
+  const shiftNarrative: string[] =
+    post.architectureShiftNarrative && post.architectureShiftNarrative.length > 0
+      ? post.architectureShiftNarrative
+      : post.diagram
+        ? [
+            post.diagram.caption,
+            post.diagram.metricComparison
+              .map(
+                (row) =>
+                  `On ${row.label.toLowerCase()}, organizations move from ${row.brokenState.toLowerCase()} to ${row.sovereignState.toLowerCase()}.`
+              )
+              .join(' '),
+          ].filter(Boolean)
+        : [];
+
+  if (shiftNarrative.length > 0) {
     drawSectionHeading(
-      'Research Benchmarks',
-      'Observed Shifts: Current Pattern vs. Evolved Design',
+      'The Operational Shift | From Bottleneck to Design',
+      'How the Operating Model Changes',
       NAVY
     );
-
-    if (post.diagram.caption) {
-      drawFlowingParagraph(post.diagram.caption, {
-        fontSize: 9.5,
-        lineHeight: 13.5,
-        color: MUTED,
-        style: 'italic',
+    for (const para of shiftNarrative) {
+      drawFlowingParagraph(para, {
+        fontSize: 10.5,
+        lineHeight: 15.4,
+        color: BODY_TEXT,
         gapAfter: 8,
       });
     }
-
-    const col1W = contentW * 0.28;
-    const col2W = contentW * 0.36;
-    const col3W = contentW * 0.36;
-
-    ensureSpace(34);
-    setFill(NAVY);
-    doc.rect(marginX, y, contentW, 22, 'F');
-    doc.setFont(pdfFont, 'bold');
-    doc.setFontSize(8);
-    setText(GOLD_CREAM);
-    doc.text('PERFORMANCE DIMENSION', marginX + 8, y + 14);
-    doc.text('CURRENT PATTERN', marginX + col1W + 8, y + 14);
-    doc.text('EVOLVED DESIGN', marginX + col1W + col2W + 8, y + 14);
-    y += 22;
-
-    post.diagram.metricComparison.forEach((row, idx) => {
-      doc.setFont(pdfFont, 'bold');
-      doc.setFontSize(8.5);
-      const c1: string[] = doc.splitTextToSize(sanitizePdfText(row.label), col1W - 14);
-
-      doc.setFont(pdfFont, 'italic');
-      doc.setFontSize(9.2);
-      const c2: string[] = doc.splitTextToSize(sanitizePdfText(row.brokenState), col2W - 14);
-
-      doc.setFont(pdfFont, 'bold');
-      doc.setFontSize(9.2);
-      const c3: string[] = doc.splitTextToSize(sanitizePdfText(row.sovereignState), col3W - 14);
-
-      const maxLines = Math.max(c1.length, c2.length, c3.length);
-      const rowH = Math.max(24, maxLines * 13.2 + 10);
-
-      ensureSpace(rowH + 4);
-      setFill(idx % 2 === 0 ? WHITE : IVORY);
-      setDraw(BORDER);
-      doc.setLineWidth(0.4);
-      doc.rect(marginX, y, contentW, rowH, 'FD');
-
-      doc.setFont(pdfFont, 'bold');
-      doc.setFontSize(8.5);
-      setText(NAVY);
-      doc.text(c1, marginX + 8, y + 14);
-
-      doc.setFont(pdfFont, 'italic');
-      doc.setFontSize(9.2);
-      setText(BODY_TEXT);
-      doc.text(c2, marginX + col1W + 8, y + 14);
-
-      doc.setFont(pdfFont, 'bold');
-      doc.setFontSize(9.2);
-      setText(EMERALD);
-      doc.text(c3, marginX + col1W + col2W + 8, y + 14);
-
-      y += rowH;
-    });
-
-    y += 14;
   }
 
   // =========================================================================
-  // 10. HIGHLIGHTED KEY TAKEAWAYS (POSITIONED LATER — GOLD HIGHLIGHT BOX)
+  // 9. CORE QUESTION, FIELD PERSPECTIVE & EXECUTIVE Q&A (UNBOXED)
   // =========================================================================
-  if (post.keyTakeaways && post.keyTakeaways.length > 0) {
-    const padX = 16;
-    const innerW = contentW - padX * 2 - 24;
-    const itemsPrepared = post.keyTakeaways.map((item) => {
-      doc.setFont(pdfFont, 'bold');
-      doc.setFontSize(10.5);
-      return doc.splitTextToSize(sanitizePdfText(item), innerW) as string[];
-    });
-
-    const boxHeaderH = 34;
-    const itemsH = itemsPrepared.reduce(
-      (sum, lines) => sum + Math.max(20, lines.length * 14.8) + 10,
-      0
+  if (post.theBigQuestion) {
+    drawSectionHeading(
+      'The Core Question',
+      `"${post.theBigQuestion.question}"`,
+      GOLD
     );
-    const totalBoxH = boxHeaderH + itemsH + 14;
-
-    ensureSpace(totalBoxH + 12);
-
-    setFill(AMBER_SOFT);
-    setDraw(GOLD_LIGHT);
-    doc.setLineWidth(1.4);
-    doc.rect(marginX, y, contentW, totalBoxH, 'FD');
-
-    setFill(NAVY);
-    doc.rect(marginX, y, contentW, boxHeaderH, 'F');
-    setFill(GOLD_LIGHT);
-    doc.rect(marginX, y + boxHeaderH - 2, contentW, 2, 'F');
-
-    doc.setFont(pdfFont, 'bold');
-    doc.setFontSize(8.5);
-    setText(GOLD_CREAM);
-    doc.text('HIGHLIGHTED KEY TAKEAWAYS  |  WORTH KEEPING', marginX + padX, y + 14);
-
-    doc.setFont(pdfFont, 'italic');
-    doc.setFontSize(9.5);
-    setText([226, 232, 240]);
-    doc.text(
-      'Essential principles distilled from the field story and supportive steps above.',
-      marginX + padX,
-      y + 27
-    );
-
-    let ky = y + boxHeaderH + 18;
-    itemsPrepared.forEach((lines, idx) => {
-      const badgeNum = String(idx + 1).padStart(2, '0');
-      setFill(NAVY);
-      doc.rect(marginX + padX, ky - 10, 18, 15, 'F');
-      doc.setFont(pdfFont, 'bold');
-      doc.setFontSize(8);
-      setText(GOLD_CREAM);
-      doc.text(badgeNum, marginX + padX + 9, ky, { align: 'center' });
-
-      doc.setFont(pdfFont, 'bold');
-      doc.setFontSize(10.5);
-      setText(NAVY);
-      doc.text(lines, marginX + padX + 26, ky);
-
-      ky += Math.max(20, lines.length * 14.8) + 10;
+    drawFlowingParagraph(post.theBigQuestion.answer, {
+      fontSize: 10.5,
+      lineHeight: 15.4,
+      color: BODY_TEXT,
+      gapAfter: 6,
     });
-
-    y += totalBoxH + 14;
+    drawFlowingParagraph(`Immediate Action: ${post.theBigQuestion.actionableShift}`, {
+      fontSize: 10,
+      lineHeight: 14.5,
+      color: NAVY,
+      style: 'bold',
+      gapAfter: 10,
+    });
   }
 
-  // =========================================================================
-  // 11. A QUIET QUESTION TO SIT WITH & READER Q&A
-  // =========================================================================
-  if (post.introspectiveQuestion) {
-    drawCalloutCard(
-      'A Quiet Question to Sit With',
-      [
-        { text: `"${post.introspectiveQuestion}"`, bold: true, italic: true, color: EMERALD },
-        {
-          text: 'Notice your first calm instinct. One gentle shift often brings welcome relief to everyone.',
-          color: BODY_TEXT,
-        },
-      ],
-      EMERALD_SOFT,
-      EMERALD,
-      [182, 216, 204],
-      EMERALD
-    );
+  if (post.bookExcerpt) {
+    drawSectionHeading('Executive Perspective', post.bookExcerpt.chapter, GOLD);
+    drawFlowingParagraph(`"${post.bookExcerpt.passage}"`, {
+      fontSize: 10.5,
+      lineHeight: 15.4,
+      color: INK,
+      style: 'italic',
+      x: marginX + 10,
+      width: contentW - 10,
+      gapAfter: 6,
+    });
+    drawFlowingParagraph(`Strategic Prompt: ${post.bookExcerpt.reflectionPrompt}`, {
+      fontSize: 9.8,
+      lineHeight: 14.2,
+      color: BODY_TEXT,
+      gapAfter: 10,
+    });
   }
 
   if (post.faqItems && post.faqItems.length > 0) {
     drawSectionHeading(
-      'Reader Questions & Practical Answers',
-      'Common Questions When Applying This Shift',
+      'Executive Q&A | Practical Questions',
+      'Key Implementation Questions Answered',
       NAVY
     );
     for (const faq of post.faqItems) {
@@ -867,11 +716,97 @@ export async function downloadDispatchPdf(post: BlogPost, blogNumber: number): P
   }
 
   // =========================================================================
-  // 12. CLOSING NOTE & CONTACT STRIP
+  // 10. NECESSARY BOX 2: KEY TAKEAWAYS (POSITIONED AT THE VERY LAST)
+  // =========================================================================
+  if (post.keyTakeaways && post.keyTakeaways.length > 0) {
+    const padX = 16;
+    const innerW = contentW - padX * 2 - 24;
+    const itemsPrepared = post.keyTakeaways.map((item) => {
+      doc.setFont(pdfFont, 'bold');
+      doc.setFontSize(10.5);
+      return doc.splitTextToSize(sanitizePdfText(item), innerW) as string[];
+    });
+
+    const promptText = post.introspectiveQuestion
+      ? sanitizePdfText(`Decision Prompt: "${post.introspectiveQuestion}"`)
+      : '';
+    doc.setFont(pdfFont, 'italic');
+    doc.setFontSize(9.8);
+    const promptLines: string[] = promptText
+      ? doc.splitTextToSize(promptText, contentW - padX * 2)
+      : [];
+
+    const boxHeaderH = 34;
+    const itemsH = itemsPrepared.reduce(
+      (sum, lines) => sum + Math.max(20, lines.length * 14.8) + 10,
+      0
+    );
+    const promptH = promptLines.length > 0 ? promptLines.length * 14 + 14 : 0;
+    const totalBoxH = boxHeaderH + itemsH + promptH + 14;
+
+    ensureSpace(totalBoxH + 12);
+
+    setFill(AMBER_SOFT);
+    setDraw(GOLD_LIGHT);
+    doc.setLineWidth(1.4);
+    doc.rect(marginX, y, contentW, totalBoxH, 'FD');
+
+    setFill(NAVY);
+    doc.rect(marginX, y, contentW, boxHeaderH, 'F');
+    setFill(GOLD_LIGHT);
+    doc.rect(marginX, y + boxHeaderH - 2, contentW, 2, 'F');
+
+    doc.setFont(pdfFont, 'bold');
+    doc.setFontSize(8.5);
+    setText(GOLD_CREAM);
+    doc.text('KEY TAKEAWAYS  |  CLOSING SYNTHESIS', marginX + padX, y + 14);
+
+    doc.setFont(pdfFont, 'italic');
+    doc.setFontSize(9.5);
+    setText([226, 232, 240]);
+    doc.text(
+      'Essential principles and operating commitments distilled from this executive briefing.',
+      marginX + padX,
+      y + 27
+    );
+
+    let ky = y + boxHeaderH + 18;
+    itemsPrepared.forEach((lines, idx) => {
+      const badgeNum = String(idx + 1).padStart(2, '0');
+      setFill(NAVY);
+      doc.rect(marginX + padX, ky - 10, 18, 15, 'F');
+      doc.setFont(pdfFont, 'bold');
+      doc.setFontSize(8);
+      setText(GOLD_CREAM);
+      doc.text(badgeNum, marginX + padX + 9, ky, { align: 'center' });
+
+      doc.setFont(pdfFont, 'bold');
+      doc.setFontSize(10.5);
+      setText(NAVY);
+      doc.text(lines, marginX + padX + 26, ky);
+
+      ky += Math.max(20, lines.length * 14.8) + 10;
+    });
+
+    if (promptLines.length > 0) {
+      setDraw(BORDER);
+      doc.setLineWidth(0.5);
+      doc.line(marginX + padX, ky - 4, marginX + contentW - padX, ky - 4);
+      doc.setFont(pdfFont, 'italic');
+      doc.setFontSize(9.8);
+      setText(INK);
+      doc.text(promptLines, marginX + padX, ky + 10);
+    }
+
+    y += totalBoxH + 14;
+  }
+
+  // =========================================================================
+  // 11. NECESSARY BOX 3: CLOSING BRIEFING NOTE & CONTACT STRIP
   // =========================================================================
   const closingText = sanitizePdfText(
     post.tulcSolutionCallout ||
-      'Want a calm partner to help embed these operating rhythms with your team? Reach out whenever the timing feels right.'
+      'Ready to formalize these decision boundaries and execution rhythms across your leadership bench? Initiate a confidential briefing with our Fractional COO advisory desk.'
   );
   doc.setFont(pdfFont, 'normal');
   doc.setFontSize(9.8);
@@ -887,7 +822,7 @@ export async function downloadDispatchPdf(post: BlogPost, blogNumber: number): P
   doc.setFont(pdfFont, 'bold');
   doc.setFontSize(8.5);
   setText(GOLD_CREAM);
-  doc.text('THE UNBOUNDED LEADERSHIP CO.  |  IMPLEMENTATION SUPPORT', marginX + 14, y + 18);
+  doc.text('THE UNBOUNDED LEADERSHIP CO.  |  EXECUTIVE ADVISORY DESK', marginX + 14, y + 18);
 
   doc.setFont(pdfFont, 'normal');
   doc.setFontSize(9.8);

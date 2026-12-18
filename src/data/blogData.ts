@@ -75,6 +75,7 @@ export interface BlogPost {
   threeStepSolution: ThreeStepSolution;
   paraStory: ParaStory;
   paraParagraphs?: string[];
+  architectureShiftNarrative?: string[];
   diagram: ArchitectureDiagram;
   bodySections: {
     heading: string;
@@ -123,6 +124,7 @@ export const BLOG_POSTS: BlogPost[] = RAW_BLOG_POSTS.map((post) => {
     ...(guide
       ? {
           paraParagraphs: guide.paraParagraphs,
+          architectureShiftNarrative: guide.architectureShiftNarrative,
           threeStepSolution: guide.threeStepSolution,
         }
       : {}),

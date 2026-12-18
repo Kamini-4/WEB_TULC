@@ -107,47 +107,53 @@ if (Array.isArray(livePosts) && livePosts.length > 0) {
       lines.push(`- Practical Shift: ${post.aeoDirectAnswer.executiveActionSnippet}`);
     }
     if (Array.isArray(post.paraParagraphs) && post.paraParagraphs.length > 0) {
-      lines.push('- Field Narrative (Point, Action, Result & Ask):');
+      lines.push('- In Practice · Field Case:');
       for (const para of post.paraParagraphs) {
         lines.push(`  ${para}`);
       }
     } else if (post.paraStory) {
-      lines.push('- Field Narrative (Point, Action, Result & Ask):');
+      lines.push('- In Practice · Field Case:');
       lines.push(`  ${post.paraStory.point} ${post.paraStory.action}`);
       lines.push(`  ${post.paraStory.result}`);
       lines.push(`  ${post.paraStory.ask}`);
     }
     if (post.threeStepSolution) {
-      lines.push(`- ${post.powerOfThreeTitle || 'The Power of 3 · Detailed How-To Guide'}:`);
+      lines.push(`- ${post.powerOfThreeTitle || 'Execution Architecture · Three-Step Protocol'}:`);
       const stepList = [
         post.threeStepSolution.step1,
         post.threeStepSolution.step2,
         post.threeStepSolution.step3,
       ];
       stepList.forEach((step, sIdx) => {
-        const scriptPart = step.workingScript ? ` | Working Script: ${step.workingScript}` : '';
+        const scriptPart = step.workingScript ? ` | Communication Framing: ${step.workingScript}` : '';
         lines.push(
-          `  ${sIdx + 1}. ${step.title}: ${step.action}${scriptPart} (What You Gain: ${step.deliverable})`
+          `  ${sIdx + 1}. ${step.title}: ${step.action}${scriptPart} (Expected Outcome: ${step.deliverable})`
         );
       });
     }
-    if (Array.isArray(post.keyTakeaways) && post.keyTakeaways.length > 0) {
-      lines.push(`- Highlighted Key Takeaways: ${post.keyTakeaways.join(' | ')}`);
-    }
-    if (post.introspectiveQuestion) {
-      lines.push(`- Quiet Reflection Question: "${post.introspectiveQuestion}"`);
+    if (Array.isArray(post.architectureShiftNarrative) && post.architectureShiftNarrative.length > 0) {
+      lines.push('- How the Operating Model Changes:');
+      for (const shiftPara of post.architectureShiftNarrative) {
+        lines.push(`  ${shiftPara}`);
+      }
     }
     if (Array.isArray(post.faqItems) && post.faqItems.length > 0) {
-      lines.push('- Reader FAQs:');
+      lines.push('- Executive Q&A:');
       for (const faq of post.faqItems) {
         lines.push(`  - Q: ${faq.question}`);
         lines.push(`    A: ${faq.answer}`);
       }
     }
+    if (Array.isArray(post.keyTakeaways) && post.keyTakeaways.length > 0) {
+      lines.push(`- Key Takeaways: ${post.keyTakeaways.join(' | ')}`);
+    }
+    if (post.introspectiveQuestion) {
+      lines.push(`- Decision Prompt: "${post.introspectiveQuestion}"`);
+    }
     return lines.join('\n');
   });
 
-  const section8Text = `\n---\n\n${section8Header}\n\nEvery leadership dispatch below is published as full, crawlable plain-text HTML at its canonical URL and downloadable as a branded executive PDF, backed by published research (HBR, McKinsey, Bain, Stanford, MIT Sloan, Gallup, UC Irvine, Microsoft, Deloitte), paragraph-format Point-Action-Result-Ask narratives, elaborated 3-step How-To playbooks with working scripts, highlighted key takeaways, visual shift benchmarks, and reader Q&A.\n\n${digestBlocks.join('\n\n')}\n`;
+  const section8Text = `\n---\n\n${section8Header}\n\nEvery leadership briefing below is published as full, crawlable plain-text HTML at its canonical URL and downloadable as a branded Playfair Display executive PDF, backed by published research (HBR, McKinsey, Bain, Stanford, MIT Sloan, Gallup, UC Irvine, Microsoft, Deloitte), editorial field-case narratives, elaborated three-step protocols with objective decision criteria, prose operational shift analysis, executive Q&A, and closing key takeaways.\n\n${digestBlocks.join('\n\n')}\n`;
 
   const publicLlmsFullPath = path.resolve('public/llms-full.txt');
   if (fs.existsSync(publicLlmsFullPath)) {
@@ -178,7 +184,7 @@ if (Array.isArray(livePosts) && livePosts.length > 0) {
       pdfExportable: true,
       researchCitation: post.researchCitation || null,
       powerOfThreeTitle: post.powerOfThreeTitle || '',
-      paraParagraphs:
+      fieldCaseParagraphs:
         Array.isArray(post.paraParagraphs) && post.paraParagraphs.length > 0
           ? post.paraParagraphs
           : post.paraStory
@@ -188,7 +194,9 @@ if (Array.isArray(livePosts) && livePosts.length > 0) {
                 post.paraStory.ask,
               ]
             : [],
-      paraStory: post.paraStory || null,
+      architectureShiftNarrative: Array.isArray(post.architectureShiftNarrative)
+        ? post.architectureShiftNarrative
+        : [],
       coreDefinition: post.aeoDirectAnswer?.coreDefinition || post.executiveSummary || post.subtitle,
       executiveActionSnippet: post.aeoDirectAnswer?.executiveActionSnippet || '',
       howToSolveSteps: post.threeStepSolution

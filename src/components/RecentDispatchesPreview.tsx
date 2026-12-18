@@ -26,10 +26,10 @@ export const RecentDispatchesPreview: React.FC<RecentDispatchesPreviewProps> = (
               <span className="text-[#17181c] font-bold">Executive Blog</span>
             </div>
             <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#17181c] leading-tight">
-              Executive Blog &amp; Leadership Reflections
+              Executive Blog &amp; Leadership Briefings
             </h2>
             <p className="mt-1.5 text-xs sm:text-sm text-[#555861] leading-relaxed">
-              Warm, research-backed blog articles on easing founder load, clarifying decisions, and building calm enterprises.
+              Eighteen research-backed executive briefings on decision architecture, delegation precision, and durable institutional scale.
             </p>
           </div>
 

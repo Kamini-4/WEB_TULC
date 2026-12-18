@@ -836,9 +836,9 @@ export function getCanonicalRoutes() {
       bodyHtml: wrapPageBody(`
         <article>
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">18 Research-Backed Blog Articles by Suchita Sancheti</p>
-          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Executive Blog &amp; Leadership Reflections</h1>
+          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Executive Blog &amp; Field Briefings</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            Warm, research-backed blog articles, PARA stories, and gentle 3-step frameworks for Series A/B fintech, enterprise tech, and semiconductor founders scaling $10M–$100M+ companies.
+            Eighteen research-backed executive briefings written with boardroom candor and operational rigor—featuring empirical diagnostics, real field cases, and elaborated three-step protocols for Series A/B and scaling leadership teams.
           </p>
           <ol style="padding-left: 1.5rem;">
             ${libraryLinksHtml}
@@ -853,7 +853,7 @@ export function getCanonicalRoutes() {
             name: 'Executive Blog — 18 Leadership Articles',
             url: `${SITE_URL}/library`,
             description:
-              '18 executive blog articles by Suchita Sancheti on leadership architecture, delegation governance, and calm founder autonomy.',
+              '18 executive blog briefings by Suchita Sancheti on leadership architecture, delegation governance, and organizational autonomy.',
             hasPart: posts.map((p) => ({
               '@type': 'Article',
               headline: p.title,
@@ -1046,8 +1046,8 @@ export function getCanonicalRoutes() {
     },
   ];
 
-  // Dynamically generate full pre-rendered SEO/GEO/AEO route specs for all 18 live dispatches
-  // including EVERY section, case analysis, 3-step blueprint, ASCII flow diagram, metric table, Big Question & Book Excerpt
+  // Dynamically generate full pre-rendered SEO/GEO/AEO route specs for all 18 live blogs
+  // matching the clean newsletter flow, minimal boxes, prose shift narrative, and Key Takeaways at the end.
   const articlePages = posts.map((post) => {
     const canonicalPath = `/library/${post.slug}`;
     const articleImage = post.imageUrl
@@ -1056,52 +1056,48 @@ export function getCanonicalRoutes() {
         : `${SITE_URL}${post.imageUrl}`
       : DEFAULT_IMAGE;
 
+    // 1. NECESSARY BOX: Top In Brief & Research Foundation
+    const directAnswerHtml =
+      post.aeoDirectAnswer || post.researchCitation
+        ? `
+          <div class="article-direct-answer" style="background: #f4f6f9; border: 1px solid #cbd5e1; border-left: 4px solid #0f1c2e; padding: 1.25rem; margin: 1.25rem 0;">
+            <p style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #0f1c2e; font-weight: bold; margin: 0 0 0.5rem 0;">In Brief &middot; Research Foundation${post.researchCitation ? ` (${escapeHtml(post.researchCitation.source)})` : ''}</p>
+            ${post.aeoDirectAnswer ? `<p style="font-weight: bold; margin: 0 0 0.5rem 0; color: #0f1c2e;">${escapeHtml(post.aeoDirectAnswer.coreDefinition)}</p>
+            <p style="margin: 0 0 0.5rem 0; font-size: 0.95rem; color: #334155;"><strong>Core Shift:</strong> ${escapeHtml(post.aeoDirectAnswer.executiveActionSnippet)}</p>` : ''}
+            ${post.researchCitation ? `<p style="margin: 0.5rem 0 0 0; padding-top: 0.5rem; border-top: 1px solid #d8e0ea; font-size: 0.9rem; color: #234135;"><strong>Evidence (${escapeHtml(post.researchCitation.paper)}):</strong> ${escapeHtml(post.researchCitation.finding)}</p>` : ''}
+          </div>`
+        : '';
+
     const conversationalLetterHtml = post.conversationalLetter
       ? `
-          <section style="margin: 1.5rem 0; padding: 1.25rem; background: #0c0d14; color: #f4ecd8; border-left: 4px solid #d4af37;">
-            <h2 style="font-size: 1.15rem; color: #ebd071; margin: 0 0 0.5rem 0;">Start With Why · ${escapeHtml(post.conversationalLetter.salutation)}</h2>
-            <p style="margin: 0 0 0.5rem 0;">${escapeHtml(post.conversationalLetter.openingScene)}</p>
-            <p style="margin: 0; font-style: italic; color: #f3e5ab;">${escapeHtml(post.conversationalLetter.heartfeltValidation)}</p>
+          <section style="margin: 1.5rem 0;">
+            <h2 style="font-size: 1.25rem; color: #0f1c2e; margin: 0 0 0.65rem 0;">${escapeHtml(post.conversationalLetter.salutation)}</h2>
+            <p style="margin: 0 0 0.75rem 0; line-height: 1.75;">${escapeHtml(post.conversationalLetter.openingScene)}</p>
+            <p style="margin: 0; font-weight: 600; color: #0f1c2e; line-height: 1.75;">${escapeHtml(post.conversationalLetter.heartfeltValidation)}</p>
           </section>`
       : '';
-
-    const researchCitationHtml = post.researchCitation
-      ? `
-          <section style="margin: 1.5rem 0; padding: 1.15rem; background: #edf6f2; color: #0e221d; border-left: 4px solid #0e5a46;">
-            <h2 style="font-size: 1.1rem; color: #0e5a46; margin: 0 0 0.35rem 0;">Verified Research Foundation · ${escapeHtml(post.researchCitation.source)}</h2>
-            <p style="margin: 0 0 0.35rem 0; font-size: 0.9rem;"><strong>Study:</strong> ${escapeHtml(post.researchCitation.paper)}</p>
-            <p style="margin: 0; font-weight: bold;">${escapeHtml(post.researchCitation.finding)}</p>
-          </section>`
-      : '';
-
-    const sectionsHtml = (post.bodySections || [])
-      .map(
-        (sec) => `
-          <section style="margin-top: 1.5rem;">
-            <h2 style="font-size: 1.45rem; font-weight: bold; margin-bottom: 0.5rem;">${escapeHtml(sec.heading)}</h2>
-            ${sec.subheading ? `<h3 style="font-size: 1rem; color: #9d7b38; margin-bottom: 0.5rem;">${escapeHtml(sec.subheading)}</h3>` : ''}
-            ${(sec.content || []).map((p) => `<p style="margin-bottom: 0.85rem;">${escapeHtml(stripInlineMarkdown(p))}</p>`).join('')}
-          </section>`
-      )
-      .join('');
 
     const problemMythHtml =
       post.problemDirectCallout || post.mythBusted
         ? `
-          <section style="margin-top: 1.5rem; padding: 1.25rem; background: #faf6ee; border-left: 4px solid #8c6723;">
-            ${
-              post.problemDirectCallout
-                ? `<h2 style="font-size: 1.2rem; margin-top: 0; color: #684d17;">Why This Pattern Emerges Naturally</h2>
-            <p>${escapeHtml(post.problemDirectCallout)}</p>`
-                : ''
-            }
-            ${
-              post.mythBusted
-                ? `<p style="margin-bottom: 0;"><strong>An Assumption Worth Questioning:</strong> ${escapeHtml(post.mythBusted)}</p>`
-                : ''
-            }
+          <section style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #e5dfd2;">
+            <p style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8c6723; font-weight: bold; margin: 0 0 0.35rem 0;">Diagnostic Context</p>
+            <h2 style="font-size: 1.3rem; margin: 0 0 0.6rem 0; color: #0f1c2e;">Why This Bottleneck Emerges at Scale</h2>
+            ${post.problemDirectCallout ? `<p style="line-height: 1.75; margin: 0 0 0.75rem 0;">${escapeHtml(post.problemDirectCallout)}</p>` : ''}
+            ${post.mythBusted ? `<p style="margin: 0; color: #4e5159; line-height: 1.75;"><strong>The Operating Misconception:</strong> ${escapeHtml(post.mythBusted)}</p>` : ''}
           </section>`
         : '';
+
+    const sectionsHtml = (post.bodySections || [])
+      .map(
+        (sec) => `
+          <section style="margin-top: 1.5rem; padding-top: 1.25rem; border-top: 1px solid #e5dfd2;">
+            <h2 style="font-size: 1.45rem; font-weight: bold; margin: 0 0 0.5rem 0;">${escapeHtml(sec.heading)}</h2>
+            ${sec.subheading ? `<h3 style="font-size: 0.9rem; text-transform: uppercase; letter-spacing: 0.06em; color: #9d7b38; margin: 0 0 0.65rem 0;">${escapeHtml(sec.subheading)}</h3>` : ''}
+            ${(sec.content || []).map((p) => `<p style="margin: 0 0 0.85rem 0; line-height: 1.75;">${escapeHtml(stripInlineMarkdown(p))}</p>`).join('')}
+          </section>`
+      )
+      .join('');
 
     const resolvedParaParagraphs =
       Array.isArray(post.paraParagraphs) && post.paraParagraphs.length > 0
@@ -1116,37 +1112,39 @@ export function getCanonicalRoutes() {
 
     const paraStoryHtml = resolvedParaParagraphs.length
       ? `
-          <section style="margin-top: 1.75rem; padding: 1.35rem; background: #faf8f4; color: #17181c; border: 1px solid #d8cebe; border-left: 4px solid #0f1c2e;">
-            <h2 style="font-size: 1.3rem; color: #0f1c2e; margin-top: 0;">Field Narrative · How This Shift Unfolds in Practice</h2>
+          <section style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #e5dfd2;">
+            <p style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8c6723; font-weight: bold; margin: 0 0 0.35rem 0;">In Practice &middot; Field Case</p>
+            <h2 style="font-size: 1.35rem; color: #0f1c2e; margin: 0 0 0.85rem 0;">How This Shift Unfolds in Practice</h2>
             ${resolvedParaParagraphs
               .map((para, idx) => {
                 const isAsk = idx === resolvedParaParagraphs.length - 1;
                 return isAsk
-                  ? `<p style="margin: 0.9rem 0 0 0; padding: 0.85rem 1rem; background: #f5efe0; border-left: 4px solid #9d7b38; font-style: italic; color: #0f1c2e;">${escapeHtml(para)}</p>`
-                  : `<p style="margin: 0 0 0.85rem 0; line-height: 1.7;">${escapeHtml(para)}</p>`;
+                  ? `<p style="margin: 1rem 0 0 0; padding-left: 1rem; border-left: 2px solid #9d7b38; font-style: italic; color: #0f1c2e; line-height: 1.75;">${escapeHtml(para)}</p>`
+                  : `<p style="margin: 0 0 0.85rem 0; line-height: 1.75;">${escapeHtml(para)}</p>`;
               })
               .join('')}
           </section>`
       : '';
 
     const renderStepItemHtml = (stepNum, step) => `
-              <li style="margin-bottom: 1.15rem; list-style: none; padding: 1rem; background: #ffffff; border: 1px solid #d8cebe; border-left: 4px solid #0e5a46;">
-                <p style="margin: 0 0 0.45rem 0; font-weight: bold; color: #0f1c2e;">Step 0${stepNum}: ${escapeHtml(step.title)}</p>
-                <p style="margin: 0 0 0.55rem 0; line-height: 1.65;">${escapeHtml(step.action)}</p>
+              <li style="padding: 1rem 0; list-style: none; border-bottom: 1px solid #e8e1d3;">
+                <p style="margin: 0 0 0.45rem 0; font-weight: bold; color: #0f1c2e;">Step 0${stepNum} &middot; ${escapeHtml(step.title)}</p>
+                <p style="margin: 0 0 0.65rem 0; line-height: 1.75;">${escapeHtml(step.action)}</p>
                 ${
                   step.workingScript
-                    ? `<p style="margin: 0 0 0.55rem 0; padding: 0.65rem 0.85rem; background: #faf6ee; border-left: 3px solid #9d7b38; font-style: italic;"><strong>What to Write or Say:</strong> ${escapeHtml(step.workingScript)}</p>`
+                    ? `<blockquote style="margin: 0 0 0.65rem 0; padding-left: 0.9rem; border-left: 2px solid #d4af37; font-style: italic; color: #17181c; line-height: 1.7;">${escapeHtml(step.workingScript)}</blockquote>`
                     : ''
                 }
-                <p style="margin: 0; font-size: 0.92rem; color: #0e5a46;"><strong>What You Gain:</strong> ${escapeHtml(step.deliverable)}</p>
+                <p style="margin: 0; font-size: 0.92rem; color: #0e5a46;"><strong>Expected Outcome:</strong> ${escapeHtml(step.deliverable)}</p>
               </li>`;
 
     const threeStepHtml = post.threeStepSolution
       ? `
-          <section class="article-how-to" style="margin-top: 1.75rem; padding: 1.35rem; background: #fcfbf8; color: #17181c; border-top: 4px solid #0e221d; border: 1px solid #d8cebe;">
-            <h2 style="font-size: 1.35rem; color: #0f1c2e; margin-top: 0;">${escapeHtml(post.powerOfThreeTitle || 'The Power of 3 · Three Supportive Shifts')}</h2>
-            <p style="margin-bottom: 1rem;">Move at a pace that fits your week—each step below offers gentle phrasing and a simple rhythm you can adapt naturally with your team.</p>
-            <ol style="padding-left: 0; margin-bottom: 0;">
+          <section class="article-how-to" style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #e5dfd2;">
+            <p style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #0e5a46; font-weight: bold; margin: 0 0 0.35rem 0;">Execution Architecture &middot; The Three-Step Protocol</p>
+            <h2 style="font-size: 1.4rem; color: #0f1c2e; margin: 0 0 0.75rem 0;">${escapeHtml(post.powerOfThreeTitle || 'Three Structural Shifts to Implement')}</h2>
+            <p style="margin: 0 0 0.75rem 0; color: #475569; line-height: 1.75;">Implement these moves sequentially over the next two to four weeks. Each step defines the operating method, the objective decision criteria to apply, and the exact communication framing your leadership bench needs to move independently.</p>
+            <ol style="padding-left: 0; margin: 0;">
               ${renderStepItemHtml(1, post.threeStepSolution.step1)}
               ${renderStepItemHtml(2, post.threeStepSolution.step2)}
               ${renderStepItemHtml(3, post.threeStepSolution.step3)}
@@ -1154,75 +1152,55 @@ export function getCanonicalRoutes() {
           </section>`
       : '';
 
-    const diagramHtml = post.diagram
+    const shiftParagraphs =
+      Array.isArray(post.architectureShiftNarrative) && post.architectureShiftNarrative.length > 0
+        ? post.architectureShiftNarrative
+        : post.diagram
+          ? [
+              post.diagram.caption,
+              Array.isArray(post.diagram.metricComparison)
+                ? post.diagram.metricComparison
+                    .map(
+                      (row) =>
+                        `On ${row.label.toLowerCase()}, organizations shift from ${row.brokenState.toLowerCase()} to ${row.sovereignState.toLowerCase()}.`
+                    )
+                    .join(' ')
+                : '',
+            ].filter(Boolean)
+          : [];
+
+    const operationalShiftHtml = shiftParagraphs.length
       ? `
-          <figure style="margin: 1.75rem 0; padding: 1.25rem; background: #0b1322; color: #f8f6f0; border: 1px solid #2b3f5e;">
-            <h2 style="font-size: 1.3rem; color: #ebd071; margin-top: 0;">Visual Shift Blueprint &amp; Research Benchmarks</h2>
-            <figcaption style="font-style: italic; color: #cbd5e1; margin-bottom: 0.75rem;">${escapeHtml(post.diagram.caption)}</figcaption>
-            <pre aria-label="Operating Shift Diagram" style="overflow-x: auto; padding: 1rem; background: #070b14; color: #ebd071; font-size: 0.85rem; line-height: 1.5;">${escapeHtml((post.diagram.asciiFlow || '').trim())}</pre>
-            ${
-              Array.isArray(post.diagram.metricComparison) && post.diagram.metricComparison.length > 0
-                ? `
-            <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left; color: #f8f6f0;">
-              <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem; color: #cbd5e1;">Observed Research Shifts for ${escapeHtml(post.title)}</caption>
-              <thead>
-                <tr style="border-bottom: 1px solid #334155;">
-                  <th scope="col" style="padding: 0.5rem;">Performance Dimension</th>
-                  <th scope="col" style="padding: 0.5rem;">Current Pattern</th>
-                  <th scope="col" style="padding: 0.5rem;">Evolved Design</th>
-                </tr>
-              </thead>
-              <tbody>
-                ${post.diagram.metricComparison
-                  .map(
-                    (row) => `
-                <tr style="border-bottom: 1px solid #1e293b;">
-                  <th scope="row" style="padding: 0.5rem;">${escapeHtml(row.label)}</th>
-                  <td style="padding: 0.5rem;">${escapeHtml(row.brokenState)}</td>
-                  <td style="padding: 0.5rem; color: #ebd071; font-weight: bold;">${escapeHtml(row.sovereignState)}</td>
-                </tr>`
-                  )
-                  .join('')}
-              </tbody>
-            </table>`
-                : ''
-            }
-          </figure>`
+          <section style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #e5dfd2;">
+            <p style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #8c6723; font-weight: bold; margin: 0 0 0.35rem 0;">The Operational Shift &middot; From Bottleneck to Design</p>
+            <h2 style="font-size: 1.4rem; color: #0f1c2e; margin: 0 0 0.75rem 0;">How the Operating Model Changes</h2>
+            ${shiftParagraphs.map((p) => `<p style="margin: 0 0 0.85rem 0; line-height: 1.75;">${escapeHtml(p)}</p>`).join('')}
+          </section>`
       : '';
 
     const bigQuestionHtml = post.theBigQuestion
       ? `
-          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #141416; color: #f8f6f0; border: 2px solid #d4af37;">
-            <h2 style="font-size: 1.3rem; color: #ebd071; margin-top: 0;">The Deeper Question: "${escapeHtml(post.theBigQuestion.question)}"</h2>
-            <p>${escapeHtml(post.theBigQuestion.answer)}</p>
-            <p style="margin-bottom: 0;"><strong>Gentle Shift:</strong> ${escapeHtml(post.theBigQuestion.actionableShift)}</p>
+          <section style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #e5dfd2;">
+            <p style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold; margin: 0 0 0.35rem 0;">The Core Question</p>
+            <h3 style="font-size: 1.25rem; color: #0f1c2e; margin: 0 0 0.65rem 0;">"${escapeHtml(post.theBigQuestion.question)}"</h3>
+            <p style="margin: 0 0 0.65rem 0; line-height: 1.75;">${escapeHtml(post.theBigQuestion.answer)}</p>
+            <p style="margin: 0; color: #0f1c2e;"><strong>Immediate Action:</strong> ${escapeHtml(post.theBigQuestion.actionableShift)}</p>
           </section>`
       : '';
 
     const bookExcerptHtml = post.bookExcerpt
       ? `
-          <section style="margin-top: 1.75rem; padding: 1.25rem; background: #faf6ee; border-left: 4px solid #9d7b38;">
-            <h2 style="font-size: 1.2rem; margin-top: 0;">${escapeHtml(post.bookExcerpt.chapter)}</h2>
-            <blockquote style="font-style: italic; margin: 0.5rem 0;">"${escapeHtml(post.bookExcerpt.passage)}"</blockquote>
-            <p style="margin-bottom: 0;"><strong>Reflection:</strong> ${escapeHtml(post.bookExcerpt.reflectionPrompt)}</p>
-          </section>`
-      : '';
-
-    const takeawaysHtml = (post.keyTakeaways || []).length
-      ? `
-          <section class="article-takeaways" style="margin-top: 1.75rem; padding: 1.35rem; background: #faf6ee; border: 2px solid #d4af37;">
-            <h2 style="font-size: 1.3rem; margin-top: 0; color: #0f1c2e;">Highlighted Key Takeaways · Worth Keeping</h2>
-            <ul style="padding-left: 1.25rem; margin-bottom: 0;">
-              ${post.keyTakeaways.map((t) => `<li style="margin-bottom: 0.5rem; font-weight: bold; color: #0f1c2e;">${escapeHtml(t)}</li>`).join('')}
-            </ul>
-            ${post.introspectiveQuestion ? `<p style="margin-top: 1rem; font-style: italic;"><strong>A Quiet Question to Sit With:</strong> "${escapeHtml(post.introspectiveQuestion)}"</p>` : ''}
+          <section style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #e5dfd2;">
+            <p style="font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold; margin: 0 0 0.35rem 0;">${escapeHtml(post.bookExcerpt.chapter)}</p>
+            <blockquote style="font-style: italic; margin: 0.5rem 0 0.65rem 0; padding-left: 1rem; border-left: 2px solid #d4af37; line-height: 1.75;">"${escapeHtml(post.bookExcerpt.passage)}"</blockquote>
+            <p style="margin: 0; color: #4e5159;"><strong>Strategic Prompt:</strong> ${escapeHtml(post.bookExcerpt.reflectionPrompt)}</p>
           </section>`
       : '';
 
     const faqHtml = (post.faqItems || []).length
       ? `
-          <section style="margin-top: 1.75rem;" itemscope itemtype="https://schema.org/FAQPage">
-            <h2 style="font-size: 1.35rem;">Reader Questions &amp; Practical Answers</h2>
+          <section style="margin-top: 1.75rem; padding-top: 1.25rem; border-top: 1px solid #e5dfd2;" itemscope itemtype="https://schema.org/FAQPage">
+            <h2 style="font-size: 1.35rem; color: #0f1c2e;">Executive Q&amp;A &middot; Practical Questions</h2>
             <dl>
               ${post.faqItems
                 .map(
@@ -1237,20 +1215,24 @@ export function getCanonicalRoutes() {
           </section>`
       : '';
 
-    const directAnswerHtml = post.aeoDirectAnswer
+    // 2. NECESSARY BOX: Key Takeaways positioned at the VERY LAST before closing footer
+    const takeawaysHtml = (post.keyTakeaways || []).length
       ? `
-          <div class="article-direct-answer" style="background: #eef3f9; border-left: 4px solid #0f1c2e; padding: 1.15rem; margin: 1.25rem 0;">
-            <p style="font-weight: bold; margin: 0 0 0.5rem 0;">${escapeHtml(post.aeoDirectAnswer.coreDefinition)}</p>
-            <p style="margin: 0; font-size: 0.95rem; color: #334155;"><strong>Practical Shift:</strong> ${escapeHtml(post.aeoDirectAnswer.executiveActionSnippet)}</p>
-          </div>`
+          <section class="article-takeaways" style="margin-top: 1.75rem; padding: 1.35rem; background: #faf6ee; border: 2px solid #d4af37;">
+            <h2 style="font-size: 1.3rem; margin-top: 0; color: #0f1c2e;">Key Takeaways &middot; Closing Synthesis</h2>
+            <ul style="padding-left: 1.25rem; margin-bottom: 0;">
+              ${post.keyTakeaways.map((t) => `<li style="margin-bottom: 0.5rem; font-weight: bold; color: #0f1c2e;">${escapeHtml(t)}</li>`).join('')}
+            </ul>
+            ${post.introspectiveQuestion ? `<p style="margin-top: 1rem; padding-top: 0.75rem; border-top: 1px solid #e5d8bc; font-style: italic; margin-bottom: 0;"><strong>Decision Prompt:</strong> "${escapeHtml(post.introspectiveQuestion)}"</p>` : ''}
+          </section>`
       : '';
 
+    // 3. NECESSARY BOX: Closing Briefing Footer
     const newsletterClosingHtml = `
           <section style="margin-top: 1.75rem; padding: 1.25rem; background: #0b1322; color: #f8f6f0; border-left: 4px solid #d4af37;">
-            <h2 style="font-size: 1.2rem; color: #ebd071; margin-top: 0;">Blog Closing &amp; Next Thread</h2>
-            <p style="margin: 0 0 0.75rem 0;">You do not have to untangle everything at once. Choosing just one small idea from above and trying it kindly with your team brings noticeable relief within days.</p>
-            ${post.curiosityNextLoop ? `<p style="margin: 0 0 0.75rem 0; font-style: italic; color: #f3e5ab;"><strong>Coming Up Next:</strong> ${escapeHtml(post.curiosityNextLoop)}</p>` : ''}
-            <p style="margin: 0; color: #cbd5e1;"><strong>Need help implementing and embedding this?</strong> ${escapeHtml(post.tulcSolutionCallout || 'Want calm support embedding these rhythms with your team? We are ready whenever you wish.')}</p>
+            <h2 style="font-size: 1.2rem; color: #ebd071; margin-top: 0;">Next Briefing &amp; Advisory Desk</h2>
+            <p style="margin: 0 0 0.75rem 0; color: #dbe3ee;">${escapeHtml(post.tulcSolutionCallout || 'Ready to formalize these decision boundaries and execution rhythms across your leadership team? Our Fractional COO advisory team embeds alongside your leaders to install the structure end to end.')}</p>
+            ${post.curiosityNextLoop ? `<p style="margin: 0; font-style: italic; color: #f3e5ab;"><strong>Next in Series:</strong> ${escapeHtml(post.curiosityNextLoop)}</p>` : ''}
           </section>`;
 
     const graphNodes = [
@@ -1290,7 +1272,7 @@ export function getCanonicalRoutes() {
     if (post.threeStepSolution) {
       graphNodes.push({
         '@type': 'HowTo',
-        name: post.powerOfThreeTitle || `Practical 3-Step Guide: ${post.title}`,
+        name: post.powerOfThreeTitle || `Three-Step Protocol: ${post.title}`,
         description: post.executiveSummary || post.subtitle,
         step: [
           {
@@ -1312,18 +1294,6 @@ export function getCanonicalRoutes() {
             text: `${post.threeStepSolution.step3.action} Outcome: ${post.threeStepSolution.step3.deliverable}`,
           },
         ],
-      });
-    }
-
-    if (post.diagram && Array.isArray(post.diagram.metricComparison) && post.diagram.metricComparison.length > 0) {
-      graphNodes.push({
-        '@type': 'Dataset',
-        name: `Observed Research Shifts — ${post.title}`,
-        description: post.diagram.caption,
-        creator: { '@id': `${SITE_URL}/#suchita-sancheti` },
-        variableMeasured: post.diagram.metricComparison.map(
-          (row) => `${row.label}: Current Pattern (${row.brokenState}) vs. Evolved Design (${row.sovereignState})`
-        ),
       });
     }
 
@@ -1352,7 +1322,7 @@ export function getCanonicalRoutes() {
       bodyHtml: wrapPageBody(`
         <article>
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">
-            ${escapeHtml(post.category)} · ${escapeHtml(post.readTime)} · Executive Blog
+            ${escapeHtml(post.category)} &middot; ${escapeHtml(post.readTime)} &middot; Executive Blog
           </p>
           <h1 style="font-size: 2.2rem; font-weight: bold; margin: 0.5rem 0 0.75rem; line-height: 1.2;">${escapeHtml(post.title)}</h1>
           <p style="font-size: 1.1rem; font-style: italic; color: #57534e; margin-bottom: 1.25rem;">${escapeHtml(post.subtitle)}</p>
@@ -1360,21 +1330,20 @@ export function getCanonicalRoutes() {
           ${directAnswerHtml}
           ${conversationalLetterHtml}
           ${post.controversialOpening ? `<blockquote style="margin: 1.25rem 0; padding-left: 1rem; border-left: 3px solid #9d7b38; font-style: italic;">"${escapeHtml(post.controversialOpening)}"</blockquote>` : ''}
-          ${researchCitationHtml}
           ${problemMythHtml}
           ${sectionsHtml}
           ${paraStoryHtml}
           ${threeStepHtml}
-          ${diagramHtml}
+          ${operationalShiftHtml}
           ${bigQuestionHtml}
           ${bookExcerptHtml}
-          ${takeawaysHtml}
           ${faqHtml}
+          ${takeawaysHtml}
           ${newsletterClosingHtml}
           <nav aria-label="Blog Navigation" style="margin-top: 2rem; padding-top: 1rem; border-top: 1px solid #ded6c5; display: flex; gap: 1.5rem; flex-wrap: wrap;">
-            <a href="/library" style="color: #9d7b38; font-weight: bold;">← All 18 Blog Articles</a>
-            <a href="/assessment" style="color: #17181c; font-weight: bold;">Take Free 60-Second Assessment →</a>
-            <a href="/services" style="color: #17181c; font-weight: bold;">Explore Advisory Services →</a>
+            <a href="/library" style="color: #9d7b38; font-weight: bold;">&larr; All 18 Blog Articles</a>
+            <a href="/assessment" style="color: #17181c; font-weight: bold;">Take Free 60-Second Assessment &rarr;</a>
+            <a href="/services" style="color: #17181c; font-weight: bold;">Explore Advisory Services &rarr;</a>
           </nav>
         </article>
       `),

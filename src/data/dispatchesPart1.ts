@@ -15,7 +15,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     mythBusted:
       'Many industries assume constant visibility creates faster teams. Research suggests something subtler. High visibility can accidentally teach teams to pause first.',
     controversialOpening:
-      'Why do capable teams still wait for one voice? The answer hides inside early success. What once built trust can later slow movement. Let us look gently at how that happens.',
+      'Why do capable teams still wait for one voice? The answer hides inside early success. What once built trust can later slow movement. Let us examine closely how that pattern develops.',
     readTime: '5 min read',
     category: 'Leadership Systems',
     keywords: [
@@ -26,7 +26,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       'Organizational Scale',
     ],
     executiveSummary:
-      'Explores how founder presence slows scale using HBR CEO time data. Includes a gentle PARA story and three practical shifts.',
+      'Explores how founder presence slows scale using HBR CEO time data. Includes a real-world field case and three structural steps.',
     researchCitation: {
       source: 'Harvard Business Review (2018)',
       paper: 'Porter & Nohria, "How CEOs Manage Time" (60,000-hour study)',
@@ -61,7 +61,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         'Together, the team wrote five clear guardrails on one page. Leaders agreed on what needed review and what did not.',
       result:
         'Routine approvals sped up within three weeks. The founder regained quiet hours for long-horizon thinking.',
-      ask: 'Which small approval could you gently release to your team this week?',
+      ask: 'Which recurring class of approvals sitting in your queue today can be released under written boundaries?',
     },
     diagram: {
       caption: 'Shifting from Personal Presence to Shared Clarity',
@@ -153,32 +153,32 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       'Leadership Rhythm',
     ],
     executiveSummary:
-      'Explores constant reachability using UC Irvine and Microsoft research. Includes a PARA story and three calm calendar habits.',
+      'Explores constant reachability using UC Irvine and Microsoft research. Includes a real-world field case and three communication rhythm protocols.',
     researchCitation: {
       source: 'UC Irvine & Microsoft Work Trend Index (2023)',
       paper: 'Gloria Mark (UC Irvine) & Microsoft Annual Work Trend Index',
       finding:
         'Refocusing takes 23 minutes after an interruption. 68% of people lack enough uninterrupted focus time.',
     },
-    powerOfThreeTitle: 'The Three Attention Anchors: Buffer, Batch, Breathe',
+    powerOfThreeTitle: 'The Three Attention Anchors: Buffer, Batch, Schedule',
     threeStepSolution: {
       step1: {
         title: 'Buffer: Protect Two Morning Hours',
         action:
-          'Block two quiet hours before opening routine chat. Let your team know when you reconnect.',
-        deliverable: 'A predictable daily window for deep thinking.',
+          'Block two uninterrupted morning hours before opening routine chat. Publish the exact time you reconnect.',
+        deliverable: 'A predictable daily window for deep strategic work.',
       },
       step2: {
         title: 'Batch: Group Routine Check-Ins',
         action:
-          'Review non-urgent questions at two set daily times. Keep genuine emergencies on one clear channel.',
-        deliverable: 'Calmer communication with fewer sudden pings.',
+          'Review non-urgent questions at two set daily times. Keep verified emergencies on one clear voice channel.',
+        deliverable: 'Controlled communication with fewer sudden interruptions.',
       },
       step3: {
-        title: 'Breathe: Schedule Evening Send-Later',
+        title: 'Schedule: Hold Evening Drafts Until Morning',
         action:
-          'Draft late thoughts if inspiration strikes. Schedule delivery for morning hours instead.',
-        deliverable: 'Rested teams who return sharper each morning.',
+          'Record late thoughts if strategy ideas strike. Schedule delivery for morning business hours instead.',
+        deliverable: 'Focused teams who return sharper each morning.',
       },
     },
     paraStory: {
@@ -187,7 +187,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       action:
         'She introduced morning focus blocks and scheduled evening drafts. Everyone agreed on one clear rule for true urgencies.',
       result:
-        'Evening messages dropped gently within two weeks. Morning discussions became noticeably sharper and calmer.',
+        'Evening messages dropped sharply within two weeks. Morning discussions became noticeably sharper and clearer.',
       ask: 'Which two hours tomorrow could become your protected thinking window?',
     },
     diagram: {
@@ -227,7 +227,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         ],
       },
       {
-        heading: '2. What Attention Research Gently Shows Us',
+        heading: '2. What Attention Research Demonstrates',
         subheading: 'Findings from Gloria Mark (UC Irvine) and Microsoft.',
         content: [
           'Professor Gloria Mark measured workplace attention across years. After one interruption, full focus takes 23 minutes. Even tiny check-ins fragment complex judgment.',
@@ -252,7 +252,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       description: 'Even protecting two quiet hours tomorrow morning can lift your whole week.',
     },
     linkedInPostSummary:
-      'UC Irvine research shows refocusing takes 23 minutes after an interruption. Answering late feels generous, yet steals depth. Buffer, Batch, and Breathe gently protect your energy.',
+      'UC Irvine research shows refocusing takes 23 minutes after an interruption. Answering late feels generous, yet steals depth. Buffer, Batch, and Schedule protect executive focus structurally.',
   },
 
   // -------------------------------------------------------------
@@ -267,9 +267,9 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     problemDirectCallout:
       'Great leaders value inclusion and thoughtful debate. Yet seeking universal agreement carries a subtle cost. McKinsey surveyed over 1,200 global executives. Leaders spend 37% of their time making decisions. Over half felt that time was spent ineffectively.',
     mythBusted:
-      'Many teams believe full consensus creates stronger buy-in. Research shows a gentler nuance. People want to be heard, not stuck in loops.',
+      'Many teams believe full consensus creates stronger buy-in. Research shows a clearer truth. People want genuine input heard, not circular loops.',
     controversialOpening:
-      'Why can ten thoughtful people leave a room undecided? Everyone is polite. Everyone contributes carefully. Yet nothing truly shifts until one detail changes. Have you felt that quiet pause?',
+      'Why can ten thoughtful people leave a room undecided? Everyone is polite. Everyone contributes carefully. Yet nothing truly shifts until one detail changes. Have you felt that operational pause?',
     readTime: '5 min read',
     category: 'Decision Clarity',
     keywords: [
@@ -280,7 +280,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       'Psychological Safety',
     ],
     executiveSummary:
-      'Explores why consensus habits slow teams using McKinsey and Bain data. Includes a PARA story and three clarity steps.',
+      'Explores why consensus habits slow teams using McKinsey and Bain data. Includes a real-world field case and three clarity rules.',
     researchCitation: {
       source: 'McKinsey & Company (2019) & HBR (2010)',
       paper: 'McKinsey "Decision Making in the Age of Urgency" & Bain HBR',
@@ -302,7 +302,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         deliverable: 'Clear ownership that relieves silent ambiguity.',
       },
       step3: {
-        title: 'Horizon: Set a Gentle Decision Date',
+        title: 'Horizon: Set a Clear Decision Date',
         action:
           'Choose a calm deadline for every open topic. Decide with the best available facts.',
         deliverable: 'Steady momentum without rushed pressure.',
@@ -349,7 +349,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         subheading: 'Listening deeply does not require unanimous voting.',
         content: [
           'Caring leaders want every voice respected at the table. That instinct reflects genuine maturity and humility. People do better work when their insight matters.',
-          'Trouble begins quietly when input blurs into joint ownership. When everyone owns a choice, nobody feels safe deciding. So the topic gently rolls into next Tuesday.',
+          'Trouble begins silently when input blurs into joint ownership. When everyone owns a choice, nobody holds authority deciding. So the topic stalls right into next Tuesday.',
           'What changes when people know who listens and who decides?',
         ],
       },
@@ -394,7 +394,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     problemDirectCallout:
       'Organizations everywhere are investing eagerly in modern AI tools. Curiosity and ambition run high across leadership teams. Yet McKinsey’s 2024 AI survey noticed a surprising pattern. Over 65% of firms regularly use generative AI. Fewer than one in four redesigned their workflows.',
     mythBusted:
-      'Many assume better technology automatically simplifies daily work. Evidence suggests a gentler order. Tools amplify whatever clarity already exists underneath.',
+      'Many assume better technology automatically simplifies daily work. Evidence confirms a sharper sequence. Tools amplify whatever decision clarity already exists underneath.',
     controversialOpening:
       'Why can a bright new tool leave Mondays unchanged? The puzzle is rarely technical. Software can draft answers in seconds. Yet who holds the right to approve them?',
     readTime: '5 min read',
@@ -407,7 +407,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       'Human Judgment',
     ],
     executiveSummary:
-      'Explains why AI needs clear workflows using McKinsey 2024 data. Includes a PARA story and three adoption pillars.',
+      'Explains why AI needs clear workflows using McKinsey 2024 data. Includes a real-world field case and three governance pillars.',
     researchCitation: {
       source: 'McKinsey Global Survey on AI (2024)',
       paper: 'McKinsey & Company, "The State of AI in Early 2024"',
@@ -498,7 +498,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     introspectiveQuestion:
       'Which everyday process needs clearer human rules before more automation?',
     curiosityNextLoop:
-      'Next in the blog: what a quiet two-week break gently reveals about continuity.',
+      'Next in the blog: what a structured two-week executive absence reveals about continuity.',
     tulcSolutionCallout:
       'Want help aligning workflows and decision rights around modern tools? We can assist smoothly.',
     callToAction: {
@@ -521,9 +521,9 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     problemDirectCallout:
       'Many strong organizations have deeply capable senior leaders. Yet when the founder steps away, momentum subtly softens. Stanford governance research explains why this is so common. Larcker and Tayan found over half of boards lack emergency succession plans. Readiness rarely happens by accident.',
     mythBusted:
-      'Many assume hiring experienced leaders automatically creates continuity. Research suggests something gentler. Capability needs clear rehearsal space to shine.',
+      'Many assume hiring experienced leaders automatically creates continuity. Research confirms a stronger rule. Capability requires explicit rehearsal under clear mandates.',
     controversialOpening:
-      'Why do capable leaders sometimes hesitate when the founder travels? It is rarely about skill or commitment. Often, no one has ever practiced holding the wheel. What happens when we rehearse continuity calmly?',
+      'Why do capable leaders sometimes hesitate when the founder travels? It is rarely about skill or commitment. Often, no one has ever practiced holding the wheel. What happens when leadership rehearses continuity intentionally?',
     readTime: '5 min read',
     category: 'Leadership Continuity',
     keywords: [
@@ -534,7 +534,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       'Executive Trust',
     ],
     executiveSummary:
-      'Explores continuity with empathy using Stanford governance research. Shares a PARA story and three gentle readiness steps.',
+      'Explores continuity governance using Stanford research. Includes a real-world field case and three structural readiness moves.',
     researchCitation: {
       source: 'Stanford Graduate School of Business',
       paper: 'Larcker & Tayan, Corporate Governance Research Initiative',
@@ -546,20 +546,20 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       step1: {
         title: 'Shadow: Make Key Relationships Shared',
         action:
-          'Invite a senior colleague into two core partner meetings. Let trust grow across more than one person.',
-        deliverable: 'Warm multi-threaded relationships that feel seamless.',
+          'Invite a senior colleague into two core partner meetings. Build multi-threaded trust across more than one executive.',
+        deliverable: 'Resilient multi-threaded relationships that hold without bottlenecks.',
       },
       step2: {
         title: 'Share: Document Core Context Lightly',
         action:
-          'Capture key annual rhythms on a concise shared page. Keep it living, plain, and accessible.',
-        deliverable: 'A clear continuity guide without heavy binders.',
+          'Capture key governance rhythms on a concise single page. Keep it current, direct, and accessible.',
+        deliverable: 'A practical continuity index without heavy binders.',
       },
       step3: {
         title: 'Step: Practice Short Leadership Handovers',
         action:
-          'Let a colleague chair one monthly review while you listen. Debrief kindly afterward on what worked.',
-        deliverable: 'Growing confidence across your leadership bench.',
+          'Let a colleague chair one monthly review while you observe. Debrief factually afterward on what cleared and what stalled.',
+        deliverable: 'Verified readiness across your leadership bench.',
       },
     },
     paraStory: {
@@ -572,7 +572,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       ask: 'Which single leadership meeting could a colleague chair next month?',
     },
     diagram: {
-      caption: 'Building Continuity Gently Before It Is Ever Needed',
+      caption: 'Building Continuity Deliberately Before It Is Needed',
       asciiFlow: `
 [Single-Point Context] ──> Unrehearsed Absence ──> Cautious Pausing
                                   │
@@ -613,7 +613,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         content: [
           'Stanford researchers found over half of boards lack tested plans. Even seasoned leadership teams hesitate without practice. Confidence grows through rehearsal, not titles alone.',
           'Small, respectful handovers build muscle without drama. Co-chairing one meeting changes how a room feels. People rise naturally when invited with clarity.',
-          'Three gentle habits—Shadow, Share, and Step—turn continuity into quiet daily confidence.',
+          'Three deliberate disciplines—Shadow, Share, and Step—turn continuity into verifiable daily readiness.',
         ],
       },
     ],
@@ -661,7 +661,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       'Team Empowerment',
     ],
     executiveSummary:
-      'Reframes delegation around clarity using Gallup and HBR data. Shares a PARA story and three clean handoff steps.',
+      'Reframes delegation around clarity using Gallup and HBR data. Includes a real-world field case and three structured handoff gates.',
     researchCitation: {
       source: 'Gallup (2023) & Harvard Business Review (2013)',
       paper: 'Gallup Workplace Clarity & Birkinshaw & Cohen (HBR)',
@@ -730,7 +730,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         subheading: 'Caring deeply about standards is a strength, not micromanagement.',
         content: [
           'Founders hold high standards because reputation took years to earn. Handing something over blindly feels risky for good reason. Nobody wants clients to feel a dip in care.',
-          'Yet holding every task tightly exhausts everyone involved. Teams sense hesitation even when words sound encouraging. There is a gentler middle path.',
+          'Yet holding every task tightly exhausts everyone involved. Teams sense hesitation even behind supportive words. Objective boundaries create a sharper middle path.',
           'What if clear boundaries actually create greater freedom?',
         ],
       },
@@ -739,7 +739,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         subheading: 'Evidence from Gallup and Birkinshaw & Cohen (HBR).',
         content: [
           'Gallup found only about half of workers clearly know expectations. Harvard Business Review showed 41% of work could be delegated. The gap is rarely willingness; it is shared language.',
-          'When leaders state the outcome and boundaries upfront, guesswork fades. An early 20% check-in catches direction gently. People take pride in work they truly own.',
+          'When leaders state the outcome and boundaries upfront, guesswork fades. An early 20% check-in catches misalignment early. People take pride in work they truly own.',
           'When Outcome, Boundary, and Check-In meet, standards rise effortlessly while your calendar breathes.',
         ],
       },
@@ -777,7 +777,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     mythBusted:
       'Many leadership stories celebrate the heroic crisis-solver. Reality tells a calmer story. Resilient organizations grow when teams navigate bumps safely.',
     controversialOpening:
-      'Why do the same urgencies keep finding your desk? Look kindly at how swiftly you solve them. Your speed is remarkable. Yet could swift rescue accidentally hide the lesson?',
+      'Why do the same urgencies keep finding your desk? Examine objectively how swiftly you resolve them. Your execution speed is clear—yet does rapid rescue erase the operational lesson?',
     readTime: '5 min read',
     category: 'Resilient Systems',
     keywords: [
@@ -788,7 +788,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       'Calm Operations',
     ],
     executiveSummary:
-      'Explores how well-meaning rescues limit resilience using Bain HBR data. Pairs a PARA story with three calm shifts.',
+      'Explores how repeated executive rescues weaken resilience using Bain HBR data. Pairs a field case with three structural protocols.',
     researchCitation: {
       source: 'Harvard Business Review / Bain & Company (2017)',
       paper: 'Mankins & Garton, "Time, Talent, Energy" (HBR)',
@@ -800,19 +800,19 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       step1: {
         title: 'Pause: Hold Space Before Stepping In',
         action:
-          'Take one calm breath before offering an immediate answer. Notice if the issue truly needs your hands.',
-        deliverable: 'Room for colleagues to think out loud safely.',
+          'Verify reversibility before offering an immediate answer. Check whether the issue genuinely requires executive hands.',
+        deliverable: 'Clear operational separation preventing reflexive takeover.',
       },
       step2: {
         title: 'Ask: Invite Their Recommended Path',
         action:
-          'Ask warmly: "What two options do you see?" Back their strongest idea with calm support.',
+          'Require two concrete options before debating recovery. Back the strongest recommendation cleanly.',
         deliverable: 'Stronger judgment growing across every function.',
       },
       step3: {
         title: 'Anchor: Turn Each Bump Into a Guide',
         action:
-          'After resolving a recurring issue, add two lines to shared notes. Next time, the team handles it smoothly.',
+          'After resolving a recurring issue, record two root-cause lines in shared playbooks.',
         deliverable: 'Fewer repeat emergencies over the coming quarter.',
       },
     },
@@ -822,7 +822,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       action:
         'Next time a delay surfaced, she paused and asked for options. Together, they turned the lesson into a simple checklist.',
       result:
-        'Similar client hiccups dropped sharply over two months. Her team felt genuinely trusted under pressure.',
+        'Similar client hiccups dropped sharply over two months. Her team operated with stronger accountability under pressure.',
       ask: 'When the next issue arrives, which single question comes first?',
     },
     diagram: {
@@ -847,44 +847,44 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         {
           label: 'Leadership Growth',
           brokenState: 'Team watches the founder resolve tension',
-          sovereignState: 'Leaders build calm muscle in real time',
+          sovereignState: 'Leaders build decision muscle in real time',
         },
       ],
     },
     bodySections: [
       {
-        heading: '1. Why Stepping In Feels Like Love',
-        subheading: 'Protecting clients and teams is deeply admirable.',
+        heading: '1. Why Stepping In Feels Protective Yet Costs Capacity',
+        subheading: 'Protecting clients matters; duplicating work does not.',
         content: [
-          'When something goes sideways, stepping in feels natural. You know the history and spot solutions fast. Saving someone stress feels like good stewardship.',
-          'Yet a subtle trade occurs in that moment. Today’s problem ends five minutes sooner. Tomorrow’s capability waits another month to grow.',
-          'How do we protect quality while growing our people?',
+          'When something goes sideways, stepping in feels natural. You know the history and spot solutions fast. Resolving client tension quickly appears to be optimal stewardship.',
+          'Yet an invisible trade occurs in that moment. Today’s problem closes five minutes sooner. Tomorrow’s capability delays another quarter.',
+          'How do we protect quality while growing functional judgment?',
         ],
       },
       {
         heading: '2. What Bain’s Capacity Research Illuminates',
         subheading: 'Findings from Mankins and Garton in Harvard Business Review.',
         content: [
-          'Bain researchers studied productive capacity across major companies. Organizational drag quietly absorbs more than 20% of output. Repeated escalations form a huge slice of that weight.',
-          'Asking one gentle question shifts the entire dynamic. "What do you recommend?" communicates deep respect. People rarely disappoint when given calm backing.',
-          'With Pause, Ask, and Anchor working softly in the background, resilience compounds week after week.',
+          'Bain researchers studied productive capacity across major companies. Organizational drag absorbs more than 20% of output. Repeated escalations form a major slice of that weight.',
+          'Asking one direct question shifts the entire dynamic. "What two paths do you recommend?" signals high accountability. Strong managers step up immediately under clear backing.',
+          'With Pause, Ask, and Anchor operating systematically, institutional resilience compounds every quarter.',
         ],
       },
     ],
     keyTakeaways: [
       'Bain HBR finds organizational drag costs over 20% of capacity.',
-      'Asking "What do you recommend?" builds calm ownership.',
-      'Pause, Ask, and Anchor turn urgencies into lasting lessons.',
+      'Asking "What two paths do you recommend?" builds accountable ownership.',
+      'Pause, Ask, and Anchor turn urgencies into permanent controls.',
     ],
     introspectiveQuestion:
-      'Which recurring urgency could become a calm learning moment this week?',
+      'Which recurring escalation could become a structured coaching review this week?',
     curiosityNextLoop:
-      'Next in the blog: why status meetings multiply—and the joy of lighter weeks.',
+      'Next in the blog: why status meetings multiply—and how teams cut them without losing alignment.',
     tulcSolutionCallout:
-      'Want a partner to embed resilient escalation habits with your team? We can help calmly.',
+      'Want an experienced operating partner to embed escalation discipline with your team? Schedule a briefing anytime.',
     callToAction: {
       primaryText: 'Explore Resilience Design',
-      description: 'One gentle pause and guiding question can solve today while freeing next quarter.',
+      description: 'One structured pause and two-option requirement solves today while freeing next quarter.',
     },
     linkedInPostSummary:
       'Bain HBR research shows organizational drag costs over 20% of capacity. Pause, Ask, and Anchor turn instant rescues into steady shared strength.',
@@ -902,9 +902,9 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     problemDirectCallout:
       'Meetings grow out of a healthy desire to stay connected. Yet calendars quietly expand until real work spills into evenings. Harvard Business Review surveyed senior managers across industries. Seventy-one percent called meetings unproductive and inefficient. Sixty-five percent said meetings blocked their own work.',
     mythBusted:
-      'Many organizations equate full calendars with active collaboration. Research tells a gentler story. Fewer, clearer conversations create far deeper alignment.',
+      'Many organizations equate full calendars with active collaboration. Empirical evidence proves the reverse. Fewer, tighter conversations produce stronger alignment.',
     controversialOpening:
-      'Why do we finish six meetings feeling less aligned than before? Look at what most meetings actually carry. Often they hold simple updates anyone could read quietly. What if live rooms were saved for real thinking?',
+      'Why do we finish six meetings feeling less aligned than before? Look at what most meetings actually carry. Often they hold simple updates anyone could read cleanly. What if live rooms were saved for real decisions?',
     readTime: '5 min read',
     category: 'Meeting Clarity',
     keywords: [
@@ -915,7 +915,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       'Executive Calendar',
     ],
     executiveSummary:
-      'Examines meeting overload using HBR and Microsoft research. Presents a PARA story and three calm calendar refinements.',
+      'Examines meeting overload using HBR and Microsoft research. Presents a field case and three calendar governance refinements.',
     researchCitation: {
       source: 'Harvard Business Review (2017)',
       paper: 'Perlow, Hadley & Eun, "Stop the Meeting Madness" (HBR)',
@@ -1024,14 +1024,14 @@ export const DISPATCHES_PART_1: BlogPost[] = [
     id: 'blog-9',
     slug: 'the-cognitive-solvency-crisis',
     title: 'When Fatigue Signals Design, Not Stamina',
-    subtitle: 'Understanding decision load with gentleness and clarity.',
-    hook: 'Tiredness is not weakness. It is quiet architectural feedback.',
+    subtitle: 'Understanding decision load with operational clarity.',
+    hook: 'Tiredness is rarely a stamina deficit. It is architectural feedback.',
     problemDirectCallout:
-      'High-achieving leaders often blame themselves when energy dips. They buy better planners or wake up even earlier. Yet psychology and management research point somewhere kinder. Decision overload drains mental clarity far faster than physical hours. McKinsey notes poor decision design multiplies executive strain.',
+      'High-achieving leaders often blame discipline when energy dips. They buy better planners or wake up even earlier. Yet psychology and management studies point to structure. Decision overload drains mental clarity far faster than physical hours. McKinsey notes poor decision design multiplies executive strain.',
     mythBusted:
-      'Our industry often frames exhaustion as a personal wellness gap. Look a little deeper. Sometimes the calendar structure itself carries too many tiny choices.',
+      'Our industry often frames exhaustion as a personal wellness gap. Inspect the root cause closer. Calendar design itself often forces dozens of tiny approvals uphill.',
     controversialOpening:
-      'Why can a day of small choices feel heavier than big ones? Every minor sign-off spends the exact same mental fuel. By late afternoon, strategic clarity feels strangely distant. What if your mind simply needs fewer tiny switches?',
+      'Why can a day of small choices feel heavier than big ones? Every minor sign-off spends the exact same mental fuel. By late afternoon, strategic clarity feels strangely distant. What happens when leadership eliminates minor switches structurally?',
     readTime: '5 min read',
     category: 'Executive Clarity',
     keywords: [
@@ -1042,7 +1042,7 @@ export const DISPATCHES_PART_1: BlogPost[] = [
       'Sustainable Leadership',
     ],
     executiveSummary:
-      'Reframes fatigue as decision load using HBR and UC Irvine data. Offers a PARA story and three relief habits.',
+      'Reframes fatigue as decision load using HBR and UC Irvine data. Includes a real-world field case and three filtering rules.',
     researchCitation: {
       source: 'Harvard Business Review & UC Irvine',
       paper: 'Porter & Nohria (HBR 2018) & Gloria Mark Attention Studies',
@@ -1121,26 +1121,26 @@ export const DISPATCHES_PART_1: BlogPost[] = [
         content: [
           'Harvard Business School observed how fragmented executive days become. UC Irvine research confirms constant switching elevates mental strain rapidly. Even small approvals carry invisible cognitive weight.',
           'Separating reversible choices from permanent ones changes everything. Teams appreciate clear defaults they can trust. Leaders regain quiet space for big vision.',
-          'Filter, Simplify, and Space restore sustainable clarity gently by design.',
+          'Filter, Simplify, and Space restore sustainable clarity cleanly by design.',
         ],
       },
     ],
     keyTakeaways: [
       'Fatigue often signals decision overload, never personal weakness.',
-      'Reversible micro-choices can safely live in simple default rules.',
-      'Filter, Simplify, and Space protect your finest judgment.',
+      'Reversible micro-choices belong inside clear written default rules.',
+      'Filter, Simplify, and Space protect executive strategic judgment.',
     ],
     introspectiveQuestion:
-      'What repeated weekly choice could gently become a written default?',
+      'What repeated weekly choice could immediately become a written default?',
     curiosityNextLoop:
       'Next in the blog: why clear boardroom strategy sometimes softens by Tuesday morning.',
     tulcSolutionCallout:
-      'Want calm help streamlining decision load across your executive team? We are here to help.',
+      'Want experienced help streamlining decision load across your executive team? Schedule a briefing anytime.',
     callToAction: {
       primaryText: 'Explore Clarity Architecture',
-      description: 'Even one simple default rule quietly retires dozens of small interruptions.',
+      description: 'Even one structured default rule retires dozens of weekly interruptions.',
     },
     linkedInPostSummary:
-      'Executive fatigue is rarely a stamina deficit; it is decision-load feedback. Filter, Simplify, and Space gently clear mental noise so big judgment stays fresh.',
+      'Executive fatigue is rarely a stamina deficit; it is decision-load feedback. Filter, Simplify, and Space remove operational friction so strategic judgment stays sharp.',
   },
 ];

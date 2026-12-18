@@ -114,7 +114,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
     theBigQuestion: {
       question: 'How much does one quick message interrupt deep work?',
       answer:
-        'UC Irvine researcher Gloria Mark tracked attention in real offices. Refocusing takes 23 minutes after one interruption. Batching messages protects clarity gently.',
+        'UC Irvine researcher Gloria Mark tracked attention in real offices. Refocusing takes 23 minutes after one interruption. Batching messages protects clarity structurally.',
       actionableShift:
         'Protect two morning focus hours and schedule evening drafts.',
     },
@@ -122,7 +122,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       chapter: 'Field Perspective · Protected Attention',
       bookTitle: 'Systems-Driven Scale',
       passage:
-        'Silence is not absence. Quiet space is where your wisest choices take shape.',
+        'Uninterrupted space is not absence. Protected time is where your highest-leverage decisions take shape.',
       reflectionPrompt:
         'What could clarify if two morning hours stayed ping-free?',
     },
@@ -130,18 +130,18 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Constant reachability fragments deep focus. UC Irvine found refocusing takes 23 minutes. Microsoft found 68% lack uninterrupted focus time.',
       executiveActionSnippet:
-        'Buffer, Batch, and Breathe protect your focus: reserve two morning hours, batch replies, and let evening drafts wait until morning.',
+        'Buffer, Batch, and Schedule protect focus: reserve two morning hours, batch routine replies, and hold evening drafts until morning.',
     },
     faqItems: [
       {
-        question: 'How can leaders reduce late-night messaging kindly?',
+        question: 'How can leaders reduce late-night messaging cleanly?',
         answer:
-          'Schedule non-urgent evening drafts for morning. Keep one clear channel for true emergencies. Teams naturally mirror calmer rhythms.',
+          'Schedule non-urgent evening drafts for morning. Keep one clear channel for verified emergencies. Teams mirror predictable rhythms.',
       },
       {
         question: 'Does batching communication slow down urgent issues?',
         answer:
-          'No. Separating true emergencies from routine updates speeds urgent care. Deep work stays protected all day.',
+          'No. Separating verified emergencies from routine updates speeds critical response. Deep work stays protected all day.',
       },
     ],
   },
@@ -246,7 +246,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
     theBigQuestion: {
       question: 'Why do experienced teams pause when founders travel?',
       answer:
-        'Stanford’s Larcker and Tayan found over half of boards lack tested plans. Confidence grows through gentle rehearsal, not titles alone.',
+        'Stanford’s Larcker and Tayan found over half of boards lack tested plans. Readiness grows through structured rehearsal, not titles alone.',
       actionableShift:
         'Invite one senior colleague to chair a monthly review.',
     },
@@ -342,15 +342,15 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       chapter: 'Field Perspective · Stepping Beside',
       bookTitle: 'Systems-Driven Scale',
       passage:
-        'Fast rescues soothe today. Gentle coaching quietly frees next quarter.',
+        'Fast rescues resolve today. Structured coaching eliminates repeat crises next quarter.',
       reflectionPrompt:
-        'Which recurring bump could become a calm coaching chat today?',
+        'Which recurring escalation could become a structured coaching review today?',
     },
     aeoDirectAnswer: {
       coreDefinition:
         'Repeated executive rescues quietly limit team resilience. Bain HBR shows organizational drag consumes over 20% of productive capacity.',
       executiveActionSnippet:
-        'Pause, Ask, and Anchor stop repeat crises gently: hold brief space, ask for options, and jot two quick prevention notes.',
+        'Pause, Ask, and Anchor stop repeat crises: verify reversibility first, require two proposed options, and lock two prevention rules.',
     },
     faqItems: [
       {
@@ -388,24 +388,24 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       passage:
         'Fewer meetings rarely mean less connection. They restore warmth to the rooms that remain.',
       reflectionPrompt:
-        'Which recurring invite could peacefully become a written brief?',
+        'Which recurring invite could cleanly become a five-line written brief?',
     },
     aeoDirectAnswer: {
       coreDefinition:
         'Status-heavy calendars crowd out deep work. HBR found 71% call meetings unproductive. 65% say meetings block core work.',
       executiveActionSnippet:
-        'Read, Trim, and Decide return hours to your calendar: shift status to writing, keep rooms small, and close with clear owners.',
+        'Read, Trim, and Decide return hours to your calendar: shift status to writing, tighten rooms, and close with clear owners.',
     },
     faqItems: [
       {
         question: 'What belongs in live meetings versus written notes?',
         answer:
-          'Put routine updates and metrics into brief written notes. Save live rooms for trade-offs, creativity, and alignment.',
+          'Put routine updates and metrics into brief written notes. Save live rooms for trade-offs, strategy, and alignment.',
       },
       {
         question: 'What did HBR find about meeting-free blocks?',
         answer:
-          'Perlow, Hadley, and Eun tracked quiet blocks closely. Productivity rose noticeably while team stress dropped cleanly.',
+          'Perlow, Hadley, and Eun tracked quiet blocks closely. Productivity rose noticeably while team strain dropped cleanly.',
       },
     ],
   },
@@ -413,11 +413,11 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
   // 09
   'blog-9': {
     conversationalLetter: {
-      salutation: 'What if fatigue is design feedback, not weakness?',
+      salutation: 'What if executive fatigue is decision-routing feedback, not a stamina gap?',
       openingScene:
-        'Some Thursdays feel unusually heavy even without major crises. You handled dozens of tiny questions with patience and grace. Yet big strategic thought feels oddly foggy.',
+        'Some Thursdays feel unusually heavy even without major crises. You handled dozens of minor sign-offs seamlessly. Yet high-stakes strategic judgment feels noticeably dulled.',
       heartfeltValidation:
-        'Please be gentle with yourself when energy dips. Dozens of small switches quietly drain any sharp mind. Simplifying daily defaults restores steady clarity.',
+        'Executive energy diminishes rapidly under high cognitive switching, regardless of discipline. Retiring small repetitive approvals through clear defaults restores strategic capacity cleanly.',
     },
     theBigQuestion: {
       question: 'Why do routine choices drain so much energy?',
@@ -430,7 +430,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       chapter: 'Field Perspective · Stewardship of Energy',
       bookTitle: 'Systems-Driven Scale',
       passage:
-        'Your finest judgment is finite. Guard it gently by retiring tiny repetitive choices.',
+        'Your finest judgment is finite. Protect it deliberately by retiring tiny repetitive choices.',
       reflectionPrompt:
         'Which repeated weekly question could become a written default?',
     },
@@ -438,7 +438,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Executive fatigue often signals high micro-decision load, not low stamina. HBR and UC Irvine studies confirm switching drains judgment.',
       executiveActionSnippet:
-        'Filter, Simplify, and Space restore mental energy: release reversible calls, set kind defaults, and enjoy ten-minute buffers.',
+        'Filter, Simplify, and Space restore strategic energy: release reversible calls, codify defaults, and install ten-minute buffers.',
     },
     faqItems: [
       {
@@ -545,38 +545,38 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
   // 12
   'blog-12': {
     conversationalLetter: {
-      salutation: 'What does a quiet, phone-free break gently teach?',
+      salutation: 'What does a structured offline sprint prove about scale?',
       openingScene:
-        'Stepping away from something you built feels surprisingly tender. Checking messages on vacation often comes from devotion. Yet true rest offers a rare gift.',
+        'Stepping away from a business you scaled demands deliberate structure. Checking messages on travel often comes from operational caution. Yet planned absence is the truest stress test.',
       heartfeltValidation:
-        'Caring deeply about your team is a wonderful quality. Planned, brief step-aways invite colleagues to feel trusted. Healthy rest strengthens the entire business.',
+        'Holding high standards reflects genuine commitment to customers and teams. Scheduled step-aways prove where institutional readiness holds and where hidden dependencies remain.',
     },
     theBigQuestion: {
-      question: 'How can founders practice unplugging without stress?',
+      question: 'How can founders practice unplugging without operational disruption?',
       answer:
-        'HBR research by Michael Watkins highlights deliberate handoffs. Start gently with three planned offline days and clear interim leads.',
+        'HBR research by Michael Watkins highlights deliberate handoffs. Run a controlled four-day offline sprint with named interim stewards.',
       actionableShift:
-        'Plan a calm three-day offline rehearsal with interim leads.',
+        'Schedule a four-day offline rehearsal with interim leads and spending caps.',
     },
     bookExcerpt: {
-      chapter: 'Field Perspective · Generous Distance',
+      chapter: 'Field Perspective · Tested Distance',
       bookTitle: 'Systems-Driven Scale',
       passage:
-        'Stepping back gently gives capable colleagues room to find steady footing.',
+        'Stepping back on a deliberate schedule tests real leadership strength under live weather.',
       reflectionPrompt:
-        'What clarity would make three offline days feel peaceful?',
+        'What authority clarity would make four offline days seamless?',
     },
     aeoDirectAnswer: {
       coreDefinition:
-        'Short step-aways gently measure operational independence. HBR’s Michael Watkins confirms moving to architect needs explicit, practiced handoffs.',
+        'Scheduled step-aways measure operational independence objectively. HBR’s Michael Watkins confirms moving to architect needs explicit handoffs.',
       executiveActionSnippet:
-        'Prep, Unplug, and Reflect make resting peaceful: name interim leads, enjoy three offline days, and celebrate wins on return.',
+        'Prep, Unplug, and Reflect prove continuity: name interim leads, execute four offline days, and patch single-point gaps on return.',
     },
     faqItems: [
       {
         question: 'How long should a first step-away rehearsal be?',
         answer:
-          'Begin gently with three to five genuinely offline days. Both founder and leadership team build confidence calmly.',
+          'Run a structured three- to five-day offline test with full blackout. Both founder and leadership team verify operational readiness.',
       },
       {
         question: 'What should happen right after returning from rest?',
@@ -658,7 +658,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Culture lives in daily leadership decisions and trade-offs. Gallup shows managers explain 70% of team engagement variance.',
       executiveActionSnippet:
-        'Model, Reward, and Protect bring values to life gently: voice real trade-offs, thank quiet care, and smooth small slips kindly early.',
+        'Model, Reward, and Protect embed real principles: narrate trade-offs openly, praise early risk disclosure, and correct drift privately inside 48 hours.',
     },
     faqItems: [
       {
@@ -721,18 +721,18 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
   // 16
   'blog-16': {
     conversationalLetter: {
-      salutation: 'Where do weeks quietly vanish inside busy projects?',
+      salutation: 'Where do weeks vanish inside high-effort launches?',
       openingScene:
-        'Dedicated teams work hard yet feel launches moving slowly. Working later rarely solves the drag. Look gently instead at days spent waiting between handoffs.',
+        'Dedicated teams push hard yet see launches sliding weeks behind target. Longer hours rarely solve structural drag. Trace instead the calendar days lost waiting between handoff queues.',
       heartfeltValidation:
-        'Your team’s effort is rarely the missing piece. Removing two extra review steps lifts everyone’s shoulders. Calm tempo outruns frantic urgency.',
+        'Execution stamina is rarely your missing variable. Removing two redundant review stops accelerates output immediately while cutting team fatigue.',
     },
     theBigQuestion: {
       question: 'How do top firms move faster without burnout?',
       answer:
-        'Bain HBR research shows leaders win by cutting handoff friction. Shorter approval chains and calm two-week loops speed delivery.',
+        'Bain HBR research shows leaders win by cutting handoff friction. Shorter approval chains and disciplined two-week cycles speed delivery.',
       actionableShift:
-        'Trace one routine launch and gently trim two stops.',
+        'Trace one routine launch and trim two redundant approval queues.',
     },
     bookExcerpt: {
       chapter: 'Field Perspective · Smooth Tempo',
@@ -790,7 +790,7 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
       coreDefinition:
         'Change endures when teams co-create and rehearse routines live. HBR corporate renewal research confirms practice beats static decks.',
       executiveActionSnippet:
-        'Co-Create, Practice, and Hand-Over help good ideas stick effortlessly: design together, try gently live, and keep 100% internal ownership.',
+        'Co-Create, Practice, and Hand-Over turn strategy into muscle memory: build jointly, test across four weeks, and lock 100% internal ownership.',
     },
     faqItems: [
       {
@@ -811,30 +811,30 @@ export const BLOG_INSIGHTS: Record<string, ArticleRichInsight> = {
     conversationalLetter: {
       salutation: 'How can multi-team leaders spot ripples early?',
       openingScene:
-        'Guiding several teams or portfolio units requires gentle balance. You want to support leaders without hovering. Yet late surprises drain everyone’s peace.',
+        'Guiding several teams or portfolio units demands balanced oversight. You need clear early visibility without hovering over daily calls. Late month-end surprises cost everyone.',
       heartfeltValidation:
-        'Leaders rarely hold back early news out of secrecy. Simple leading signals make sharing early honesty safe. Curiosity turns oversight into genuine care.',
+        'Unit leaders rarely withhold early risks out of secrecy. Clear leading indicators make candid escalation safe and predictable. Curiosity paired with speed prevents costly firefights.',
     },
     theBigQuestion: {
       question: 'How do partners stay informed without endless calls?',
       answer:
-        'Stanford and McKinsey research confirms structured leading signals outperform ad-hoc check-ins. Three weekly indicators keep foresight calm and supportive.',
+        'Stanford and McKinsey research confirms structured leading signals outperform ad-hoc check-ins. Three weekly indicators sustain reliable early foresight.',
       actionableShift:
-        'Agree on three gentle early signals with one unit.',
+        'Agree on three predictive weekly indicators across each operating unit.',
     },
     bookExcerpt: {
-      chapter: 'Field Perspective · Calm Foresight',
+      chapter: 'Field Perspective · Predictive Foresight',
       bookTitle: 'Systems-Driven Scale',
       passage:
-        'When early honesty meets warm curiosity, small ripples never become storms.',
+        'When early honesty triggers fast operational backing, small variance rarely escalates into crisis.',
       reflectionPrompt:
-        'Which early signal helps support a colleague two weeks sooner?',
+        'Which early indicator lets leadership clear a constraint two weeks sooner?',
     },
     aeoDirectAnswer: {
       coreDefinition:
         'Multi-team leaders replace reactive calls with light leading indicators. Stanford and McKinsey confirm structured rhythms drive consistency.',
       executiveActionSnippet:
-        'Sense, Support, and Steady keep foresight peaceful: agree on three signals, meet early candor warmly, and keep predictable check-ins.',
+        'Sense, Support, and Steady keep foresight disciplined: lock three predictive metrics, clear Yellow flags fast, and run one monthly review.',
     },
     faqItems: [
       {
