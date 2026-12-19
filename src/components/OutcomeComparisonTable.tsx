@@ -52,7 +52,7 @@ const COMPARISON_DATA: ComparisonDimension[] = [
       title: 'Structural Founder Decoupling in 90 Days',
       description: 'We install permanent, autonomous operating infrastructure. Your executive leadership team resolves bottlenecks, makes critical decisions, and runs operations without your daily presence.',
       result: 'Reclaim 20+ executive hours every single week.',
-      badge: 'Guaranteed Decoupling'
+      badge: '90-Day Handover'
     }
   },
   {
@@ -82,9 +82,9 @@ const COMPARISON_DATA: ComparisonDimension[] = [
       result: 'Your enterprise value remains tied to your personal presence.'
     },
     theTulcWay: {
-      title: '30%–100%+ Valuation Multiple Expansion',
-      description: 'By proving the business operates with institutional predictability and zero founder dependency, you eliminate the key-man discount and unlock institutional-grade enterprise value.',
-      result: 'Millions in latent enterprise value unlocked.'
+      title: 'Reduces Key-Person Concentration Risk',
+      description: 'By proving operations, client delivery, and pipelines hold steady without daily founder intervention, you strengthen readiness for investor and buyer due diligence.',
+      result: 'Stronger operational resilience & board confidence.'
     }
   },
   {
@@ -130,10 +130,10 @@ const COMPARISON_DATA: ComparisonDimension[] = [
       result: 'Surface-level diagnoses that treat symptoms only.'
     },
     theTulcWay: {
-      title: 'Patent-Pending L.O.S.-P721 Forensic Architecture',
-      description: 'A mathematical, 5-domain diagnostic (Cognitive Clarity, Systemic Integrity, Strategic Velocity, Moral Gravity, Cultural Fidelity) isolating root structural vectors.',
-      result: 'Surgical clarity into the real institutional friction.',
-      badge: 'Patent Pending'
+      title: '5-Domain Executive Operations Architecture',
+      description: 'A structured 5-domain diagnostic (Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, Business Independence) isolating structural bottlenecks.',
+      result: 'Clear root-cause clarity on operating friction.',
+      badge: '5-Domain Audit'
     }
   },
   {
@@ -163,9 +163,9 @@ const COMPARISON_DATA: ComparisonDimension[] = [
       result: 'Generic treatment without true board-level discretion.'
     },
     theTulcWay: {
-      title: 'In-Camera Privilege & Chatham House Protocol',
-      description: 'Strict, legally fortified in-camera privilege. Closed-door executive conclave sessions. You work exclusively with Suchita Sancheti and seasoned senior principals.',
-      result: 'Absolute board-grade privacy and gravitas.'
+      title: 'Mutual NDA &amp; Chatham House Confidentiality',
+      description: 'Direct bilateral NDAs, closed-door executive sessions, and direct engagement led personally by Suchita Sancheti.',
+      result: 'Board-grade privacy and executive discretion.'
     }
   }
 ];
@@ -184,14 +184,14 @@ export const OutcomeComparisonTable: React.FC<OutcomeComparisonProps> = ({
     <section 
       id="comparison" 
       aria-labelledby="comparison-heading"
-      className="py-16 sm:py-24 bg-[#f8f6f0] border-t border-[#dfd7c8] scroll-mt-20"
+      className="py-8 sm:py-10 bg-[#f8f6f0] border-t border-[#dfd7c8] scroll-mt-20"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Header Zone — Centre-Oriented & Focused on What the Reader Wants to Hear */}
-        <div className="max-w-3xl mx-auto text-center mb-12 sm:mb-16">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#ede5d6] border border-[#d8cebe] rounded-xs mb-4 shadow-2xs">
-            <Award className="w-4 h-4 text-[#9d7b38]" />
+        <div className="max-w-3xl mx-auto text-center mb-6 sm:mb-8">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#ede5d6] border border-[#d8cebe] rounded-xs mb-3 shadow-2xs">
+            <Award className="w-3.5 h-3.5 text-[#9d7b38]" />
             <span className="text-[11px] font-mono tracking-[0.2em] uppercase font-bold text-[#685327]">
               The Transformation Ledger
             </span>
@@ -199,57 +199,58 @@ export const OutcomeComparisonTable: React.FC<OutcomeComparisonProps> = ({
 
           <h2 
             id="comparison-heading"
-            className="text-3xl sm:text-4xl lg:text-5xl font-bold tracking-tight text-[#17181c] font-serif leading-[1.15] mb-5"
+            className="text-xl sm:text-2xl lg:text-3xl font-bold tracking-tight text-[#17181c] font-serif leading-[1.2] mb-3"
           >
-            What You Actually <span className="italic text-[#9d7b38]">Walk Away With.</span>
+            Fractional COO vs.{' '}
+            <span className="italic text-[#9d7b38]">Traditional Management Consulting Firms</span>
           </h2>
 
-          <p className="text-base sm:text-lg text-[#484b54] font-serif leading-relaxed font-normal">
+          <p className="text-xs sm:text-sm text-[#484b54] font-serif leading-relaxed font-normal">
             You don’t hire us for advice, motivational speeches, or billable hours. You hire us to permanently buy back your executive freedom and engineer an operating architecture that scales without you.
           </p>
 
           {/* Quick Value Proof Cards */}
-          <div className="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 mt-8 pt-6 border-t border-[#e2d9ca]">
-            <div className="p-3 sm:p-4 bg-[#f3ede1] border border-[#dcd3c2] rounded-xs text-center">
-              <span className="block text-2xl sm:text-3xl font-bold text-[#17181c] font-mono tracking-tight">
+          <div className="grid grid-cols-2 sm:grid-cols-4 gap-2.5 sm:gap-3 mt-5 pt-4 border-t border-[#e2d9ca]">
+            <div className="p-2.5 sm:p-3 bg-[#f3ede1] border border-[#dcd3c2] rounded-xs text-center">
+              <span className="block text-lg sm:text-xl font-bold text-[#17181c] font-mono tracking-tight">
                 90 Days
               </span>
-              <span className="text-[11px] sm:text-xs font-mono text-[#685327] uppercase tracking-wider font-semibold">
+              <span className="text-[10px] sm:text-[11px] font-mono text-[#685327] uppercase tracking-wider font-semibold">
                 To Full Decoupling
               </span>
             </div>
 
-            <div className="p-3 sm:p-4 bg-[#f3ede1] border border-[#dcd3c2] rounded-xs text-center">
-              <span className="block text-2xl sm:text-3xl font-bold text-[#9d7b38] font-mono tracking-tight">
+            <div className="p-2.5 sm:p-3 bg-[#f3ede1] border border-[#dcd3c2] rounded-xs text-center">
+              <span className="block text-lg sm:text-xl font-bold text-[#9d7b38] font-mono tracking-tight">
                 20+ Hrs
               </span>
-              <span className="text-[11px] sm:text-xs font-mono text-[#685327] uppercase tracking-wider font-semibold">
+              <span className="text-[10px] sm:text-[11px] font-mono text-[#685327] uppercase tracking-wider font-semibold">
                 Reclaimed Weekly
               </span>
             </div>
 
-            <div className="p-3 sm:p-4 bg-[#f3ede1] border border-[#dcd3c2] rounded-xs text-center">
-              <span className="block text-2xl sm:text-3xl font-bold text-[#17181c] font-mono tracking-tight">
+            <div className="p-2.5 sm:p-3 bg-[#f3ede1] border border-[#dcd3c2] rounded-xs text-center">
+              <span className="block text-lg sm:text-xl font-bold text-[#17181c] font-mono tracking-tight">
                 100% IP
               </span>
-              <span className="text-[11px] sm:text-xs font-mono text-[#685327] uppercase tracking-wider font-semibold">
+              <span className="text-[10px] sm:text-[11px] font-mono text-[#685327] uppercase tracking-wider font-semibold">
                 Transferred to You
               </span>
             </div>
 
-            <div className="p-3 sm:p-4 bg-[#f3ede1] border border-[#dcd3c2] rounded-xs text-center">
-              <span className="block text-2xl sm:text-3xl font-bold text-[#9d7b38] font-mono tracking-tight">
-                $0
+            <div className="p-2.5 sm:p-3 bg-[#f3ede1] border border-[#dcd3c2] rounded-xs text-center">
+              <span className="block text-lg sm:text-xl font-bold text-[#9d7b38] font-mono tracking-tight">
+                30-Day
               </span>
-              <span className="text-[11px] sm:text-xs font-mono text-[#685327] uppercase tracking-wider font-semibold">
-                Key-Man Discount
+              <span className="text-[10px] sm:text-[11px] font-mono text-[#685327] uppercase tracking-wider font-semibold">
+                Absence Stress Test
               </span>
             </div>
           </div>
         </div>
 
         {/* Filter Tabs Zone */}
-        <div className="flex flex-wrap items-center justify-center gap-2 mb-10">
+        <div className="flex flex-wrap items-center justify-center gap-2 mb-6">
           <button
             type="button"
             onClick={() => setActiveFilter('all')}
@@ -482,19 +483,19 @@ export const OutcomeComparisonTable: React.FC<OutcomeComparisonProps> = ({
         </div>
 
         {/* Bottom Synthesis & Call to Action Zone — Black Background & Golden Text */}
-        <div className="mt-12 sm:mt-16 p-6 sm:p-10 rounded-sm bg-[#08090d] border-2 border-[#d4af37] text-[#f4ecd8] shadow-2xl relative overflow-hidden text-center max-w-4xl mx-auto">
+        <div className="mt-8 sm:mt-10 p-5 sm:p-7 rounded-sm bg-[#08090d] border-2 border-[#d4af37] text-[#f4ecd8] shadow-2xl relative overflow-hidden text-center max-w-4xl mx-auto">
           <div className="absolute top-0 right-0 w-48 h-48 bg-[#d4af37]/15 blur-3xl pointer-events-none" />
           
           <div className="relative z-10 max-w-2xl mx-auto">
-            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37] font-bold block mb-2">
+            <span className="text-[11px] font-mono uppercase tracking-[0.2em] text-[#d4af37] font-bold block mb-1.5">
               The Executive Verdict
             </span>
 
-            <h3 className="text-2xl sm:text-3xl font-bold font-serif mb-4 text-[#f3e5ab]">
+            <h3 className="text-xl sm:text-2xl font-bold font-serif mb-3 text-[#f3e5ab]">
               Stop Paying For Advice. Invest In <span className="italic text-[#d4af37]">Permanent Machinery.</span>
             </h3>
 
-            <p className="text-sm sm:text-base text-[#ded8cb] font-serif leading-relaxed mb-8">
+            <p className="text-xs sm:text-sm text-[#ded8cb] font-serif leading-relaxed mb-5">
               Every day your enterprise depends on your personal intervention is a day your strategic valuation sits discounted. In 60 seconds, calculate the exact friction vector in your leadership operating system.
             </p>
 
@@ -519,7 +520,7 @@ export const OutcomeComparisonTable: React.FC<OutcomeComparisonProps> = ({
             </div>
 
             <p className="mt-4 text-[11px] font-mono text-[#a1a1aa]">
-              Strict Chatham House Rules · In-Camera Executive Privilege Enforced
+              Mutual NDA &amp; Chatham House Confidentiality Enforced
             </p>
           </div>
         </div>

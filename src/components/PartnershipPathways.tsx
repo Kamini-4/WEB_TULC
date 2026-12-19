@@ -181,7 +181,7 @@ export const PARTNERSHIP_PATHWAYS: PartnershipPathway[] = [
   {
     id: 'diagnostic',
     tierNumber: '01',
-    name: 'Mandate Forensic Diagnostic',
+    name: 'Executive Operations Diagnostic',
     tagline: 'See exactly what is slowing your company down — in 14 days.',
     investmentAnchor: '14-Day Diagnostic',
     cadence: '14-Day Rapid Audit',
@@ -263,7 +263,7 @@ export const PARTNERSHIP_PATHWAYS: PartnershipPathway[] = [
       'Ongoing Fractional COO counsel directly with Suchita Sancheti',
       'Bi-weekly C-suite operating cadence, scorecard & accountability enforcement',
       '4-hour emergency war-room response guarantee for critical crises or impasses',
-      'Quarterly in-camera succession, org-health & key-person dependency audits',
+      'Quarterly confidential succession, org-health & key-person dependency audits',
       'Senior CXO hiring bar calibration, role charters & 90-day onboarding reviews',
       'Pre-board operating pack review & confidential strategic sparring before key meetings',
       'Priority access to the private Council Chamber & peer executive roundtables',
@@ -386,22 +386,22 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
   return (
     <section
       id="partnerships"
-      className="py-12 sm:py-14 border-b border-[#d4af37]/40 bg-[#efe8d8] relative"
+      className="py-7 sm:py-9 border-b border-[#d4af37]/40 bg-[#efe8d8] relative"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Section Header — Sovereign Midnight Navy & Champagne Gold Masthead */}
-        <div className="p-6 sm:p-8 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#f8f6f0] border border-[#d4af37]/45 shadow-lg mb-8 relative overflow-hidden">
+        <div className="p-4 sm:p-6 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#f8f6f0] border border-[#d4af37]/45 shadow-lg mb-5 relative overflow-hidden">
           <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-45" />
           <div className="max-w-3xl relative z-10">
-            <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#0b1322]/85 text-[#ebd071] border border-[#d4af37]/50 rounded-xs text-[10px] font-mono uppercase font-black tracking-wider mb-3">
+            <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-[#0b1322]/85 text-[#ebd071] border border-[#d4af37]/50 rounded-xs text-[10px] font-mono uppercase font-black tracking-wider mb-2">
               <ShieldCheck className="w-3.5 h-3.5 text-[#ebd071]" />
               <span>Fixed Scope · Direct Principal Execution · Clean Day-90 Exit</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl font-bold font-serif text-[#f8f6f0] leading-tight">
-              How Leaders Partner{' '}
-              <span className="text-[#ebd071]">With Us</span>
+            <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#f8f6f0] leading-tight">
+              Leadership Consulting &amp; Fractional COO Services{' '}
+              <span className="text-[#ebd071]">(Fixed INR Pricing)</span>
             </h2>
-            <p className="mt-2.5 text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
+            <p className="mt-2 text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
               Click <strong className="text-[#f8f6f0]">Key Outcomes</strong> or{' '}
               <strong className="text-[#f8f6f0]">What We Deliver</strong> on any track to reveal the full breakdown. Open{' '}
               <strong className="text-[#ebd071]">Full Scope, Outcomes &amp; Fee</strong> for group pricing (Track 01), 0% instalment schedules (Tracks 02 &amp; 03), and currency conversion.
@@ -410,7 +410,7 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
         </div>
 
         {/* 3 Service Cards — Fluid 1-Col Phone, 2+1 Tablet, 3-Col Desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch mb-6">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch mb-5">
           {PARTNERSHIP_PATHWAYS.map((model) => {
             const isDiagnostic = model.id === 'diagnostic';
             const isEmbedding = model.id === 'embedding';

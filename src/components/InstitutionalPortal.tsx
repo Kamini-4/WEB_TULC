@@ -112,7 +112,7 @@ export const InstitutionalPortal: React.FC<InstitutionalPortalProps> = ({
   };
 
   return (
-    <div className="bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0d1526] text-[#f8f6f0] min-h-[calc(100vh-140px)] py-12 md:py-16 px-4 sm:px-6 relative overflow-hidden font-serif">
+    <div className="bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0d1526] text-[#f8f6f0] min-h-[calc(100vh-140px)] py-7 md:py-10 px-4 sm:px-6 relative overflow-hidden font-serif">
       {/* Background ambient lighting */}
       <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-65" />
       <div className="absolute top-0 left-0 right-0 h-[1px] bg-gradient-to-r from-transparent via-[#d4af37]/50 to-transparent" />
@@ -120,25 +120,25 @@ export const InstitutionalPortal: React.FC<InstitutionalPortalProps> = ({
       <div className="max-w-xl w-full mx-auto relative z-10">
         
         {/* Top Institutional Badge */}
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 bg-[#17181c] border border-[#9d7b38]/40 mb-4 rounded-xs shadow-xs">
+        <div className="text-center mb-5">
+          <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#17181c] border border-[#9d7b38]/40 mb-3 rounded-xs shadow-xs">
             <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
-            <span className="text-[11px] font-mono tracking-[0.2em] text-[#d4af37] uppercase font-bold">
-              Sovereign Clearance Gate
+            <span className="text-[10.5px] font-mono text-[#d4af37] uppercase font-bold">
+              Executive Clearance Gate
             </span>
           </div>
 
-          <h1 className="text-3xl sm:text-4xl md:text-5xl font-bold tracking-tight text-white mb-3">
+          <h1 className="text-2xl sm:text-3xl font-bold tracking-tight text-white mb-2">
             Institutional <span className="italic text-[#d4af37]">Portal.</span>
           </h1>
 
-          <p className="text-[#a1a1aa] text-sm md:text-base font-light leading-relaxed max-w-md mx-auto">
-            Authorized multi-user access terminal for the Sovereign Audit, Retainer Workspace, and Institutional Stress-Testing Suite.
+          <p className="text-[#a1a1aa] text-xs sm:text-sm font-light leading-relaxed max-w-md mx-auto">
+            Authorized multi-user access terminal for Executive Audits, Retainer Workspaces, and Operations Stress-Testing.
           </p>
         </div>
 
         {/* Main Card */}
-        <div className="bg-[#17181c]/90 border border-[#9d7b38]/30 p-6 sm:p-10 shadow-2xl backdrop-blur-md relative overflow-hidden rounded-xs">
+        <div className="bg-[#17181c]/90 border border-[#9d7b38]/30 p-5 sm:p-7 shadow-2xl backdrop-blur-md relative overflow-hidden rounded-xs">
           <div className="absolute top-0 right-0 w-28 h-28 bg-[#9d7b38]/10 blur-2xl pointer-events-none" />
 
           {!clearanceData ? (
@@ -177,7 +177,7 @@ export const InstitutionalPortal: React.FC<InstitutionalPortalProps> = ({
                 <div className="mt-3 flex flex-wrap items-center justify-between gap-2 text-[11px] text-[#71717a] font-light">
                   <span className="flex items-center gap-1.5">
                     <Shield className="w-3 h-3 text-[#9d7b38]" />
-                    In-camera privilege & 256-bit encryption enforced.
+                    Mutual NDA & 256-bit encryption enforced.
                   </span>
                 </div>
               </div>
@@ -261,7 +261,7 @@ export const InstitutionalPortal: React.FC<InstitutionalPortalProps> = ({
                   {clearanceData.organization}
                 </h2>
                 <p className="text-[#a1a1aa] text-xs">
-                  Master multi-user access unlocked. Launching sovereign diagnostic substrate.
+                  Master multi-user access unlocked. Launching executive diagnostic workspace.
                 </p>
               </div>
 

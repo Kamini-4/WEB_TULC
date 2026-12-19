@@ -25,7 +25,7 @@ const SCALE_OPTIONS = [
   'High-Growth Pre-IPO Organization',
   'Mid-Market Enterprise',
   'Global Multi-Market Enterprise',
-  'Mega-Cap / Sovereign Wealth Entity',
+  'Mega-Cap / Family Office Enterprise',
 ];
 
 const PARTNERSHIP_OPTIONS: Array<{
@@ -35,7 +35,7 @@ const PARTNERSHIP_OPTIONS: Array<{
 }> = [
   {
     id: 'diagnostic',
-    label: 'Track 01 · Mandate Forensic Diagnostic',
+    label: 'Track 01 · Executive Operations Diagnostic',
     sub: '14-Day Rapid Audit · 1 Founder or 3+ Senior Leaders + Council Chamber',
   },
   {
@@ -149,37 +149,37 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
   const progressPercent = Math.round(((step + 1) / TOTAL_STEPS) * 100);
 
   return (
-    <section id="contact" className="py-12 sm:py-14 lg:py-16 bg-gradient-to-b from-[#0d1526] to-[#11192b] border-b border-[#d4af37]/40">
+    <section id="contact" className="py-7 sm:py-9 lg:py-10 bg-gradient-to-b from-[#0d1526] to-[#11192b] border-b border-[#d4af37]/40">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 sm:gap-8 lg:gap-10 items-start">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 lg:gap-7 items-start">
           
           {/* Left 5 Columns: Confidential Protocol & Trust Anchors */}
-          <div className="lg:col-span-5 space-y-4 sm:space-y-6">
+          <div className="lg:col-span-5 space-y-4">
             <div>
-              <div className="inline-flex items-center gap-2 px-2.5 py-1 bg-[#18243b] border border-[#d4af37]/45 rounded-xs text-[11px] uppercase text-[#ebd071] font-bold mb-2.5">
+              <div className="inline-flex items-center gap-2 px-2.5 py-0.5 bg-[#18243b] border border-[#d4af37]/45 rounded-xs text-[10px] uppercase text-[#ebd071] font-bold mb-2">
                 <Lock className="w-3.5 h-3.5 text-[#ebd071]" />
-                <span>Strict In-Camera Protocol</span>
+                <span>Mutual NDA &amp; Chatham House Protocol</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#faf6ec] leading-tight">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#faf6ec] leading-tight">
                 Initiate{' '}
-                <span className="editorial-highlight-dark text-[#f5df8c]">Confidential Mandate Dialogue</span>
+                <span className="editorial-highlight-dark text-[#f5df8c]">Confidential Advisory Dialogue</span>
               </h2>
-              <p className="mt-2.5 text-sm sm:text-base text-[#c5cede] leading-relaxed italic">
-                Leadership is a choice, not a title. When you are ready to stop managing compliance and start installing sovereign authority, we are ready to convene.
+              <p className="mt-2 text-xs sm:text-sm text-[#c5cede] leading-relaxed italic">
+                Leadership is a choice, not a title. When you are ready to move past operational bottlenecks and install clear executive ownership, we are ready to convene.
               </p>
             </div>
 
             {/* Protocol Guarantees */}
             <div className="p-4 sm:p-5 rounded-lg bg-[#090d16] text-white border border-[#d4af37]/55 shadow-xl space-y-3">
               <div className="text-[11px] uppercase text-[#ebd071] font-bold">
-                Privilege &amp; Protocol Commitments
+                Confidentiality &amp; Response Commitments
               </div>
               
               <div className="space-y-2.5">
                 <div className="flex items-start gap-2.5">
                   <ShieldCheck className="w-4 h-4 text-[#ebd071] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-[#f3e5ab]">Chatham House &amp; Attorney-Client Privilege</div>
+                    <div className="text-xs font-bold text-[#f3e5ab]">Chatham House &amp; Mutual NDA Confidentiality</div>
                     <div className="text-[11px] text-[#aeb6c7] mt-0.5 italic">
                       Zero disclosure to market analysts, external press, or advisory intermediaries.
                     </div>
@@ -191,7 +191,7 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
                   <div>
                     <div className="text-xs font-bold text-[#f3e5ab]">Direct Senior Partner Response Within 4 Hours</div>
                     <div className="text-[11px] text-[#aeb6c7] mt-0.5 italic">
-                      Every inquiry is triaged exclusively by senior principal counsel.
+                      Every inquiry is reviewed directly by Suchita Sancheti.
                     </div>
                   </div>
                 </div>
@@ -199,9 +199,9 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
                 <div className="flex items-start gap-2.5">
                   <FileText className="w-4 h-4 text-[#ebd071] shrink-0 mt-0.5" />
                   <div>
-                    <div className="text-xs font-bold text-[#f3e5ab]">Immediate Mutual Sovereign NDA Execution</div>
+                    <div className="text-xs font-bold text-[#f3e5ab]">Immediate Mutual Non-Disclosure Execution</div>
                     <div className="text-[11px] text-[#aeb6c7] mt-0.5 italic">
-                      Automated digital execution of institutional confidentiality before any strategic disclosures.
+                      Bilateral written confidentiality signed before any strategic disclosures.
                     </div>
                   </div>
                 </div>
@@ -215,7 +215,7 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
                   Executive Concierge Desk
                 </div>
                 <div className="text-xs text-[#c5cede] leading-relaxed">
-                  Direct private line for Lead Directors, Nominating Committee Chairs, and Sovereign Fund Principals.
+                  Direct private line for CEOs, Founders, Board Chairs, and Family Office Principals.
                 </div>
               </div>
 
@@ -274,7 +274,7 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
                     Confidential Briefing Dossier Initiated
                   </h3>
                   <p className="mt-1.5 text-xs sm:text-sm text-[#4e5159] leading-relaxed italic">
-                    A mutual Sovereign NDA and partner-level briefing calendar invitation have been dispatched to <strong className="text-[#17181c] font-bold not-italic">{formData.corporateEmail}</strong>.
+                    A mutual NDA and partner-level briefing calendar invitation have been dispatched to <strong className="text-[#17181c] font-bold not-italic">{formData.corporateEmail}</strong>.
                   </p>
                 </div>
 
@@ -293,8 +293,8 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
                     <span className="font-bold text-[#17181c] uppercase">{formData.selectedPartnership}</span>
                   </div>
                   <div className="flex justify-between">
-                    <span className="text-[#6b6e76]">Privilege Classification:</span>
-                    <span className="font-bold text-red-800">Strict In-Camera Non-Disclosure</span>
+                    <span className="text-[#6b6e76]">Confidentiality Classification:</span>
+                    <span className="font-bold text-red-800">Mutual NDA · Confidential</span>
                   </div>
                 </div>
 
@@ -649,7 +649,7 @@ export const ConfidentialInquiry: React.FC<InquiryProps> = ({
                           className="w-4 h-4 accent-[#141416] rounded border-[#d8cebe]"
                         />
                         <label htmlFor="nda-checkbox" className="text-xs text-[#33353a] cursor-pointer">
-                          <strong className="text-[#17181c]">Require Mutual Sovereign NDA:</strong> Automatically dispatch binding two-way NDA before consultation.
+                          <strong className="text-[#17181c]">Require Mutual NDA:</strong> Automatically dispatch binding two-way NDA before consultation.
                         </label>
                       </div>
                     </div>

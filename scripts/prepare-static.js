@@ -173,7 +173,7 @@ if (Array.isArray(livePosts) && livePosts.length > 0) {
   const publicKnowledgePath = path.resolve('public/ai-knowledge.json');
   if (fs.existsSync(publicKnowledgePath)) {
     const knowledgeObj = JSON.parse(fs.readFileSync(publicKnowledgePath, 'utf8'));
-    knowledgeObj.lastUpdated = '2026-12-06';
+    knowledgeObj.lastUpdated = '2026-12-18';
     knowledgeObj.dispatches = livePosts.map((post, index) => ({
       number: index + 1,
       slug: post.slug,

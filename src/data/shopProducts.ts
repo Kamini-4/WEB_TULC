@@ -268,7 +268,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
         },
         {
           number: '05',
-          title: 'Sovereign Reclaimed Hours Telemetry',
+          title: 'Reclaimed Executive Hours Telemetry',
           subtitle: 'Track Your Saved Hours in Hard Dollars',
           description: 'Live scorecard measuring hours clawed back, decision cycle acceleration, and executive bandwidth ROI over 30, 60, and 90 days.',
           deliverables: ['Weekly bandwidth reclamation tracker', 'Cognitive equity balance sheet', 'Diagnostic benchmark dashboard'],
@@ -367,7 +367,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     },
     theOutcome: {
       tangibleResult: 'Step away for 30 days without checking Slack once. Your enterprise continues closing deals, executing sprints, and generating cash flow.',
-      immediateImpact: 'Instant 2x–3x enterprise multiple expansion when private equity or strategic acquirers evaluate key-person risk.',
+      immediateImpact: 'Stronger operational readiness and reduced key-person concentration risk during investor or buyer due diligence.',
       deliverables: [
         'Complete 30-Day Decoupling Playbook (Executive Document & Digital Workspace Vault)',
         'Delegated Financial & Contractual Signing Authority Matrix',
@@ -404,7 +404,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
           number: '04',
           title: 'The 4-Stage Progressive Decoupling Drill',
           subtitle: 'From 48-Hour Test to 30-Day Absence',
-          description: 'A phased stress-test protocol: 2 days offline, then 5 days, then 14 days, leading to complete 30-day sovereign operation.',
+          description: 'A phased stress-test protocol: 2 days offline, then 5 days, then 14 days, leading to complete 30-day founder-independent operation.',
           deliverables: ['Drill schedule & milestones', 'Debrief scorecard', 'Post-absence friction audit'],
           keyInsight: 'You don’t test an parachute at 10,000 feet. You build tolerance through staged stress tests.'
         },
@@ -422,7 +422,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     why: {
       unspokenPain: 'If daily operations stall when you step away, your business is carrying severe key-person risk. Long-term equity requires building institutional continuity.',
       coreBelief: 'True leadership authority is proven by your absence, never your perpetual presence.',
-      philosophicalShift: 'From indispensable bottleneck to sovereign equity owner.'
+      philosophicalShift: 'From indispensable operational bottleneck to independent equity steward.'
     },
     how: {
       systemicMechanism: 'A battle-tested 4-week systematic decoupling drill with delegated authority thresholds and emergency protocol triggers.',
@@ -686,7 +686,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
           number: '04',
           title: 'The 45-Day Early-Warning Audit',
           subtitle: 'Calibrate Alignment Before Friction Multiplies',
-          description: 'An objective review session at Day 45 that evaluates cultural fidelity, execution speed, and peer feedback with structured candor.',
+          description: 'An objective review session at Day 45 that evaluates leadership alignment, execution speed, and peer feedback with structured candor.',
           deliverables: ['360-degree feedback scorecard', 'Friction diagnostic checklist', 'Correction vs severance action plan'],
           keyInsight: 'Calibrate early when the data is clear. Leaving leadership ambiguity unresolved for 9 months compromises organizational velocity.'
         },
@@ -762,30 +762,30 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
   {
     id: 'asset-05-sovereign-diagnostic-assessment',
     assetNumber: '05/05',
-    title: 'The Sovereign Diagnostic & Executive Assessment Suite',
-    tagline: 'Audit your company with private equity rigor. Uncover hidden operational drag in 45 minutes.',
+    title: 'The 5-Domain Executive Diagnostic & Assessment Suite',
+    tagline: 'Audit your company with diligence-grade rigor. Uncover hidden operational drag in 45 minutes.',
     category: 'Enterprise Telemetry',
     badge: 'Institutional Grade • 3 Early Bird Spots',
-    format: 'Enterprise Diagnostic App + Board Radar + Sovereign Dossier Report',
+    format: 'Enterprise Diagnostic App + Board Radar + Executive Dossier Report',
     formatIcon: 'Activity',
     installTime: '45 minutes',
     timeToResult: 'Instant interactive score',
-    targetAudience: 'Founders, Boards, and Managing Partners preparing for an exit, a major fundraising round, or high-stakes restructuring.',
-    coreProblemSolved: 'Uncovers invisible organizational drag, cognitive tax, and execution leaks before the board or buyers do.',
+    targetAudience: 'Founders, Boards, and Managing Partners preparing for scale, a major fundraising round, or high-stakes transition.',
+    coreProblemSolved: 'Uncovers invisible organizational drag, attention leaks, and execution bottlenecks before investors or boards do.',
 
     harshTruth: {
       brutalReality: 'Every founder has operational blind spots. Senior team members may hesitate to point out internal bottlenecks unless an objective, data-driven diagnostic makes it safe to speak plainly.',
       egoTrap: 'Top-line revenue growth can easily mask underlying organizational friction, coordinator burnout, and decision drag that need timely structural attention.',
-      unfilteredDiagnosis: 'Sophisticated investors examine operational friction closely during due diligence. Identifying and resolving structural vulnerabilities early protects your valuation and strategic leverage.'
+      unfilteredDiagnosis: 'Sophisticated investors examine operational friction closely during due diligence. Identifying and resolving structural vulnerabilities early protects your readiness and strategic leverage.'
     },
     theWeapon: {
-      leverageMechanism: 'A 5-domain empirical diagnostic scoring engine measuring Cognitive Tax, Systemic Integrity, Strategic Velocity, Moral Gravity, and Cultural Fidelity.',
+      leverageMechanism: 'A 5-domain empirical diagnostic scoring engine measuring Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence.',
       rulesOfEngagement: [
-        'Domain 1: Cognitive Tax (How much founder bandwidth is consumed by noise).',
-        'Domain 2: Systemic Integrity (Does intent dilute across departments?).',
-        'Domain 3: Strategic Velocity (Decision-to-execution compression speed).',
-        'Domain 4: Moral Gravity (The unbending ethical and structural backbone).',
-        'Domain 5: Cultural Fidelity (Autonomous self-governance without policing).'
+        'Domain 1: Executive Focus (How much founder bandwidth is consumed by noise).',
+        'Domain 2: Delegation Fidelity (Does intent execute cleanly without rework?).',
+        'Domain 3: Decision Speed (Decision-to-execution turnaround speed).',
+        'Domain 4: Peer Accountability (Horizontal leadership alignment without escalation).',
+        'Domain 5: Business Independence (Autonomous operations during founder absence).'
       ],
       executiveLaw: 'Never rely on intuition where empirical telemetry is possible. When you have clear organizational data, you lead from strength and make confident strategic commitments.'
     },
@@ -836,7 +836,7 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
           number: '05',
           title: 'The 90-Day Architecture Playbook',
           subtitle: 'Immediate Precision Refinements for Low Scores',
-          description: 'Prescriptive action items corresponding to your lowest diagnostic domain to quickly restore operational sovereignty.',
+          description: 'Prescriptive action items corresponding to your lowest diagnostic domain to quickly restore operational independence.',
           deliverables: ['Domain-specific action items', '90-day progress tracker', 'Diagnostic re-test protocol'],
           keyInsight: 'Insight without action stays theoretical. Evolve the architecture.'
         }
@@ -849,23 +849,23 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
       philosophicalShift: 'From guessing operational health to holding empirical diagnostic proof.'
     },
     how: {
-      systemicMechanism: 'A 5-domain empirical diagnostic scoring engine measuring Cognitive Tax, Systemic Integrity, Strategic Velocity, Moral Gravity, and Cultural Fidelity.',
+      systemicMechanism: 'A 5-domain empirical diagnostic scoring engine measuring Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence.',
       architecturalRules: [
-        'Domain 1: Cognitive Tax.',
-        'Domain 2: Systemic Integrity.',
-        'Domain 3: Strategic Velocity.',
-        'Domain 4: Moral Gravity.',
-        'Domain 5: Cultural Fidelity.'
+        'Domain 1: Executive Focus.',
+        'Domain 2: Delegation Fidelity.',
+        'Domain 3: Decision Speed.',
+        'Domain 4: Peer Accountability.',
+        'Domain 5: Business Independence.'
       ],
       governancePrinciple: 'Numbers don’t lie. Politics do.'
     },
     what: {
-      tangibleAsset: 'The Complete Sovereign Diagnostic & Executive Assessment Suite (Web tool, Sovereign Dossier Report, and Enterprise License).',
+      tangibleAsset: 'The Complete 5-Domain Executive Diagnostic & Assessment Suite (Web tool, Executive Dossier Report, and Enterprise License).',
       includedFiles: [
         'Online Assessment Access (Up to 5 Executive Accounts)',
         'Board-Level Radar Chart Generator',
-        'Executive Sovereign Diagnostic Audit Report',
-        'The Inaction Tax Balance Sheet Model',
+        'Executive Diagnostic Audit Report',
+        'The Cost-of-Inaction Balance Sheet Model',
         '90-Day Precision Evolution Guide'
       ],
       modules: []
@@ -893,9 +893,9 @@ export const SHOP_PRODUCTS: ShopProduct[] = [
     },
 
     socialProof: {
-      quote: 'This audit exposed a $450K annual drag in our cross-functional decision cycles that our board had no idea existed. Fixed it in 60 days.',
+      quote: 'This audit exposed a $450K annual drag in our cross-functional decision cycles that our board had no idea existed. Resolved it in 60 days.',
       author: 'Sarah Chen-Moriarty',
-      title: 'Managing Partner, Sovereign Capital Partners',
+      title: 'Managing Partner, Horizon Capital Partners',
       metric: '$450K Blind Spot Resolved'
     },
 

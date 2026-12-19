@@ -8,6 +8,9 @@ DirectorySlash Off
   RewriteEngine On
   RewriteBase /
 
+  # Block direct exposure of legacy downloadable or protected asset directories
+  RewriteRule ^(?:downloadables|protected-assets)(?:/|$) - [F,L]
+
   # Allow root index.html directly
   RewriteRule ^index\.html$ - [L]
 
@@ -31,7 +34,9 @@ DirectorySlash Off
   ExpiresByType image/jpeg "access plus 1 year"
   ExpiresByType image/png "access plus 1 year"
   ExpiresByType image/svg+xml "access plus 1 year"
+  ExpiresByType image/webp "access plus 1 year"
   ExpiresByType image/x-icon "access plus 1 year"
+  ExpiresByType font/ttf "access plus 1 year"
   ExpiresByType font/woff2 "access plus 1 year"
 </IfModule>
 

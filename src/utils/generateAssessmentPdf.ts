@@ -124,7 +124,7 @@ function getDomainProfile(domain: PdfDomainBreakdown): DomainForensicProfile {
   if (key.includes('focus')) {
     return {
       canonicalName: 'Executive Focus',
-      subLens: 'Quiet Burnout & Cognitive Clarity',
+      subLens: 'Quiet Burnout & Attention Protection',
       whatWeSee: isStrong
         ? 'Your weekly schedule already protects meaningful strategic blocks. The priority now is guarding that clarity as headcount and market demands expand.'
         : 'Too many operational interruptions are crossing your desk each week. This constant context-switching creates quiet burnout and leaves your highest-leverage strategy work compressed into late evenings.',
@@ -152,7 +152,7 @@ function getDomainProfile(domain: PdfDomainBreakdown): DomainForensicProfile {
   if (key.includes('decision') || key.includes('speed')) {
     return {
       canonicalName: 'Decision Speed',
-      subLens: 'Regenerative Speed & 72-Hour Velocity',
+      subLens: '72-Hour Decision SLAs & Sustainable Cadence',
       whatWeSee: isStrong
         ? 'Decisions move quickly across your leadership layer without excessive meetings. Protecting single-threaded ownership will keep velocity sustainable as complexity grows.'
         : 'Important operating calls are waiting in circular syncs or multi-layer sign-off queues. Teams end up working longer hours just to feel busy, eroding regenerative speed and momentum.',
@@ -179,7 +179,7 @@ function getDomainProfile(domain: PdfDomainBreakdown): DomainForensicProfile {
 
   return {
     canonicalName: 'Business Independence',
-    subLens: 'Stalled Pipelines & Sovereign Continuity',
+    subLens: 'Stalled Pipelines & Operational Continuity',
     whatWeSee: isStrong
       ? 'Your operating rhythm holds steady even when you step back from daily threads. Periodic continuity audits will protect this advantage for future board or investor milestones.'
       : 'Critical revenue pipelines, hiring bar decisions, or client escalations still lean heavily on your personal presence. Even a brief two-week step away feels risky rather than restful.',
@@ -619,7 +619,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
       exactDailyCost
     )} per working day, leaving this architecture unaddressed for a single quarter (${fmtInr(
       exactQuarterlyCost
-    )}) costs more than solving the root bottleneck permanently. A 14-day Solo Forensic Diagnostic (${fmtInr(
+    )}) costs more than solving the root bottleneck permanently. A 14-day Solo Executive Operations Diagnostic (${fmtInr(
       38450
     )}) reaches full economic payback in approximately ${diagPaybackDays} working day${
       diagPaybackDays === 1 ? '' : 's'
@@ -828,14 +828,14 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
   drawSectionHeader(
     '03',
     'Why Now Is the Best Time to Onboard',
-    'Most leaders consider waiting for a quieter quarter. In practice, operating complexity expands every month - making this quarter the lowest-cost, highest-leverage moment to install sovereign architecture.'
+    'Most leaders consider waiting for a quieter quarter. In practice, operating complexity expands every month - making this quarter the lowest-cost, highest-leverage moment to install founder-independent architecture.'
   );
 
   const timingReasons = [
     {
       num: '01',
       title: 'Immediate Relief Begins Inside Weeks 1-2 (Not Day 90)',
-      body: 'You do not wait three months to breathe again. Our Phase 0 Forensic Audit identifies and offloads routine Tier-1 approval queues within your first 14 days, reclaiming 4-6 strategic hours weekly before deeper system work even peaks.',
+      body: 'You do not wait three months to breathe again. Our Phase 0 Executive Audit identifies and offloads routine Tier-1 approval queues within your first 14 days, reclaiming 4-6 strategic hours weekly before deeper system work even peaks.',
     },
     {
       num: '02',
@@ -852,7 +852,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
     {
       num: '04',
       title: 'Zero-Guesswork Entry & Principal-Led Capacity',
-      body: 'Every architecture build is led personally by Founder Suchita Sancheti (Computer Science Engineer & Industrial Psychologist) with zero junior analyst handoffs. Quarterly capacity is strictly capped, and Track 01 (14-Day Forensic Diagnostic) removes all guesswork before committing to 90 days.',
+      body: 'Every architecture build is led personally by Founder Suchita Sancheti (Computer Science Engineer & Industrial Psychologist) with zero junior analyst handoffs. Quarterly capacity is strictly capped, and Track 01 (14-Day Executive Operations Diagnostic) removes all guesswork before committing to 90 days.',
     },
     {
       num: '05',
@@ -978,12 +978,12 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
   const roadmapPhases = [
     {
       phase: 'PHASE 0  |  WEEKS 1-2 (DAYS 1-14)',
-      title: 'Forensic Operating Audit & Immediate Calendar Relief',
+      title: 'Executive Operating Audit & Immediate Calendar Relief',
       subLenses: 'Quiet Burnout  |  Baseline Autonomy Telemetry',
       milestones:
         'Week 1: Live 14-day audit of founder calendar, upward messages, and approval queues plus confidential 1-on-1 interviews with senior leaders. Week 2: Deliver Margin-Leak Map, objective Talent vs. Systems verdict, and execute emergency offload of top Tier-1 routine approvals.',
       deliverables:
-        '5-Domain Forensic Dossier, Priority 90-Day Evolution Sequence, Tier-1 Calendar Protection Protocol, Private Council Chamber Access.',
+        '5-Domain Executive Dossier, Priority 90-Day Evolution Sequence, Tier-1 Calendar Protection Protocol, Private Council Chamber Access.',
       targetShift:
         '4-6 hrs/wk reclaimed immediately; complete boardroom clarity on root structural causes with zero blame.',
       accent: NAVY,
@@ -1031,7 +1031,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
       milestones:
         'Week 11: Decouple commercial pipelines, key client reviews, and senior hiring calibration from founder dependency. Week 12: Execute supervised Founder Absence Validation Protocol (14-to-30-day continuity verification), finalize playbook vault, and complete clean Day-90 advisory exit.',
       deliverables:
-        'Sovereign Continuity Playbook, Live Absence Stress-Test Audit Log, 100% Client-Owned IP Vault.',
+        'Business Continuity Playbook, Live Absence Stress-Test Audit Log, 100% Client-Owned IP Vault.',
       targetShift:
         '15-20+ hrs/wk permanently reclaimed; verified pipeline, hiring, and delivery continuity without daily founder presence.',
       accent: EMERALD,
@@ -1114,7 +1114,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
     },
     {
       day: 'DAY 90',
-      headline: 'Verified Sovereignty',
+      headline: 'Verified Independence',
       body: 'Sales pipelines, hiring, and delivery hold steady through a live absence stress-test. You own 100% of the architecture IP and reclaim 15-20+ strategic hours every week.',
     },
   ];
@@ -1160,9 +1160,9 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
   // Personalized Recommendation Banner
   const recommendedTrack =
     data.totalScore < 55
-      ? 'RECOMMENDED FOR YOUR SCORE: Start with Track 01 (14-Day Forensic Diagnostic) or move directly into Track 02 (90-Day Operating Architecture Embedding) to stop daily drag fastest.'
+      ? 'RECOMMENDED FOR YOUR SCORE: Start with Track 01 (14-Day Executive Operations Diagnostic) or move directly into Track 02 (90-Day Operating Architecture Embedding) to stop daily drag fastest.'
       : data.totalScore < 80
-      ? 'RECOMMENDED FOR YOUR SCORE: Start with Track 01 (14-Day Mandate Forensic Diagnostic - Solo or Group 3+ CXOs) to pinpoint your top two friction domains before 90-day embedding.'
+      ? 'RECOMMENDED FOR YOUR SCORE: Start with Track 01 (14-Day Executive Operations Diagnostic - Solo or Group 3+ CXOs) to pinpoint your top two friction domains before 90-day embedding.'
       : 'RECOMMENDED FOR YOUR SCORE: Track 03 (Quarterly Fractional COO & Strategic Retainer) to safeguard autonomy, AI judgment standards, and board-level succession depth.';
 
   const recLines = doc.splitTextToSize(sanitizePdfText(recommendedTrack), contentWidth - 24);
@@ -1184,10 +1184,10 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
   const tracks = [
     {
       tag: 'TRACK 01  |  14 DAYS  |  SINGLE FULL PAYMENT (NO INSTALMENTS)',
-      name: 'Mandate Forensic Diagnostic (Solo Founder or Group 3+ CXOs)',
+      name: 'Executive Operations Diagnostic (Solo Founder or Group 3+ CXOs)',
       fee: 'Solo CEO: INR 38450 (ex-GST)   |   Group 3+ CXOs: INR 89450 (ex-GST)',
       detail:
-        'Full 5-Domain + 6 Sub-Lens Forensic Audit, Margin-Leak Map, Talent vs. Systems Verdict, Written 90-Day Architecture Blueprint, Private Executive Debrief with Suchita Sancheti, and direct access to the private Council Chamber.',
+        'Full 5-Domain + 6 Sub-Lens Operating Audit, Margin-Leak Map, Talent vs. Systems Verdict, Written 90-Day Architecture Blueprint, Private Executive Debrief with Suchita Sancheti, and direct access to the private Council Chamber.',
       highlight: data.totalScore >= 55 && data.totalScore < 80,
     },
     {
@@ -1251,7 +1251,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
   doc.setTextColor(...MUTED);
   doc.text(
     sanitizePdfText(
-      'Prefer to test our architecture frameworks first? Deployable Executive Toolkits start at INR 6850 (Complete 3-Toolkit Sovereign Suite: INR 23662.50) at theunboundedleadership.com/shop - 100% credited toward any advisory mandate.'
+      'Prefer to test our architecture frameworks first? Deployable Executive Toolkits start at INR 6850 (Complete 3-Toolkit Executive Suite: INR 23662.50) at theunboundedleadership.com/shop - 100% credited toward any advisory mandate.'
     ),
     margin,
     y + 8,
@@ -1280,7 +1280,7 @@ export function generateAssessmentPdf(data: PdfAssessmentData): void {
   const steps = [
     'Step 1 (Today): Share Section 01 and Section 02 with one trusted co-founder or senior leader to align on your top two friction domains.',
     'Step 2 (Within 48 Hours): Book your private 20-minute Executive Debrief directly with Founder Suchita Sancheti - zero pitch deck, pure clarity on your numbers.',
-    'Step 3 (Within 72 Hours): Lock your quarterly Track 01 (14-Day Forensic Diagnostic) or Track 02 (90-Day Embedding) start window while principal-led capacity is open.',
+    'Step 3 (Within 72 Hours): Lock your quarterly Track 01 (14-Day Executive Operations Diagnostic) or Track 02 (90-Day Embedding) start window while principal-led capacity is open.',
   ];
 
   let sy = y + 58;

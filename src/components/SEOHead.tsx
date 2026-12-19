@@ -54,14 +54,14 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
   breadcrumbs
 }) => {
   useEffect(() => {
-    // Keep title strictly <= 60 characters for SEO Best Practices
+    // Keep title concise (<= 65 characters) without truncating explicit homepage brand title
     let cleanTitle = title.trim();
-    if (!cleanTitle.includes('The Unbounded Leadership Co.') && !cleanTitle.includes('TULC')) {
+    if (!cleanTitle.includes('Unbounded Leadership') && !cleanTitle.includes('TULC')) {
       if (cleanTitle.length + 7 <= 60) {
         cleanTitle = `${cleanTitle} | TULC`;
       }
     }
-    const fullTitle = cleanTitle.length > 60 ? cleanTitle.slice(0, 57) + '...' : cleanTitle;
+    const fullTitle = cleanTitle.length > 65 ? cleanTitle.slice(0, 62) + '...' : cleanTitle;
 
     // Keep meta description strictly under 160 characters (120-155 ideal)
     let cleanDesc = description.trim();
@@ -85,7 +85,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
 
     // 4. OpenGraph Tags (SEO + Social)
     setMetaTag('property', 'og:title', fullTitle);
-    setMetaTag('property', 'og:description', description);
+    setMetaTag('property', 'og:description', cleanDesc);
     setMetaTag('property', 'og:url', canonicalUrl);
     setMetaTag('property', 'og:type', type);
     setMetaTag('property', 'og:image', image);
@@ -94,7 +94,7 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
     // 5. Twitter Card Tags (Social Preview)
     setMetaTag('name', 'twitter:card', 'summary_large_image');
     setMetaTag('name', 'twitter:title', fullTitle);
-    setMetaTag('name', 'twitter:description', description);
+    setMetaTag('name', 'twitter:description', cleanDesc);
     setMetaTag('name', 'twitter:image', image);
 
     // 6. Dynamic JSON-LD (Schema.org Graph for SEO, GEO & AEO)
@@ -113,10 +113,10 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         '@id': `${canonicalUrl}#webpage`,
         'url': canonicalUrl,
         'name': fullTitle,
-        'description': description,
+        'description': cleanDesc,
         'inLanguage': 'en',
         'isAccessibleForFree': true,
-        'dateModified': articleData?.dateModified || '2026-12-02T00:00:00+00:00',
+        'dateModified': articleData?.dateModified || '2026-12-18T00:00:00+00:00',
         'isPartOf': {
           '@id': `${BASE_URL}/#website`
         },
@@ -168,12 +168,12 @@ export const SEOHead: React.FC<SEOHeadProps> = ({
         'inLanguage': 'en',
         'isAccessibleForFree': true,
         'datePublished': articleData.datePublished || '2026-07-10T00:00:00+00:00',
-        'dateModified': articleData.dateModified || '2026-12-02T00:00:00+00:00',
+        'dateModified': articleData.dateModified || '2026-12-18T00:00:00+00:00',
         'author': {
           '@type': 'Person',
           '@id': `${BASE_URL}/#suchita-sancheti`,
           'name': articleData.authorName || 'Suchita Sancheti',
-          'jobTitle': 'Principal Enterprise Architect & Founder',
+          'jobTitle': 'Founder & Fractional COO Advisor',
           'url': `${BASE_URL}/about`
         },
         'publisher': {

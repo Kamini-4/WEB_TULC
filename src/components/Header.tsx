@@ -46,7 +46,7 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header className="sticky top-0 z-50 bg-[#f8f6f0]/95 backdrop-blur-md border-b border-[#e5decfe0] transition-colors">
-      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-16 sm:h-[70px] flex items-center justify-between gap-2 sm:gap-4">
+      <div className="max-w-[1440px] mx-auto px-3 sm:px-6 lg:px-8 h-14 sm:h-[60px] flex items-center justify-between gap-2 sm:gap-3">
         {/* Brand Zone — Fluid Wordmark + Crest (Zero Overflow on 320px+) */}
         <a
           href="/"
@@ -54,16 +54,16 @@ export const Header: React.FC<HeaderProps> = ({
             e.preventDefault();
             handleNavClick('top');
           }}
-          className="flex items-center gap-2 sm:gap-3 text-base sm:text-lg font-bold text-[#17181c] hover:text-[#9d7b38] transition-colors tracking-tight min-w-0 shrink group py-1"
+          className="flex items-center gap-2 sm:gap-2.5 text-sm sm:text-base font-bold text-[#17181c] hover:text-[#9d7b38] transition-colors tracking-tight min-w-0 shrink group py-1"
         >
           <img
             src="/assets/tulc-gold-navy-crest.webp"
             alt="The Unbounded Leadership Co."
-            className="h-8 sm:h-10 w-auto rounded-sm object-contain border border-[#9d7b38]/70 bg-[#0a1122] p-0.5 shrink-0"
+            className="h-7 sm:h-8 w-auto rounded-sm object-contain border border-[#9d7b38]/70 bg-[#0a1122] p-0.5 shrink-0"
             width="120"
             height="80"
           />
-          <span className="font-serif font-bold tracking-tight text-[13px] min-[390px]:text-sm sm:text-base xl:text-lg text-[#17181c] group-hover:text-[#9d7b38] transition-colors truncate">
+          <span className="font-serif font-bold tracking-tight text-xs min-[390px]:text-[13px] sm:text-sm xl:text-[15px] text-[#17181c] group-hover:text-[#9d7b38] transition-colors truncate">
             The Unbounded Leadership Co.
           </span>
         </a>
@@ -71,7 +71,7 @@ export const Header: React.FC<HeaderProps> = ({
         {/* Essential Top Navigation Links (Desktop lg+ so Tablets Never Crowd) */}
         <nav
           aria-label="Primary Navigation"
-          className="hidden lg:flex items-center gap-5 xl:gap-8 text-[14px] font-semibold text-[#484b54]"
+          className="hidden lg:flex items-center gap-4 xl:gap-6 text-[13px] font-semibold text-[#484b54]"
         >
           <a
             href="/"

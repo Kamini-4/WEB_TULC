@@ -7,9 +7,9 @@ interface TestInvitationBannerProps {
 
 export const TestInvitationBanner: React.FC<TestInvitationBannerProps> = ({ onLaunchTest }) => {
   return (
-    <section id="test-invitation" className="py-8 sm:py-10 border-b border-[#e5decfe0] bg-[#f8f6f0] relative">
+    <section id="test-invitation" className="py-6 sm:py-8 border-b border-[#e5decfe0] bg-[#f8f6f0] relative">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="p-6 sm:p-8 rounded-lg bg-gradient-to-br from-[#17181c] via-[#20232b] to-[#17181c] text-white border-2 border-[#d4af37]/60 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-6">
+        <div className="p-4 sm:p-6 rounded-lg bg-gradient-to-br from-[#17181c] via-[#20232b] to-[#17181c] text-white border-2 border-[#d4af37]/60 shadow-xl flex flex-col md:flex-row md:items-center justify-between gap-4 sm:gap-5">
           
           <div className="space-y-2 max-w-2xl">
             <div className="flex flex-wrap items-center gap-2">
@@ -22,12 +22,12 @@ export const TestInvitationBanner: React.FC<TestInvitationBannerProps> = ({ onLa
               </span>
             </div>
 
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white tracking-tight">
-              The 5-Domain Sovereign Operating Audit
+            <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-white tracking-tight">
+              The 5-Domain Founder Dependency Audit
             </h2>
 
             <p className="text-xs sm:text-sm text-stone-300 leading-relaxed italic">
-              "Discover your exact decision latency, annual EBITDA drag, and founder bottleneck score across Clear Thinking, Delegation, Execution Speed, Team Standards, and Business Independence."
+              &ldquo;Measure your exact decision latency, annual cost of inaction, and founder bottleneck score across Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence.&rdquo;
             </p>
 
             <div className="flex flex-wrap items-center gap-4 text-xs text-stone-300 pt-1">

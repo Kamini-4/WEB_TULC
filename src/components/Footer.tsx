@@ -14,9 +14,9 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
   return (
     <footer className="bg-[#0f1014] text-[#c8c2b6] border-t-2 border-[#d4af37]">
-      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-10 sm:py-12">
+      <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
         {/* Main Fluid 4-Column Institutional Grid */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-7 sm:gap-8 pb-8 border-b border-[#262830]">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-12 gap-5 sm:gap-6 pb-6 border-b border-[#262830]">
           {/* Col 1: Brand Authority & Thesis */}
           <div className="lg:col-span-4 space-y-4">
             <a
@@ -51,7 +51,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
 
             <div className="flex items-center gap-2 text-[11px] font-mono text-[#d4af37] pt-1">
               <ShieldCheck className="w-3.5 h-3.5 shrink-0" />
-              <span>Chatham House &amp; In-Camera Privilege Enforced</span>
+              <span>Mutual NDA &amp; Chatham House Confidentiality</span>
             </div>
           </div>
 
@@ -258,7 +258,7 @@ export const Footer: React.FC<FooterProps> = ({ onNavigate }) => {
               Confidential Inquiry
             </a>
             <span aria-hidden="true" className="text-[#3b3e4a]">&middot;</span>
-            <span>Patent Pending: <span className="text-[#d4af37]">L.O.S.-P721</span></span>
+            <span>Fractional COO &amp; Leadership Advisory: <span className="text-[#d4af37]">Mumbai · Bengaluru · Global</span></span>
           </div>
         </div>
       </div>

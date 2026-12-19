@@ -22,17 +22,17 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
   return (
     <section
       id="about"
-      className="py-10 sm:py-12 px-3 sm:px-6 lg:px-8 border-b border-[#d9ceb8] bg-[#efe8d8] text-black relative"
+      className="py-6 sm:py-8 px-3 sm:px-6 lg:px-8 border-b border-[#d9ceb8] bg-[#efe8d8] text-black relative"
     >
-      <div className="max-w-[1440px] mx-auto space-y-6 sm:space-y-7">
+      <div className="max-w-[1440px] mx-auto space-y-5">
         {/* Section Header — Balanced Architectural Dignity */}
-        <div className="max-w-3xl mx-auto text-center space-y-2">
-          <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0f1c2e] text-[#ebd071] border border-[#d4af37]/50 rounded-xs text-[10px] font-mono uppercase font-bold shadow-xs">
+        <div className="max-w-3xl mx-auto text-center space-y-1.5">
+          <div className="inline-flex items-center gap-1.5 px-3 py-0.5 bg-[#0f1c2e] text-[#ebd071] border border-[#d4af37]/50 rounded-xs text-[10px] font-mono uppercase font-bold shadow-xs">
             <Compass className="w-3 h-3 text-[#ebd071]" />
             <span>The Fractional COO &amp; Decoupling Standard</span>
           </div>
 
-          <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-[#12141a] tracking-tight leading-tight">
+          <h2 className="text-lg sm:text-xl lg:text-2xl font-black text-[#12141a] tracking-tight leading-tight">
             &ldquo;You Didn&apos;t Build An Empire To{' '}
             <span className="editorial-highlight-light text-[#8a6723]">
               Remain Trapped In Its Machinery.
@@ -96,7 +96,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
               </p>
             </div>
 
-            {/* 4 Concrete Sovereign Commitments */}
+            {/* 4 Concrete Advisory Commitments */}
             <div className="py-2.5 px-3 rounded-xs bg-[#11131c] border border-[#d4af37]/40 space-y-1.5 text-[11px] text-[#f5ebd7]">
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
@@ -110,11 +110,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
-                <span>Patent-Pending L.O.S.-P721 Operating Diagnostic™</span>
+                <span>5-Domain Executive Operations Diagnostic</span>
               </div>
               <div className="flex items-center gap-2">
                 <CheckCircle2 className="w-3.5 h-3.5 text-[#d4af37] shrink-0" />
-                <span>In-Camera Board Privilege &amp; Chatham House Protocol</span>
+                <span>Mutual NDA &amp; Chatham House Confidentiality</span>
               </div>
             </div>
 
@@ -187,7 +187,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 </span>
               </div>
               <span className="text-[10px] font-mono uppercase tracking-wider text-[#0f1c2e] bg-[#f4efe3] px-2.5 py-0.5 rounded-xs border border-[#d8cebe] font-bold">
-                Executive In-Camera Brief
+                Confidential Executive Brief
               </span>
             </div>
 
@@ -215,7 +215,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 True leadership isn&apos;t being indispensable to daily operations—it is building an
                 enterprise that executes with{' '}
                 <span className="editorial-highlight-light text-[#8a6723] font-bold">
-                  sovereign clarity
+                  written clarity and accountability
                 </span>{' '}
                 whether you are in the boardroom or halfway across the globe.&rdquo;
               </p>
@@ -248,10 +248,10 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
               </div>
               <div className="metric-hover-card p-3 rounded-xs bg-[#0f231e] border border-[#4ca882]/50 shadow-xs">
                 <div className="font-mono text-lg font-black text-[#ebd071] tabular-nums">
-                  30%+ Bump
+                  30-Day
                 </div>
                 <div className="text-[10px] font-mono uppercase text-[#a8e6ca] font-bold">
-                  Valuation Multiple
+                  Absence Stress Test
                 </div>
               </div>
               <div className="metric-hover-card p-3 rounded-xs bg-[#241a12] border border-[#d4af37]/55 shadow-xs">
@@ -270,6 +270,16 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
         {/* PART 2: EXECUTIVE MISSION, VISION & GOVERNANCE PHILOSOPHY (ALWAYS VISIBLE) */}
         {/* ========================================================================= */}
         <div className="space-y-4">
+          <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-2 pb-1">
+            <div>
+              <span className="text-[10px] font-mono uppercase tracking-widest text-[#8a6723] font-black block mb-1">
+                Operating Philosophy &amp; Board Governance
+              </span>
+              <h2 className="text-lg sm:text-xl font-bold text-[#0f1c2e] font-serif leading-tight">
+                Our Approach: Systems Engineering &amp; Executive Governance
+              </h2>
+            </div>
+          </div>
           <div className="grid grid-cols-1 md:grid-cols-2 gap-4">
             {/* Vision Statement — Deep Sovereign Midnight Navy */}
             <div className="metric-hover-card p-5 sm:p-6 rounded-md bg-gradient-to-br from-[#0e192b] to-[#13223a] border-2 border-[#d4af37]/60 text-white shadow-md space-y-2">
@@ -286,8 +296,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 Enterprises Operating Beyond Founder Dependency.
               </h3>
               <p className="text-xs sm:text-[13.5px] text-[#d5deed] leading-relaxed italic">
-                &ldquo;A business world where great enterprises outlive the mortal stamina of their
-                founders, executing with autonomous precision and moral gravity in perpetuity.&rdquo;
+                &ldquo;A business world where great enterprises outlive the personal stamina of their
+                founders, executing with autonomous precision and durable accountability.&rdquo;
               </p>
             </div>
 
@@ -324,9 +334,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 <strong className="text-[#0f1c2e] block mb-1">
                   1. Architectural Rigor (Suchita Sancheti):
                 </strong>
-                Treating the leadership operating system as an engineering substrate. If an
+                Treating the leadership operating system as an engineering blueprint. If an
                 enterprise requires the founder&apos;s daily intervention to function, its
-                architecture has simply been outgrown. We replace tacit instincts with invariant protocols.
+                architecture has simply been outgrown. We replace tacit instincts with documented operating standards.
               </div>
               <div className="p-3 rounded-xs bg-[#faf7f0] border border-[#e5dcc9]">
                 <strong className="text-[#0f1c2e] block mb-1">
@@ -356,9 +366,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                   The Executive Decoupling Ledger
                 </span>
               </div>
-              <h3 className="font-serif text-sm sm:text-base font-bold text-[#faf4e4] mt-0.5">
-                What You Get: The Unbounded Leadership Co. vs. Traditional Advisory Firms
-              </h3>
+              <h2 className="font-serif text-base sm:text-lg font-bold text-[#faf4e4] mt-0.5">
+                Fractional COO vs. Traditional Management Consulting Firms
+              </h2>
             </div>
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#ebd071] bg-[#09111d] px-2.5 py-0.5 rounded-xs border border-[#d4af37]/60 shrink-0 self-start sm:self-auto font-bold">
               Tangible Executive Outcomes
@@ -383,11 +393,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 tulcBody: 'Dismantles 70% of consensus meetings with 14-day asynchronous execution loops.',
               },
               {
-                dim: 'Enterprise Valuation Impact',
-                otherTitle: 'Zero Multiple Impact',
-                otherBody: 'Acquirers and PE still penalize valuation due to heavy key-person dependency.',
-                tulcTitle: '30%–100%+ Multiple Expansion',
-                tulcBody: 'Eliminates founder dependency, unlocking institutional-grade capital and top-quartile exit valuation.',
+                dim: 'Diligence & Key-Person Risk',
+                otherTitle: 'Unchanged Founder Reliance',
+                otherBody: 'Acquirers and boards still flag single-point founder dependency during diligence.',
+                tulcTitle: 'Reduced Key-Person Risk',
+                tulcBody: 'Uncouples revenue, hiring, and client delivery from founder dependency with documented ownership.',
               },
               {
                 dim: 'Engagement Runway & Dependency',
@@ -492,20 +502,20 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
 
                 <tr className="bg-white hover:bg-[#faf8f4] transition-colors">
                   <td className="py-2.5 px-3 font-serif font-bold text-black">
-                    Enterprise Valuation Impact
+                    Diligence &amp; Key-Person Risk
                   </td>
                   <td className="py-2.5 px-3 bg-[#fff8f8] border-x border-[#ebdcc0] text-zinc-900">
                     <span className="font-semibold text-rose-700 block mb-0.5">
-                      Zero Multiple Impact
+                      Unchanged Founder Reliance
                     </span>
-                    Acquirers and PE still penalize valuation due to heavy key-person dependency.
+                    Acquirers and boards still flag single-point founder dependency during diligence.
                   </td>
                   <td className="py-2.5 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
                     <span className="font-bold text-[#8a6723] block mb-0.5">
-                      30%–100%+ Multiple Expansion
+                      Reduced Key-Person Risk
                     </span>
-                    Eliminates founder dependency, unlocking institutional-grade capital and
-                    top-quartile exit valuation.
+                    Uncouples revenue, hiring, and client delivery from founder dependency with
+                    documented ownership.
                   </td>
                 </tr>
 

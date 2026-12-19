@@ -24,11 +24,11 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
   return (
     <div className="bg-[#f8f7f3] border-b border-[#dfd7c8] min-h-[80vh]">
       {/* Sovereign Midnight Navy Header Band */}
-      <div className="bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0d1526] text-[#f8f6f0] border-b border-[#d4af37]/30 py-8 sm:py-12 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <div className="bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0d1526] text-[#f8f6f0] border-b border-[#d4af37]/30 py-6 sm:py-8 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-55" />
         <div className="max-w-4xl mx-auto relative z-10">
           {/* Navigation & Kicker */}
-          <div className="flex items-center justify-between gap-4 mb-6 pb-4 border-b border-white/10">
+          <div className="flex items-center justify-between gap-4 mb-4 pb-3 border-b border-white/10">
             <button
               onClick={onBackToHome}
               aria-label="Go back"
@@ -39,28 +39,28 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
             </button>
             <div className="flex items-center gap-2 px-3 py-1 bg-[#0e221d] border border-emerald-400/35 rounded-xs text-[11px] font-mono text-emerald-300 uppercase font-bold">
               <Lock className="w-3.5 h-3.5" />
-              <span>Strict In-Camera Privilege</span>
+              <span>Mutual NDA &amp; Confidential Intake</span>
             </div>
           </div>
 
           {/* Header Block with Singular H1 */}
           <header>
-            <div className="inline-block px-2.5 py-1 bg-[#172844] border border-[#d4af37]/40 text-[10px] font-mono uppercase tracking-widest text-[#ebd071] font-bold rounded-xs mb-3">
+            <div className="inline-block px-2.5 py-1 bg-[#172844] border border-[#d4af37]/40 text-[10px] font-mono uppercase tracking-widest text-[#ebd071] font-bold rounded-xs mb-2.5">
               Governance &amp; Compliance Docket
             </div>
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight font-serif tracking-tight">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight font-serif tracking-tight">
               Privacy Policy &amp; <span className="editorial-highlight-dark text-[#ebd071]">Institutional Data Covenant</span>
             </h1>
-            <p className="mt-2.5 text-xs sm:text-sm text-[#cbd5e1] italic leading-relaxed">
+            <p className="mt-2 text-xs sm:text-sm text-[#cbd5e1] italic leading-relaxed">
               Effective Date: January 1, 2026 · Last Audited: December 2026 · The Unbounded Leadership Co.
             </p>
           </header>
         </div>
       </div>
 
-      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-12">
+      <div className="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {/* Content Body with Strict Heading Hierarchy: H2 for Sections, H3 for Subsections */}
-        <div className="bg-white border border-[#d8cebe] border-t-4 border-t-[#0f1c2e] rounded-lg p-6 sm:p-8 lg:p-10 shadow-sm space-y-8 text-sm text-[#383a40] leading-relaxed">
+        <div className="bg-white border border-[#d8cebe] border-t-4 border-t-[#0f1c2e] rounded-lg p-5 sm:p-6 lg:p-8 shadow-sm space-y-6 text-sm text-[#383a40] leading-relaxed">
           
           {/* Section 1: Institutional Sovereignty */}
           <section className="space-y-3">
@@ -97,13 +97,13 @@ export const PrivacyPolicy: React.FC<PrivacyPolicyProps> = ({ onBackToHome, onNa
                   B. Diagnostic &amp; Governance Data
                 </h3>
                 <p className="text-xs text-[#1e3a32]">
-                  Answers provided during the 5-Domain Sovereign Operating Audit, friction benchmarks, and advisory intake questions, strictly protected under attorney-client and Chatham House privileges.
+                  Answers provided during the 5-Domain Founder Dependency Audit, friction benchmarks, and advisory intake questions, protected under mutual NDA and Chatham House confidentiality rules.
                 </p>
               </div>
             </div>
           </section>
 
-          {/* Section 3: Chatham House Rules & In-Camera Privilege */}
+          {/* Section 3: Chatham House Rules & Non-Disclosure Covenants */}
           <section className="space-y-3">
             <h2 className="text-lg sm:text-xl font-bold text-[#0f1c2e] font-serif border-b border-[#e5dfd2] pb-2">
               3. Chatham House Standard &amp; Non-Disclosure Covenants

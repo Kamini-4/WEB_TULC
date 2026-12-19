@@ -11,6 +11,7 @@ import { SEOHead } from './components/SEOHead';
 import { PartnershipModelId, PartnershipPathway } from './types';
 import { ArrowLeft, Loader2, Copy, CheckCircle2 } from 'lucide-react';
 import { SimpleNeedsTest } from './components/SimpleNeedsTest';
+import { DomainPreviewBanner } from './components/DomainPreviewBanner';
 import { InstitutionalCaseStudies } from './components/InstitutionalCaseStudies';
 import { ShopDocument } from './components/ExecutiveShop';
 
@@ -486,10 +487,10 @@ export const App: React.FC = () => {
         {currentView === 'home' && (
           <>
             <SEOHead
-              title="The Unbounded Leadership Co. | Scale Beyond Founder Dependency · Fractional COO"
-              description="Re-architect your operating system in 90 days across 5 domains covering AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, and regenerative speed."
+              title="Fractional COO & Leadership Consulting | Unbounded Leadership"
+              description="Scale beyond founder dependency in 90 days. Fractional COO and leadership architecture by Suchita Sancheti to reclaim 15+ hrs/wk and speed up decisions."
               canonicalPath="/"
-              keywords="founder dependency, scale beyond founder dependency, fractional COO, leadership architecture, AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed, executive operating systems"
+              keywords="fractional COO India, founder dependency consulting, leadership consulting Mumbai, executive coaching Bengaluru, family offices India, growth-stage startups India, 90-day operating system"
             />
 
             <HeroSection
@@ -517,6 +518,19 @@ export const App: React.FC = () => {
               initialViewTab={assessmentTab}
               onConsultationRequest={handleConsultationRequestFromDiagnostic}
               onExplorePartnerships={() => navigateTo('partnerships')}
+            />
+
+            {/* 5 Core Leadership Systems Overview (Homepage H2 + 5 Searchable Pillar H3s) */}
+            <DomainPreviewBanner
+              onOpenDomains={() => navigateTo('domains')}
+              onTakeTest={() => {
+                const el = document.getElementById('assessment-hub');
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  navigateTo('test');
+                }
+              }}
             />
 
             <AboutSection onOpenConsultation={() => navigateTo('contact')} />
@@ -556,23 +570,23 @@ export const App: React.FC = () => {
             <SEOHead
               title={
                 assessmentTab === 'model'
-                  ? 'The 5-Domain Executive Operating Model | The Unbounded Leadership Co.'
-                  : '60-Second Executive Dependency Assessment | The Unbounded Leadership Co.'
+                  ? '5-Domain Leadership Operating Model | TULC'
+                  : '60-Second Founder Dependency Assessment | TULC'
               }
               description={
                 assessmentTab === 'model'
-                  ? 'Explore the 5 operational domains and 6 contemporary leadership sub-lenses — AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, and regenerative speed.'
-                  : 'Score executive autonomy 0–100 across 5 domains and today’s 6 leadership realities (AI judgment, quiet burnout, fragile trust, stalled pipelines, regenerative speed, influence without rank) and export your 90-day Executive Architecture PDF.'
+                  ? 'Explore our 5 canonical domains: Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence.'
+                  : 'Score executive autonomy 0–100 across 5 core leadership domains, calculate weekly delay costs, and export a 90-day roadmap PDF.'
               }
               canonicalPath={assessmentTab === 'model' ? '/domains' : '/assessment'}
-              keywords="5-domain operating model, founder dependency assessment, AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed, 90-day roadmap PDF"
+              keywords="5-domain operating model, founder dependency assessment, fractional COO India, executive focus, delegation fidelity, decision speed, peer accountability, business independence"
             />
             {renderSubpageBreadcrumb(
               assessmentTab === 'model'
                 ? '5-Domain Executive Operating Model'
                 : '60-Sec Assessment & Operational Model',
               assessmentTab === 'model'
-                ? 'Quiet Burnout · AI Judgment · Regenerative Speed · Fragile Trust · Stalled Pipelines'
+                ? 'Executive Focus · Delegation · Decision Speed · Peer Accountability · Independence'
                 : 'Instant Score · Cost of Inaction · 5-Phase 90-Day PDF Report',
               assessmentTab === 'model' ? '/domains' : '/assessment'
             )}
@@ -642,13 +656,13 @@ export const App: React.FC = () => {
             <SEOHead
               title={
                 window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'comparison'
-                  ? 'The Executive Decoupling Ledger: TULC vs Traditional Advisory Firms | TULC'
-                  : 'About Suchita Sancheti & The Firm | TULC'
+                  ? 'TULC vs Traditional Consulting Firms | Comparison'
+                  : 'About Suchita Sancheti · Fractional COO India'
               }
               description={
                 window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'comparison'
-                  ? 'Side-by-side comparison of The Unbounded Leadership Co. (Suchita Sancheti) versus traditional consulting firms and executive coaches across deliverables, weekly drag, valuation multiple, runway, and boardroom seniority.'
-                  : 'Learn about Suchita Sancheti and the institutional methodology behind Sovereign Enterprise Architecture.'
+                  ? 'Compare The Unbounded Leadership Co. with traditional consulting firms and executive coaches across deliverables, CEO time saved, and diligence readiness.'
+                  : 'Meet founder Suchita Sancheti, Computer Science Engineer & Industrial Psychologist advising CEOs in Mumbai, Bengaluru, and globally.'
               }
               canonicalPath={
                 window.location.pathname.replace(/^\/+|\/+$/g, '').toLowerCase() === 'comparison'
@@ -675,10 +689,10 @@ export const App: React.FC = () => {
         {currentView === 'case-studies' && (
           <div>
             <SEOHead
-              title="Anonymous Case Studies & Redacted Dossiers | The Unbounded Leadership Co."
-              description="Strictly anonymized institutional case studies under Chatham House protocol showing verified 90-day leadership architecture shifts across quiet burnout, AI judgment, regenerative speed, fragile trust, influence without rank, and stalled pipelines."
+              title="Anonymous Executive Case Studies | TULC"
+              description="Six anonymized case studies under mutual NDA showing 90-day leadership results across fintech, enterprise AI, logistics, and industrial scale-ups."
               canonicalPath="/case-studies"
-              keywords="anonymous case studies, executive leadership case studies, founder decoupling outcomes, Fractional COO results, Chatham House redacted dossiers, 90-day transformation metrics"
+              keywords="anonymous case studies, executive leadership case studies, founder decoupling outcomes, Fractional COO India results, 90-day transformation metrics"
             />
             {renderSubpageBreadcrumb(
               'Anonymous Institutional Case Studies',
@@ -724,13 +738,13 @@ export const App: React.FC = () => {
         {currentView === 'contact' && (
           <div>
             <SEOHead
-              title="Contact Advisory Desk | TULC"
-              description="Initiate confidential mandate dialogue under Chatham House non-disclosure rules. Direct telephone and corporate email access."
+              title="Contact Fractional COO Advisory Desk | TULC"
+              description="Request a confidential executive consultation under mutual NDA and Chatham House rules with founder Suchita Sancheti."
               canonicalPath="/contact"
             />
             {renderSubpageBreadcrumb(
               'Confidential Advisory Desk',
-              'Chatham House Protocol · In-Camera Privilege Enforced',
+              'Mutual NDA & Chatham House Confidentiality',
               '/contact'
             )}
             <ConfidentialInquiry
@@ -744,8 +758,8 @@ export const App: React.FC = () => {
         {currentView === 'portal' && (
           <div>
             <SEOHead
-              title="Institutional Clearance & Sovereign Client Portal | TULC"
-              description="Authorized cryptographic access terminal for active retainer enterprise clients, board directors, and institutional partners."
+              title="Client Clearance Portal | TULC"
+              description="Authorized client access portal for active Fractional COO and leadership architecture engagements, board directors, and partners."
               canonicalPath="/portal"
             />
             {renderSubpageBreadcrumb(
@@ -773,7 +787,7 @@ export const App: React.FC = () => {
           <div>
             <SEOHead
               title="Executive Video Briefing | TULC"
-              description="Direct founder briefing by Suchita Sancheti on 90-day decoupling methodology and sovereign operating architecture."
+              description="Watch founder Suchita Sancheti explain how leadership teams eliminate founder bottlenecks and install clear ownership in 90 days."
               canonicalPath="/briefing"
             />
             {renderSubpageBreadcrumb(
@@ -792,13 +806,13 @@ export const App: React.FC = () => {
         {currentView === 'partnerships' && (
           <div>
             <SEOHead
-              title="Sovereign Partnership Pathways | TULC"
-              description="Explore the 3 institutional engagement models: 90-Day Decoupling Retainer, Foundation Advisory, and Enterprise Conclave."
+              title="Fractional COO Services & Pricing | TULC"
+              description="Explore fixed-fee 14-day diagnostics, 90-day leadership architecture builds, and quarterly Fractional COO retainers in INR and global currencies."
               canonicalPath="/services"
             />
             {renderSubpageBreadcrumb(
-              'Partnership Pathways & Retainers',
-              '3 Sovereign Engagement Tracks',
+              'Services & Fractional COO Retainers',
+              '3 Fixed-Scope Engagement Tracks',
               '/services'
             )}
             <div className="py-6 sm:py-8">
@@ -843,8 +857,8 @@ export const App: React.FC = () => {
         {currentView === 'faq' && (
           <div>
             <SEOHead
-              title="Corporate FAQ & Leadership Architecture Guide | The Unbounded Leadership Co."
-              description="Official 27-question guide on founder dependency, leadership architecture, decision rights, and organizational alignment by Suchita Sancheti."
+              title="Founder Dependency & Executive Coaching FAQ | TULC"
+              description="27 clear answers on founder dependency, delegation governance, decision rights, and Fractional COO advisory from Suchita Sancheti."
               canonicalPath="/faq"
             />
             {renderSubpageBreadcrumb(

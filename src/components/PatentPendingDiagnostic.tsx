@@ -69,16 +69,16 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
       recommendedModel,
       executivePrescription:
         recommendedModel === 'retainer'
-          ? 'Track 03 (Retainer) · Sovereign Strategic Counsel: Direct in-camera counsel to Chair & CEO to neutralize board friction and restore sovereign authority.'
+          ? 'Track 03 (Retainer) · Fractional COO & Strategic Counsel: Direct confidential counsel to Chair & CEO to resolve board friction and clarify decision rights.'
           : recommendedModel === 'embedding'
-          ? 'Track 02 · Operating Architecture Embedding: In-situ 90-day overhaul replacing consensus meetings with autonomous 14-day execution loops.'
-          : 'Track 01 · Forensic Audit Diagnostic: 14-day forensic teardown of governance lag and uncodified authority lines.',
+          ? 'Track 02 · Operating Architecture Embedding: Hands-on 90-day build replacing consensus meetings with autonomous 14-day execution loops.'
+          : 'Track 01 · Executive Operations Diagnostic: 14-day operational audit of governance lag and uncodified authority lines.',
       boardMemorandumPreview: `Institutional Friction Index: ${score}/100. Capital Velocity Drag: -${velocityDrag}%. Primary Friction Vector: ${primaryVulnerability}. Recommended Pathway: ${
         recommendedModel === 'retainer'
-          ? 'Sovereign Strategic Counsel'
+          ? 'Fractional COO & Strategic Retainer'
           : recommendedModel === 'embedding'
           ? 'Operating Architecture Embedding'
-          : 'Mandate Forensic Diagnostic'
+          : 'Executive Operations Diagnostic'
       }.`,
     };
   };
@@ -97,10 +97,10 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
     setActiveTab('memorandum');
     const modelTitle =
       currentResult.recommendedModel === 'retainer'
-        ? 'Sovereign Strategic Counsel'
+        ? 'Fractional COO & Strategic Retainer'
         : currentResult.recommendedModel === 'embedding'
         ? 'Operating Architecture Embedding'
-        : 'Mandate Forensic Diagnostic';
+        : 'Executive Operations Diagnostic';
 
     try {
       const memo = await generateExecutiveMemorandum(
@@ -118,10 +118,10 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
 
   const recommendedTitle =
     currentResult.recommendedModel === 'retainer'
-      ? 'Sovereign Strategic Counsel'
+      ? 'Fractional COO & Strategic Retainer'
       : currentResult.recommendedModel === 'embedding'
       ? 'Operating Architecture Embedding'
-      : 'Mandate Forensic Diagnostic';
+      : 'Executive Operations Diagnostic';
 
   return (
     <section id="diagnostic" className="py-4 sm:py-6 border-b border-[#e5decfe0] bg-[#f8f6f0] relative">
@@ -132,10 +132,10 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
           <div className="max-w-3xl space-y-1">
             <div className="flex flex-wrap items-center gap-2 text-xs uppercase text-[#9d7b38] font-bold">
               <span className="bg-black text-[#d4af37] px-2 py-0.5 rounded-xs font-mono">Phase 2 · Diagnostic</span>
-              <span className="text-black font-bold">Patent Pending Ref: L.O.S.-P721</span>
+              <span className="text-black font-bold">5-Domain Governance Model</span>
             </div>
-            <h2 className="text-xl sm:text-2xl lg:text-3xl font-black text-black leading-tight">
-              Leadership Operating System (L.O.S.) Diagnostic™
+            <h2 className="text-lg sm:text-xl lg:text-2xl font-black text-black leading-tight">
+              Leadership Operating System Diagnostic
             </h2>
             <p className="text-xs sm:text-sm text-zinc-900 font-normal leading-snug">
               Isolate where operational drag and latency accumulate across meetings and consensus loops.
@@ -146,7 +146,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
             <div className="p-1 bg-[#0c1322] border-2 border-[#d4af37] rounded-md shadow-xs max-w-[120px]">
               <img 
                 src="/assets/tulc-gold-navy-crest.webp" 
-                alt="The Sovereign Dossier™ Insignia" 
+                alt="The Executive Dossier Insignia" 
                 className="w-full h-auto rounded-xs object-contain"
               />
             </div>
@@ -200,7 +200,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                 }`}
               >
                 <FileText className="w-3.5 h-3.5 text-[#9d7b38]" />
-                <span>3. The Sovereign Dossier™</span>
+                <span>3. The Executive Dossier</span>
               </button>
             </div>
           </div>
@@ -348,7 +348,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                   <div className="flex items-center gap-2">
                     <ShieldCheck className="w-4 h-4 text-[#9d7b38] shrink-0" />
                     <span className="text-xs text-black font-medium">
-                      <strong className="text-black font-bold">Confidential Vector Isolation:</strong> Calculations execute locally under client privilege.
+                      <strong className="text-black font-bold">Confidential Vector Isolation:</strong> Calculations execute locally in your browser.
                     </span>
                   </div>
                   <button
@@ -375,15 +375,15 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                       <span className="text-xs uppercase text-black font-black">Live Assessment Result</span>
                     </div>
                     <span className="text-[10px] text-black font-bold bg-[#faf6ee] border border-[#ebdcc0] px-2 py-0.5 rounded font-mono">
-                      Ref: L.O.S.-P721
+                      5-Domain Model
                     </span>
                   </div>
 
                   {/* Big Number Metrics */}
                   <div className="grid grid-cols-2 gap-3 mb-4">
-                    <div className="p-4 rounded-lg bg-[#faf8f4] border border-[#d8cebe] space-y-1">
+                    <div className="p-3 sm:p-4 rounded-lg bg-[#faf8f4] border border-[#d8cebe] space-y-1">
                       <div className="text-xs text-black font-bold">Friction Index</div>
-                      <div className="text-3xl font-black text-black tabular-nums">
+                      <div className="text-xl sm:text-2xl font-black text-black tabular-nums">
                         {currentResult.frictionScore}
                         <span className="text-xs text-zinc-600 font-normal"> /100</span>
                       </div>
@@ -392,9 +392,9 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                       </div>
                     </div>
 
-                    <div className="p-4 rounded-lg bg-[#faf8f4] border border-[#d8cebe] space-y-1">
+                    <div className="p-3 sm:p-4 rounded-lg bg-[#faf8f4] border border-[#d8cebe] space-y-1">
                       <div className="text-xs text-black font-bold">Velocity Drag</div>
-                      <div className="text-3xl font-black text-black tabular-nums">
+                      <div className="text-xl sm:text-2xl font-black text-black tabular-nums">
                         -{currentResult.velocityDragPercent}%
                       </div>
                       <div className="text-xs text-black font-medium">
@@ -524,13 +524,13 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                     onClick={() => onConsultationRequest(aiMemorandum || currentResult.boardMemorandumPreview)}
                     className="px-4 py-1.5 text-xs font-bold uppercase text-[#f8f6f0] bg-[#17181c] hover:bg-[#282a30] rounded-sm shadow-xs min-h-[38px] cursor-pointer"
                   >
-                    Book In-Camera Briefing
+                    Book Confidential Briefing
                   </button>
                 </div>
               </div>
 
               {isGeneratingAi ? (
-                <div className="py-14 flex flex-col items-center justify-center space-y-3">
+                <div className="py-9 flex flex-col items-center justify-center space-y-2.5">
                   <div className="relative">
                     <Loader2 className="w-8 h-8 text-[#c5a059] animate-spin" />
                   </div>
@@ -538,7 +538,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                     Synthesizing Board Mandate & Capital Friction Vectors...
                   </div>
                   <div className="text-xs text-[#6b6e76] italic">
-                    Cross-referencing sovereign governance protocols and authority boundaries
+                    Cross-referencing governance standards and decision authority boundaries
                   </div>
                 </div>
               ) : (
@@ -548,7 +548,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
                   </div>
                   <div className="pt-4 border-t border-[#e8e2d5] flex flex-col sm:flex-row sm:items-center justify-between gap-3">
                     <div className="text-xs text-[#6b6e76] italic">
-                      Strict Chatham House Privilege. Distributed only to Lead Director & Chief Executive.
+                      Chatham House Confidentiality &amp; Mutual NDA. Prepared for executive review.
                     </div>
                     <button
                       onClick={() => onConsultationRequest(aiMemorandum || currentResult.boardMemorandumPreview)}
@@ -565,7 +565,7 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
             <div className="space-y-4">
               <div className="flex items-center justify-between pb-3 border-b border-[#e8e2d5]">
                 <div className="text-xs uppercase font-bold text-[#9d7b38]">
-                  Patent Pending Architecture · Reference L.O.S.-P721
+                  5-Domain Executive Diagnostic Framework
                 </div>
                 <div className="flex items-center gap-2">
                   <button
@@ -596,18 +596,18 @@ export const PatentPendingDiagnostic: React.FC<DiagnosticProps> = ({
           )}
         </div>
 
-        {/* Sovereign Dossier Callout Banner (when on interactive/memo tab) */}
+        {/* Executive Dossier Callout Banner (when on interactive/memo tab) */}
         {activeTab !== 'dossier' && (
           <div className="mt-8 p-5 sm:p-6 rounded-lg bg-[#faf8f4] border border-[#d8cebe] flex flex-col sm:flex-row items-center justify-between gap-4">
             <div className="space-y-1 text-center sm:text-left">
               <span className="text-[10px] font-mono uppercase text-[#9d7b38] font-bold tracking-wider">
-                Patent-Pending Deep-Dive · Ref: L.O.S.-P721
+                5-Domain Architecture Deep-Dive
               </span>
               <h4 className="text-sm sm:text-base font-bold font-serif text-[#17181c]">
-                Looking for the Complete Sovereign Dossier™ Methodology?
+                Looking for the Complete Executive Dossier Methodology?
               </h4>
               <p className="text-xs text-[#555861] max-w-xl">
-                Explore the PhD-level anti-gaming defense, acoustic prosody cross-examination, and SHA-256 cryptographic verification seal.
+                Explore how we measure decision speed, delegation clarity, and SHA-256 verification integrity across your team.
               </p>
             </div>
             <button

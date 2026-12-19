@@ -24,7 +24,7 @@ export const Breadcrumbs: React.FC<BreadcrumbsProps> = ({ items, className = '' 
         <Link
           to="/"
           className="inline-flex items-center gap-1 text-[#57534e] hover:text-[#8c6708] transition-colors"
-          title="Return to Sovereign Home"
+          title="Return to Home"
         >
           <Home className="w-3.5 h-3.5" />
           <span className="hidden xs:inline">Home</span>

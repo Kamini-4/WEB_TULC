@@ -173,7 +173,7 @@ export const ANONYMOUS_CASE_STUDIES: CaseStudy[] = [
     challenge:
       'A nine-month committee deadlock over cloud modernization priorities had quietly strained trust between sponsor factions and operating executives. Senior leaders hesitated to act horizontally without formal board rank, stalling critical transformation initiatives.',
     interventions: [
-      'Drafted a binding Sovereign Mandate Charter clarifying unilateral CEO operating authority alongside transparent board guardrails',
+      'Drafted a written Decision Rights Charter clarifying unilateral CEO operating authority alongside transparent board guardrails',
       'Installed weekly horizontal C-suite Peer Scorecards so division heads resolved inter-departmental trade-offs without upward escalation',
       'Replaced bi-weekly consensus committees with an asynchronous capital allocation gateway and clear risk-tier thresholds',
     ],
@@ -216,15 +216,15 @@ export const ANONYMOUS_CASE_STUDIES: CaseStudy[] = [
     scale: '4 Operating Business Units · 1,100+ Team',
     anonymizationNote: 'Client identity & promoter family names withheld under mutual NDA',
     trackId: 'diagnostic',
-    modelApplied: 'Track 01 · Mandate Forensic Diagnostic → 90-Day Blueprint',
-    duration: '14-Day Forensic Audit + Rollout',
+    modelApplied: 'Track 01 · Executive Operations Diagnostic → 90-Day Blueprint',
+    duration: '14-Day Executive Audit + Rollout',
     domainsActivated: ['05 · Business Independence', '03 · Decision Speed'],
     leadershipRealities: ['Stalled Pipelines', 'Influence Without Rank'],
     challenge:
       'Multi-layered committee clearances across four operating units were creating 14-month delays on major commissioning pipelines. Whenever the Managing Director traveled internationally, commercial approvals and vendor commitments paused in place.',
     interventions: [
-      'Executed a 14-day Mandate Forensic Diagnostic isolating the single governance layer responsible for 70% of systemic lag',
-      'Designed 3 Sovereign Mandate Pillars giving unit CEOs clear autonomy inside ring-fenced compliance parameters',
+      'Executed a 14-day Executive Operations Diagnostic isolating the single governance layer responsible for most systemic lag',
+      'Designed 3 Written Governance Pillars giving unit CEOs clear autonomy inside ring-fenced compliance parameters',
       'Established a 72-hour Executive Escalation Protocol resolving cross-unit regulatory and commercial bottlenecks cleanly',
     ],
     quantifiedImpact: {

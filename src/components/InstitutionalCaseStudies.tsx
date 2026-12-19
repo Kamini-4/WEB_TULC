@@ -97,15 +97,15 @@ export const InstitutionalCaseStudies: React.FC<InstitutionalCaseStudiesProps> =
   return (
     <section
       id="proof"
-      className="py-10 sm:py-12 lg:py-14 border-b border-[#dfd5c3] bg-[#efe8d8]"
+      className="py-6 sm:py-8 lg:py-10 border-b border-[#dfd5c3] bg-[#efe8d8]"
     >
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         {/* Sovereign Midnight Navy & Champagne Gold Masthead */}
-        <div className="p-5 sm:p-8 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#f8f6f0] border border-[#d4af37]/45 shadow-lg mb-6 sm:mb-8 relative overflow-hidden">
+        <div className="p-4 sm:p-6 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#f8f6f0] border border-[#d4af37]/45 shadow-lg mb-5 relative overflow-hidden">
           <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-40" />
-          <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-5">
+          <div className="relative z-10 flex flex-col lg:flex-row lg:items-end justify-between gap-4">
             <div className="max-w-3xl">
-              <div className="inline-flex flex-wrap items-center gap-2 px-3 py-1 bg-[#0b1322]/90 text-[#ebd071] text-[10.5px] uppercase font-mono font-bold mb-3 rounded-xs border border-[#d4af37]/45">
+              <div className="inline-flex flex-wrap items-center gap-2 px-2.5 py-0.5 bg-[#0b1322]/90 text-[#ebd071] text-[10px] uppercase font-mono font-bold mb-2 rounded-xs border border-[#d4af37]/45">
                 <EyeOff className="w-3.5 h-3.5 text-[#ebd071] shrink-0" />
                 <span>Strictly Anonymous</span>
                 <span aria-hidden="true" className="text-[#64748b]">·</span>
@@ -119,11 +119,11 @@ export const InstitutionalCaseStudies: React.FC<InstitutionalCaseStudiesProps> =
                 <span className="text-[#ebd071]">Measurable Architectural Shifts.</span>
               </h2>
 
-              <p className="mt-2.5 text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
-                Every mandate we undertake operates under strict non-disclosure and in-camera
-                privilege. Client names, executive identities, and private financial figures are
-                permanently redacted—leaving only the verified operating shifts across our 5 domains
-                and today&apos;s 6 leadership realities.
+              <p className="mt-2 text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
+                Every engagement operates under strict mutual NDA and Chatham House confidentiality.
+                Client names, executive identities, and private financial figures are permanently
+                redacted—leaving only the verified operating shifts across our 5 domains and today&apos;s
+                6 leadership realities.
               </p>
             </div>
 

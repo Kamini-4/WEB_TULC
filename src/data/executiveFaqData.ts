@@ -10,7 +10,7 @@ export const EXECUTIVE_FAQS: FAQItemData[] = [
     category: 'Decision Latency & Delegation',
     executiveContext: 'Scaling CEO Dilemma: "I hired seasoned C-level executives with impressive pedigrees, but I still spend half my week answering routine approval pings and validation questions."',
     question: "Why do senior executives with impressive track records still ping me for routine decisions and validation?",
-    answer: "Because standard delegation delegates tasks, not risk criteria. If an executive does not know your exact trade-off calculus—such as speed versus margin, or brand equity versus quarterly revenue—the safest career move is to escalate to you. When ambiguity defaults to hesitation and escalation, leadership calendars fill with rubber-stamp requests. Through Sovereign Decision Mapping, we extract your intuitive mental models and codify them into explicit organizational guardrails with unambiguous signing thresholds. Your executives no longer ask for permission because the boundary criteria are transparent and non-negotiable."
+    answer: "Because standard delegation delegates tasks, not risk criteria. If an executive does not know your exact trade-off calculus—such as speed versus margin, or brand equity versus quarterly revenue—the safest career move is to escalate to you. When ambiguity defaults to hesitation and escalation, leadership calendars fill with rubber-stamp requests. Through Written Decision Mapping, we extract your intuitive mental models and codify them into explicit organizational guardrails with unambiguous signing thresholds. Your executives no longer ask for permission because the boundary criteria are transparent and documented."
   },
   {
     category: 'Decision Latency & Delegation',
@@ -22,7 +22,7 @@ export const EXECUTIVE_FAQS: FAQItemData[] = [
     category: 'Decision Latency & Delegation',
     executiveContext: 'Quality Assurance Dilemma: "If I don\'t personally review and proofread our proposals, deliverables, and messaging, work goes out that feels uneven or off-standard."',
     question: "How do I preserve uncompromising quality and brand standards across the organization without micromanaging?",
-    answer: "In sovereign organizational design, culture is the shared operating norms that frontline teams enforce when the founder is not in the room. When you act as chief proofreader, teams naturally leave first drafts unrefined because they expect a final founder pass. We replace personal micromanagement with explicit Rubrics of Invariance, peer-review acceptance gates, and clear definition-of-done standards, empowering teams to self-regulate and elevate work to your bar before leadership ever sees it."
+    answer: "In well-designed operating systems, culture is the shared operating standard that teams enforce even when the founder is not in the room. When you act as chief proofreader, teams naturally leave first drafts unrefined because they expect a final founder pass. We replace personal micromanagement with written quality review criteria, peer-review acceptance gates, and clear definition-of-done standards, empowering teams to elevate work to your bar before leadership ever sees it."
   },
   {
     category: 'Coaching vs Architecture',
@@ -52,7 +52,7 @@ export const EXECUTIVE_FAQS: FAQItemData[] = [
     category: 'Scaling & Sabbatical',
     executiveContext: 'Executive Burnout Audit: "I spend my entire Sunday dreading the upcoming week because my calendar is a wall of back-to-back meetings, leaving zero time for real strategic thinking."',
     question: "How do enterprise leaders escape calendar prison and reclaim 15+ hours of weekly cognitive surplus?",
-    answer: "Meetings are usually an expensive, undisciplined substitute for written clarity. Through our Cognitive Tax Audit, we evaluate every recurring executive meeting, convert status updates into structured asynchronous briefings, and protect uninterrupted Strategic Synthesis Windows. Our clients routinely recapture 15 to 20 hours of deep mental bandwidth every week to focus strictly on capital allocation, enterprise partnerships, and long-term vision."
+    answer: "Meetings are usually an expensive, undisciplined substitute for written clarity. Through our Executive Focus & Calendar Audit, we evaluate every recurring executive meeting, convert status updates into structured asynchronous briefings, and protect uninterrupted deep-work windows. Leaders typically reclaim 15 to 20 hours of strategic focus every week for capital allocation, enterprise partnerships, and long-term planning."
   },
   {
     category: 'Valuation & Key-Person Risk',
@@ -64,7 +64,7 @@ export const EXECUTIVE_FAQS: FAQItemData[] = [
     category: 'Valuation & Key-Person Risk',
     executiveContext: 'Advisory Accountability: "Leadership development often feels like squishy HR buzzwords. What is the tangible financial and operational ROI of partnering with TULC?"',
     question: "How is the return on investment (ROI) measured in a leadership architecture advisory mandate?",
-    answer: "We measure outcomes using hard institutional benchmarks: (1) Decision Velocity (time from problem emergence to execution reduced by 60%+), (2) Recaptured Executive Hours (12–18 hours per leader weekly), (3) Inaction Tax Elimination (quantifiable reduction in delayed contract and project costs), (4) Successful execution of the 14-day founder step-away test, and (5) Institutional Multiple Expansion during capital raises or M&A diligence."
+    answer: "We measure outcomes using concrete operational benchmarks: (1) Decision Velocity (reducing multi-week consensus cycles toward 72-hour decision SLAs), (2) Reclaimed Executive Hours (12–18 hours per leader weekly), (3) Reduced Escalation Delays across commercial and delivery pipelines, (4) Passing a supervised 14-day founder step-away stress test, and (5) Lower key-person concentration risk during investor or M&A diligence."
   },
   {
     category: 'Board & Cap Table',
@@ -82,7 +82,7 @@ export const EXECUTIVE_FAQS: FAQItemData[] = [
     category: 'Payments & Engagement',
     executiveContext: 'Executive Advisory Onboarding: "What does the timeline, format, and cadence look like once we initiate an engagement with Suchita Sancheti?"',
     question: "What is the structure, timeline, and cadence of an executive advisory partnership with TULC?",
-    answer: "Engagements typically run across three proven formats: (1) The 10-Point Sovereign Diagnostic & Friction Audit (2-week deep dive), (2) The 90-Day Alignment Sprint (codifying decision protocols, authority matrices, and executive rhythms), and (3) Ongoing Strategic Boardroom Advisory Retainers. We do not operate as detached external advisors; we work alongside founders and leadership teams until the new operating substrates execute autonomously."
+    answer: "Engagements typically run across three structured formats: (1) The 14-Day Executive Operations Diagnostic (2-week deep dive), (2) 90-Day Operating Architecture Embedding (codifying decision protocols, authority matrices, and executive rhythms), and (3) Quarterly Fractional COO & Strategic Retainers. We work directly alongside founders and leadership teams until the new operating routines run cleanly without external help."
   },
   {
     category: 'Payments & Engagement',

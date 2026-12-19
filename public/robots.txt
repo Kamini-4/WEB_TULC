@@ -1,5 +1,5 @@
 # The Unbounded Leadership Co. — Search Engine, Google & AI Assistant Crawler Policy
-# Updated: 2026-12-02
+# Updated: 2026-12-18
 # Full public access granted to Google, Bing, Anthropic (Claude), OpenAI (ChatGPT), Perplexity, Apple, Meta, xAI, and Mistral crawlers.
 
 User-agent: *
@@ -20,6 +20,8 @@ Disallow: /admin
 Disallow: /private
 Disallow: /api
 Disallow: /portal
+Disallow: /downloadables
+Disallow: /protected-assets
 
 # Primary Search Engines
 User-agent: Googlebot

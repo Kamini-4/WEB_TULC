@@ -234,7 +234,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     question: 'Why am I constantly reworking my team’s deliverables?',
     answer: 'Repeatedly reworking deliverables can indicate unclear standards, capability gaps, insufficient resources or poorly defined responsibilities. Start by checking whether the expected quality and decision criteria were clear before work began. Make standards explicit, use appropriate early checkpoints and ask the owner to propose refinements before automatically taking the responsibility back.',
     relevantLink: {
-      label: 'Explore Forensic Diagnostic',
+      label: 'Explore Executive Diagnostic',
       target: 'diagnostic',
       path: '/diagnostic'
     }
@@ -247,7 +247,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     question: 'What are decision rights, and why do they matter?',
     answer: 'Decision rights define who can make a decision, who must contribute, who approves it when necessary and who needs to be informed. Clear decision rights help teams distinguish independent action from consultation and escalation. They are especially useful when responsibilities overlap or when several leaders believe they have final authority.',
     relevantLink: {
-      label: 'Read Systemic Integrity Principles',
+      label: 'Read Delegation Fidelity Principles',
       target: 'domains',
       path: '/domains'
     }
@@ -301,7 +301,7 @@ export const FAQ_ITEMS: FAQItem[] = [
     question: 'How do you balance global consistency with local decision-making?',
     answer: 'Start by identifying what must remain consistent, such as strategic direction, ethical standards and required controls. Then define where local leaders can adapt decisions to their markets and operating conditions. The objective is clear boundaries: local autonomy where appropriate, with explicit escalation when a decision affects wider organisational commitments or risks.',
     relevantLink: {
-      label: 'Read Moral Gravity & Governance Blueprint',
+      label: 'Read Governance & Peer Accountability Guide',
       target: 'domains',
       path: '/domains'
     }
@@ -339,10 +339,10 @@ export const FAQ_ITEMS: FAQItem[] = [
     number: 22,
     category: 'approach',
     categoryLabel: 'Our Approach & Engagements',
-    question: 'What are the five aligned domains of leadership?',
-    answer: 'The Unbounded Leadership Co.’s five aligned domains are Cognitive Clarity (Executive Focus), Systemic Integrity (Delegation Fidelity), Strategic Velocity (Decision Speed), Moral Gravity (Peer Accountability), and Cultural Fidelity (Business Independence). Without bloating diagnostic depth, these five circuits also diagnose today’s six contemporary leadership realities: quiet burnout, AI judgment guardrails, regenerative speed, influence without rank, strengthening fragile trust, and stalled pipelines.',
+    question: 'What are the five canonical domains of leadership?',
+    answer: 'The Unbounded Leadership Co.’s five core domains are Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence. Together, these five domains address today’s six contemporary leadership realities: quiet burnout, AI judgment guardrails, sustainable speed, influence without rank, strengthening fragile trust, and stalled pipelines.',
     relevantLink: {
-      label: 'Explore Architecture Guide & Domains',
+      label: 'Explore 5-Domain Operating Model',
       target: 'domains',
       path: '/domains'
     }

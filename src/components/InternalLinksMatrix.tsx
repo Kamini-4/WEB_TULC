@@ -24,57 +24,57 @@ export const InternalLinksMatrix: React.FC<InternalLinksMatrixProps> = ({ curren
     {
       title: 'Executive Diagnostics',
       links: [
-        { name: 'The Two-Week Test', path: '/assessment', desc: 'Audit founder dependency & key-person risk' },
-        { name: 'Cognitive Tax Calculator', path: '/cognitive-tax', desc: 'Quantify annual EBITDA lost to coordination drag' }
+        { name: '60-Second Dependency Audit', path: '/assessment', desc: 'Measure founder dependency across all 5 domains' },
+        { name: '5-Domain Operating Model', path: '/domains', desc: 'Executive Focus, Delegation, Speed, Accountability & Continuity' }
       ]
     },
     {
-      title: 'Advisory & Governance',
+      title: 'Fractional COO & Governance',
       links: [
-        { name: 'Services & Mandates', path: '/services', desc: '10-Node audits, 90-day protocol installations' },
-        { name: 'Systemic Methodology', path: '/methodology', desc: '4-Phase alignment protocol & cybernetic design' },
-        { name: 'About the Founder', path: '/about', desc: 'Suchita Sancheti & sovereign institutional engineering' }
+        { name: 'Services & Retainers', path: '/services', desc: '14-day diagnostic, 90-day build & Fractional COO advisory' },
+        { name: 'Outcomes Comparison', path: '/comparison', desc: 'See how operating architecture compares to traditional consulting' },
+        { name: 'About Suchita Sancheti', path: '/about', desc: 'Founder background, Mumbai & Bengaluru practice, and approach' }
       ]
     },
     {
-      title: 'Intelligence & Research',
+      title: 'Insights & Research',
       links: [
         { name: 'Executive Blog', path: '/library', desc: '18 research-backed leadership blog articles' },
-        { name: 'Founder Governance FAQs', path: '/faq', desc: 'Direct answers to top scale dilemmas' }
+        { name: 'Founder Governance FAQs', path: '/faq', desc: 'Direct answers to delegation and scaling questions' }
       ]
     },
     {
-      title: 'Operational Substrates',
+      title: 'Toolkits & Contact',
       links: [
-        { name: 'Turnkey Digital Toolkits', path: '/products', desc: 'Production-ready workspaces & delegation systems' },
-        { name: 'Confidential Intake Docket', path: '/intake', desc: 'Submit enterprise parameters for calibration' },
+        { name: 'Executive Toolkits Store', path: '/shop', desc: 'Deployable delegation matrices & 14-day sprint templates' },
+        { name: 'Confidential Inquiry Desk', path: '/contact', desc: 'Submit organization parameters with mutual NDA option' },
         { name: 'Client Clearance Portal', path: '/portal', desc: 'Encrypted docket for active retainer clients' }
       ]
     }
   ];
 
   return (
-    <section className={`py-12 px-4 sm:px-6 lg:px-8 border-t border-[#ded6c5] bg-[#fbf9f4] font-serif ${className}`}>
-      <div className="max-w-7xl mx-auto space-y-8">
-        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4 pb-4 border-b border-[#ded6c5]/80">
+    <section className={`py-7 sm:py-9 px-4 sm:px-6 lg:px-8 border-t border-[#ded6c5] bg-[#fbf9f4] font-serif ${className}`}>
+      <div className="max-w-7xl mx-auto space-y-5">
+        <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-[#ded6c5]/80">
           <div>
             <div className="text-[10px] font-mono uppercase tracking-widest text-[#8c6708] font-bold">
-              Institutional Ecosystem Matrix
+              Leadership Advisory Ecosystem
             </div>
-            <h2 className="text-lg sm:text-xl font-bold text-[#1c1917] tracking-tight">
-              Interconnected Strategic Resources & Operational Infrastructure
+            <h2 className="text-base sm:text-lg font-bold text-[#1c1917] tracking-tight">
+              Explore Diagnostics, Fractional COO Advisory &amp; Resources
             </h2>
           </div>
           <Link
-            to="/intake"
+            to="/contact"
             className="inline-flex items-center gap-2 px-4 py-2 bg-[#1c1917] hover:bg-[#8c6708] text-white text-xs font-bold uppercase tracking-wider rounded-xs transition-colors self-start sm:self-auto shadow-xs"
           >
-            <span>Initiate Sovereign Mandate</span>
+            <span>Request Confidential Consultation</span>
             <ArrowRight className="w-3.5 h-3.5" />
           </Link>
         </div>
 
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4 sm:gap-5">
           {hubs.map((hub) => (
             <div key={hub.title} className="space-y-3">
               <h3 className="text-xs font-bold uppercase tracking-wider text-[#1c1917] pb-1 border-b border-[#ded6c5]/60">

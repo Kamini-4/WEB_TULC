@@ -112,8 +112,8 @@ export const DISPATCH_GUIDES_PART_2: Record<string, DispatchElaboration> = {
         action:
           'Schedule a focused thirty-minute debrief within twenty-four hours of returning—reviewing the logged decision ledger in two structured parts: confirming clean independent resolutions first, and isolating the top structural bottleneck or missing credential that forced a workaround while you were unreachable. Assign one owner to close that exact gap within ten working days so every subsequent step-away expands capacity cleanly. Treating absences as structured diagnostic cycles builds compound enterprise independence.',
         workingScript:
-          '"Reviewing our four-day log: execution held across [Wins]. Now isolate the single point that forced extra friction while I was offline and ship the structural fix by next Friday."',
-        deliverable: 'A rapid after-action fix closing hidden founder-dependency vulnerabilities.',
+          '"Reviewing our four-day log: execution held across [Wins]. Now isolate the single point that forced extra friction while I was offline and ship the structural remedy by next Friday."',
+        deliverable: 'A rapid after-action adjustment closing hidden founder-dependency vulnerabilities.',
       },
     },
   },
@@ -162,7 +162,7 @@ export const DISPATCH_GUIDES_PART_2: Record<string, DispatchElaboration> = {
     paraParagraphs: [
       'A growing technology business championed "Radical Ownership & Craft" across every recruiting page and quarterly kickoff. Yet when launch deadlines compressed under customer pressure, early warning signals remained unvoiced in team channels until missed milestones triggered emergency war rooms—teaching incoming hires faster than slogans what leadership truly tolerated.',
       'Rather than running values workshops, the senior executive bench changed how real weekly decisions were framed aloud. They opened bi-weekly operational reviews by narrating genuine executive miscalculations, walked openly through values-guided schedule trade-offs, and recognized leaders who flagged early schedule variance weeks before crisis.',
-      'Within two months, principled early candor spread naturally across departments without heavy policing. Small delivery gaps surfaced weeks sooner when fixes stayed cheap and predictable. Which company value is ready to become visibly operational inside one concrete trade-off this week?',
+      'Within two months, principled early candor spread naturally across departments without heavy policing. Small delivery gaps surfaced weeks sooner when adjustments stayed cheap and predictable. Which company value is ready to become visibly operational inside one concrete trade-off this week?',
     ],
     architectureShiftNarrative: [
       'Organizations experience cultural drift whenever formal values statements clash silently with unstated operational incentives—supported by Gallup data confirming local managers account for 70% of engagement variance alongside Harvard findings on psychological candor.',
@@ -308,7 +308,7 @@ export const DISPATCH_GUIDES_PART_2: Record<string, DispatchElaboration> = {
           'Before declaring any transformation complete, verify that every scorecard, decision charter, and recurring cadence template lives in plain internal team directories with zero external software lock-in, vesting explicit edit and pruning authority permanently inside an internal operational steward rather than external advisors. Review autonomy cleanly after ninety days to confirm internal staff refine and run systems independently. Full internal ownership guarantees improvements scale indefinitely without perpetual external dependency.',
         workingScript:
           '"All operating scorecards and workflow sheets belong permanently under [Internal Owner] inside company drives—evolve parameters cleanly each quarter as scale shifts."',
-        deliverable: 'Zero external dependency and enduring internal operating sovereignty.',
+        deliverable: 'Zero external dependency and enduring internal operating ownership.',
       },
     },
   },

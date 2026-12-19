@@ -81,7 +81,7 @@ export const CalendlyBookingView: React.FC<CalendlyBookingViewProps> = ({
 
             <div className="inline-flex items-center gap-1.5 px-3 py-1 bg-[#0e221d] border border-emerald-400/35 rounded-xs text-[11px] text-emerald-200 font-mono font-bold">
               <ShieldCheck className="w-3.5 h-3.5 text-emerald-400 shrink-0" />
-              <span>Strict In-Camera Non-Disclosure · 1-on-1 with Suchita Sancheti</span>
+              <span>Mutual NDA Confidentiality · 1-on-1 with Suchita Sancheti</span>
             </div>
 
             <button
@@ -99,7 +99,7 @@ export const CalendlyBookingView: React.FC<CalendlyBookingViewProps> = ({
               <span>Direct Calendar Booking</span>
             </div>
 
-            <h1 className="text-2xl sm:text-4xl font-bold font-serif text-white tracking-tight leading-tight">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif text-white tracking-tight leading-tight">
               Schedule a Private <span className="editorial-highlight-dark text-[#ebd071]">20-Min Executive Briefing</span>
             </h1>
 
@@ -123,7 +123,7 @@ export const CalendlyBookingView: React.FC<CalendlyBookingViewProps> = ({
             <div className="p-4 bg-[#0e221d] border border-emerald-400/35 rounded-md shadow-md space-y-1.5 metric-hover-card">
               <div className="flex items-center gap-2 font-bold text-emerald-300 font-mono uppercase text-[11px]">
                 <ShieldCheck className="w-4 h-4 text-emerald-400" />
-                <span>Chatham House Privilege</span>
+                <span>Chatham House Confidentiality</span>
               </div>
               <p className="text-[#d1fae5]/90 text-[11.5px] leading-relaxed">
                 Strict non-disclosure enforced. Disclosures are never logged or shared with external parties.
@@ -263,7 +263,7 @@ export const CalendlyBookingView: React.FC<CalendlyBookingViewProps> = ({
         {/* Footer Alternative Options — Sovereign Dark Midnight Navy */}
         <div className="p-5 bg-gradient-to-r from-[#0d1526] via-[#101e33] to-[#0e221d] border border-[#d4af37]/50 rounded-md flex flex-col sm:flex-row items-center justify-between gap-3 text-xs text-[#f8f6f0] shadow-md">
           <div>
-            <strong className="block text-[#ebd071] font-serif text-sm">Need Institutional In-Camera Clearance First?</strong>
+            <strong className="block text-[#ebd071] font-serif text-sm">Need Mutual NDA Clearance First?</strong>
             <span className="text-[#cbd5e1]">
               If your board requires formal mutual NDAs prior to scheduling, submit a confidential dossier.
             </span>
@@ -273,7 +273,7 @@ export const CalendlyBookingView: React.FC<CalendlyBookingViewProps> = ({
             onClick={onNavigateToContact}
             className="px-4 py-2.5 bg-[#d4af37] hover:bg-[#ebd071] text-[#0d1526] font-mono font-bold text-xs uppercase tracking-wider rounded-xs transition-colors shrink-0 cursor-pointer"
           >
-            <span>Open In-Camera Dossier Form</span>
+            <span>Open Confidential Dossier Form</span>
           </button>
         </div>
       </div>

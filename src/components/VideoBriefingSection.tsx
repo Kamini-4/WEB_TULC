@@ -9,26 +9,26 @@ interface VideoBriefingProps {
 
 export const VideoBriefingSection: React.FC<VideoBriefingProps> = ({ onOpenConsultation, onTakeTest }) => {
   return (
-    <section id="briefing" className="py-12 sm:py-14 lg:py-16 px-4 sm:px-6 lg:px-8 border-b border-[#d4af37]/30 bg-gradient-to-br from-[#0b1322] via-[#101d32] to-[#0c1424] text-[#f8f6f0] relative overflow-hidden">
+    <section id="briefing" className="py-7 sm:py-9 lg:py-10 px-4 sm:px-6 lg:px-8 border-b border-[#d4af37]/30 bg-gradient-to-br from-[#0b1322] via-[#101d32] to-[#0c1424] text-[#f8f6f0] relative overflow-hidden">
       <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-65" />
       <div className="max-w-[1440px] mx-auto relative z-10">
         
-        <div className="grid grid-cols-1 lg:grid-cols-12 gap-8 lg:gap-10 items-center">
+        <div className="grid grid-cols-1 lg:grid-cols-12 gap-6 lg:gap-8 items-center">
           
           {/* Left 7 Columns: Persuasive Narrative — "Humans + Architecture" */}
-          <div className="lg:col-span-7 space-y-5">
+          <div className="lg:col-span-7 space-y-4">
             
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#172844] border border-[#d4af37]/50 text-[#ebd071] text-xs font-mono uppercase font-bold rounded-xs shadow-xs">
+            <div className="inline-flex items-center gap-2 px-3 py-0.5 bg-[#172844] border border-[#d4af37]/50 text-[#ebd071] text-[11px] font-mono uppercase font-bold rounded-xs shadow-xs">
               <PlayCircle className="w-3.5 h-3.5 text-[#ebd071]" />
               <span>Direct Founder Briefing · Suchita Sancheti</span>
             </div>
 
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-white leading-tight tracking-tight [text-wrap:balance]">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-white leading-tight tracking-tight [text-wrap:balance]">
               When You Scale Without Architecture, <br className="hidden sm:inline" />
               <span className="editorial-highlight-dark text-[#ebd071]">You Just Scale Your Personal Exhaustion.</span>
             </h2>
 
-            <p className="text-sm sm:text-base text-[#cbd5e1] leading-relaxed italic">
+            <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed italic">
               "You hired high-caliber people. You pay top compensation. You hold weekly strategy meetings. Yet somehow, <strong className="text-white not-italic font-bold">every high-stakes decision still lands on your desk at 8:00 PM</strong>. Your team isn't incompetent—they are simply paralyzed by uncodified rules."
             </p>
 

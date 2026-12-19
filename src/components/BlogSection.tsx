@@ -177,7 +177,7 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
         {/* COMPLETE BLOG ARTICLE READER */}
         <article
           id="blog-reader-view"
-          className="dispatch-print-sheet max-w-4xl mx-auto bg-[#ffffff] border border-[#d8cebe] border-t-4 border-t-[#0f1c2e] rounded-none p-5 sm:p-8 lg:p-10 shadow-md space-y-8 scroll-mt-20 mb-12 sm:mb-16"
+          className="dispatch-print-sheet max-w-4xl mx-auto bg-[#ffffff] border border-[#d8cebe] border-t-4 border-t-[#0f1c2e] rounded-none p-4 sm:p-6 lg:p-8 shadow-md space-y-6 scroll-mt-20 mb-8 sm:mb-10"
         >
           {/* Article Top Bar */}
           <div className="flex flex-wrap items-center justify-between gap-3 pb-5 border-b border-[#e5dfd2]">
@@ -284,12 +284,11 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
             </div>
           )}
 
-          {/* Title & Subtitle */}
-          <div className="space-y-3">
-            <h1 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#17181c] leading-[1.2] tracking-tight font-serif">
+          <div className="space-y-2.5">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#17181c] leading-[1.2] tracking-tight font-serif">
               {selectedPost.title}
             </h1>
-            <p className="text-sm sm:text-base text-[#57534e] font-serif italic leading-relaxed">
+            <p className="text-xs sm:text-sm text-[#57534e] font-serif italic leading-relaxed">
               {selectedPost.subtitle}
             </p>
           </div>
@@ -774,15 +773,15 @@ export const BlogSection: React.FC<BlogSectionProps> = ({ onOpenConsultation }) 
         {/* ALL 18 BLOG ARTICLES GRID */}
         <div
           id="all-dispatches-grid"
-          className="print:hidden max-w-[1440px] mx-auto pt-10 border-t-2 border-[#cfc4ae] space-y-8 scroll-mt-20"
+          className="print:hidden max-w-[1440px] mx-auto pt-7 border-t-2 border-[#cfc4ae] space-y-6 scroll-mt-20"
         >
-          <div className="flex flex-col md:flex-row md:items-end justify-between gap-5">
-            <div className="space-y-2 max-w-2xl">
-              <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#0f1c2e] text-[#ebd071] text-xs font-mono uppercase tracking-normal font-bold rounded-none shadow-xs border border-[#d4af37]/30">
+          <div className="flex flex-col md:flex-row md:items-end justify-between gap-4">
+            <div className="space-y-1.5 max-w-2xl">
+              <div className="inline-flex items-center gap-2 px-3 py-0.5 bg-[#0f1c2e] text-[#ebd071] text-[11px] font-mono uppercase tracking-normal font-bold rounded-none shadow-xs border border-[#d4af37]/30">
                 <BookOpen className="w-3.5 h-3.5 text-[#ebd071]" />
                 <span>Executive Blog · 18 Leadership Articles</span>
               </div>
-              <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#0f1c2e] leading-tight tracking-tight font-serif">
+              <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#0f1c2e] leading-tight tracking-tight font-serif">
                 Executive Blog &amp;{' '}
                 <span className="editorial-highlight-light text-[#8c6708]">Field Briefings</span>
               </h2>

@@ -48,33 +48,33 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
 
   const tiers = [
     {
-      tier: 'Tier 1: The Operator',
-      desc: 'Tactical execution reliant on founder stamina. High principal friction; operations stall during founder absence.',
-      multiple: '1.0x Base Valuation Multiple (High Risk Discount)',
-      status: 'Critical Dependency'
+      tier: 'Tier 1: Founder-Centric Operator',
+      desc: 'Tactical execution relies on founder availability. High approval friction; operations slow whenever the founder steps away.',
+      multiple: 'High Key-Person Dependency Risk',
+      status: 'Manual Bottlenecks'
     },
     {
-      tier: 'Tier 2: The Guardian',
-      desc: 'Direct reports handle day-to-day items but escalate strategic trade-offs upward. Latent coordination drag.',
-      multiple: '1.4x Valuation Multiple (+40% expansion)',
-      status: 'Ad-hoc Architecture'
+      tier: 'Tier 2: Transitional Management',
+      desc: 'Direct reports handle routine tasks but escalate strategic trade-offs upward. Moderate coordination delay.',
+      multiple: 'Partial Delegation Clarity',
+      status: 'Ad-Hoc Operating Rules'
     },
     {
-      tier: 'Tier 3: The Architect',
-      desc: 'Codified decision boundaries and autonomous 14-day execution loops. C-suite commands functional domains independently.',
-      multiple: '2.1x Valuation Multiple (+110% expansion)',
-      status: 'Sovereign Institutional Model'
+      tier: 'Tier 3: Autonomous Operating Team',
+      desc: 'Written decision boundaries and 14-day execution loops. Senior leaders manage their domains independently.',
+      multiple: 'Verified 14-Day Absence Readiness',
+      status: 'Structured Operating Model'
     },
     {
-      tier: 'Tier 4: The Apex Sovereign',
-      desc: 'Perpetual self-compounding organizational architecture. Total decoupling from key-person risk with continuous market advantage.',
-      multiple: '3.0x+ Valuation Multiple (Institutional Perpetuity Premium)',
-      status: 'Absolute Perpetuity'
+      tier: 'Tier 4: Self-Running Enterprise',
+      desc: 'Full decoupling across pipeline, hiring, and client delivery backed by peer scorecards and quarterly continuity audits.',
+      multiple: 'Verified 30-Day Absence Continuity',
+      status: 'Durable Operational Independence'
     }
   ];
 
   return (
-    <section className="bg-[#f8f6f0] text-[#17181c] py-12 sm:py-16 border-y border-[#dfd7c8] relative overflow-hidden font-sans">
+    <section className="bg-[#f8f6f0] text-[#17181c] py-7 sm:py-9 border-y border-[#dfd7c8] relative overflow-hidden font-sans">
       {/* Background Subtle Architectural Grid */}
       <div 
         className="absolute inset-0 opacity-15 pointer-events-none"
@@ -89,37 +89,37 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         
         {/* Header Badge & Title with Official Gold & Navy Crest */}
-        <div className="max-w-4xl mx-auto text-center space-y-4 mb-10 sm:mb-12">
-          <div className="flex justify-center mb-3">
-            <div className="p-2 rounded-lg border-2 border-[#d4af37] shadow-xl bg-[#0c1322] max-w-[220px] sm:max-w-[260px]">
+        <div className="max-w-4xl mx-auto text-center space-y-3 mb-6 sm:mb-8">
+          <div className="flex justify-center mb-2">
+            <div className="p-1.5 rounded-lg border-2 border-[#d4af37] shadow-xl bg-[#0c1322] max-w-[180px] sm:max-w-[210px]">
               <img 
                 src="/assets/tulc-gold-navy-crest.webp" 
-                alt="The Sovereign Dossier Official Crest" 
+                alt="The Executive Dossier Official Crest" 
                 className="w-full h-auto rounded-xs object-contain"
               />
             </div>
           </div>
 
-          <div className="inline-flex items-center gap-2 px-3.5 py-1.5 rounded-full bg-[#17181c] border border-[#d4af37] text-xs font-mono text-[#d4af37] uppercase tracking-wider shadow-sm">
-            <ShieldCheck className="w-4 h-4 text-[#d4af37]" />
-            <span>Patent-Pending Diagnostic Instrument · Ref: L.O.S.-P721</span>
+          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-[#17181c] border border-[#d4af37] text-[11px] font-mono text-[#d4af37] uppercase tracking-wider shadow-sm">
+            <ShieldCheck className="w-3.5 h-3.5 text-[#d4af37]" />
+            <span>5-Domain Executive Diagnostic Instrument</span>
           </div>
 
-          <h2 className="text-3xl sm:text-4xl lg:text-5xl font-bold font-serif tracking-tight text-[#17181c] leading-tight">
-            The Sovereign Dossier™
+          <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif tracking-tight text-[#17181c] leading-tight">
+            The Executive Operations Dossier
           </h2>
 
-          <p className="text-base sm:text-lg text-[#4e5159] leading-relaxed max-w-3xl mx-auto font-normal">
-            The Sovereign Dossier is an unsparing, PhD-level diagnostic instrument engineered for high-consequence founders, family principals, and enterprise boards.
+          <p className="text-xs sm:text-sm text-[#4e5159] leading-relaxed max-w-3xl mx-auto font-normal">
+            An objective executive audit designed for founders, CEOs, and senior leadership teams scaling past founder-led bottlenecks.
           </p>
 
-          <p className="text-xs sm:text-sm text-[#6b6e76] italic leading-relaxed max-w-2xl mx-auto border-t border-b border-[#dfd7c8] py-3 bg-[#faf8f4]/60">
-            Unlike conventional personality tests or qualitative consulting slides, the Dossier diagnoses <span className="text-[#9d7b38] not-italic font-bold">organizational cybernetics</span>, <span className="text-[#9d7b38] not-italic font-bold">leadership entropy</span>, and <span className="text-[#9d7b38] not-italic font-bold">institutional perpetuity</span>.
+          <p className="text-xs text-[#6b6e76] italic leading-relaxed max-w-2xl mx-auto border-t border-b border-[#dfd7c8] py-2.5 bg-[#faf8f4]/60">
+            Unlike personality quizzes or qualitative slide decks, the Dossier evaluates <span className="text-[#9d7b38] not-italic font-bold">decision rights</span>, <span className="text-[#9d7b38] not-italic font-bold">delegation friction</span>, and <span className="text-[#9d7b38] not-italic font-bold">operational continuity</span>.
           </p>
         </div>
 
         {/* Navigation Tabs (Part I / Part II / Full Matrix) */}
-        <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 mb-10">
+        <div className="flex flex-wrap justify-center items-center gap-2 sm:gap-3 mb-6">
           <button
             onClick={() => setActiveTab('all')}
             className={`px-5 py-2.5 text-xs font-mono uppercase tracking-wider font-bold rounded-xs transition-all border cursor-pointer ${
@@ -156,21 +156,21 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
         {/* PART I: WHAT THE DOSSIER REVEALS */}
         {/* ========================================================================= */}
         {(activeTab === 'all' || activeTab === 'part1') && (
-          <div className="space-y-8 mb-12">
+          <div className="space-y-5 mb-8">
             
-            <div className="flex items-center gap-3 border-b-2 border-[#d4af37] pb-3">
+            <div className="flex items-center gap-3 border-b-2 border-[#d4af37] pb-2.5">
               <span className="px-2.5 py-1 bg-[#17181c] text-[#d4af37] font-mono font-bold text-xs uppercase tracking-wider rounded-xs">
                 Part I
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold font-serif text-[#17181c] tracking-tight">
+              <h3 className="text-lg sm:text-xl font-bold font-serif text-[#17181c] tracking-tight">
                 What the Dossier Reveals
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               
               {/* 1. The Real Cost of Founder Dependency */}
-              <div className="p-6 rounded-lg bg-white border-2 border-[#d8cebe] shadow-xs space-y-4 hover:border-[#9d7b38] transition-all">
+              <div className="p-4 sm:p-5 rounded-lg bg-white border-2 border-[#d8cebe] shadow-xs space-y-3 hover:border-[#9d7b38] transition-all">
                 <div className="flex items-center gap-2.5 text-[#9d7b38]">
                   <Activity className="w-5 h-5 text-[#9d7b38]" />
                   <span className="text-xs font-mono uppercase tracking-wider font-bold">Vector 01</span>
@@ -192,34 +192,34 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
                     </p>
                   </div>
                   <div className="p-3.5 bg-[#faf8f4] rounded-md border border-[#dfd7c8] space-y-1">
-                    <span className="font-bold text-[#17181c] font-mono text-xs block">Economic Opportunity Burn</span>
+                    <span className="font-bold text-[#17181c] font-mono text-xs block">Executive Bandwidth Cost</span>
                     <p className="text-[#555861]">
-                      The quantifiable dollar capital and strategic bandwidth squandered while the apex leader is trapped firefighting operational friction rather than compounding sovereign alpha.
+                      The hours and strategic momentum lost while the founder handles routine operational firefighting instead of growth priorities.
                     </p>
                   </div>
                 </div>
               </div>
 
-              {/* 2. Signal Refraction & Intent Fragmentation */}
+              {/* 2. Alignment Drift & Escalation Density */}
               <div className="p-6 rounded-lg bg-white border-2 border-[#d8cebe] shadow-xs space-y-4 hover:border-[#9d7b38] transition-all">
                 <div className="flex items-center gap-2.5 text-[#9d7b38]">
                   <Binary className="w-5 h-5 text-[#9d7b38]" />
                   <span className="text-xs font-mono uppercase tracking-wider font-bold">Vector 02</span>
                 </div>
                 <h4 className="text-lg sm:text-xl font-bold font-serif text-[#17181c]">
-                  2. Signal Refraction & Intent Fragmentation
+                  2. Alignment Drift &amp; Approval Bottlenecks
                 </h4>
                 <div className="space-y-3.5 text-xs sm:text-sm text-[#4e5159] leading-relaxed">
                   <div className="p-3.5 bg-[#faf8f4] rounded-md border border-[#dfd7c8] space-y-1">
-                    <span className="font-bold text-[#17181c] font-mono text-xs block">Intent-to-Execution Dilution (Refraction Index)</span>
+                    <span className="font-bold text-[#17181c] font-mono text-xs block">Intent-to-Execution Gap</span>
                     <p className="text-[#555861]">
-                      How much strategic intent is lost or distorted between the founder’s mind and the front-line operator.
+                      How much strategic clarity gets diluted between the founder’s expectation and front-line execution.
                     </p>
                   </div>
                   <div className="p-3.5 bg-[#faf8f4] rounded-md border border-[#dfd7c8] space-y-1">
-                    <span className="font-bold text-[#17181c] font-mono text-xs block">Metabolic Burn & Escalation Density</span>
+                    <span className="font-bold text-[#17181c] font-mono text-xs block">Escalation Frequency &amp; Rework Load</span>
                     <p className="text-[#555861]">
-                      The hidden friction tax paid by the organization—measuring approval bottlenecks, decision latency, and stalled authority handoffs.
+                      The hidden coordination cost paid by the organization—measuring approval queues, decision latency, and stalled handoffs.
                     </p>
                   </div>
                 </div>
@@ -276,42 +276,42 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
                     4. The 5-Domain Architecture Benchmark
                   </h4>
                   <p className="text-xs sm:text-sm text-[#6b6e76] mt-1">
-                    Diagnoses the enterprise across the 5 Immutable Core Domains:
+                    Evaluates the organization across all 5 Canonical Leadership Domains:
                   </p>
                 </div>
 
                 <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
                   <div className="p-3.5 bg-[#faf8f4] rounded-md border border-[#dfd7c8]">
                     <span className="text-[11px] font-mono text-[#9d7b38] uppercase block font-bold">Domain 01</span>
-                    <div className="font-bold text-[#17181c] text-xs mt-0.5">Cognitive Clarity</div>
-                    <div className="text-[11px] text-[#555861] mt-1">Psychological Sovereignty vs. Decision Exhaustion</div>
+                    <div className="font-bold text-[#17181c] text-xs mt-0.5">Executive Focus</div>
+                    <div className="text-[11px] text-[#555861] mt-1">Quiet Burnout &amp; Attention Protection</div>
                   </div>
                   <div className="p-3.5 bg-[#faf8f4] rounded-md border border-[#dfd7c8]">
                     <span className="text-[11px] font-mono text-[#9d7b38] uppercase block font-bold">Domain 02</span>
-                    <div className="font-bold text-[#17181c] text-xs mt-0.5">Cultural Fidelity</div>
-                    <div className="text-[11px] text-[#555861] mt-1">Distributed Intelligence vs. Operational Silos</div>
+                    <div className="font-bold text-[#17181c] text-xs mt-0.5">Delegation Fidelity</div>
+                    <div className="text-[11px] text-[#555861] mt-1">AI Judgment &amp; Written Authority</div>
                   </div>
                   <div className="p-3.5 bg-[#faf8f4] rounded-md border border-[#dfd7c8]">
                     <span className="text-[11px] font-mono text-[#9d7b38] uppercase block font-bold">Domain 03</span>
-                    <div className="font-bold text-[#17181c] text-xs mt-0.5">Strategic Velocity</div>
-                    <div className="text-[11px] text-[#555861] mt-1">Asymmetric Market Advantage vs. Inertial Drag</div>
+                    <div className="font-bold text-[#17181c] text-xs mt-0.5">Decision Speed</div>
+                    <div className="text-[11px] text-[#555861] mt-1">72-Hour Decision SLAs &amp; Sustainable Cadence</div>
                   </div>
                   <div className="p-3.5 bg-[#faf8f4] rounded-md border border-[#dfd7c8]">
                     <span className="text-[11px] font-mono text-[#9d7b38] uppercase block font-bold">Domain 04</span>
-                    <div className="font-bold text-[#17181c] text-xs mt-0.5">Systemic Integrity</div>
-                    <div className="text-[11px] text-[#555861] mt-1">Zero-Latency Delivery vs. Single Bottlenecks</div>
+                    <div className="font-bold text-[#17181c] text-xs mt-0.5">Peer Accountability</div>
+                    <div className="text-[11px] text-[#555861] mt-1">Influence Without Rank &amp; Fragile Trust</div>
                   </div>
                   <div className="p-3.5 bg-[#faf8f4] rounded-md border border-[#dfd7c8]">
                     <span className="text-[11px] font-mono text-[#9d7b38] uppercase block font-bold">Domain 05</span>
-                    <div className="font-bold text-[#17181c] text-xs mt-0.5">Moral Gravity</div>
-                    <div className="text-[11px] text-[#555861] mt-1">Institutional Perpetuity vs. Reputational Decay</div>
+                    <div className="font-bold text-[#17181c] text-xs mt-0.5">Business Independence</div>
+                    <div className="text-[11px] text-[#555861] mt-1">Stalled Pipelines &amp; Operational Continuity</div>
                   </div>
                 </div>
 
                 {/* Objective Maturity Tiers 1 through 4 */}
                 <div className="pt-4 border-t border-[#dfd7c8] space-y-3">
                   <div className="text-xs font-mono uppercase tracking-wider text-[#9d7b38] font-bold">
-                    Objective Maturity Tiers & Valuation Multiple Expansion Estimates:
+                    Objective Maturity Tiers &amp; Founder Independence Benchmarks:
                   </div>
 
                   <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3">
@@ -356,21 +356,21 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
         {/* PART II: UNDENIABLE & UNGAMEABLE FEATURES */}
         {/* ========================================================================= */}
         {(activeTab === 'all' || activeTab === 'part2') && (
-          <div className="space-y-8 mb-12">
+          <div className="space-y-5 mb-8">
             
-            <div className="flex items-center gap-3 border-b-2 border-[#d4af37] pb-3">
+            <div className="flex items-center gap-3 border-b-2 border-[#d4af37] pb-2.5">
               <span className="px-2.5 py-1 bg-[#17181c] text-[#d4af37] font-mono font-bold text-xs uppercase tracking-wider rounded-xs">
                 Part II
               </span>
-              <h3 className="text-xl sm:text-2xl font-bold font-serif text-[#17181c] tracking-tight">
+              <h3 className="text-lg sm:text-xl font-bold font-serif text-[#17181c] tracking-tight">
                 Undeniable & Ungameable Features
               </h3>
             </div>
 
-            <div className="grid grid-cols-1 lg:grid-cols-2 gap-6">
+            <div className="grid grid-cols-1 lg:grid-cols-2 gap-4">
               
               {/* Feature 1: Anti-Gaming & "Rubbish" Stress-Test Defense */}
-              <div className="p-6 rounded-lg bg-white border-2 border-[#d8cebe] shadow-xs space-y-4 hover:border-[#9d7b38] transition-all">
+              <div className="p-4 sm:p-5 rounded-lg bg-white border-2 border-[#d8cebe] shadow-xs space-y-3 hover:border-[#9d7b38] transition-all">
                 <div className="flex items-center gap-2.5 text-[#9d7b38]">
                   <ShieldCheck className="w-5 h-5 text-[#9d7b38]" />
                   <span className="text-xs font-mono uppercase tracking-wider font-bold">Feature 01</span>
@@ -534,7 +534,7 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
                 </h4>
                 <div className="p-4 bg-[#faf8f4] rounded-md border border-[#dfd7c8] text-xs sm:text-sm text-[#4e5159] space-y-2 leading-relaxed">
                   <p>
-                    Concludes not with abstract advice, but with an actionable <strong className="text-[#17181c]">Decoupling Action Directive</strong> and print-ready <strong className="text-[#17181c]">Board Mandate</strong> formatted with legal watermarks, risk disclosures, and structured milestones to transition an organization from founder dependency into perpetual, self-compounding sovereignty.
+                    Concludes not with abstract advice, but with an actionable <strong className="text-[#17181c]">Decoupling Action Plan</strong> and print-ready <strong className="text-[#17181c]">Executive Charter</strong> formatted with verification hashes, risk disclosures, and structured milestones to transition an organization from founder dependency into self-running independence.
                   </p>
                 </div>
               </div>
@@ -548,13 +548,13 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
           <div className="space-y-1.5 text-center md:text-left">
             <div className="text-xs font-mono uppercase tracking-wider text-[#d4af37] font-bold flex items-center justify-center md:justify-start gap-2">
               <Compass className="w-4 h-4 text-[#d4af37]" />
-              <span>Sovereign Advisory Intake</span>
+              <span>Executive Advisory Intake</span>
             </div>
             <h4 className="text-xl sm:text-2xl font-bold font-serif text-white">
-              Ready to Subject Your Enterprise to The Sovereign Dossier™?
+              Ready to Benchmark Your Organization&apos;s Operating Readiness?
             </h4>
             <p className="text-xs sm:text-sm text-stone-300 max-w-2xl">
-              Initiate the diagnostic or request an in-camera confidential briefing with Suchita Sancheti.
+              Initiate the diagnostic or request a confidential briefing under mutual NDA with Suchita Sancheti.
             </p>
           </div>
 
@@ -573,7 +573,7 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
                 onClick={onBookBriefing}
                 className="w-full sm:w-auto px-6 py-3.5 bg-[#252733] hover:bg-[#323545] text-white font-bold text-xs uppercase tracking-wider rounded-xs border border-stone-600 transition-colors flex items-center justify-center gap-2 cursor-pointer font-mono"
               >
-                <span>Request In-Camera Briefing</span>
+                <span>Request Confidential Briefing</span>
               </button>
             )}
           </div>

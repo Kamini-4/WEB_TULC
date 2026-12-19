@@ -1,5 +1,37 @@
 @import "tailwindcss";
 
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/PlayfairDisplay-Regular.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 400;
+  font-display: swap;
+  src: url('/fonts/PlayfairDisplay-Italic.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/PlayfairDisplay-Bold.ttf') format('truetype');
+}
+
+@font-face {
+  font-family: 'Playfair Display';
+  font-style: italic;
+  font-weight: 700;
+  font-display: swap;
+  src: url('/fonts/PlayfairDisplay-BoldItalic.ttf') format('truetype');
+}
+
 @layer base {
   :root {
     --font-serif: 'Playfair Display', Georgia, Cambria, 'Times New Roman', Times, serif;
@@ -22,8 +54,15 @@
 
   html {
     scroll-behavior: smooth;
+    font-size: 14px;
     -webkit-text-size-adjust: 100%;
     text-size-adjust: 100%;
+  }
+
+  @media (min-width: 1024px) {
+    html {
+      font-size: 15px;
+    }
   }
 
   html, body {
@@ -74,18 +113,18 @@
 
 /* Fluid Typography & Responsive Layout Helpers (320px → 1920px+) */
 .fluid-h1 {
-  font-size: clamp(1.5rem, 1.1rem + 1.9vw, 2.55rem);
+  font-size: clamp(1.45rem, 1.12rem + 1.15vw, 2.05rem);
   line-height: 1.2;
 }
 
 .fluid-h2 {
-  font-size: clamp(1.3rem, 1.02rem + 1.35vw, 2.15rem);
-  line-height: 1.24;
+  font-size: clamp(1.18rem, 0.96rem + 0.85vw, 1.65rem);
+  line-height: 1.25;
 }
 
 .fluid-lead {
-  font-size: clamp(0.95rem, 0.88rem + 0.35vw, 1.125rem);
-  line-height: 1.65;
+  font-size: clamp(0.92rem, 0.88rem + 0.22vw, 1.04rem);
+  line-height: 1.58;
 }
 
 .touch-scroll-x {

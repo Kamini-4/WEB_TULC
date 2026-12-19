@@ -4,7 +4,7 @@ import { createRequire } from 'node:module';
 
 export const SITE_URL = 'https://theunboundedleadership.com';
 export const DEFAULT_IMAGE = `${SITE_URL}/assets/tulc-gold-navy-crest.jpg`;
-export const LAST_MODIFIED_ISO = '2026-12-06T00:00:00+00:00';
+export const LAST_MODIFIED_ISO = '2026-12-18T00:00:00+00:00';
 
 function escapeHtml(str) {
   return String(str || '')
@@ -13,6 +13,27 @@ function escapeHtml(str) {
     .replace(/>/g, '&gt;')
     .replace(/"/g, '&quot;')
     .replace(/'/g, '&#39;');
+}
+
+function clampSeoText(str, maxLen) {
+  const clean = String(str || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= maxLen) return clean;
+  const sliced = clean.slice(0, maxLen - 1);
+  const lastSpace = sliced.lastIndexOf(' ');
+  const base = lastSpace > Math.floor(maxLen * 0.6) ? sliced.slice(0, lastSpace) : sliced;
+  return `${base.replace(/[,:;.\-–—]+$/, '').trim()}…`;
+}
+
+function formatSeoTitle(rawTitle) {
+  const clean = String(rawTitle || '').replace(/\s+/g, ' ').trim();
+  if (clean.length <= 60) return clean;
+  const shortBrand = clean
+    .replace(/\s*\|\s*The Unbounded Leadership Co\.\s*$/i, ' | TULC')
+    .trim();
+  if (shortBrand.length <= 60) return shortBrand;
+  const suffix = ' | TULC';
+  const headline = shortBrand.replace(/\s*\|\s*TULC\s*$/i, '').trim();
+  return `${clampSeoText(headline, 60 - suffix.length)}${suffix}`;
 }
 
 function stripInlineMarkdown(str) {
@@ -207,28 +228,28 @@ const SHARED_FOOTER_HTML = `
 
 const VISION_MISSION_HTML = `
           <section style="margin-top: 2rem; margin-bottom: 2rem;">
-            <h2>Executive Vision, Mission &amp; Governance Philosophy</h2>
+            <h2>Our Approach: Systems Engineering &amp; Executive Governance</h2>
             <h3>Our Executive Vision — Perpetual Autonomy</h3>
-            <p><strong>Enterprises Operating Beyond Founder Dependency.</strong> "A business world where great enterprises outlive the mortal stamina of their founders, executing with autonomous precision and moral gravity in perpetuity."</p>
+            <p><strong>Enterprises Operating Beyond Founder Dependency.</strong> "A business world where great enterprises outlive the daily availability of their founders, operating with clear accountability and leadership continuity."</p>
             <h3>Our Executive Mission — 90-Day Mandate</h3>
             <p><strong>Permanent Founder Decoupling Within 90 Days.</strong> "To systematically liberate visionary builders from daily operational drag by codifying executive decision boundaries into an autonomous operating architecture that endures."</p>
             <h3>The Governance Philosophy: Systems Engineering Meets Stewardship</h3>
             <ol style="padding-left: 1.5rem;">
-              <li><strong>Architectural Rigor (Suchita Sancheti):</strong> Treating the leadership operating system as an engineering substrate. If an enterprise requires the founder's daily intervention to function, its architecture has simply been outgrown. We replace tacit instincts with invariant protocols.</li>
-              <li><strong>Executive Stewardship &amp; Governance Psychology:</strong> Aligning founder psychology with board governance. Decoupling requires intentional transition — shifting from tactical identity into high-altitude stewardship and compounding enterprise valuation.</li>
+              <li><strong>Architectural Rigor (Suchita Sancheti):</strong> Treating the leadership operating system as an engineering discipline. If an enterprise requires the founder's daily intervention to function, its architecture has simply been outgrown. We replace unwritten habits with documented operating rules and repeatable cadences.</li>
+              <li><strong>Executive Stewardship &amp; Governance Psychology:</strong> Aligning founder psychology with board governance. Decoupling requires intentional transition — shifting from reactive bottleneck work into board-level stewardship and lower key-person risk.</li>
             </ol>
             <h3>Verified Institutional Metrics</h3>
             <ul>
               <li><strong>90 Days:</strong> Strict Runway with definitive Day-90 exit date</li>
-              <li><strong>20+ Hrs:</strong> Weekly strategic founder bandwidth reclaimed</li>
-              <li><strong>30%+ Bump:</strong> Enterprise valuation multiple expansion by removing key-person risk</li>
+              <li><strong>15–20+ Hrs:</strong> Weekly strategic founder bandwidth reclaimed</li>
+              <li><strong>30-Day Test:</strong> Operational continuity proven without daily founder oversight before handover</li>
               <li><strong>100.00%:</strong> Client IP owned forever (custom playbooks, delegation charters, and SOPs)</li>
             </ul>
           </section>`;
 
 const COMPARISON_TABLE_HTML = `
           <section id="comparison" style="margin-top: 2rem; margin-bottom: 2rem;">
-            <h2>The Executive Decoupling Ledger: The Unbounded Leadership Co. vs. Traditional Advisory Firms</h2>
+            <h2>Fractional COO vs. Traditional Management Consulting Firms</h2>
             <table style="width: 100%; border-collapse: collapse; margin-top: 1rem; text-align: left;">
               <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">Side-by-side comparison of The Unbounded Leadership Co. (Suchita Sancheti) versus traditional consulting firms and executive coaches across five strategic dimensions.</caption>
               <thead>
@@ -250,9 +271,9 @@ const COMPARISON_TABLE_HTML = `
                   <td style="padding: 0.75rem;"><strong>Reclaims 20+ Hours Every Week:</strong> Dismantles 70% of consensus meetings with 14-day asynchronous execution loops.</td>
                 </tr>
                 <tr style="border-bottom: 1px solid #d8cebe;">
-                  <th scope="row" style="padding: 0.75rem;">Enterprise Valuation Impact</th>
-                  <td style="padding: 0.75rem;"><strong>Zero Multiple Impact:</strong> Acquirers and PE still penalize valuation due to heavy key-person dependency.</td>
-                  <td style="padding: 0.75rem;"><strong>30%–100%+ Multiple Expansion:</strong> Eliminates founder dependency, unlocking institutional-grade capital and top-quartile exit valuation.</td>
+                  <th scope="row" style="padding: 0.75rem;">Diligence &amp; Key-Person Readiness</th>
+                  <td style="padding: 0.75rem;"><strong>High Key-Person Risk:</strong> Investors and acquirers flag heavy operational dependence on the founder.</td>
+                  <td style="padding: 0.75rem;"><strong>Reduced Key-Person Risk:</strong> Eliminates founder dependency and proves operational continuity via a live 30-day absence test.</td>
                 </tr>
                 <tr style="border-bottom: 1px solid #d8cebe;">
                   <th scope="row" style="padding: 0.75rem;">Engagement Runway &amp; Dependency</th>
@@ -363,11 +384,11 @@ export function getCanonicalRoutes() {
     {
       path: '/assessment',
       name: '60-Second Executive Dependency Assessment',
-      title: '60-Second Executive Dependency Assessment | The Unbounded Leadership Co.',
+      title: '60-Second Executive Assessment | TULC',
       description:
-        'Take the free 60-second Executive Dependency Assessment by Suchita Sancheti. Score autonomy 0-100 across 5 domains and today\'s 6 leadership realities (AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed), quantify daily & annual INR cost of inaction, and download your expanded 5-phase 90-day Executive Architecture PDF report.',
+        'Free 5-domain founder dependency assessment by Suchita Sancheti. Score autonomy 0-100, quantify cost of inaction in INR, and download your 90-day PDF.',
       keywords:
-        'founder dependency assessment, executive autonomy test, CEO bottleneck audit, AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed, 60-second leadership assessment, 90-day roadmap PDF, Suchita Sancheti',
+        'founder dependency assessment, executive autonomy test, CEO bottleneck audit, AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, 60-second leadership assessment, 90-day roadmap PDF, Suchita Sancheti',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
@@ -375,12 +396,12 @@ export function getCanonicalRoutes() {
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Free Executive Diagnostic · Instant 0–100 Score · Expanded 5-Phase 90-Day PDF Report</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">60-Second Executive Dependency Assessment</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.25rem;">
-            Measure how much of your company's daily execution still routes through the founder's desk — covering today's six leadership realities (<strong>AI judgment</strong>, <strong>influence without rank</strong>, <strong>quiet burnout</strong>, <strong>fragile trust</strong>, <strong>stalled pipelines</strong>, and <strong>regenerative speed</strong>) inside five crisp domains without bloating diagnostic clarity. Complete 5 focused questions in under 60 seconds to receive your 0–100 Executive Autonomy Score, daily/monthly/quarterly/annual cost of inaction in INR (modeled at ₹5429.15/hr across 48 operating weeks), and a tailored downloadable multi-page Executive Architecture PDF Report.
+            Measure how much of your company's daily execution still routes through the founder's desk — covering today's six leadership realities (<strong>AI judgment</strong>, <strong>influence without rank</strong>, <strong>quiet burnout</strong>, <strong>fragile trust</strong>, <strong>stalled pipelines</strong>, and <strong>sustainable 14-day cadence</strong>) inside five canonical domains without bloating diagnostic clarity. Complete 5 focused questions in under 60 seconds to receive your 0–100 Executive Autonomy Score, daily/monthly/quarterly/annual cost of inaction in INR (modeled at ₹5429.15/hr across 48 operating weeks), and a tailored downloadable multi-page Executive Architecture PDF Report.
           </p>
 
           <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">5-Domain + 6 Contemporary Sub-Lens Scoring Rubric</h2>
           <table style="width: 100%; border-collapse: collapse; margin: 1rem 0 1.5rem 0; text-align: left;">
-            <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">The five operational domains and six contemporary leadership sub-lenses scored in the 60-Second Executive Dependency Assessment.</caption>
+            <caption style="text-align: left; font-weight: bold; margin-bottom: 0.5rem;">The five canonical domains and six contemporary leadership sub-lenses scored in the 60-Second Executive Dependency Assessment.</caption>
             <thead>
               <tr style="border-bottom: 2px solid #0f1c2e; background: #f0eade;">
                 <th scope="col" style="padding: 0.65rem;">Domain &amp; Contemporary Sub-Lens</th>
@@ -391,22 +412,22 @@ export function getCanonicalRoutes() {
             </thead>
             <tbody>
               <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">01 · Executive Focus<br/><small>Sub-Lens: Quiet Burnout</small></th>
-                <td style="padding: 0.65rem;">Founder calendar sovereignty &amp; cognitive clarity</td>
+                <th scope="row" style="padding: 0.65rem;">01 · Executive Focus<br/><small>Sub-Lens: Quiet Burnout &amp; Attention Protection</small></th>
+                <td style="padding: 0.65rem;">Founder calendar protection &amp; uninterrupted focus</td>
                 <td style="padding: 0.65rem;">Constant pings &amp; routine approvals creating quiet burnout</td>
                 <td style="padding: 0.65rem;">15–20+ strategic hours reclaimed weekly</td>
               </tr>
               <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">02 · Delegation Fidelity<br/><small>Sub-Lens: AI Judgment</small></th>
+                <th scope="row" style="padding: 0.65rem;">02 · Delegation Fidelity<br/><small>Sub-Lens: AI Judgment &amp; Written Authority</small></th>
                 <td style="padding: 0.65rem;">Written authority bands &amp; AI judgment review guardrails</td>
                 <td style="padding: 0.65rem;">Managers escalate minor calls or submit AI drafts needing founder rework</td>
                 <td style="padding: 0.65rem;">Written ₹425000–₹4225000+ authority matrices &amp; AI guardrails</td>
               </tr>
               <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">03 · Decision Speed<br/><small>Sub-Lens: Regenerative Speed</small></th>
+                <th scope="row" style="padding: 0.65rem;">03 · Decision Speed<br/><small>Sub-Lens: 72-Hour Decision SLAs &amp; Sustainable Cadence</small></th>
                 <td style="padding: 0.65rem;">Cycle time from issue identification to sustainable execution</td>
                 <td style="padding: 0.65rem;">3–6 week consensus committee drift &amp; frantic meeting overload</td>
-                <td style="padding: 0.65rem;">72-hour decision SLAs &amp; regenerative 14-day autonomous loops</td>
+                <td style="padding: 0.65rem;">72-hour decision SLAs &amp; sustainable 14-day autonomous loops</td>
               </tr>
               <tr style="border-bottom: 1px solid #d8cebe;">
                 <th scope="row" style="padding: 0.65rem;">04 · Peer Accountability<br/><small>Sub-Lens: Influence Without Rank &amp; Fragile Trust</small></th>
@@ -415,7 +436,7 @@ export function getCanonicalRoutes() {
                 <td style="padding: 0.65rem;">Weekly peer scorecards &amp; horizontal handoff covenants</td>
               </tr>
               <tr style="border-bottom: 1px solid #d8cebe;">
-                <th scope="row" style="padding: 0.65rem;">05 · Business Independence<br/><small>Sub-Lens: Stalled Pipelines</small></th>
+                <th scope="row" style="padding: 0.65rem;">05 · Business Independence<br/><small>Sub-Lens: Stalled Pipelines &amp; Operational Continuity</small></th>
                 <td style="padding: 0.65rem;">Commercial pipeline, hiring &amp; delivery continuity during absence</td>
                 <td style="padding: 0.65rem;">Stalled pipelines, paused hires, and halted approvals when founder travels</td>
                 <td style="padding: 0.65rem;">Validated live 30-day founder absence stress-test</td>
@@ -425,14 +446,14 @@ export function getCanonicalRoutes() {
 
           <h2 style="font-size: 1.5rem; margin-top: 1.75rem;">Expanded 5-Phase 90-Day Architectural Roadmap (Included in PDF)</h2>
           <ol style="padding-left: 1.5rem; margin-bottom: 1.5rem;">
-            <li><strong>Phase 0 (Weeks 1–2 · Days 1–14):</strong> Forensic Operating Audit &amp; Immediate Calendar Relief — trace live approval queues, ease quiet burnout, and offload Tier-1 routine sign-offs to reclaim 4–6 hrs/wk inside 14 days.</li>
+            <li><strong>Phase 0 (Weeks 1–2 · Days 1–14):</strong> Executive Operating Audit &amp; Immediate Calendar Relief — trace live approval queues, ease quiet burnout, and offload Tier-1 routine sign-offs to reclaim 4–6 hrs/wk inside 14 days.</li>
             <li><strong>Phase 1 (Weeks 3–4 · Days 15–30):</strong> Written Authority Matrix &amp; AI Judgment Guardrails — deploy ₹425000–₹4225000+ decision limits and written AI-era review standards to eliminate rework.</li>
-            <li><strong>Phase 2 (Weeks 5–7 · Days 31–50):</strong> Regenerative Speed, Meeting Purge &amp; 14-Day Autonomous Loops — retire up to 70% of status meetings and lock 72-hour decision SLAs without exhaustion.</li>
+            <li><strong>Phase 2 (Weeks 5–7 · Days 31–50):</strong> 72-Hour Decision SLAs, Meeting Purge &amp; 14-Day Autonomous Loops — retire up to 70% of status meetings and lock 72-hour decision SLAs without exhaustion.</li>
             <li><strong>Phase 3 (Weeks 8–10 · Days 51–72):</strong> Influence Without Rank, Strengthening Fragile Trust &amp; Peer Scorecards — establish weekly C-suite peer scorecards and horizontal handoff agreements.</li>
             <li><strong>Phase 4 (Weeks 11–12 · Days 73–90):</strong> Stalled Pipeline Independence, Live Absence Stress-Test &amp; 100% IP Handover — validate revenue, hiring, and delivery continuity live and exit cleanly on Day 90.</li>
           </ol>
           <p>
-            Ready for a full leadership team forensic audit? Explore <a href="/services">Track 01 · Mandate Forensic Diagnostic</a> (Solo CEO ₹38450 | Group 3+ CXOs ₹89450, including Council Chamber access) or inspect the <a href="/domains">5-Domain Operating Model</a>.
+            Ready for a full leadership team audit? Explore <a href="/services">Track 01 · Executive Operations Diagnostic</a> (Solo CEO ₹38450 | Group 3+ CXOs ₹89450, including Council Chamber access) or inspect the <a href="/domains">5-Domain Operating Model</a>.
           </p>
         </article>
       `),
@@ -446,7 +467,7 @@ export function getCanonicalRoutes() {
             applicationCategory: 'BusinessApplication',
             operatingSystem: 'All',
             description:
-              'Free 5-domain founder dependency audit covering today\'s 6 leadership realities (AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed). Scores executive autonomy 0 to 100, quantifies daily/monthly/quarterly/annual INR cost of inaction, and exports an expanded 5-phase 90-day Executive Architecture PDF report.',
+              'Free 5-domain founder dependency audit covering today\'s 6 leadership realities. Scores executive autonomy 0 to 100 and exports a 90-day Executive Architecture PDF.',
             offers: { '@type': 'Offer', price: '0', priceCurrency: 'INR' },
             provider: { '@id': `${SITE_URL}/#organization` },
           },
@@ -457,26 +478,26 @@ export function getCanonicalRoutes() {
     {
       path: '/domains',
       name: '5-Domain Executive Operating Model',
-      title: 'The 5-Domain Executive Operating Model | The Unbounded Leadership Co.',
+      title: '5-Domain Operating Model | TULC',
       description:
-        'Explore the 5 operational domains and today\'s 6 contemporary leadership sub-lenses — AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, and regenerative speed — installed in 90 days.',
+        'Explore the 5 canonical domains: Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability & Business Independence built in 90 days.',
       keywords:
-        '5-domain operating model, executive operating system, AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, regenerative speed, decision rights framework, delegation fidelity, peer accountability, business independence, leadership architecture',
+        '5-domain operating model, executive operating system, AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, decision rights framework, delegation fidelity, peer accountability, business independence',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Proprietary Operating Architecture · 5 Domains + 6 Contemporary Sub-Lenses</p>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Proprietary Operating Architecture · 5 Canonical Domains + 6 Contemporary Sub-Lenses</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">The 5-Domain Executive Operating Model</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            When scaling companies stall, the root cause is rarely strategy or talent — it is operating architecture. The Unbounded Leadership Co. covers today's six leadership realities (<strong>AI judgment</strong>, <strong>influence without rank</strong>, <strong>quiet burnout</strong>, <strong>fragile trust</strong>, <strong>stalled pipelines</strong>, and <strong>regenerative speed</strong>) inside five crisp structural domains without losing diagnostic depth or bloating your operating rhythm.
+            When scaling companies stall, the root cause is rarely strategy or talent — it is operating architecture. The Unbounded Leadership Co. covers today's six leadership realities (<strong>AI judgment</strong>, <strong>influence without rank</strong>, <strong>quiet burnout</strong>, <strong>fragile trust</strong>, <strong>stalled pipelines</strong>, and <strong>sustainable 14-day cadence</strong>) inside five canonical domains without bloating your operating rhythm.
           </p>
           <ol style="padding-left: 1.5rem;">
-            <li style="margin-bottom: 1rem;"><h2>1. Executive Focus — Sub-Lens: Quiet Burnout &amp; Cognitive Clarity</h2><p>Eliminates daily firefighting, constant interruptions, and quiet burnout so founders reclaim 15–20+ strategic hours every week.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>2. Delegation Fidelity — Sub-Lens: AI Judgment &amp; Written Authority</h2><p>Replaces verbal delegation with written ₹425000–₹4225000+ authority limits and explicit AI judgment guardrails for zero founder rework.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>3. Decision Speed — Sub-Lens: Regenerative Speed &amp; 72-Hour Velocity</h2><p>Installs single-threaded ownership, 72-hour decision SLAs, and sustainable 14-day autonomous loops that replace frantic meeting overload with regenerative speed.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>4. Peer Accountability — Sub-Lens: Influence Without Rank &amp; Strengthening Fragile Trust</h2><p>Establishes weekly leadership scorecards and cross-functional handoff covenants so peers exercise influence without rank and strengthen fragile trust without CEO mediation.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>5. Business Independence — Sub-Lens: Stalled Pipelines &amp; Sovereign Continuity</h2><p>Eliminates stalled pipelines during executive travel and validates sales, hiring, and client delivery through a live 30-day founder absence stress-test.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>1. Executive Time Management &amp; Burnout Prevention</h2><p><strong>Executive Focus:</strong> Eliminates daily firefighting, constant interruptions, and quiet burnout so founders reclaim 15–20+ strategic hours every week.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>2. Delegation Frameworks &amp; AI Governance Guardrails</h2><p><strong>Delegation Fidelity:</strong> Replaces verbal delegation with written ₹425000–₹4225000+ authority limits and explicit AI judgment guardrails for zero founder rework.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>3. Fast Decision-Making &amp; 14-Day Execution Sprints</h2><p><strong>Decision Speed:</strong> Installs single-threaded ownership, 72-hour decision SLAs, and sustainable 14-day autonomous loops that replace frantic meeting overload with repeatable momentum.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>4. C-Suite Alignment &amp; Cross-Functional Accountability</h2><p><strong>Peer Accountability:</strong> Establishes weekly leadership scorecards and cross-functional handoff covenants so peers exercise influence without rank and strengthen trust without CEO mediation.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>5. Succession Readiness &amp; Founder-Independent Operations</h2><p><strong>Business Independence:</strong> Eliminates stalled pipelines during executive travel and validates sales, hiring, and client delivery through a live 30-day founder absence stress-test.</p></li>
           </ol>
           <p style="margin-top: 1.5rem;">
             Benchmark your company across all five domains and six leadership realities in 60 seconds on our <a href="/assessment">Free Executive Assessment</a> or review <a href="/services">90-Day Embedding &amp; Fractional COO tracks</a>.
@@ -500,9 +521,9 @@ export function getCanonicalRoutes() {
     {
       path: '/services',
       name: 'Services & Transparent Pricing',
-      title: 'Leadership Architecture Services & Pricing | The Unbounded Leadership Co.',
+      title: 'Fractional COO Services & Pricing | TULC',
       description:
-        'Fixed INR & global FX pricing: Mandate Forensic Diagnostic (Solo CEO ₹38450 | Group 3+ CXOs ₹89450 with Council Chamber access), 90-Day Operating Architecture Embedding (₹284650), Fractional COO Retainer (₹205350/Qtr with 0% instalments), and Advisory Conclave (₹24850).',
+        'Fixed INR & global pricing: Executive Operations Diagnostic (₹38450), 90-Day Operating Embedding (₹284650), and Fractional COO Retainer (₹205350/Qtr).',
       keywords:
         'Fractional COO pricing India, executive leadership diagnostic pricing, 90-day organizational transformation, CXO cohort assessment, leadership consulting Mumbai Bengaluru, Suchita Sancheti',
       image: DEFAULT_IMAGE,
@@ -510,13 +531,13 @@ export function getCanonicalRoutes() {
       bodyHtml: wrapPageBody(`
         <article>
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Fixed Scope · Transparent INR &amp; International FX Checkout</p>
-          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Leadership Architecture Services &amp; Partnership Tracks</h1>
+          <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Leadership Consulting &amp; Fractional COO Services (Fixed INR Pricing)</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            Every mandate at The Unbounded Leadership Co. has a fixed timeline, measurable execution deliverables, and transparent India INR and global USD, EUR, GBP, and AED pricing.
+            Every mandate at The Unbounded Leadership Co. has a clear timeline, measurable execution deliverables, and transparent India INR and global USD, EUR, GBP, and AED pricing.
           </p>
 
           <section style="margin-bottom: 2rem;">
-            <h2>Track 01 · Mandate Forensic Diagnostic (14 Days — 1 Founder or 3+ Leaders Together)</h2>
+            <h2>Track 01 · Executive Operations Diagnostic (14 Days — 1 Founder or 3+ Leaders Together)</h2>
             <p><strong>Solo CEO / Founder Diagnostic:</strong> ₹38450 (ex-GST) | <strong>Group CXO Cohort Diagnostic (3+ Leaders):</strong> ₹89450 (ex-GST) — single full payment (no instalments). Includes direct access to the private Council Chamber.</p>
             <h3>Key Outcomes</h3>
             <ul>
@@ -529,7 +550,7 @@ export function getCanonicalRoutes() {
             <ul>
               <li>Built for 1 solo founder or a group of 3+ senior leaders (CEO &amp; CXOs) together</li>
               <li>Included access to the private Council Chamber (Chatham House peer sparring room)</li>
-              <li>Full 5-Domain Forensic Audit of calendars, approval queues &amp; decision bottlenecks</li>
+              <li>Full 5-Domain Operating Audit of calendars, approval queues &amp; decision bottlenecks</li>
               <li>Founder Dependency &amp; Margin-Leak Map detailing weekly hours &amp; stalled execution</li>
               <li>Role Ownership &amp; Talent vs. Systems Verdict across senior leadership</li>
               <li>Written 90-Day Architecture Blueprint ranked by fastest cash, time &amp; execution impact</li>
@@ -574,7 +595,7 @@ export function getCanonicalRoutes() {
               <li>Ongoing Fractional COO counsel directly with Suchita Sancheti</li>
               <li>Bi-weekly C-suite operating cadence, scorecard &amp; accountability enforcement</li>
               <li>4-hour emergency war-room response guarantee for critical crises or impasses</li>
-              <li>Quarterly in-camera succession, org-health &amp; key-person dependency audits</li>
+              <li>Quarterly confidential succession, org-health &amp; key-person dependency audits</li>
               <li>Senior CXO hiring bar calibration, role charters &amp; 90-day onboarding reviews</li>
               <li>Pre-board operating pack review &amp; confidential strategic sparring before key meetings</li>
               <li>Priority access to the private Council Chamber &amp; peer executive roundtables</li>
@@ -583,7 +604,7 @@ export function getCanonicalRoutes() {
 
           <section style="margin-bottom: 2rem;">
             <h2>Executive Advisory Board Conclave</h2>
-            <p><strong>₹24850 per seat (ex-GST)</strong> — Curated peer boardroom roundtable under Chatham House non-disclosure rules, 60-minute pre-briefing with Suchita Sancheti, and confidential peer dossier.</p>
+            <p><strong>₹24850 per seat (ex-GST)</strong> — Curated peer boardroom roundtable under Mutual NDA &amp; Chatham House confidentiality, 60-minute pre-briefing with Suchita Sancheti, and confidential peer dossier.</p>
           </section>
 
           ${COMPARISON_TABLE_HTML}
@@ -598,7 +619,7 @@ export function getCanonicalRoutes() {
         '@graph': [
           {
             '@type': 'WebPage',
-            name: 'Leadership Architecture Services & Pricing',
+            name: 'Fractional COO Services & Pricing',
             url: `${SITE_URL}/services`,
             mainEntity: { '@id': `${SITE_URL}/#offer-catalog` },
           },
@@ -609,9 +630,9 @@ export function getCanonicalRoutes() {
     {
       path: '/shop',
       name: 'Executive Toolkits & Blueprints',
-      title: 'Executive Toolkits & Delegation Blueprints | The Unbounded Leadership Co.',
+      title: 'Executive Toolkits & Playbooks | TULC',
       description:
-        'Codified executive operating playbooks: The ₹425000 Delegation Matrix (₹6850), 14-Day Autonomous Execution Loop (₹9850), Complete Founder Decoupling Suite (₹14850), and Complete 3-Toolkit Bundle (₹23662.50). 100% credited toward future mandates.',
+        'Deployable executive playbooks: Delegation Matrix (₹6850), 14-Day Execution Loop (₹9850), and Founder Decoupling Suite (₹14850). Credited to mandates.',
       keywords:
         'delegation matrix template, founder decoupling playbook, executive operating system toolkit, 14-day execution loop, leadership SOP templates India',
       image: DEFAULT_IMAGE,
@@ -627,7 +648,7 @@ export function getCanonicalRoutes() {
             <li style="margin-bottom: 1rem;"><h2>The ₹425000 Delegation Matrix — ₹6850</h2><p>Written financial and operational decision-rights framework empowering managers to approve and execute without founder bottlenecks. Includes 1-Page Delegation Rulebook, Reversible Capital Decision Matrix, and Emergency Escalation &amp; Audit Protocol.</p></li>
             <li style="margin-bottom: 1rem;"><h2>The 14-Day Autonomous Execution Loop — ₹9850</h2><p>Sprint cadence, scorecard architecture, and 72-hour SLA protocols that replace endless status meetings with measurable delivery. Includes Meeting-Free 14-Day Delivery Sprint Template, Asynchronous Weekly Check-In Protocol, and Single-Point Ownership &amp; Status Rubric.</p></li>
             <li style="margin-bottom: 1rem;"><h2>The Complete Founder Decoupling Suite — ₹14850</h2><p>End-to-end 90-day founder transition architecture, C-suite hiring rubrics, and 30-day absence stress-test playbooks. Includes 30-Day Founder Absence Runbook, C-Suite Governance Charter &amp; Decision Map, and Executive Authority &amp; Risk Firewall Kit.</p></li>
-            <li style="margin-bottom: 1rem;"><h2>The Complete 3-Toolkit Sovereign Suite (25% Bundle Savings) — ₹23662.50</h2><p>All three institutional toolkits combined at 25% savings (₹7887.50 saved) with 100% credit toward any diagnostic or 90-day advisory mandate.</p></li>
+            <li style="margin-bottom: 1rem;"><h2>The Complete 3-Toolkit Executive Suite (25% Bundle Savings) — ₹23662.50</h2><p>All three institutional toolkits combined at 25% savings (₹7887.50 saved) with 100% credit toward any diagnostic or 90-day advisory mandate.</p></li>
           </ul>
           <p>Explore full <a href="/services">Advisory &amp; Fractional COO Services</a> or take the <a href="/assessment">Free 60-Second Assessment</a>.</p>
         </article>
@@ -649,11 +670,11 @@ export function getCanonicalRoutes() {
     {
       path: '/about',
       name: 'About Suchita Sancheti & The Firm',
-      title: 'About Suchita Sancheti & The Unbounded Leadership Co.',
+      title: 'About Suchita Sancheti | Fractional COO India',
       description:
-        'Meet Suchita Sancheti — Computer Science Engineer, Industrial Psychologist, and Founder of The Unbounded Leadership Co. Explore our Vision, Mission, Governance Philosophy, and Executive Decoupling Comparison Ledger.',
+        'Meet Suchita Sancheti, Computer Science Engineer & Industrial Psychologist advising CEOs in Mumbai, Bengaluru & globally on 90-day founder decoupling.',
       keywords:
-        'Suchita Sancheti, The Unbounded Leadership Co., Enterprise Architect, Fractional COO India, Industrial Psychologist leadership consultant, Vision Mission leadership architecture',
+        'Suchita Sancheti, The Unbounded Leadership Co., Enterprise Architect, Fractional COO India, executive leadership coaching Mumbai Bengaluru, Vision Mission leadership architecture',
       image: `${SITE_URL}/suchita-sancheti.jpg`,
       type: 'profile',
       bodyHtml: wrapPageBody(`
@@ -661,14 +682,14 @@ export function getCanonicalRoutes() {
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Founder &amp; Enterprise Architect · The Fractional COO &amp; Decoupling Standard</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">About Suchita Sancheti &amp; The Unbounded Leadership Co.</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.25rem;">
-            Suchita Sancheti is a Computer Science Engineer, Industrial Psychologist, and Founder of The Unbounded Leadership Co. She combines systems engineering discipline with organizational psychology to re-architect leadership operating systems for high-growth founders, CEOs, and C-suite teams across India, Dubai, London, Zurich, Singapore, and North America.
+            Suchita Sancheti is a Computer Science Engineer, Industrial Psychologist, and Founder of The Unbounded Leadership Co. She combines systems engineering discipline with organizational psychology to build founder-independent leadership operating systems for CEOs and C-suite teams across Mumbai, Bengaluru, Dubai, London, Zurich, Singapore, and North America.
           </p>
-          <h2>Four Concrete Sovereign Commitments</h2>
+          <h2>Four Concrete Executive Commitments</h2>
           <ul>
             <li>Direct 1-on-1 engagement (Zero junior staff handoffs)</li>
             <li>Strict 90-day runway with definitive exit date</li>
-            <li>Patent-Pending L.O.S.-P721 Operating Diagnostic™</li>
-            <li>In-Camera Board Privilege &amp; Chatham House Protocol</li>
+            <li>5-Domain Executive Operations Diagnostic</li>
+            <li>Mutual NDA &amp; Chatham House Confidentiality</li>
           </ul>
           ${VISION_MISSION_HTML}
           ${COMPARISON_TABLE_HTML}
@@ -693,11 +714,11 @@ export function getCanonicalRoutes() {
     {
       path: '/comparison',
       name: 'Executive Decoupling Comparison Ledger',
-      title: 'The Executive Decoupling Ledger: TULC vs. Traditional Advisory Firms | The Unbounded Leadership Co.',
+      title: 'Executive Decoupling Comparison | TULC',
       description:
-        'Side-by-side comparison of The Unbounded Leadership Co. (Suchita Sancheti) versus traditional consulting firms and executive coaches across deliverables, weekly operational drag, enterprise valuation multiple, runway, and boardroom seniority.',
+        'Compare The Unbounded Leadership Co. with traditional advisory firms and executive coaches across deliverables, weekly drag, runway, and key-person risk.',
       keywords:
-        'The Unbounded Leadership Co. vs consulting firms, leadership architecture vs executive coaching, Fractional COO comparison, founder decoupling ROI, valuation multiple expansion',
+        'The Unbounded Leadership Co. vs consulting firms, leadership architecture vs executive coaching, Fractional COO comparison, founder decoupling ROI, key-person risk reduction',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
@@ -705,12 +726,12 @@ export function getCanonicalRoutes() {
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Institutional Benchmark · Tangible Executive Outcomes</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">The Executive Decoupling Ledger: TULC vs. Traditional Advisory Firms &amp; Coaches</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.25rem;">
-            Unlike conventional management consultancies that leave behind 200-slide theoretical decks or open-ended executive coaches who bill indefinitely without rewriting org mechanics, The Unbounded Leadership Co. installs a codified autonomous operating system in a strict 90-day mandate.
+            Unlike conventional management consultancies that leave behind 200-slide theoretical decks or open-ended executive coaches who bill indefinitely without rewriting org mechanics, The Unbounded Leadership Co. installs a codified autonomous operating system in a 90-day mandate.
           </p>
           ${COMPARISON_TABLE_HTML}
           ${VISION_MISSION_HTML}
           <p>
-            See where your enterprise stands today with the <a href="/assessment">Free 60-Second Assessment</a> or review <a href="/services">Fixed-Scope Partnership Tracks</a>.
+            See where your enterprise stands today with the <a href="/assessment">Free 60-Second Assessment</a> or review <a href="/services">Partnership Tracks</a>.
           </p>
         </article>
       `),
@@ -736,19 +757,19 @@ export function getCanonicalRoutes() {
     {
       path: '/case-studies',
       name: 'Anonymous Institutional Case Studies',
-      title: 'Anonymous Case Studies & Redacted Dossiers | The Unbounded Leadership Co.',
+      title: 'Anonymous Executive Case Studies | TULC',
       description:
-        'Strictly anonymized institutional case studies under Chatham House protocol showing verified 90-day leadership architecture shifts across quiet burnout, AI judgment, regenerative speed, fragile trust, influence without rank, and stalled pipelines.',
+        'Six anonymous leadership dossiers under Mutual NDA documenting 90-day operating shifts across fintech, enterprise AI SaaS, logistics, and healthcare.',
       keywords:
         'anonymous case studies, redacted leadership dossiers, founder decoupling results, Fractional COO outcomes, 90-day transformation metrics, Chatham House executive case studies',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Strictly Anonymous · Chatham House Protocol · 6 Redacted Dossiers</p>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Strictly Anonymous · Mutual NDA Protocol · 6 Redacted Dossiers</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Anonymous Institutional Case Studies &amp; Redacted Dossiers</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            Every mandate at The Unbounded Leadership Co. operates under strict mutual non-disclosure and in-camera boardroom privilege. All client names, personal identities, and private financial figures are permanently redacted—preserving only the verified operating shifts across our 5 domains and today's 6 leadership realities.
+            Every mandate at The Unbounded Leadership Co. operates under mutual non-disclosure and Chatham House confidentiality. All client names, personal identities, and private financial figures are permanently redacted—preserving only verified operating shifts across our 5 canonical domains and today's 6 leadership realities.
           </p>
 
           <table style="width: 100%; border-collapse: collapse; margin: 1rem 0 2rem 0; text-align: left;">
@@ -781,7 +802,7 @@ export function getCanonicalRoutes() {
             name: 'Anonymous Institutional Case Studies & Redacted Dossiers',
             url: `${SITE_URL}/case-studies`,
             description:
-              'Strictly anonymized institutional case studies under Chatham House protocol documenting 90-day leadership architecture shifts.',
+              'Strictly anonymized institutional case studies under Mutual NDA documenting 90-day leadership architecture shifts.',
           },
           buildBreadcrumbSchema('/case-studies', 'Anonymous Case Studies'),
         ],
@@ -790,11 +811,11 @@ export function getCanonicalRoutes() {
     {
       path: '/briefing',
       name: 'Executive Video Briefing',
-      title: 'Executive Video Briefing by Suchita Sancheti | The Unbounded Leadership Co.',
+      title: 'Founder Video Briefing | Suchita Sancheti',
       description:
-        'Watch the direct founder video briefing by Suchita Sancheti on the 90-day founder decoupling architecture, Executive Decoupling + Fractional COO Architecture, and how leadership teams scale without approval bottlenecks.',
+        'Watch Suchita Sancheti explain how Fractional COO architecture installs written decision rights, clears approval queues, and reclaims 15+ hours weekly.',
       keywords:
-        'executive video briefing, Suchita Sancheti briefing, 90-day founder decoupling methodology, sovereign operating architecture',
+        'executive video briefing, Suchita Sancheti briefing, 90-day founder decoupling methodology, Fractional COO overview',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
@@ -826,9 +847,9 @@ export function getCanonicalRoutes() {
     {
       path: '/library',
       name: 'Executive Blog',
-      title: 'Executive Blog | 18 Leadership Articles | The Unbounded Leadership Co.',
+      title: 'Executive Blog (18 Articles) | TULC',
       description:
-        'Read 18 research-backed executive blog articles by Suchita Sancheti on easing founder dependency, delegation architecture, decision clarity, and sustainable leadership.',
+        'Read 18 research-backed executive blog articles by Suchita Sancheti on easing founder dependency, delegation architecture, and sustainable leadership.',
       keywords:
         'executive leadership blog, founder dependency articles, delegation architecture essays, CEO burnout relief, Suchita Sancheti blog',
       image: DEFAULT_IMAGE,
@@ -867,9 +888,9 @@ export function getCanonicalRoutes() {
     {
       path: '/faq',
       name: 'Corporate FAQ & Leadership Architecture Guide',
-      title: 'Corporate FAQ & Leadership Architecture Guide (27 Answers) | The Unbounded Leadership Co.',
+      title: 'Leadership Architecture FAQ (27 Q&As) | TULC',
       description:
-        'Official 27-question institutional guide on founder dependency, leadership architecture, decision rights, global organizational alignment, Solo vs Group CXO diagnostics, and Fractional COO outcomes by Suchita Sancheti.',
+        '27 answers on founder dependency consulting, Fractional COO India, decision rights, 5 canonical domains, and 90-day operating transformation by TULC.',
       keywords:
         'leadership architecture FAQ, founder dependency questions, Fractional COO FAQ India, 90-day transformation FAQ, decision rights FAQ, Suchita Sancheti FAQ',
       image: DEFAULT_IMAGE,
@@ -915,19 +936,19 @@ export function getCanonicalRoutes() {
     {
       path: '/contact',
       name: 'Confidential Advisory Desk',
-      title: 'Contact Advisory Desk | The Unbounded Leadership Co.',
+      title: 'Contact Advisory Desk | Suchita Sancheti',
       description:
-        'Initiate a confidential executive mandate dialogue under Chatham House non-disclosure rules. Direct phone (+91 9325346704) and advisory desk email (suchita@theunboundedleadership.com).',
+        'Start a confidential Fractional COO or leadership advisory dialogue under Mutual NDA. Direct phone (+91 9325346704) & suchita@theunboundedleadership.com.',
       keywords:
         'contact Suchita Sancheti, Fractional COO inquiry India, executive advisory desk, confidential mandate inquiry, The Unbounded Leadership Co. contact',
       image: DEFAULT_IMAGE,
       type: 'website',
       bodyHtml: wrapPageBody(`
         <article>
-          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Chatham House Protocol · In-Camera Privilege Enforced</p>
+          <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Mutual NDA &amp; Chatham House Confidentiality</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Contact the Confidential Advisory Desk</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            All executive inquiries, diagnostic briefings, and boardroom consultations are handled directly under strict confidentiality.
+            All executive inquiries, diagnostic briefings, and boardroom consultations are handled directly under mutual non-disclosure.
           </p>
           <ul>
             <li><strong>Direct Executive Line:</strong> <a href="tel:+919325346704">+91 9325346704</a></li>
@@ -953,9 +974,9 @@ export function getCanonicalRoutes() {
     {
       path: '/booking',
       name: 'Schedule Private Executive Briefing',
-      title: 'Schedule Private Executive Briefing | The Unbounded Leadership Co.',
+      title: 'Book Private Executive Briefing | TULC',
       description:
-        'Reserve a confidential 20-minute executive briefing directly with Suchita Sancheti under Chatham House non-disclosure rules.',
+        'Schedule a confidential 20-minute Executive Debrief directly with Suchita Sancheti under Mutual NDA and Chatham House confidentiality.',
       keywords:
         'book executive briefing, schedule consultation Suchita Sancheti, Fractional COO discovery call, CEO advisory booking',
       image: DEFAULT_IMAGE,
@@ -965,7 +986,7 @@ export function getCanonicalRoutes() {
           <p style="font-size: 0.85rem; text-transform: uppercase; letter-spacing: 0.08em; color: #9d7b38; font-weight: bold;">Direct Executive Calendar · Zero Intermediary Triage</p>
           <h1 style="font-size: 2.3rem; font-weight: bold; margin: 0.5rem 0 1rem;">Schedule a Private 20-Min Executive Briefing</h1>
           <p style="font-size: 1.1rem; margin-bottom: 1.5rem;">
-            Reserve a confidential 20-minute briefing directly with Suchita Sancheti to review your leadership bottlenecks, diagnostic scope (Solo CEO or Group 3+ CXOs), or 90-day operating system embedding timeline under Chatham House privilege.
+            Reserve a confidential 20-minute briefing directly with Suchita Sancheti to review your leadership bottlenecks, diagnostic scope (Solo CEO or Group 3+ CXOs), or 90-day operating system embedding timeline under Mutual NDA and Chatham House confidentiality.
           </p>
           <p>
             Before our call, you can optionally complete the <a href="/assessment">Free 60-Second Executive Assessment</a> or review <a href="/services">Transparent Track Pricing</a>.
@@ -987,9 +1008,9 @@ export function getCanonicalRoutes() {
     {
       path: '/privacy',
       name: 'Privacy Policy & Data Covenant',
-      title: 'Privacy Policy & Data Covenant | The Unbounded Leadership Co.',
+      title: 'Privacy Policy & Mutual NDA | TULC',
       description:
-        'Institutional privacy policy, Chatham House confidentiality covenants, and GDPR/CCPA data protection standards for The Unbounded Leadership Co.',
+        'Institutional privacy policy, Mutual NDA confidentiality standards, and GDPR/CCPA data erasure rights for The Unbounded Leadership Co.',
       keywords:
         'The Unbounded Leadership Co. privacy policy, Chatham House confidentiality, executive advisory data governance',
       image: DEFAULT_IMAGE,
@@ -1019,9 +1040,9 @@ export function getCanonicalRoutes() {
     {
       path: '/portal',
       name: 'Institutional Clearance Portal',
-      title: 'Institutional Clearance & Client Portal | The Unbounded Leadership Co.',
+      title: 'Client Clearance Portal | TULC',
       description:
-        'Authorized client portal for active retainer partners, board directors, and 90-day executive architecture cohorts at The Unbounded Leadership Co.',
+        'Authorized client portal for active Fractional COO retainer partners, board directors, and 90-day executive operating cohorts at TULC.',
       keywords: 'client portal, executive retainer access, The Unbounded Leadership Co. portal',
       image: DEFAULT_IMAGE,
       type: 'website',
@@ -1314,8 +1335,8 @@ export function getCanonicalRoutes() {
     return {
       path: canonicalPath,
       name: post.title,
-      title: `${post.title} | The Unbounded Leadership Co.`,
-      description: post.executiveSummary || post.subtitle,
+      title: formatSeoTitle(`${post.title} | TULC`),
+      description: clampSeoText(post.executiveSummary || post.subtitle, 155),
       keywords: (post.keywords || []).join(', '),
       image: articleImage,
       type: 'article',
@@ -1414,8 +1435,8 @@ export const ROUTE_ALIASES = {
  */
 export function renderRouteHtml(templateHtml, routeSpec) {
   const canonicalUrl = `${SITE_URL}${routeSpec.path}`;
-  const titleEsc = escapeHtml(routeSpec.title);
-  const descEsc = escapeHtml(routeSpec.description);
+  const titleEsc = escapeHtml(formatSeoTitle(routeSpec.title));
+  const descEsc = escapeHtml(clampSeoText(routeSpec.description, 155));
   const keywordsEsc = escapeHtml(routeSpec.keywords || '');
   const imageEsc = escapeHtml(routeSpec.image || DEFAULT_IMAGE);
   const ogType = escapeHtml(routeSpec.type || 'website');

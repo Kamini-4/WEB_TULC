@@ -20,26 +20,26 @@ interface DomainDescriptionsProps {
 export const FIVE_DOMAINS_DATA = [
   {
     number: '01',
-    name: 'Clear Thinking & Focus',
-    subLens: 'Quiet Burnout & Cognitive Clarity',
+    name: 'Executive Focus',
+    subLens: 'Quiet Burnout & Attention Protection',
     subtitle: 'Protecting your calendar from daily operational firefighting and quiet burnout',
     oneSentence: 'Frees your mind from daily emergencies and quiet burnout so you can focus on major growth moves and reclaim 15+ hours every single week.',
     icon: Brain,
     accentBorder: 'border-l-[#0f1c2e]',
     badgeBg: 'bg-[#0f1c2e] text-[#ebd071]',
     iconBox: 'bg-[#0f1c2e] text-[#ebd071] border-[#1f3352]',
-    theProblem: 'Founders begin each day with strategic clarity, yet constant operational pings, tactical sign-offs, and micro-escalations fracture deep focus—producing quiet burnout long before quarterly metrics visibly dip.',
+    theProblem: 'Founders begin each day with strategic focus, yet constant operational pings, tactical sign-offs, and micro-escalations fracture deep concentration—producing quiet burnout long before quarterly metrics visibly dip.',
     whatWeAchieve: 'We install strict communication guardrails and asynchronous escalation filters. Routine tactical noise is resolved cleanly by middle management, protecting deep strategic blocks for capital allocation and market expansion.',
     keyMetrics: [
       '15–20 hours reclaimed weekly',
       'Quiet burnout halted via protected 4-hour focus blocks',
       'Zero impromptu operational pings during strategic work',
     ],
-    financialImpact: 'Eliminates up to 4.5% of annual EBITDA lost to executive decision fragmentation.',
+    financialImpact: 'Eliminates recurring leadership distraction and decision fragmentation across the executive calendar.',
   },
   {
     number: '02',
-    name: 'Execution & Delegation',
+    name: 'Delegation Fidelity',
     subLens: 'AI Judgment & Written Authority',
     subtitle: 'Codifying AI judgment guardrails and written authority so teams execute cleanly',
     oneSentence: 'Puts your decision standards and AI judgment guardrails in writing so teams execute accurately without seeking permission or creating founder rework.',
@@ -50,34 +50,34 @@ export const FIVE_DOMAINS_DATA = [
     theProblem: 'When directives stay verbal, capable managers hesitate or ship AI-accelerated drafts that miss executive judgment criteria—forcing founders back into endless edits and review loops.',
     whatWeAchieve: 'We translate unwritten founder standards into explicit Boundary Covenants, pre-approved spending limits (₹425000–₹4225000+), and clear AI Judgment Guardrails defining what tools draft and where accountable leaders sign off.',
     keyMetrics: [
-      '100% execution fidelity with written AI judgment guardrails',
-      'Zero founder rework required on senior deliverables',
+      'Consistent execution fidelity with written AI judgment guardrails',
+      'Minimal founder rework required on senior deliverables',
       'Clear ₹425000–₹4225000+ autonomous authority limits',
     ],
-    financialImpact: 'Recovers up to 5.5% of operating margin siphoned by managerial hesitation and rework.',
+    financialImpact: 'Recovers executive bandwidth and operating momentum lost to managerial hesitation and rework.',
   },
   {
     number: '03',
-    name: 'Speed to Market',
-    subLens: 'Regenerative Speed & 72-Hour Velocity',
-    subtitle: 'Replacing frantic meetings with regenerative speed and 72-hour decision SLAs',
-    oneSentence: 'Replaces exhausting consensus meetings with regenerative speed so your team moves from idea to owned action in 72 hours without burning out.',
+    name: 'Decision Speed',
+    subLens: '72-Hour Decision SLAs & Sustainable Cadence',
+    subtitle: 'Replacing frantic meetings with 72-hour decision SLAs and sustainable speed',
+    oneSentence: 'Replaces exhausting consensus meetings with clear decision SLAs so your team moves from idea to owned action in 72 hours without burning out.',
     icon: Gauge,
     accentBorder: 'border-l-[#9d7b38]',
     badgeBg: 'bg-[#141416] text-[#ebd071]',
     iconBox: 'bg-[#141416] text-[#ebd071] border-[#d4af37]/50',
     theProblem: 'Initiatives stall inside multi-layered review cycles and status syncs. Teams work longer hours under chronic urgency while agile competitors capture the market opening.',
-    whatWeAchieve: 'We replace multi-week committee reviews with calm, repeatable 14-day asynchronous execution loops and 72-hour decision SLAs—building regenerative speed that sustains high velocity without exhaustion.',
+    whatWeAchieve: 'We replace multi-week committee reviews with calm, repeatable 14-day asynchronous execution loops and 72-hour decision SLAs—building sustainable velocity without team exhaustion.',
     keyMetrics: [
-      'Decision latency compressed from 60 days to 72 hours',
-      '70% reduction in synchronous status meetings',
-      'Regenerative 14-day sprint cadence without burnout',
+      'Decision latency compressed from multi-week delays to 72 hours',
+      'Substantial reduction in synchronous status meetings',
+      'Sustainable 14-day sprint cadence without burnout',
     ],
-    financialImpact: 'Accelerates strategic revenue generation by 3.2x while stopping consensus delay.',
+    financialImpact: 'Accelerates commercial execution while eliminating consensus delay.',
   },
   {
     number: '04',
-    name: 'Team Standards & Accountability',
+    name: 'Peer Accountability',
     subLens: 'Influence Without Rank & Fragile Trust',
     subtitle: 'Strengthening fragile trust and enabling cross-functional influence without rank',
     oneSentence: 'Strengthens fragile trust across the leadership bench so peers exercise influence without rank and hold clear standards before work ever reaches the CEO.',
@@ -90,28 +90,28 @@ export const FIVE_DOMAINS_DATA = [
     keyMetrics: [
       'Influence without rank across cross-functional leaders',
       'Fragile trust replaced with transparent peer scorecards',
-      'Substandard work resolved horizontally before reaching CEO',
+      'Cross-team handoffs resolved horizontally before reaching CEO',
     ],
-    financialImpact: 'Protects client retention and brand enterprise value while eliminating founder review burden.',
+    financialImpact: 'Protects client retention and delivery consistency while reducing CEO escalation queues.',
   },
   {
     number: '05',
     name: 'Business Independence',
-    subLens: 'Stalled Pipelines & Sovereign Continuity',
+    subLens: 'Stalled Pipelines & Operational Continuity',
     subtitle: 'Eliminating stalled pipelines so growth compounds during a 30-day step-away',
     oneSentence: 'Uncouples revenue pipelines, hiring, and client delivery from daily founder presence so your enterprise compounds cleanly during a live 30-day absence.',
     icon: Layers,
     accentBorder: 'border-l-[#141416]',
     badgeBg: 'bg-[#1b140d] text-[#ebd071]',
     iconBox: 'bg-[#1b140d] text-[#ebd071] border-[#d4af37]/50',
-    theProblem: 'Whenever the founder steps away unplugged, commercial pipelines slow down, key client approvals pause, and senior hiring waits—making rest feel risky and inviting institutional key-person valuation discounts.',
-    whatWeAchieve: 'We decouple sales pipelines, hiring calibration, and client delivery from founder presence, validating sovereign continuity through a supervised live 30-day absence stress-test prior to Day-90 handover.',
+    theProblem: 'Whenever the founder steps away unplugged, commercial pipelines slow down, key client approvals pause, and senior hiring waits—making rest feel risky and creating key-person concentration risk during investor or buyer diligence.',
+    whatWeAchieve: 'We decouple sales pipelines, hiring calibration, and client delivery from founder presence, validating operational continuity through a supervised live 30-day absence test prior to Day-90 handover.',
     keyMetrics: [
       'Eliminates stalled pipelines during executive travel',
-      'Passes live 14-to-30-day Founder Absence Stress-Test',
-      'Up to 35% higher institutional valuation multiple',
+      'Passes live 14-to-30-day Founder Absence Validation Test',
+      'Reduces key-person risk in investor & buyer diligence',
     ],
-    financialImpact: 'Transforms an exhausting owner-operator job into a durable, self-governing sovereign asset.',
+    financialImpact: 'Transforms an exhausting owner-operator job into a durable, self-running enterprise.',
   },
 ];
 
@@ -121,23 +121,23 @@ export const DomainDescriptions: React.FC<DomainDescriptionsProps> = ({
 }) => {
   return (
     <div className="bg-[#efe8d8]">
-      {/* Sovereign Midnight Navy Hero Band */}
+      {/* Midnight Navy Hero Band */}
       <section className="relative overflow-hidden bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#faf6ec] border-b-2 border-[#d4af37]/50">
         <div className="hero-ambient-beam" />
-        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-12 sm:py-16">
-          <div className="max-w-3xl space-y-4">
-            <div className="inline-flex items-center gap-2 px-3 py-1 bg-[#142238] border border-[#d4af37]/50 text-[#ebd071] text-xs font-mono uppercase font-bold rounded-xs shadow-xs">
+        <div className="relative z-10 max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 py-7 sm:py-9">
+          <div className="max-w-3xl space-y-3">
+            <div className="inline-flex items-center gap-2 px-3 py-0.5 bg-[#142238] border border-[#d4af37]/50 text-[#ebd071] text-[11px] font-mono uppercase font-bold rounded-xs shadow-xs">
               <Layers className="w-3.5 h-3.5 text-[#ebd071]" />
-              <span>The Architectural Framework · 5 Operating Circuits</span>
+              <span>5-Domain Executive Operating Model</span>
             </div>
-            <h1 className="text-3xl sm:text-4xl lg:text-5xl font-bold text-[#faf6ec] leading-tight tracking-tight [text-wrap:balance]">
-              The 5 Sovereign Domains:{' '}
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#faf6ec] leading-tight tracking-tight [text-wrap:balance]">
+              The 5 Leadership Domains:{' '}
               <span className="editorial-highlight-dark text-[#f5df8c]">
-                What Each Circuit Strengthens &amp; Delivers
+                Eliminating Founder Dependency &amp; Bottlenecks
               </span>
             </h1>
             <p className="text-sm sm:text-base text-[#cbd5e1] leading-relaxed italic">
-              Five crisp operating circuits covering today&apos;s leadership realities — AI judgment, influence without rank, quiet burnout, fragile trust, stalled pipelines, and regenerative speed — without losing diagnostic depth or bloating your operating rhythm.
+              Five unified operating domains—Executive Focus, Delegation Fidelity, Decision Speed, Peer Accountability, and Business Independence—built for today&apos;s leadership realities without diagnostic bloat.
             </p>
 
             <div className="pt-2 flex flex-wrap items-center gap-3">
@@ -160,34 +160,38 @@ export const DomainDescriptions: React.FC<DomainDescriptionsProps> = ({
       </section>
 
       {/* Main Warm Champagne Sand Body */}
-      <div className="py-10 sm:py-12 lg:py-16 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto space-y-8 sm:space-y-10">
+      <div className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 max-w-[1440px] mx-auto space-y-5 sm:space-y-6">
         {/* The 5 Dedicated Domain Deep-Dive Cards */}
-        <div className="space-y-6 sm:space-y-8">
+        <div className="space-y-5">
           {FIVE_DOMAINS_DATA.map((domain) => {
             const Icon = domain.icon;
             return (
               <div
                 key={domain.number}
                 id={`domain-${domain.number}`}
-                className={`fluid-card-lift p-6 sm:p-8 rounded-lg bg-[#fcfbf8] border border-[#d8cebe] border-l-4 ${domain.accentBorder} shadow-sm space-y-6`}
+                className={`fluid-card-lift p-4 sm:p-6 rounded-lg bg-[#fcfbf8] border border-[#d8cebe] border-l-4 ${domain.accentBorder} shadow-sm space-y-4`}
               >
                 {/* Domain Header Row */}
-                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-4 border-b border-[#e8dfd0] gap-3">
-                  <div className="flex items-center gap-3.5">
-                    <div className={`w-12 h-12 rounded-md border flex items-center justify-center shadow-sm shrink-0 ${domain.iconBox}`}>
-                      <Icon className="w-6 h-6" />
+                <div className="flex flex-col sm:flex-row sm:items-center justify-between pb-3 border-b border-[#e8dfd0] gap-2.5">
+                  <div className="flex items-center gap-3">
+                    <div className={`w-10 h-10 rounded-md border flex items-center justify-center shadow-sm shrink-0 ${domain.iconBox}`}>
+                      <Icon className="w-5 h-5" />
                     </div>
                     <div>
                       <div className="flex flex-wrap items-center gap-1.5 mb-1">
                         <span className={`inline-block px-2 py-0.5 rounded-xs text-[10px] font-mono uppercase font-bold ${domain.badgeBg}`}>
-                          Domain {domain.number}
+                          Domain {domain.number} · {domain.name}
                         </span>
                         <span className="inline-block px-2 py-0.5 rounded-xs text-[10px] font-mono font-semibold bg-[#f4efe4] text-[#8c6723] border border-[#d4af37]/40">
                           Sub-Lens: {domain.subLens}
                         </span>
                       </div>
-                      <h2 className="text-xl sm:text-2xl font-bold text-[#0f1c2e]">
-                        {domain.name}
+                      <h2 className="text-lg sm:text-xl font-bold text-[#0f1c2e]">
+                        {domain.number === '01' && '1. Executive Time Management & Burnout Prevention'}
+                        {domain.number === '02' && '2. Delegation Frameworks & AI Governance Guardrails'}
+                        {domain.number === '03' && '3. Fast Decision-Making & 14-Day Execution Sprints'}
+                        {domain.number === '04' && '4. C-Suite Alignment & Cross-Functional Accountability'}
+                        {domain.number === '05' && '5. Succession Readiness & Founder-Independent Operations'}
                       </h2>
                     </div>
                   </div>
@@ -266,7 +270,7 @@ export const DomainDescriptions: React.FC<DomainDescriptionsProps> = ({
           <div className="text-[11px] font-mono uppercase tracking-wider text-[#ebd071] font-bold">
             5-Domain Diagnostic Instrument
           </div>
-          <h3 className="text-2xl sm:text-3xl font-bold text-[#faf6ec] tracking-tight">
+          <h3 className="text-xl sm:text-2xl font-bold text-[#faf6ec] tracking-tight">
             Ready to See Where Your Company Leaks Margin?
           </h3>
           <p className="text-xs sm:text-sm text-[#cbd5e1] leading-relaxed max-w-xl mx-auto">

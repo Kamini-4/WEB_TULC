@@ -13,29 +13,29 @@ export const RecentDispatchesPreview: React.FC<RecentDispatchesPreviewProps> = (
   const featuredPosts = BLOG_POSTS.slice(0, 4);
 
   return (
-    <section id="dispatches-preview" className="py-10 sm:py-12 lg:py-14 border-b border-[#e5decfe0] bg-[#f8f6f0] relative">
+    <section id="dispatches-preview" className="py-7 sm:py-9 border-b border-[#e5decfe0] bg-[#f8f6f0] relative">
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8">
         
         {/* Section Header */}
-        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-6 sm:mb-8 gap-4">
+        <div className="flex flex-col sm:flex-row sm:items-end justify-between mb-5 sm:mb-6 gap-4">
           <div className="max-w-2xl">
-            <div className="flex items-center gap-2 text-xs uppercase text-[#9d7b38] font-bold mb-2">
+            <div className="flex items-center gap-2 text-xs uppercase text-[#9d7b38] font-bold mb-1.5">
               <BookOpen className="w-4 h-4 text-[#9d7b38]" />
               <span>Leadership Intelligence</span>
               <span aria-hidden="true" className="text-[#c9bea9]">·</span>
               <span className="text-[#17181c] font-bold">Executive Blog</span>
             </div>
-            <h2 className="text-2xl sm:text-3xl lg:text-4xl font-bold text-[#17181c] leading-tight">
+            <h2 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#17181c] leading-tight">
               Executive Blog &amp; Leadership Briefings
             </h2>
-            <p className="mt-1.5 text-xs sm:text-sm text-[#555861] leading-relaxed">
+            <p className="mt-1 text-xs sm:text-sm text-[#555861] leading-relaxed">
               Eighteen research-backed executive briefings on decision architecture, delegation precision, and durable institutional scale.
             </p>
           </div>
 
           <button
             onClick={onOpenFullLibrary}
-            className="inline-flex items-center gap-2 px-4 py-2.5 bg-[#17181c] hover:bg-[#282a30] text-[#f8f6f0] text-xs font-bold uppercase rounded-sm transition-all shadow-xs cursor-pointer active:scale-98 shrink-0 self-start sm:self-auto"
+            className="inline-flex items-center gap-2 px-4 py-2 bg-[#17181c] hover:bg-[#282a30] text-[#f8f6f0] text-xs font-bold uppercase rounded-sm transition-all shadow-xs cursor-pointer active:scale-98 shrink-0 self-start sm:self-auto"
           >
             <span>Read All Blog Articles ({BLOG_POSTS.length})</span>
             <ArrowRight className="w-3.5 h-3.5 text-[#d4af37]" />
@@ -43,12 +43,12 @@ export const RecentDispatchesPreview: React.FC<RecentDispatchesPreviewProps> = (
         </div>
 
         {/* Featured Blog Cards - 2 in a Row Square Grid */}
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6 sm:gap-8">
+        <div className="grid grid-cols-1 md:grid-cols-2 gap-4 sm:gap-5">
           {featuredPosts.map((post) => (
             <div
               key={post.id}
               onClick={onOpenFullLibrary}
-              className="p-5 rounded-none bg-[#ffffff] border border-[#d8cebe] hover:border-[#9d7b38] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between group"
+              className="p-4 rounded-none bg-[#ffffff] border border-[#d8cebe] hover:border-[#9d7b38] shadow-xs hover:shadow-md transition-all duration-200 cursor-pointer flex flex-col justify-between group"
             >
               <div className="space-y-3">
                 {post.imageUrl && (

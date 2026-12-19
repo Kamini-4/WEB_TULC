@@ -13,7 +13,7 @@ export const HeroSection: React.FC<HeroProps> = ({
   return (
     <section
       id="top"
-      className="relative pt-10 pb-10 sm:pt-12 sm:pb-14 border-b-2 border-[#d4af37]/60 bg-gradient-to-b from-[#0b101b] via-[#111726] to-[#0d121d] text-[#f8f5ec] overflow-hidden"
+      className="relative pt-6 pb-7 sm:pt-8 sm:pb-9 border-b-2 border-[#d4af37]/60 bg-gradient-to-b from-[#0b101b] via-[#111726] to-[#0d121d] text-[#f8f5ec] overflow-hidden"
     >
       {/* Subtle Architectural Atmosphere (GPU-Only Smooth Drift, Zero Pulsing) */}
       <div className="pointer-events-none absolute inset-0 overflow-hidden" aria-hidden="true">
@@ -46,34 +46,33 @@ export const HeroSection: React.FC<HeroProps> = ({
       </div>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
-        {/* Immediate Point — Authoritative Frontpage Manifesto */}
-        <div className="max-w-4xl mx-auto text-center space-y-5">
-          <h1 className="hero-reveal-1 fluid-h1 italic font-bold text-[#faf6ec] tracking-tight font-serif [text-wrap:balance]">
-            Management is about compliance.{' '}
-            <span className="text-[#ebd071] block sm:inline">Leadership is about courage.</span>
+        {/* Immediate Point — Keyword-Rich Hero With Eyebrow Motto */}
+        <div className="max-w-4xl mx-auto text-center space-y-3.5">
+          <p className="hero-reveal-1 inline-block px-3 py-0.5 bg-[#142033]/90 border border-[#d4af37]/45 rounded-xs text-[10px] sm:text-[11px] font-mono uppercase text-[#ebd071] font-bold">
+            Management is about compliance. Leadership is about courage.
+          </p>
+
+          <h1 className="hero-reveal-1 fluid-h1 font-bold text-[#faf6ec] tracking-tight font-serif [text-wrap:balance]">
+            Fractional COO &amp; Leadership Architecture for{' '}
+            <span className="text-[#ebd071] block sm:inline">Founder-Led Companies</span>
           </h1>
 
-          <div className="hero-reveal-2 space-y-3.5 max-w-3xl mx-auto">
+          <div className="hero-reveal-2 space-y-2.5 max-w-3xl mx-auto">
             <p className="fluid-lead text-[#e7e2d6] font-normal">
-              When organizations stall, it is rarely a strategy problem. It is almost always an{' '}
               <strong className="editorial-highlight-dark font-bold text-[#f6df8c]">
-                architecture problem.
+                Eliminate founder bottlenecks in 90 days.
               </strong>{' '}
-              Consensus diffuses authority across endless decks. Decisive mandate demands{' '}
-              <strong className="editorial-highlight-dark font-bold text-[#f6df8c]">
-                sovereign clarity.
-              </strong>
+              We install clear decision boundaries, autonomous 14-day sprints, and leadership
+              accountability—without bloated retainers or consensus committees.
             </p>
 
-            <p className="text-sm sm:text-base text-[#c4c8d4] font-normal leading-relaxed max-w-2xl mx-auto">
-              We re-architect the operating system in{' '}
-              <strong className="editorial-highlight-dark font-bold text-[#f6df8c]">90 days</strong>{' '}
-              so leadership operates with{' '}
+            <p className="text-xs sm:text-sm text-[#c4c8d4] font-normal leading-relaxed max-w-2xl mx-auto">
+              Built for{' '}
               <strong className="editorial-highlight-dark font-bold text-[#f6df8c]">
-                total velocity
+                Indian enterprises, family offices, and growth-stage startups
               </strong>{' '}
-              — without endless consensus committees, bureaucratic approval bottlenecks, and
-              key-person operational drag.
+              across Mumbai, Bengaluru, and global hubs—giving CEOs and senior teams back 15–20+
+              hours weekly without daily founder firefighting.
             </p>
 
             {/* Today's 6 Leadership Realities — Integrated Inside Our 5-Domain Architecture */}
@@ -87,7 +86,7 @@ export const HeroSection: React.FC<HeroProps> = ({
                 'Quiet Burnout',
                 'Fragile Trust',
                 'Stalled Pipelines',
-                'Regenerative Speed',
+                'Sustainable Speed',
               ].map((lens) => (
                 <span
                   key={lens}
@@ -122,26 +121,25 @@ export const HeroSection: React.FC<HeroProps> = ({
           <div className="hero-reveal-3 pt-1 flex items-center justify-center gap-2 text-xs text-[#b7bccb] px-2">
             <ShieldCheck className="w-3.5 h-3.5 text-[#ebd071] shrink-0" />
             <span className="leading-snug">
-              Fractional COO &amp; Operating Architecture by{' '}
-              <strong className="text-[#f3df90] font-bold">Suchita Sancheti</strong> · Confidential
-              &amp; Non-Advisory
+              Fractional COO &amp; Executive Leadership Advisory (Mumbai · Bengaluru · Global) —{' '}
+              <strong className="text-[#f3df90] font-bold">Suchita Sancheti</strong>
             </span>
           </div>
         </div>
 
-        {/* 3 Color-Varied Concrete Proof Cards — Fluid 1-Col Mobile, 2+1 Tablet, 3-Col Desktop */}
-        <div className="hero-reveal-4 mt-8 sm:mt-9 pt-6 sm:pt-7 border-t border-[#d4af37]/25 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 max-w-5xl mx-auto">
-          <div className="metric-hover-card p-5 rounded-md bg-gradient-to-br from-[#171821] to-[#111218] border border-[#d4af37]/45 hover:border-[#ebd071] text-white space-y-2">
+        {/* 3 Color-Varied Concrete Proof Cards — Compact 1-Col Mobile, 2+1 Tablet, 3-Col Desktop */}
+        <div className="hero-reveal-4 mt-6 pt-5 border-t border-[#d4af37]/25 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3 max-w-5xl mx-auto">
+          <div className="metric-hover-card p-3.5 sm:p-4 rounded-md bg-gradient-to-br from-[#171821] to-[#111218] border border-[#d4af37]/45 hover:border-[#ebd071] text-white space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase font-bold text-[#ebd071] px-2 py-0.5 bg-[#d4af37]/12 border border-[#d4af37]/30 rounded-xs">
                 Executive Capacity
               </span>
               <span className="text-[10px] font-mono text-[#9ca3b5]">01</span>
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-[#ebd071] tabular-nums">
+            <div className="text-xl sm:text-2xl font-black text-[#ebd071] tabular-nums">
               15–20 hrs/wk
             </div>
-            <div className="text-sm font-bold text-[#faf4e4]">
+            <div className="text-xs sm:text-sm font-bold text-[#faf4e4]">
               Reclaimed From Daily Firefighting
             </div>
             <p className="text-xs text-[#b8becd] leading-relaxed">
@@ -150,17 +148,17 @@ export const HeroSection: React.FC<HeroProps> = ({
             </p>
           </div>
 
-          <div className="metric-hover-card p-5 rounded-md bg-gradient-to-br from-[#112038] to-[#0d1729] border border-[#5f96db]/45 hover:border-[#ebd071] text-white space-y-2">
+          <div className="metric-hover-card p-3.5 sm:p-4 rounded-md bg-gradient-to-br from-[#112038] to-[#0d1729] border border-[#5f96db]/45 hover:border-[#ebd071] text-white space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase font-bold text-[#9ac6ff] px-2 py-0.5 bg-[#5f96db]/15 border border-[#5f96db]/35 rounded-xs">
                 Decision Speed
               </span>
               <span className="text-[10px] font-mono text-[#9ca3b5]">02</span>
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-[#ebd071] tabular-nums">
+            <div className="text-xl sm:text-2xl font-black text-[#ebd071] tabular-nums">
               72 Hours
             </div>
-            <div className="text-sm font-bold text-[#faf4e4]">
+            <div className="text-xs sm:text-sm font-bold text-[#faf4e4]">
               Decision Velocity vs. 6-Week Committees
             </div>
             <p className="text-xs text-[#b8c6db] leading-relaxed">
@@ -169,17 +167,17 @@ export const HeroSection: React.FC<HeroProps> = ({
             </p>
           </div>
 
-          <div className="metric-hover-card sm:col-span-2 lg:col-span-1 p-5 rounded-md bg-gradient-to-br from-[#0f241f] to-[#0b1916] border border-[#4ca882]/45 hover:border-[#ebd071] text-white space-y-2">
+          <div className="metric-hover-card sm:col-span-2 lg:col-span-1 p-3.5 sm:p-4 rounded-md bg-gradient-to-br from-[#0f241f] to-[#0b1916] border border-[#4ca882]/45 hover:border-[#ebd071] text-white space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase font-bold text-[#7ad9b0] px-2 py-0.5 bg-[#4ca882]/15 border border-[#4ca882]/35 rounded-xs">
                 Definitive Exit
               </span>
               <span className="text-[10px] font-mono text-[#9ca3b5]">03</span>
             </div>
-            <div className="text-2xl sm:text-3xl font-black text-[#ebd071] tabular-nums">
+            <div className="text-xl sm:text-2xl font-black text-[#ebd071] tabular-nums">
               90 Days
             </div>
-            <div className="text-sm font-bold text-[#faf4e4]">
+            <div className="text-xs sm:text-sm font-bold text-[#faf4e4]">
               Complete System Install With Exit Date
             </div>
             <p className="text-xs text-[#b2cbc1] leading-relaxed">

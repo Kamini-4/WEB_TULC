@@ -47,10 +47,10 @@ interface DomainQuestion {
 
 const FIVE_DOMAINS_QUESTIONS: DomainQuestion[] = [
   {
-    id: 'cognitive_clarity',
+    id: 'executive_focus',
     domainNumber: '01',
     domainName: 'Executive Focus',
-    subLens: 'Quiet Burnout & Cognitive Clarity',
+    subLens: 'Quiet Burnout & Attention Protection',
     prompt: 'Where does most of your time and focus go on an average work week?',
     options: [
       {
@@ -80,7 +80,7 @@ const FIVE_DOMAINS_QUESTIONS: DomainQuestion[] = [
     ],
   },
   {
-    id: 'systemic_integrity',
+    id: 'delegation_fidelity',
     domainNumber: '02',
     domainName: 'Delegation Fidelity',
     subLens: 'AI Judgment & Written Authority',
@@ -113,10 +113,10 @@ const FIVE_DOMAINS_QUESTIONS: DomainQuestion[] = [
     ],
   },
   {
-    id: 'strategic_velocity',
+    id: 'decision_speed',
     domainNumber: '03',
     domainName: 'Decision Speed',
-    subLens: 'Regenerative Speed & 72-Hour Velocity',
+    subLens: '72-Hour Decision SLAs & Sustainable Cadence',
     prompt: 'How fast does your company make critical business decisions?',
     options: [
       {
@@ -146,42 +146,9 @@ const FIVE_DOMAINS_QUESTIONS: DomainQuestion[] = [
     ],
   },
   {
-    id: 'moral_gravity',
+    id: 'peer_accountability',
     domainNumber: '04',
-    domainName: 'Founder Absence',
-    subLens: 'Stalled Pipelines & Sovereign Continuity',
-    prompt: 'What happens to your business if you take an unexpected 30-day absence?',
-    options: [
-      {
-        label: 'Operations Freeze & Revenue Stalls',
-        description:
-          'Client deals, key hires, and major initiatives grind to a complete halt until I return.',
-        score: 4,
-        lostHours: 15.5,
-        dragCost: 965032.25,
-      },
-      {
-        label: 'Day-to-Day Survives, Strategy Stops',
-        description:
-          'Routine work gets done, but tough problems pile up and strategic expansion pauses.',
-        score: 12,
-        lostHours: 7.5,
-        dragCost: 348161.10,
-      },
-      {
-        label: 'Company Runs & Expands Smoothly',
-        description:
-          'The executive bench hits quarterly targets without disruption or constant guidance.',
-        score: 20,
-        lostHours: 0,
-        dragCost: 0,
-      },
-    ],
-  },
-  {
-    id: 'cultural_fidelity',
-    domainNumber: '05',
-    domainName: 'Team Alignment',
+    domainName: 'Peer Accountability',
     subLens: 'Influence Without Rank & Fragile Trust',
     prompt: 'How aligned is your senior leadership team on company priorities?',
     options: [
@@ -211,13 +178,46 @@ const FIVE_DOMAINS_QUESTIONS: DomainQuestion[] = [
       },
     ],
   },
+  {
+    id: 'business_independence',
+    domainNumber: '05',
+    domainName: 'Business Independence',
+    subLens: 'Stalled Pipelines & Operational Continuity',
+    prompt: 'What happens to your business if you take an unexpected 30-day absence?',
+    options: [
+      {
+        label: 'Operations Freeze & Revenue Stalls',
+        description:
+          'Client deals, key hires, and major initiatives grind to a complete halt until I return.',
+        score: 4,
+        lostHours: 15.5,
+        dragCost: 965032.25,
+      },
+      {
+        label: 'Day-to-Day Survives, Strategy Stops',
+        description:
+          'Routine work gets done, but tough problems pile up and strategic expansion pauses.',
+        score: 12,
+        lostHours: 7.5,
+        dragCost: 348161.10,
+      },
+      {
+        label: 'Company Runs & Expands Smoothly',
+        description:
+          'The executive bench hits quarterly targets without disruption or constant guidance.',
+        score: 20,
+        lostHours: 0,
+        dragCost: 0,
+      },
+    ],
+  },
 ];
 
 const OPERATIONAL_MODEL_CIRCUITS = [
   {
     num: '01',
     name: 'Executive Focus',
-    subLens: 'Quiet Burnout & Cognitive Clarity',
+    subLens: 'Quiet Burnout & Attention Protection',
     icon: Brain,
     activeClasses: 'bg-[#0f1c2e] text-white border-[#d4af37] shadow-md',
     badgeClass: 'text-[#0f1c2e]',
@@ -234,18 +234,18 @@ const OPERATIONAL_MODEL_CIRCUITS = [
     badgeClass: 'text-[#0e5a46]',
     breaksToday: 'Teams hesitate or submit AI-accelerated drafts that miss unwritten standards, pulling you back into constant rewrites.',
     whatWeInstall: 'Written authority thresholds (₹425000–₹4225000+) paired with AI Judgment Guardrails defining human sign-off criteria.',
-    outcome: 'Zero founder rework',
+    outcome: 'Minimal founder rework',
   },
   {
     num: '03',
     name: 'Decision Speed',
-    subLens: 'Regenerative Speed & 72-Hour Velocity',
+    subLens: '72-Hour Decision SLAs & Sustainable Cadence',
     icon: Gauge,
     activeClasses: 'bg-[#141416] text-white border-[#d4af37] shadow-md',
     badgeClass: 'text-[#8c6723]',
-    breaksToday: 'Initiatives stall in consensus meetings for 4–6 weeks, trading calm regenerative speed for frantic busyness.',
+    breaksToday: 'Initiatives stall in consensus meetings for 4–6 weeks, trading calm sustainable cadence for frantic busyness.',
     whatWeInstall: 'Single-owner 14-day autonomous execution loops with enforced 72-hour decision SLAs that sustain velocity without exhaustion.',
-    outcome: '3x regenerative velocity',
+    outcome: '72-hour decision SLAs',
   },
   {
     num: '04',
@@ -261,13 +261,13 @@ const OPERATIONAL_MODEL_CIRCUITS = [
   {
     num: '05',
     name: 'Business Independence',
-    subLens: 'Stalled Pipelines & Sovereign Continuity',
+    subLens: 'Stalled Pipelines & Operational Continuity',
     icon: Layers,
     activeClasses: 'bg-[#23180f] text-white border-[#d4af37] shadow-md',
     badgeClass: 'text-[#7c4d1a]',
     breaksToday: 'Stepping away for 2–4 weeks creates stalled pipelines, paused hires, and delayed client approvals.',
     whatWeInstall: 'Decoupled revenue, hiring, and delivery ownership validated through a live 30-day absence protocol prior to Day-90 exit.',
-    outcome: 'Higher exit valuation',
+    outcome: 'Diligence-ready independence',
   },
 ];
 
@@ -414,7 +414,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
   const recommendedTrackName = isSevereBottleneck
     ? 'Track 02 · Operating Architecture Embedding (90-Day Build)'
     : isModerateFriction
-    ? 'Track 01 · Mandate Forensic Diagnostic (Solo or 3+ Leaders)'
+    ? 'Track 01 · Executive Operations Diagnostic (Solo or 3+ Leaders)'
     : 'Track 03 · Fractional COO & Strategic Retainer';
 
   const recommendedTrackSummary = isSevereBottleneck
@@ -428,7 +428,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
       score: totalScore,
       lostHours: totalLostHours,
       delayCost: totalDelayCost,
-      priorityDomain: weakestDomains[0] || 'Strategic Velocity',
+      priorityDomain: weakestDomains[0] || 'Decision Speed',
       status: statusLabel,
     });
   };
@@ -461,11 +461,11 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
   return (
     <section
       id="assessment-hub"
-      className="py-10 sm:py-12 px-4 sm:px-6 lg:px-8 bg-[#efe8d8] text-[#17181c] border-b border-[#d4af37]/35"
+      className="py-6 sm:py-8 px-4 sm:px-6 lg:px-8 bg-[#efe8d8] text-[#17181c] border-b border-[#d4af37]/35"
     >
-      <div className="max-w-4xl mx-auto space-y-5">
+      <div className="max-w-4xl mx-auto space-y-4">
         {/* Unified Sovereign Midnight Navy → Forest Emerald Header & Mode Switcher */}
-        <div className="p-4 sm:p-6 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#f8f6f0] border border-[#d4af37]/45 shadow-md flex flex-col lg:flex-row lg:items-end justify-between gap-4 relative overflow-hidden">
+        <div className="p-3.5 sm:p-5 rounded-md bg-gradient-to-r from-[#0b1322] via-[#101e33] to-[#0e221d] text-[#f8f6f0] border border-[#d4af37]/45 shadow-md flex flex-col lg:flex-row lg:items-end justify-between gap-3 relative overflow-hidden">
           <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-40" />
           <div className="space-y-1.5 relative z-10 min-w-0">
             <span className="inline-block px-2.5 py-0.5 bg-[#0b1322]/85 text-[#ebd071] border border-[#d4af37]/45 text-[10px] font-mono uppercase tracking-wider font-bold rounded-xs">
@@ -693,7 +693,7 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                       <Clock className="w-3.5 h-3.5" />
                       <span>Executive Time Trapped</span>
                     </div>
-                    <div className="text-2xl sm:text-3xl font-black text-[#0f1c2e] tabular-nums">
+                    <div className="text-xl sm:text-2xl font-black text-[#0f1c2e] tabular-nums">
                       {totalLostHours.toFixed(1)} Hours / Wk
                     </div>
                     <p className="text-xs text-[#475569]">

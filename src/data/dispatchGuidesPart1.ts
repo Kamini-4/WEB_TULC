@@ -275,7 +275,7 @@ export const DISPATCH_GUIDES_PART_1: Record<string, DispatchElaboration> = {
           'Within twenty-four hours of stabilizing any escalation, run a focused fifteen-minute debrief capturing exactly two operational lines inside the shared playbook: the earliest precursor metric that signaled trouble and one concrete upstream check that prevents recurrence (such as automated dependency alerts or pre-launch client sign-off thresholds). Never close an incident ticket without logging those two structural lines. Encoding lessons straight into routine controls ensures identical fire drills do not repeat next quarter.',
         workingScript:
           '"Before closing this file, document two lines in the team ledger: first warning indicator we missed, and the upstream gate added so this escalation does not return."',
-        deliverable: 'Systemic root-cause fixes that eliminate recurring operational fires permanently.',
+        deliverable: 'Systemic root-cause improvements that eliminate recurring operational fires permanently.',
       },
     },
   },
@@ -288,7 +288,7 @@ export const DISPATCH_GUIDES_PART_1: Record<string, DispatchElaboration> = {
       'Within two weeks, operational energy rebounded across departments as uninterrupted execution blocks reopened. The remaining live discussions turned sharper, faster, and more decisive because participants arrived rested rather than call-fatigued. Which recurring weekly sync on your calendar today delivers pure status rather than active trade-off resolution?',
     ],
     architectureShiftNarrative: [
-      'Bloated recurring calendars erode strategic velocity silently while simulating productivity—aligned with Harvard Business Review survey data showing 71% of managers rate meetings largely unproductive and 65% report calendar bloat blocks their core responsibilities.',
+      'Bloated recurring calendars erode decision speed silently while simulating productivity—aligned with Harvard Business Review survey data showing 71% of managers rate meetings largely unproductive and 65% report calendar bloat blocks their core responsibilities.',
       'Migrating routine status reporting into structured written notes while limiting live rooms strictly to decision trade-offs recovers half a day per leader every week. Execution alignment tightens rather than weakens because written commitments preserve clear memory across time zones.',
     ],
     threeStepSolution: {

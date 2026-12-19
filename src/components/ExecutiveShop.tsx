@@ -197,7 +197,7 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
             <span className="inline-block px-3 py-1 bg-[#172844] border border-[#d4af37]/40 text-[11px] font-mono uppercase tracking-wider text-[#ebd071] font-bold rounded-xs">
               Executive Toolkits · Fixed INR Pricing
             </span>
-            <h1 className="text-2xl sm:text-4xl font-bold font-serif text-white tracking-tight">
+            <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif text-white tracking-tight">
               Executive Toolkits &amp; <span className="editorial-highlight-dark text-[#ebd071]">Delegation Systems</span>
             </h1>
             <p className="text-xs sm:text-sm text-[#cbd5e1] max-w-2xl mx-auto leading-relaxed">
@@ -209,9 +209,9 @@ export const ExecutiveShop: React.FC<ExecutiveShopProps> = ({
       </div>
 
       {/* Main Content Surface */}
-      <div className="max-w-6xl mx-auto py-8 sm:py-10 px-4 sm:px-6 space-y-7">
+      <div className="max-w-6xl mx-auto py-6 sm:py-8 px-4 sm:px-6 space-y-5">
         {/* 3 Color-Varied Toolkit Cards — 1-Col Phone, 2+1 Tablet, 3-Col Desktop */}
-        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5 items-stretch">
+        <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 items-stretch">
           {TOOLKITS.map((item, index) => {
             const theme = TOOLKIT_THEMES[index] || TOOLKIT_THEMES[0];
 

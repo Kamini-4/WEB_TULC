@@ -135,38 +135,38 @@ export const FAQPage: React.FC<FAQPageProps> = ({ onNavigate }) => {
       />
 
       {/* Sovereign Midnight Navy Header Hero Band */}
-      <header className="bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0d1526] text-[#f8f6f0] border-b border-[#d4af37]/30 py-10 sm:py-14 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
+      <header className="bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0d1526] text-[#f8f6f0] border-b border-[#d4af37]/30 py-7 sm:py-9 px-4 sm:px-6 lg:px-8 relative overflow-hidden">
         <div className="absolute inset-0 hero-ambient-beam pointer-events-none opacity-60" />
         <div className="max-w-3xl mx-auto text-center relative z-10">
-          <div className="inline-flex items-center gap-2 px-3 py-1 rounded-xs bg-[#172844] border border-[#d4af37]/40 text-[#ebd071] font-mono text-xs uppercase tracking-wider font-bold mb-3">
+          <div className="inline-flex items-center gap-2 px-3 py-0.5 rounded-xs bg-[#172844] border border-[#d4af37]/40 text-[#ebd071] font-mono text-[11px] uppercase tracking-wider font-bold mb-2.5">
             <Globe2 className="w-3.5 h-3.5" />
             <span>Global Leadership Consultancy · Founded by Suchita Sancheti</span>
           </div>
 
-          <h1 className="text-2xl sm:text-4xl lg:text-5xl font-bold font-serif text-white tracking-tight leading-tight">
+          <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold font-serif text-white tracking-tight leading-tight">
             Leadership Architecture &amp; <span className="editorial-highlight-dark text-[#ebd071]">Governance FAQ</span>
           </h1>
 
-          <p className="mt-3 text-sm sm:text-base text-[#cbd5e1] font-serif leading-relaxed max-w-2xl mx-auto">
+          <p className="mt-2 text-xs sm:text-sm text-[#cbd5e1] font-serif leading-relaxed max-w-2xl mx-auto">
             Twenty-seven definitive institutional answers addressing founder dependency, decision bottlenecks, global alignment, and self-sustaining organizational structures. Select any question to open its full executive answer.
           </p>
 
           {/* Quick Key Fact Badges */}
-          <div className="flex flex-wrap items-center justify-center gap-2 mt-5 text-[11px] font-mono">
-            <span className="px-2.5 py-1 bg-[#141416] border border-[#d4af37]/40 rounded-xs font-semibold text-[#ebd071]">
+          <div className="flex flex-wrap items-center justify-center gap-2 mt-4 text-[11px] font-mono">
+            <span className="px-2.5 py-0.5 bg-[#141416] border border-[#d4af37]/40 rounded-xs font-semibold text-[#ebd071]">
               27 Verified Institutional Answers
             </span>
-            <span className="px-2.5 py-1 bg-[#172844] border border-white/15 rounded-xs font-semibold text-white">
+            <span className="px-2.5 py-0.5 bg-[#172844] border border-white/15 rounded-xs font-semibold text-white">
               5 Foundational Operating Categories
             </span>
-            <span className="px-2.5 py-1 bg-[#0e221d] border border-emerald-400/30 rounded-xs font-semibold text-emerald-300">
+            <span className="px-2.5 py-0.5 bg-[#0e221d] border border-emerald-400/30 rounded-xs font-semibold text-emerald-300">
               Schema.org FAQPage Validated
             </span>
           </div>
         </div>
       </header>
 
-      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-8 sm:py-10">
+      <div className="max-w-[1100px] mx-auto px-4 sm:px-6 lg:px-8 py-6 sm:py-8">
         {/* Real-time Search & Category Navigation Bar */}
         <div className="bg-[#ffffff] border border-[#d8cebe] p-4 sm:p-5 rounded-md shadow-sm mb-6 space-y-4">
           {/* Search Input */}
@@ -416,8 +416,8 @@ export const FAQPage: React.FC<FAQPageProps> = ({ onNavigate }) => {
               <span className="text-[#cbd5e1] text-[11px] mt-0.5 block">Baseline Audit · Structural Transformation · Sustained Alignment</span>
             </div>
             <div className="p-3.5 bg-[#162740] border border-blue-400/25 rounded-xs">
-              <span className="font-bold text-[#ebd071] block">5 Aligned Domains</span>
-              <span className="text-[#cbd5e1] text-[11px] mt-0.5 block">Cognitive Clarity · Systemic Integrity · Velocity · Moral Gravity · Fidelity</span>
+              <span className="font-bold text-[#ebd071] block">5 Canonical Domains</span>
+              <span className="text-[#cbd5e1] text-[11px] mt-0.5 block">Executive Focus · Delegation Fidelity · Decision Speed · Peer Accountability · Business Independence</span>
             </div>
             <div className="p-3.5 bg-[#1c1d24] border border-[#d4af37]/30 rounded-xs">
               <span className="font-bold text-[#ebd071] block">Global Reach</span>
