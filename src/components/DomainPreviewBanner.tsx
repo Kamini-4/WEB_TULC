@@ -15,7 +15,7 @@ export const DomainPreviewBanner: React.FC<DomainPreviewBannerProps> = ({
       num: '01',
       pillar: 'Executive Focus',
       title: '1. Executive Time Management & Burnout Prevention',
-      mission: 'Reclaims 15+ hours weekly from daily firefighting and quiet burnout.',
+      mission: 'Targets 15+ hours freed weekly* from daily firefighting and quiet burnout.',
       icon: Brain,
     },
     {
@@ -29,7 +29,7 @@ export const DomainPreviewBanner: React.FC<DomainPreviewBannerProps> = ({
       num: '03',
       pillar: 'Decision Speed',
       title: '3. Fast Decision-Making & 14-Day Execution Sprints',
-      mission: 'Cuts committee delays from 6 weeks down to 72-hour SLAs and 14-day sprints.',
+      mission: 'Targets ≤72-hour decision SLAs* and sustainable 14-day execution sprints.',
       icon: Zap,
     },
     {
@@ -43,7 +43,7 @@ export const DomainPreviewBanner: React.FC<DomainPreviewBannerProps> = ({
       num: '05',
       pillar: 'Business Independence',
       title: '5. Succession Readiness & Founder-Independent Operations',
-      mission: 'Uncouples pipelines and delivery so operations pass a live 30-day absence test.',
+      mission: 'Uncouples pipelines and delivery, tested via a supervised absence simulation.',
       icon: Layers,
     },
   ];
@@ -60,7 +60,8 @@ export const DomainPreviewBanner: React.FC<DomainPreviewBannerProps> = ({
               <span>The 5 Canonical Leadership Domains</span>
             </div>
             <h2 className="text-lg sm:text-xl lg:text-2xl font-bold text-[#17181c]">
-              How We Resolve Founder Dependency: 5 Core Leadership Systems
+              How We Resolve Founder Dependency:{' '}
+              <span className="italic text-[#8a6723]">5 Core Leadership Systems</span>
             </h2>
           </div>
 
@@ -73,15 +74,18 @@ export const DomainPreviewBanner: React.FC<DomainPreviewBannerProps> = ({
           </button>
         </div>
 
-        {/* 5 Compact Cards */}
-        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-5 gap-3">
+        {/* 5 Compact Cards (Sideways snap scroll on mobile/tablet, 5-col grid on desktop) */}
+        <div
+          data-horizontal-scroll="true"
+          className="flex gap-3 overflow-x-auto touch-scroll-x snap-x snap-mandatory pb-2 lg:grid lg:grid-cols-5 lg:overflow-x-visible lg:pb-0"
+        >
           {domains.map((d) => {
             const Icon = d.icon;
             return (
               <div
                 key={d.num}
                 onClick={onOpenDomains}
-                className="p-3 sm:p-3.5 rounded-md bg-white border border-[#d8cebe] hover:border-[#9d7b38] shadow-2xs hover:shadow-sm transition-all cursor-pointer group flex flex-col justify-between"
+                className="shrink-0 w-[250px] sm:w-[270px] lg:w-auto snap-start p-3 sm:p-3.5 rounded-md bg-white border border-[#d8cebe] hover:border-[#9d7b38] shadow-2xs hover:shadow-sm transition-all cursor-pointer group flex flex-col justify-between"
               >
                 <div className="space-y-1">
                   <div className="flex items-center justify-between text-[11px] font-mono text-[#9d7b38] font-bold">

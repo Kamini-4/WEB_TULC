@@ -51,7 +51,7 @@ const COMPARISON_DATA: ComparisonDimension[] = [
     theTulcWay: {
       title: 'Structural Founder Decoupling in 90 Days',
       description: 'We install permanent, autonomous operating infrastructure. Your executive leadership team resolves bottlenecks, makes critical decisions, and runs operations without your daily presence.',
-      result: 'Reclaim 20+ executive hours every single week.',
+      result: 'Target: reclaim 15–20 executive hours/wk* against Day-1 baseline.',
       badge: '90-Day Handover'
     }
   },
@@ -66,9 +66,9 @@ const COMPARISON_DATA: ComparisonDimension[] = [
       result: 'Your calendar gets heavier, not lighter.'
     },
     theTulcWay: {
-      title: 'Dismantles 70% of Consensus Meetings',
-      description: 'We replace multi-person alignment committees with 14-day asynchronous decision loops and codified decision boundaries that run smoothly in your absence.',
-      result: 'Zero operational bottlenecking at your desk.'
+      title: 'Redesigns Recurring Status Meetings',
+      description: 'We replace multi-person alignment committees with 14-day asynchronous decision loops and codified decision boundaries designed to run in your absence.',
+      result: 'Lower operational bottlenecking at your desk.'
     }
   },
   {
@@ -98,9 +98,9 @@ const COMPARISON_DATA: ComparisonDimension[] = [
       result: 'No quantifiable dollar return on capital.'
     },
     theTulcWay: {
-      title: 'Quantified EBITDA Recovery & Latency Costing',
-      description: 'Our proprietary formula audits the exact monetary leakage in your cadence, calculating friction vectors down to the dollar and measuring speed of strategic execution.',
-      result: 'Hard, balance-sheet-verifiable capital recovery.'
+      title: 'Measured Operational Baseline & Latency Tracking',
+      description: 'We track decision wait times, approval queue depth, rework rates, and executive hours spent in routine operations across Days 1, 45, and 90.',
+      result: 'Transparent operational KPI ledger—not vague morale scores.'
     }
   },
   {
@@ -163,7 +163,7 @@ const COMPARISON_DATA: ComparisonDimension[] = [
       result: 'Generic treatment without true board-level discretion.'
     },
     theTulcWay: {
-      title: 'Mutual NDA &amp; Chatham House Confidentiality',
+      title: 'Mutual NDA & Chatham House Confidentiality',
       description: 'Direct bilateral NDAs, closed-door executive sessions, and direct engagement led personally by Suchita Sancheti.',
       result: 'Board-grade privacy and executive discretion.'
     }
@@ -206,7 +206,8 @@ export const OutcomeComparisonTable: React.FC<OutcomeComparisonProps> = ({
           </h2>
 
           <p className="text-xs sm:text-sm text-[#484b54] font-serif leading-relaxed font-normal">
-            You don’t hire us for advice, motivational speeches, or billable hours. You hire us to permanently buy back your executive freedom and engineer an operating architecture that scales without you.
+            You don’t hire us for advice, motivational speeches, or billable hours. You hire us to{' '}
+            <em className="italic">permanently buy back your executive freedom</em> and engineer an operating architecture that scales without you.
           </p>
 
           {/* Quick Value Proof Cards */}
@@ -222,10 +223,10 @@ export const OutcomeComparisonTable: React.FC<OutcomeComparisonProps> = ({
 
             <div className="p-2.5 sm:p-3 bg-[#f3ede1] border border-[#dcd3c2] rounded-xs text-center">
               <span className="block text-lg sm:text-xl font-bold text-[#9d7b38] font-mono tracking-tight">
-                20+ Hrs
+                15+ Hrs*
               </span>
               <span className="text-[10px] sm:text-[11px] font-mono text-[#685327] uppercase tracking-wider font-semibold">
-                Reclaimed Weekly
+                Target Freed Weekly
               </span>
             </div>
 
@@ -240,13 +241,16 @@ export const OutcomeComparisonTable: React.FC<OutcomeComparisonProps> = ({
 
             <div className="p-2.5 sm:p-3 bg-[#f3ede1] border border-[#dcd3c2] rounded-xs text-center">
               <span className="block text-lg sm:text-xl font-bold text-[#9d7b38] font-mono tracking-tight">
-                30-Day
+                5–30 Day
               </span>
               <span className="text-[10px] sm:text-[11px] font-mono text-[#685327] uppercase tracking-wider font-semibold">
-                Absence Stress Test
+                Absence Simulation
               </span>
             </div>
           </div>
+          <p className="mt-2 text-[10px] font-mono text-[#685327]">
+            *Targets measured against each client&apos;s Day-1 baseline; not guaranteed universal results.
+          </p>
         </div>
 
         {/* Filter Tabs Zone */}
@@ -496,7 +500,7 @@ export const OutcomeComparisonTable: React.FC<OutcomeComparisonProps> = ({
             </h3>
 
             <p className="text-xs sm:text-sm text-[#ded8cb] font-serif leading-relaxed mb-5">
-              Every day your enterprise depends on your personal intervention is a day your strategic valuation sits discounted. In 60 seconds, calculate the exact friction vector in your leadership operating system.
+              Every day your enterprise depends on your personal intervention is a day operational resilience and succession readiness stay constrained. In 60 seconds, map the core friction vector in your leadership operating system.
             </p>
 
             <div className="flex flex-col sm:flex-row items-center justify-center gap-4">

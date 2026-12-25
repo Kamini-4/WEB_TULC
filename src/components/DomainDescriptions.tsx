@@ -23,19 +23,19 @@ export const FIVE_DOMAINS_DATA = [
     name: 'Executive Focus',
     subLens: 'Quiet Burnout & Attention Protection',
     subtitle: 'Protecting your calendar from daily operational firefighting and quiet burnout',
-    oneSentence: 'Frees your mind from daily emergencies and quiet burnout so you can focus on major growth moves and reclaim 15+ hours every single week.',
+    oneSentence: 'Frees your mind from daily emergencies and quiet burnout so you can focus on major growth moves, targeting 15+ reclaimed hours every week*.',
     icon: Brain,
     accentBorder: 'border-l-[#0f1c2e]',
     badgeBg: 'bg-[#0f1c2e] text-[#ebd071]',
     iconBox: 'bg-[#0f1c2e] text-[#ebd071] border-[#1f3352]',
-    theProblem: 'Founders begin each day with strategic focus, yet constant operational pings, tactical sign-offs, and micro-escalations fracture deep concentration—producing quiet burnout long before quarterly metrics visibly dip.',
+    theProblem: 'Founders begin each day with strategic focus, yet constant operational pings, tactical sign-offs, and micro-escalations fracture deep concentration—producing quiet burnout long before quarterly metrics visibly dip. Quiet burnout is often a symptom; executive dependency is the organisational design problem.',
     whatWeAchieve: 'We install strict communication guardrails and asynchronous escalation filters. Routine tactical noise is resolved cleanly by middle management, protecting deep strategic blocks for capital allocation and market expansion.',
     keyMetrics: [
-      '15–20 hours reclaimed weekly',
-      'Quiet burnout halted via protected 4-hour focus blocks',
-      'Zero impromptu operational pings during strategic work',
+      'Target: 15–20 hours freed weekly* (Day-1 baseline comparison)',
+      'Protected 4-hour deep strategic focus blocks',
+      'Fewer unscheduled operational pings during strategic work',
     ],
-    financialImpact: 'Eliminates recurring leadership distraction and decision fragmentation across the executive calendar.',
+    financialImpact: 'Targets recurring leadership distraction and decision fragmentation across the executive calendar.',
   },
   {
     number: '02',
@@ -69,8 +69,8 @@ export const FIVE_DOMAINS_DATA = [
     theProblem: 'Initiatives stall inside multi-layered review cycles and status syncs. Teams work longer hours under chronic urgency while agile competitors capture the market opening.',
     whatWeAchieve: 'We replace multi-week committee reviews with calm, repeatable 14-day asynchronous execution loops and 72-hour decision SLAs—building sustainable velocity without team exhaustion.',
     keyMetrics: [
-      'Decision latency compressed from multi-week delays to 72 hours',
-      'Substantial reduction in synchronous status meetings',
+      'Target SLA: eligible decisions compressed toward 72 hours*',
+      'Substantial reduction in redundant status meetings',
       'Sustainable 14-day sprint cadence without burnout',
     ],
     financialImpact: 'Accelerates commercial execution while eliminating consensus delay.',
@@ -107,11 +107,11 @@ export const FIVE_DOMAINS_DATA = [
     theProblem: 'Whenever the founder steps away unplugged, commercial pipelines slow down, key client approvals pause, and senior hiring waits—making rest feel risky and creating key-person concentration risk during investor or buyer diligence.',
     whatWeAchieve: 'We decouple sales pipelines, hiring calibration, and client delivery from founder presence, validating operational continuity through a supervised live 30-day absence test prior to Day-90 handover.',
     keyMetrics: [
-      'Eliminates stalled pipelines during executive travel',
-      'Passes live 14-to-30-day Founder Absence Validation Test',
-      'Reduces key-person risk in investor & buyer diligence',
+      'Reduced stalled pipelines during executive travel',
+      'Supervised 5-day Executive Absence Simulation (scaling toward 30 days)',
+      'Lower key-person concentration risk for board diligence',
     ],
-    financialImpact: 'Transforms an exhausting owner-operator job into a durable, self-running enterprise.',
+    financialImpact: 'Hypothesised to shift an owner-operator bottleneck toward a more durable, transferable operating model.',
   },
 ];
 
@@ -132,7 +132,7 @@ export const DomainDescriptions: React.FC<DomainDescriptionsProps> = ({
             </div>
             <h1 className="text-xl sm:text-2xl lg:text-3xl font-bold text-[#faf6ec] leading-tight tracking-tight [text-wrap:balance]">
               The 5 Leadership Domains:{' '}
-              <span className="editorial-highlight-dark text-[#f5df8c]">
+              <span className="editorial-highlight-dark italic text-[#f5df8c]">
                 Eliminating Founder Dependency &amp; Bottlenecks
               </span>
             </h1>
@@ -241,7 +241,7 @@ export const DomainDescriptions: React.FC<DomainDescriptionsProps> = ({
                 <div className="pt-3 border-t border-[#e8dfd0] flex flex-col lg:flex-row lg:items-center justify-between gap-4 text-xs">
                   <div className="space-y-1.5">
                     <span className="font-bold uppercase text-[#0f1c2e] font-mono text-[11px]">
-                      Tangible Verified Markers:
+                      Target Operating Markers:
                     </span>
                     <div className="flex flex-wrap gap-x-4 gap-y-1.5 text-[#3b4252]">
                       {domain.keyMetrics.map((metric, idx) => (
@@ -256,13 +256,43 @@ export const DomainDescriptions: React.FC<DomainDescriptionsProps> = ({
                   <div className="px-4 py-2.5 rounded bg-[#0e221d] border border-[#24594a] text-[#e6f5ee] font-medium shrink-0 flex items-center gap-2 shadow-xs">
                     <DollarSign className="w-4 h-4 text-[#ebd071] shrink-0" />
                     <span>
-                      <strong className="text-[#ebd071]">EBITDA Yield:</strong> {domain.financialImpact}
+                      <strong className="text-[#ebd071]">Impact Hypothesis:</strong> {domain.financialImpact}
                     </span>
                   </div>
                 </div>
               </div>
             );
           })}
+        </div>
+
+        {/* Professional Boundary & 90-Day Blueprint Link */}
+        <div className="p-4 sm:p-5 rounded-md bg-white border-2 border-[#d8cebe] shadow-xs flex flex-col md:flex-row md:items-center justify-between gap-4">
+          <p className="text-xs text-[#3b4252] leading-relaxed max-w-3xl">
+            <strong className="text-[#0f1c2e]">*Targets &amp; Professional Boundary:</strong> Numeric
+            ranges (15–20 hrs/wk, ≤72h SLAs, absence simulations) represent advisory targets measured
+            against each organisation&apos;s Day-1 baseline—not guaranteed universal results.
+            All diagnostics and proprietary indices are structured organisational advisory tools,
+            not clinical evaluations or validated psychometric scales.
+          </p>
+          <a
+            href="/services"
+            onClick={(e) => {
+              e.preventDefault();
+              try {
+                window.history.pushState(null, '', '/services');
+                window.dispatchEvent(new PopStateEvent('popstate'));
+                setTimeout(() => {
+                  document
+                    .getElementById('executive-focus-blueprint')
+                    ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }, 180);
+              } catch {}
+            }}
+            className="shrink-0 px-4 py-2.5 bg-[#0f1c2e] hover:bg-[#172b47] text-[#ebd071] border border-[#d4af37]/60 text-xs font-mono font-bold uppercase tracking-wider rounded-xs flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>See Day 1–90 Blueprint</span>
+            <ArrowRight className="w-3.5 h-3.5" />
+          </a>
         </div>
 
         {/* Bottom Conversion Card */}

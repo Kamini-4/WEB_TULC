@@ -62,13 +62,13 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
     {
       tier: 'Tier 3: Autonomous Operating Team',
       desc: 'Written decision boundaries and 14-day execution loops. Senior leaders manage their domains independently.',
-      multiple: 'Verified 14-Day Absence Readiness',
+      multiple: 'Target: 14-Day Absence Readiness',
       status: 'Structured Operating Model'
     },
     {
       tier: 'Tier 4: Self-Running Enterprise',
       desc: 'Full decoupling across pipeline, hiring, and client delivery backed by peer scorecards and quarterly continuity audits.',
-      multiple: 'Verified 30-Day Absence Continuity',
+      multiple: 'Target: 30-Day Absence Continuity',
       status: 'Durable Operational Independence'
     }
   ];
@@ -429,12 +429,31 @@ export const SovereignDossierFeatures: React.FC<SovereignDossierFeaturesProps> =
                     </p>
                   </div>
                   <div className="p-3.5 bg-[#faf8f4] rounded-md border border-[#dfd7c8] space-y-1">
-                    <span className="font-bold text-[#17181c] text-xs font-mono block">Dwell Time & Revision Telemetry</span>
+                    <span className="font-bold text-[#17181c] text-xs font-mono block">Dwell Time &amp; Revision Telemetry</span>
                     <p className="text-[#555861] text-xs">
-                      Tracks micro-hesitations, latency to first action, and option toggles before decision lock, exposing private uncertainty on high-stakes topics.
+                      Tracks hesitation markers and revision patterns during structured responses to surface operational ambiguity for follow-up discussion.
                     </p>
                   </div>
                 </div>
+              </div>
+
+              {/* Explicit Professional & Methodological Boundary Statement */}
+              <div className="lg:col-span-2 p-4 sm:p-5 rounded-md bg-[#faf6ee] border-2 border-[#d4af37]/70 text-[#1c1d22] space-y-2">
+                <div className="text-[11px] font-mono uppercase tracking-wider text-[#8a6723] font-black">
+                  Professional &amp; Methodological Boundary Statement
+                </div>
+                <p className="text-xs leading-relaxed text-[#2d3038]">
+                  All diagnostic reports, voice-derived communication cues, and structured indices
+                  (including Executive Attention Leakage, Decision Dependency, Managerial Autonomy,
+                  Escalation Quality, and Executive Focus Recovery frameworks) support{' '}
+                  <strong>organisational diagnostics only</strong>. They are{' '}
+                  <strong className="italic">not clinical diagnoses</strong>, medical or psychological assessments,
+                  established psychometric scales, or definitive measures of burnout, honesty,
+                  trustworthiness, or personal state. Voice-derived patterns are triangulated against
+                  calendar, approval-queue, and interview evidence. Any optional supplementary
+                  handwriting analysis is <em className="italic">strictly hypothesis-generating only</em> and is never used as
+                  standalone evidence or in hiring, promotion, or legal decisions.
+                </p>
               </div>
 
               {/* Feature 3: Strict Score-Narrative Parity Engine (Protocol C & D) */}

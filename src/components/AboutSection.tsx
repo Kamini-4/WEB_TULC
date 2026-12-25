@@ -32,9 +32,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
             <span>The Fractional COO &amp; Decoupling Standard</span>
           </div>
 
-          <h2 className="text-lg sm:text-xl lg:text-2xl font-black text-[#12141a] tracking-tight leading-tight">
+          <h2 className="text-xl sm:text-2xl lg:text-[1.85rem] font-black text-[#12141a] tracking-tight leading-tight">
             &ldquo;You Didn&apos;t Build An Empire To{' '}
-            <span className="editorial-highlight-light text-[#8a6723]">
+            <span className="editorial-highlight-light italic text-[#8a6723]">
               Remain Trapped In Its Machinery.
             </span>
             &rdquo;
@@ -54,20 +54,29 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
         <div className="grid grid-cols-1 lg:grid-cols-12 gap-5 items-stretch">
           {/* Left Column: Official Executive Insignia & Direct Contact Card */}
           <div className="lg:col-span-4 bg-[#0c0d14] border-2 border-[#d4af37] rounded-md p-4 sm:p-5 shadow-xl flex flex-col justify-between space-y-3.5 text-[#f5ebd7] relative">
-            {/* Official Heraldic Seal & Founder Emblem Frame */}
-            <div className="relative w-full aspect-[4/3] max-w-[310px] mx-auto rounded-xs overflow-hidden border-2 border-[#d4af37] shadow-2xl bg-[#050608] flex items-center justify-center p-3">
+            {/* Authentic Founder Portrait Frame With Official Corner Crest */}
+            <div className="relative w-full aspect-[4/5] max-w-[300px] mx-auto rounded-xs overflow-hidden border-2 border-[#d4af37] shadow-2xl bg-[#050608]">
               <img
-                src="/assets/tulc-gold-navy-crest.webp"
-                alt="Official Executive Crest — The Unbounded Leadership Co. | Suchita Sancheti"
-                className="w-full h-full object-contain filter drop-shadow-[0_8px_16px_rgba(212,175,55,0.25)]"
+                src="/assets/aistudio/Suchita_c02a551d.jpeg"
+                alt="Suchita Sancheti — Founder & Fractional COO Architect, The Unbounded Leadership Co."
+                className="w-full h-full object-cover object-[50%_18%] scale-[1.03]"
                 width="360"
-                height="270"
+                height="450"
                 loading="eager"
               />
 
-              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#06070a]/80 via-transparent to-transparent" />
+              {/* Subtle Official Crest Badge */}
+              <div className="absolute top-2.5 right-2.5 w-11 h-11 rounded-full bg-[#060c1f]/90 border border-[#d4af37]/80 p-1 shadow-lg">
+                <img
+                  src="/assets/tulc-gold-navy-crest.webp"
+                  alt="TULC Official Crest"
+                  className="w-full h-full object-contain"
+                />
+              </div>
 
-              <div className="absolute bottom-2 left-2 right-2 bg-[#0a0b0f]/95 backdrop-blur-md px-3 py-1.5 rounded-xs border border-[#d4af37]/70 flex items-center justify-between pointer-events-none shadow-xl">
+              <div className="absolute inset-0 pointer-events-none bg-gradient-to-t from-[#06070a]/90 via-transparent to-transparent" />
+
+              <div className="absolute bottom-2 left-2 right-2 bg-[#0a0b0f]/92 backdrop-blur-md px-3 py-1.5 rounded-xs border border-[#d4af37]/70 flex items-center justify-between pointer-events-none shadow-xl">
                 <div>
                   <div className="text-xs font-mono uppercase tracking-wider text-[#f3e5ab] font-bold">
                     Suchita Sancheti
@@ -206,11 +215,11 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
               <p>
                 But past $5M or $20M in revenue, that exact superpower becomes your single biggest
                 operational bottleneck. You hired smart, capable leaders. You pay top compensation.
-                Yet somehow, every complex issue still reaches your desk at 8:00 PM. Your team
-                hesitates not from lack of ambition, but because your decision boundaries are stored
-                in your head rather than hard-coded into the architecture.
+                Yet somehow, <em className="italic">every complex issue still reaches your desk at 8:00 PM.</em> Your team
+                hesitates not from lack of ambition, but because your decision boundaries are{' '}
+                <em className="italic">stored in your head rather than hard-coded into the architecture.</em>
               </p>
-              <p className="italic text-[#0f1c2e] bg-[#faf6ee] p-3.5 rounded-xs border-l-4 border-[#c99e2d] border-y border-r border-y-[#e6dac0] border-r-[#e6dac0] font-semibold">
+              <p className="italic text-sm sm:text-base text-[#0f1c2e] bg-[#faf6ee] p-4 rounded-xs border-l-4 border-[#c99e2d] border-y border-r border-y-[#e6dac0] border-r-[#e6dac0] font-semibold">
                 &ldquo;When you scale without architecture, you just scale your personal exhaustion.
                 True leadership isn&apos;t being indispensable to daily operations—it is building an
                 enterprise that executes with{' '}
@@ -223,8 +232,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 We do not deliver theoretical slide decks. We partner with you directly for{' '}
                 <strong className="editorial-highlight-light text-[#8a6723]">90 days</strong> to
                 codify decision rights, install asynchronous execution cadences, and build an
-                autonomous operating system that returns your life and accelerates your
-                company&apos;s valuation.
+                operating system that reduces founder dependency and strengthens operational
+                resilience.
               </p>
             </div>
 
@@ -240,18 +249,18 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
               </div>
               <div className="metric-hover-card p-3 rounded-xs bg-[#0f1c2e] border border-[#5f96db]/50 shadow-xs">
                 <div className="font-mono text-lg font-black text-[#ebd071] tabular-nums">
-                  20+ Hrs
+                  15+ Hrs*
                 </div>
                 <div className="text-[10px] font-mono uppercase text-[#b8d4fa] font-bold">
-                  Weekly Reclaimed
+                  Target Freed/Wk
                 </div>
               </div>
               <div className="metric-hover-card p-3 rounded-xs bg-[#0f231e] border border-[#4ca882]/50 shadow-xs">
                 <div className="font-mono text-lg font-black text-[#ebd071] tabular-nums">
-                  30-Day
+                  5–30 Day
                 </div>
                 <div className="text-[10px] font-mono uppercase text-[#a8e6ca] font-bold">
-                  Absence Stress Test
+                  Absence Simulation
                 </div>
               </div>
               <div className="metric-hover-card p-3 rounded-xs bg-[#241a12] border border-[#d4af37]/55 shadow-xs">
@@ -263,6 +272,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 </div>
               </div>
             </div>
+            <p className="text-[10px] font-mono text-[#5a5d66] text-right -mt-2">
+              *Target benchmark measured against Day-1 baseline; outcomes vary by scope and team readiness.
+            </p>
           </div>
         </div>
 
@@ -276,7 +288,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 Operating Philosophy &amp; Board Governance
               </span>
               <h2 className="text-lg sm:text-xl font-bold text-[#0f1c2e] font-serif leading-tight">
-                Our Approach: Systems Engineering &amp; Executive Governance
+                Our Approach:{' '}
+                <span className="italic text-[#8a6723]">Systems Engineering &amp; Executive Governance</span>
               </h2>
             </div>
           </div>
@@ -344,7 +357,7 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 </strong>
                 Aligning founder psychology with board governance. Decoupling requires intentional
                 transition—shifting from tactical identity into high-altitude stewardship and
-                compounding enterprise valuation.
+                durable operational resilience.
               </div>
             </div>
           </div>
@@ -367,7 +380,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 </span>
               </div>
               <h2 className="font-serif text-base sm:text-lg font-bold text-[#faf4e4] mt-0.5">
-                Fractional COO vs. Traditional Management Consulting Firms
+                Fractional COO vs.{' '}
+                <span className="italic text-[#ebd071]">Traditional Management Consulting Firms</span>
               </h2>
             </div>
             <span className="text-[10px] font-mono uppercase tracking-wider text-[#ebd071] bg-[#09111d] px-2.5 py-0.5 rounded-xs border border-[#d4af37]/60 shrink-0 self-start sm:self-auto font-bold">
@@ -389,8 +403,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                 dim: 'Your Weekly Operational Drag',
                 otherTitle: '+6–10 hrs/wk Added Overhead',
                 otherBody: 'More status check-ins and homework that add work just managing the consultants.',
-                tulcTitle: 'Reclaims 20+ Hours Every Week',
-                tulcBody: 'Dismantles 70% of consensus meetings with 14-day asynchronous execution loops.',
+                tulcTitle: 'Targets 15+ Reclaimed Hrs/Wk*',
+                tulcBody: 'Redesigns recurring status meetings into 14-day asynchronous execution loops.',
               },
               {
                 dim: 'Diligence & Key-Person Risk',
@@ -494,9 +508,9 @@ export const AboutSection: React.FC<AboutSectionProps> = ({ onOpenConsultation }
                   </td>
                   <td className="py-2.5 px-3 bg-white border-l-2 border-r-2 border-[#d4af37] text-black">
                     <span className="font-bold text-[#8a6723] block mb-0.5">
-                      Reclaims 20+ Hours Every Week
+                      Targets 15+ Reclaimed Hrs/Wk*
                     </span>
-                    Dismantles 70% of consensus meetings with 14-day asynchronous execution loops.
+                    Redesigns recurring status meetings into 14-day asynchronous execution loops.
                   </td>
                 </tr>
 

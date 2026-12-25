@@ -14,6 +14,8 @@ import { SimpleNeedsTest } from './components/SimpleNeedsTest';
 import { DomainPreviewBanner } from './components/DomainPreviewBanner';
 import { InstitutionalCaseStudies } from './components/InstitutionalCaseStudies';
 import { ShopDocument } from './components/ExecutiveShop';
+import { ExecutiveNextStepGuide } from './components/ExecutiveNextStepGuide';
+import { PageScrollNavigator } from './components/PageScrollNavigator';
 
 // Dynamic Code Splitting for Secondary Routes Only
 const ExecutiveShop = lazy(() =>
@@ -37,6 +39,11 @@ const CalendlyBookingView = lazy(() =>
 );
 const FAQPage = lazy(() =>
   import('./components/FAQPage').then((m) => ({ default: m.FAQPage }))
+);
+const ExecutiveFocusBlueprint = lazy(() =>
+  import('./components/ExecutiveFocusBlueprint').then((m) => ({
+    default: m.ExecutiveFocusBlueprint,
+  }))
 );
 
 export type AppView =
@@ -512,6 +519,50 @@ export const App: React.FC = () => {
               }}
             />
 
+            {/* Official Founder Stage Banner + Animated Where-To-Go-Next 4-Step Rail */}
+            <ExecutiveNextStepGuide
+              onWatchBriefing={() => {
+                document.getElementById('briefing')?.scrollIntoView({ behavior: 'smooth' });
+              }}
+              onStartAssessment={() => {
+                const el = document.getElementById('assessment-hub');
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  navigateTo('test');
+                }
+              }}
+              onViewDomains={() => {
+                const el = document.getElementById('domains-preview');
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  navigateTo('domains');
+                }
+              }}
+              onExploreServices={() => {
+                const el = document.getElementById('partnerships');
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  navigateTo('partnerships');
+                }
+              }}
+            />
+
+            {/* Direct Founder Video Briefing (Now Live on Homepage) */}
+            <VideoBriefingSection
+              onOpenConsultation={() => navigateTo('contact')}
+              onTakeTest={() => {
+                const el = document.getElementById('assessment-hub');
+                if (el) {
+                  el.scrollIntoView({ behavior: 'smooth' });
+                } else {
+                  navigateTo('test');
+                }
+              }}
+            />
+
             {/* Unified 60-Sec Diagnostic & 5-Domain Operational Model */}
             <SimpleNeedsTest
               key={`home-${assessmentTab}`}
@@ -822,6 +873,18 @@ export const App: React.FC = () => {
                 onOpenConsultationWithModel={handleOpenConsultationWithModel}
               />
             </div>
+            <Suspense
+              fallback={
+                <div className="py-12 text-center text-[#9d7b38] font-mono text-xs flex justify-center items-center gap-2">
+                  <Loader2 className="w-4 h-4 animate-spin" /> Loading 90-Day Installation Blueprint...
+                </div>
+              }
+            >
+              <ExecutiveFocusBlueprint
+                onOpenConsultation={() => navigateTo('contact')}
+                onTakeTest={() => navigateTo('test')}
+              />
+            </Suspense>
           </div>
         )}
 
@@ -885,6 +948,8 @@ export const App: React.FC = () => {
       <Footer onNavigate={navigateTo} />
 
       <MobileBottomNav onNavigate={navigateTo} currentView={currentView} />
+
+      <PageScrollNavigator />
     </div>
   );
 };

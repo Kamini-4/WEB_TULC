@@ -221,24 +221,24 @@ export const PARTNERSHIP_PATHWAYS: PartnershipPathway[] = [
     theDesire:
       'A self-running leadership bench that owns decisions cleanly and delivers on time without status meetings.',
     theOutcome:
-      'Reclaim 15–20 hours a week, compress 6-week decisions into 72 hours, eliminate status meeting bloat, and pass a live 30-day founder absence test before our clean Day-90 exit.',
+      'Target reclaiming 15–20 hours weekly*, compressing routine decision waits toward a 72-hour SLA*, redesigning recurring status meetings, and running a supervised 5-day Executive Absence Simulation toward 30-day continuity before Day-90 exit.',
     outcomes: [
-      'Reclaim 15–20 hours every week from routine firefighting, approvals & team hand-holding',
-      'Cut cross-functional decisions from 4–6 weeks of committee drag down to 72 hours',
-      'Replace circular status meetings with self-run 14-day leadership delivery sprints',
-      'Prove your company scales without you via a live 30-day absence test before Day-90 exit',
+      'Target reclaiming 15–20 hours every week* from routine firefighting, approvals & hand-holding',
+      'Compress eligible decision queues toward a 72-hour SLA* instead of multi-week committee drag',
+      'Redesign recurring status meetings into single-owner 14-day leadership delivery sprints',
+      'Validate continuity via a supervised 5-day Executive Absence Simulation toward 30-day readiness',
     ],
     deliverables: [
       'Direct principal-led operating build with Suchita Sancheti (zero junior handoffs)',
       'Written Delegation Charter & single-owner spend and decision limits across leaders',
-      'Meeting Purge & 14-Day Autonomous Execution Loops eliminating 70% of status syncs',
+      'Meeting Redesign & 14-Day Autonomous Execution Loops eliminating redundant status syncs',
       'Weekly C-Suite Peer Scorecards & Accountability Cadence (no upward escalation)',
-      'Live 30-Day Founder Absence Stress-Test across sales, hiring & client delivery',
+      'Supervised 5-Day Executive Absence Simulation (scaling toward 30-day continuity protocol)',
       'Direct leadership bench calibration so managers own outcomes cleanly end-to-end',
-      '100% ownership handover of custom playbooks, SOPs & governance trackers on Day 90',
+      '100% ownership handover of custom playbooks, SOPs & Google Sheets operating kit on Day 90',
     ],
     idealClient:
-      'Growth-stage CEOs and leadership teams ready to remove founder bottlenecks permanently in 90 days.',
+      'Growth-stage CEOs and leadership teams (~50–250 employees, scalable to enterprise/family offices) ready to install standalone or sequenced 90-day governance.',
   },
   {
     id: 'retainer',
@@ -399,7 +399,7 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
             </div>
             <h2 className="text-xl sm:text-2xl font-bold font-serif text-[#f8f6f0] leading-tight">
               Leadership Consulting &amp; Fractional COO Services{' '}
-              <span className="text-[#ebd071]">(Fixed INR Pricing)</span>
+              <span className="text-[#ebd071] italic">(Fixed INR Pricing)</span>
             </h2>
             <p className="mt-2 text-xs sm:text-sm text-[#cbd5e1] leading-relaxed">
               Click <strong className="text-[#f8f6f0]">Key Outcomes</strong> or{' '}
@@ -774,6 +774,44 @@ export const PartnershipPathways: React.FC<PathwaysProps> = ({
               </div>
             );
           })}
+        </div>
+
+        {/* 90-Day Mandate Scope Clarity Strip + Blueprint Jump-Link */}
+        <div className="p-4 sm:p-5 rounded-md bg-white border-2 border-[#d8cebe] shadow-xs flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div className="space-y-1.5">
+            <div className="text-[10px] font-mono uppercase tracking-wider text-[#8a6723] font-black">
+              90-Day Mandate Scope Options · Diagnostic Targets vs. Verified Outcomes
+            </div>
+            <p className="text-xs sm:text-[13px] text-[#2d3038] leading-relaxed max-w-3xl">
+              Choose a <strong>Standalone Single-Domain</strong> install (e.g., Executive Focus), a{' '}
+              <strong>Modular / Sequenced</strong> rollout (recommended for ~50–250 employee firms),
+              or a <strong>Full 5-Domain</strong> mandate. <em className="italic">*Numeric outcomes (15–20 hrs/wk, ≤72h SLAs,
+              absence tests) represent targets measured against your Day-1 baseline—not guaranteed universal results.</em>
+            </p>
+          </div>
+          <button
+            type="button"
+            onClick={() => {
+              const el = document.getElementById('executive-focus-blueprint');
+              if (el) {
+                el.scrollIntoView({ behavior: 'smooth', block: 'start' });
+              } else {
+                try {
+                  window.history.pushState(null, '', '/services');
+                  window.dispatchEvent(new PopStateEvent('popstate'));
+                  setTimeout(() => {
+                    document
+                      .getElementById('executive-focus-blueprint')
+                      ?.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                  }, 180);
+                } catch {}
+              }
+            }}
+            className="shrink-0 px-4 py-2.5 min-h-[44px] bg-[#0f1c2e] hover:bg-[#172b47] text-[#ebd071] border border-[#d4af37]/60 text-xs font-mono font-bold uppercase tracking-wider rounded-xs flex items-center justify-center gap-1.5 cursor-pointer"
+          >
+            <span>View Full 90-Day Blueprint</span>
+            <ArrowRight className="w-3.5 h-3.5 text-[#ebd071]" />
+          </button>
         </div>
 
         {/* Advisory Board Conclave Strip */}

@@ -4,6 +4,7 @@ import { Play, ExternalLink, ShieldCheck } from 'lucide-react';
 interface VideoPlayerProps {
   videoId?: string;
   videoUrl?: string;
+  posterImage?: string;
   aspectRatio?: 'video' | 'portrait';
   title?: string;
   className?: string;
@@ -12,6 +13,7 @@ interface VideoPlayerProps {
 export const VideoPlayer: React.FC<VideoPlayerProps> = ({ 
   videoId,
   videoUrl,
+  posterImage,
   aspectRatio = 'video', 
   title = 'Executive Video Briefing',
   className = ''
@@ -100,26 +102,45 @@ export const VideoPlayer: React.FC<VideoPlayerProps> = ({
           onClick={() => setIsPlaying(true)}
           className="absolute inset-0 z-20 flex flex-col justify-between p-5 sm:p-6 cursor-pointer bg-gradient-to-t from-black/90 via-[#141416]/95 to-black/90 border border-[#3e4350] hover:border-[#d4af37] group transition-all duration-300"
         >
+          {/* Optional Founder Portrait Poster Background (Cropped above tiny bottom caret) */}
+          {posterImage && (
+            <>
+              <img
+                src={posterImage}
+                alt={title}
+                className="absolute inset-0 w-full h-full object-cover object-[50%_18%] scale-[1.04] group-hover:scale-[1.08] transition-transform duration-500"
+                loading="eager"
+              />
+              <div className="absolute inset-0 bg-gradient-to-t from-[#080d18]/95 via-[#0b1322]/45 to-[#080d18]/75 pointer-events-none" />
+            </>
+          )}
+
           {/* Subtle gold ambient glow */}
           <div className="absolute inset-0 bg-radial-gradient from-[#d4af37]/10 to-transparent opacity-60 group-hover:opacity-100 transition-opacity pointer-events-none" />
 
           {/* Top Badge */}
           <div className="relative z-10 flex items-center justify-between w-full text-xs font-mono">
-            <span className="text-[10px] uppercase font-bold text-[#d4af37] bg-[#1c1e24] px-2.5 py-1 rounded-xs border border-[#d4af37]/40 flex items-center gap-1.5">
+            <span className="text-[10px] uppercase font-bold text-[#d4af37] bg-[#1c1e24]/90 px-2.5 py-1 rounded-xs border border-[#d4af37]/50 flex items-center gap-1.5 backdrop-blur-xs">
               <ShieldCheck className="w-3 h-3 text-[#d4af37]" />
               <span>Executive Briefing Broadcast</span>
             </span>
-            <span className="text-[10px] text-stone-400 font-semibold hidden sm:inline">
+            <span className="text-[10px] text-stone-200 font-semibold hidden sm:inline">
               Suchita Sancheti
             </span>
           </div>
 
-          {/* Center Play Circle */}
+          {/* Center Play Circle with Animated Halo Motion Graphic */}
           <div className="relative z-10 flex flex-col items-center justify-center self-center my-auto transition-transform duration-300 group-hover:scale-105">
-            <div className="w-14 h-14 sm:w-16 sm:h-16 bg-[#d4af37] text-[#141416] rounded-full flex items-center justify-center shadow-lg group-hover:bg-[#e5be48] transition-colors">
-              <Play className="w-6 h-6 sm:w-7 sm:h-7 fill-current translate-x-0.5" />
+            <div className="relative flex items-center justify-center">
+              <span
+                aria-hidden="true"
+                className="play-halo-ring absolute inset-0 rounded-full border-2 border-[#ebd071]"
+              />
+              <div className="relative w-16 h-16 sm:w-[70px] sm:h-[70px] bg-gradient-to-br from-[#e8c658] to-[#b88f2d] text-[#0c0f17] rounded-full flex items-center justify-center shadow-[0_12px_30px_rgba(0,0,0,0.65)] group-hover:brightness-105 transition-all">
+                <Play className="w-7 h-7 fill-current translate-x-0.5" />
+              </div>
             </div>
-            <span className="text-[#d4af37] text-[10px] sm:text-xs font-mono font-bold uppercase mt-3 tracking-wider group-hover:text-white transition-colors">
+            <span className="text-[#f5df8c] bg-[#080d18]/80 px-3 py-1 rounded-full border border-[#d4af37]/45 text-[11px] sm:text-xs font-mono font-bold uppercase mt-3.5 tracking-wider group-hover:text-white transition-colors backdrop-blur-xs">
               Click to Play Briefing
             </span>
           </div>

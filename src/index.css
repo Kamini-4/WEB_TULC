@@ -113,18 +113,18 @@
 
 /* Fluid Typography & Responsive Layout Helpers (320px → 1920px+) */
 .fluid-h1 {
-  font-size: clamp(1.45rem, 1.12rem + 1.15vw, 2.05rem);
-  line-height: 1.2;
+  font-size: clamp(1.65rem, 1.2rem + 1.45vw, 2.45rem);
+  line-height: 1.18;
 }
 
 .fluid-h2 {
-  font-size: clamp(1.18rem, 0.96rem + 0.85vw, 1.65rem);
-  line-height: 1.25;
+  font-size: clamp(1.3rem, 1.05rem + 0.95vw, 1.85rem);
+  line-height: 1.22;
 }
 
 .fluid-lead {
-  font-size: clamp(0.92rem, 0.88rem + 0.22vw, 1.04rem);
-  line-height: 1.58;
+  font-size: clamp(0.98rem, 0.92rem + 0.25vw, 1.12rem);
+  line-height: 1.56;
 }
 
 .touch-scroll-x {
@@ -471,6 +471,73 @@
   }
 }
 
+/* Motion Graphics for Guided Next-Step Pathway & Video Briefing Focal Halo */
+@keyframes nudgeRight {
+  0%, 100% {
+    transform: translateX(0);
+  }
+  50% {
+    transform: translateX(5px);
+  }
+}
+
+@keyframes nudgeDown {
+  0%, 100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@keyframes railBeam {
+  0% {
+    transform: translateX(-100%);
+    opacity: 0;
+  }
+  20% {
+    opacity: 1;
+  }
+  80% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateX(220%);
+    opacity: 0;
+  }
+}
+
+@keyframes playHaloPulse {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.72;
+  }
+  100% {
+    transform: scale(1.62);
+    opacity: 0;
+  }
+}
+
+.animate-nudge-right {
+  animation: nudgeRight 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.animate-nudge-down {
+  animation: nudgeDown 1.8s ease-in-out infinite;
+  will-change: transform;
+}
+
+.journey-rail-beam {
+  animation: railBeam 4.4s cubic-bezier(0.35, 0, 0.25, 1) infinite;
+  will-change: transform, opacity;
+}
+
+.play-halo-ring {
+  animation: playHaloPulse 2.4s cubic-bezier(0.22, 1, 0.36, 1) infinite;
+  will-change: transform, opacity;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .hero-reveal-1,
   .hero-reveal-2,
@@ -481,30 +548,35 @@
   .hero-hairline-sweep,
   .editorial-highlight-dark,
   .btn-motion-sheen::after,
-  .reveal-pointer-item {
+  .reveal-pointer-item,
+  .animate-nudge-right,
+  .animate-nudge-down,
+  .journey-rail-beam,
+  .play-halo-ring {
     animation: none !important;
     opacity: 1 !important;
     transform: none !important;
   }
 }
 
-/* Custom subtle scrollbars */
+/* Custom crisp vertical & horizontal scrollbars */
 ::-webkit-scrollbar {
-  width: 6px;
-  height: 6px;
+  width: 8px;
+  height: 8px;
 }
 
 ::-webkit-scrollbar-track {
-  background: #f8f6f0;
+  background: #efe8d8;
 }
 
 ::-webkit-scrollbar-thumb {
-  background: #dbd2c3;
-  border-radius: 3px;
+  background: #c5a059;
+  border-radius: 4px;
+  border: 1px solid #efe8d8;
 }
 
 ::-webkit-scrollbar-thumb:hover {
-  background: #c5a059;
+  background: #9d7b38;
 }
 
 /* Executive Print-to-PDF Styling for Leadership Dispatches */

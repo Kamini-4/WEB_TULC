@@ -1108,10 +1108,13 @@ export const SimpleNeedsTest: React.FC<SimpleNeedsTestProps> = ({
                 <div className="p-4 rounded-sm bg-gradient-to-br from-[#0b1322] via-[#101e33] to-[#0e221d] text-white border border-[#d4af37]/70 flex flex-col justify-between space-y-2 shadow-sm">
                   <div>
                     <div className="text-[10px] font-mono font-bold uppercase text-[#ebd071]">
-                      Verified Target Outcome
+                      Illustrative Target Outcome*
                     </div>
                     <div className="text-lg font-black text-[#f8f4ea] mt-1">
                       {selectedCircuit.outcome}
+                    </div>
+                    <div className="text-[10px] text-[#cbd5e1] mt-1">
+                      *Organisational target benchmark measured from Day-1 baseline; non-clinical diagnostic tool.
                     </div>
                   </div>
                   <button

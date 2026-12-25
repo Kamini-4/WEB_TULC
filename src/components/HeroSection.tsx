@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowRight, ShieldCheck } from 'lucide-react';
+import { ArrowRight } from 'lucide-react';
 
 interface HeroProps {
   onLaunchDiagnostic: () => void;
@@ -48,13 +48,13 @@ export const HeroSection: React.FC<HeroProps> = ({
       <div className="max-w-[1440px] mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
         {/* Immediate Point — Keyword-Rich Hero With Eyebrow Motto */}
         <div className="max-w-4xl mx-auto text-center space-y-3.5">
-          <p className="hero-reveal-1 inline-block px-3 py-0.5 bg-[#142033]/90 border border-[#d4af37]/45 rounded-xs text-[10px] sm:text-[11px] font-mono uppercase text-[#ebd071] font-bold">
+          <p className="hero-reveal-1 inline-block px-3 py-0.5 bg-[#142033]/90 border border-[#d4af37]/45 rounded-xs text-[10px] sm:text-[11px] font-mono italic uppercase text-[#ebd071] font-bold">
             Management is about compliance. Leadership is about courage.
           </p>
 
           <h1 className="hero-reveal-1 fluid-h1 font-bold text-[#faf6ec] tracking-tight font-serif [text-wrap:balance]">
             Fractional COO &amp; Leadership Architecture for{' '}
-            <span className="text-[#ebd071] block sm:inline">Founder-Led Companies</span>
+            <span className="text-[#ebd071] italic block sm:inline">Founder-Led Companies</span>
           </h1>
 
           <div className="hero-reveal-2 space-y-2.5 max-w-3xl mx-auto">
@@ -63,7 +63,7 @@ export const HeroSection: React.FC<HeroProps> = ({
                 Eliminate founder bottlenecks in 90 days.
               </strong>{' '}
               We install clear decision boundaries, autonomous 14-day sprints, and leadership
-              accountability—without bloated retainers or consensus committees.
+              accountability—<em className="italic">without bloated retainers or consensus committees.</em>
             </p>
 
             <p className="text-xs sm:text-sm text-[#c4c8d4] font-normal leading-relaxed max-w-2xl mx-auto">
@@ -71,8 +71,8 @@ export const HeroSection: React.FC<HeroProps> = ({
               <strong className="editorial-highlight-dark font-bold text-[#f6df8c]">
                 Indian enterprises, family offices, and growth-stage startups
               </strong>{' '}
-              across Mumbai, Bengaluru, and global hubs—giving CEOs and senior teams back 15–20+
-              hours weekly without daily founder firefighting.
+              across Mumbai, Bengaluru, and global hubs—targeting 15–20+ reclaimed founder hours
+              weekly* <em className="italic">without daily firefighting.</em>
             </p>
 
             {/* Today's 6 Leadership Realities — Integrated Inside Our 5-Domain Architecture */}
@@ -118,9 +118,13 @@ export const HeroSection: React.FC<HeroProps> = ({
             </button>
           </div>
 
-          <div className="hero-reveal-3 pt-1 flex items-center justify-center gap-2 text-xs text-[#b7bccb] px-2">
-            <ShieldCheck className="w-3.5 h-3.5 text-[#ebd071] shrink-0" />
-            <span className="leading-snug">
+          <div className="hero-reveal-3 pt-1 flex items-center justify-center gap-2.5 text-xs sm:text-[13px] text-[#d5deed] px-2">
+            <img
+              src="/assets/aistudio/Suchita_c02a551d.jpeg"
+              alt="Suchita Sancheti"
+              className="w-8 h-8 rounded-full object-cover object-[50%_18%] border border-[#d4af37]/80 shadow-md shrink-0"
+            />
+            <span className="leading-snug text-left sm:text-center">
               Fractional COO &amp; Executive Leadership Advisory (Mumbai · Bengaluru · Global) —{' '}
               <strong className="text-[#f3df90] font-bold">Suchita Sancheti</strong>
             </span>
@@ -132,15 +136,15 @@ export const HeroSection: React.FC<HeroProps> = ({
           <div className="metric-hover-card p-3.5 sm:p-4 rounded-md bg-gradient-to-br from-[#171821] to-[#111218] border border-[#d4af37]/45 hover:border-[#ebd071] text-white space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase font-bold text-[#ebd071] px-2 py-0.5 bg-[#d4af37]/12 border border-[#d4af37]/30 rounded-xs">
-                Executive Capacity
+                Target Capacity
               </span>
               <span className="text-[10px] font-mono text-[#9ca3b5]">01</span>
             </div>
-            <div className="text-xl sm:text-2xl font-black text-[#ebd071] tabular-nums">
-              15–20 hrs/wk
+            <div className="text-2xl sm:text-3xl font-black text-[#ebd071] tabular-nums leading-tight">
+              15–20 hrs/wk*
             </div>
             <div className="text-xs sm:text-sm font-bold text-[#faf4e4]">
-              Reclaimed From Daily Firefighting
+              Target Capacity Freed From Firefighting
             </div>
             <p className="text-xs text-[#b8becd] leading-relaxed">
               Stop answering routine team questions and start giving managers clear decision &amp;
@@ -151,15 +155,15 @@ export const HeroSection: React.FC<HeroProps> = ({
           <div className="metric-hover-card p-3.5 sm:p-4 rounded-md bg-gradient-to-br from-[#112038] to-[#0d1729] border border-[#5f96db]/45 hover:border-[#ebd071] text-white space-y-1.5">
             <div className="flex items-center justify-between">
               <span className="text-[10px] font-mono uppercase font-bold text-[#9ac6ff] px-2 py-0.5 bg-[#5f96db]/15 border border-[#5f96db]/35 rounded-xs">
-                Decision Speed
+                Target Decision Speed
               </span>
               <span className="text-[10px] font-mono text-[#9ca3b5]">02</span>
             </div>
-            <div className="text-xl sm:text-2xl font-black text-[#ebd071] tabular-nums">
-              72 Hours
+            <div className="text-2xl sm:text-3xl font-black text-[#ebd071] tabular-nums leading-tight">
+              ≤72 Hours*
             </div>
             <div className="text-xs sm:text-sm font-bold text-[#faf4e4]">
-              Decision Velocity vs. 6-Week Committees
+              Target SLA vs. Multi-Week Committees
             </div>
             <p className="text-xs text-[#b8c6db] leading-relaxed">
               Replace circular status meetings with single-owner 14-day execution sprints and clear
@@ -174,11 +178,11 @@ export const HeroSection: React.FC<HeroProps> = ({
               </span>
               <span className="text-[10px] font-mono text-[#9ca3b5]">03</span>
             </div>
-            <div className="text-xl sm:text-2xl font-black text-[#ebd071] tabular-nums">
+            <div className="text-2xl sm:text-3xl font-black text-[#ebd071] tabular-nums leading-tight">
               90 Days
             </div>
             <div className="text-xs sm:text-sm font-bold text-[#faf4e4]">
-              Complete System Install With Exit Date
+              Standalone or Sequenced Install
             </div>
             <p className="text-xs text-[#b2cbc1] leading-relaxed">
               We build the operating playbook directly with your leadership bench and exit
@@ -186,6 +190,10 @@ export const HeroSection: React.FC<HeroProps> = ({
             </p>
           </div>
         </div>
+        <p className="hero-reveal-4 mt-2.5 text-center text-[10px] font-mono italic text-[#9aa3b5] max-w-3xl mx-auto">
+          *Target operating benchmarks measured against each client&apos;s Day-1 baseline; actual
+          results vary by starting authority clarity, team readiness, and scope selected.
+        </p>
       </div>
     </section>
   );
